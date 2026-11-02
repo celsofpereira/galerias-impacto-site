@@ -8,6 +8,7 @@ Site para **Galerias Impacto** (projeto Compasso).
 ## Ficheiros de referência
 - [brief.md](brief.md) — resumo do projeto numa página (cliente, objetivo, âmbito, fases).
 - [spec.md](spec.md) — especificação do site (âmbito, páginas, requisitos).
+- [navegacao.md](navegacao.md) — arquitetura de navegação: catálogo, menus, rodapé, URLs e 301.
 - [decisoes.md](decisoes.md) — registo de decisões numeradas (D-0XX), mais recentes no topo.
 - [pendentes.md](pendentes.md) — o que falta decidir/receber (P-XX), por prioridade e responsável.
 - [memory.md](memory.md) — contexto e notas de trabalho (site atual, URLs antigos para 301).
@@ -22,7 +23,17 @@ Site para **Galerias Impacto** (projeto Compasso).
 - Comunicar em português (PT-PT).
 
 ## Stack
-_A definir — ver P-01 em `pendentes.md`._
+Decisão D-010 em `decisoes.md`.
+- **Astro** (site estático) — páginas em `src/pages/`, layouts em `src/layouts/`, componentes em `src/components/`.
+- **Sanity** como CMS — por ligar (P-24). Variáveis em `.env` (modelo em `.env.example`).
+- **Netlify** — configuração em `netlify.toml`; formulários com Netlify Forms; 301 dos URLs antigos (lista em `memory.md`) também em `netlify.toml`.
+- **Plausible** — carregado no `Base.astro` só se `PUBLIC_PLAUSIBLE_DOMAIN` estiver definido.
+- **Estilos:** `src/styles/global.css` importa `design/tokens.css` (fonte única) e a Poppins via `@fontsource` (sem Google Fonts). CSS com âmbito nos componentes `.astro`; sem framework de CSS.
+- **Dados partilhados:** menus e rodapé vêm de `src/data/navegacao.ts` (espelho de `navegacao.md`); morada, horário e telefones vêm de `src/data/loja.ts` (espelho da spec §7.3). Nunca escrever estes dados à mão nos componentes.
+- JavaScript só onde é preciso (ilhas Astro); respeitar `prefers-reduced-motion`.
 
 ## Comandos
-_A definir._
+- `npm run dev` — servidor local (http://localhost:4321)
+- `npm run build` — gera o site em `dist/`
+- `npm run preview` — serve o build localmente
+- `npm run check` — verificação de tipos e de ficheiros `.astro`

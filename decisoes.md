@@ -5,6 +5,32 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-011 · 2026-11-02 · Arquitetura de navegação aprovada
+**Decisão:** aprovada a [navegacao.md](navegacao.md) v1.0, que substitui o mapa da spec §4:
+- O site funciona como loja online sem checkout. A **lista de orçamento** substitui o carrinho ("Adicionar ao orçamento" → `/orcamento`). Fica guardada no browser, sem conta, e não há favoritos à parte.
+- Catálogo em 3 níveis, com URLs `/[categoria]/[subcategoria]/[produto]` e uma categoria principal por produto.
+- Menu: Produtos (mega-menu) · Por medida · Inspiração · Projetos · A loja, mais pesquisa, lista de orçamento e "Marcar visita" (botão de contorno).
+- **"Colchões"** substitui "Universo do sono" no menu (`/colchoes`) e **"Entrada e arrumação"** substitui "Peças diversas".
+- "Sofás-cama" e "Consolas" passam a subcategorias próprias.
+- "Promoções" só aparece no menu com uma campanha ativa, ligada no CMS.
+- `/pedir-orcamento` passa a `/orcamento`. Novas páginas: `/novidades`, `/perguntas-frequentes`, `/pesquisa`.
+- Filtros por categoria como em navegacao.md §2, incluindo a etiqueta "Em exposição na loja" e o filtro de marca nos colchões, se houver dados.
+
+**Porquê:** é o padrão de loja online que o público reconhece. Os nomes descritivos ajudam a encontrar e são melhores para SEO, e a lista de orçamento dá à loja pedidos mais completos.
+**Resolve:** P-17.
+
+### D-010 · 2026-11-02 · Stack: Astro + Sanity + Netlify + Plausible
+**Decisão:**
+- **Framework:** Astro. O site sai em HTML estático e só usa JavaScript onde é preciso (mega-menu, galeria, filtros). Aceita componentes React se fizerem falta.
+- **CMS:** Sanity (produtos, categorias, fotos, testemunhos, projetos). As imagens vêm do CDN da Sanity em AVIF/WebP, com `srcset`.
+- **Alojamento:** Netlify, com Netlify Forms para os pedidos de orçamento, uma pré-visualização por alteração e reconstrução automática quando se publica no CMS.
+- **Analítica:** Plausible (sem cookies), com eventos de conversão.
+- **Fonte:** Poppins alojada no próprio site (`@fontsource`), sem Google Fonts. É melhor para a performance e evita enviar dados a terceiros (RGPD).
+
+**Porquê:** o catálogo não tem checkout nem área de cliente, por isso um site estático é o mais rápido e o mais simples de manter. Next.js seria mais pesado do que o necessário. Um CMS que guarda o conteúdo no repositório (Decap, Keystatic) não escala com as fotos do catálogo. WordPress exige mais manutenção e é mais difícil de deixar rápido.
+**Resolve:** P-01 e P-15.
+**Falta:** criar as contas da Sanity, da Netlify e do Plausible (P-24) e confirmar quem atualiza o catálogo (P-25).
+
 ### D-009 · 2026-10-26 · Mockup da homepage v2 a partir da análise das referências
 **Decisão:** a v2 acrescenta barra de topo, pesquisa visível, "Marcar visita" no cabeçalho, serviços no menu, chips de mais procurados, separadores Roupeiros/Cozinhas com amostras de acabamentos, a secção "Cada projeto começa por uma conversa", metadados nos projetos e formulário de orçamento no fecho.
 **Porquê:** são os padrões que se repetem nas referências do moodboard (BoConcept, ELBRA, MDF Italia). Ver [design/moodboard/analise-referencias.md](design/moodboard/analise-referencias.md).

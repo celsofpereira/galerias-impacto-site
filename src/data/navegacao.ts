@@ -1,0 +1,142 @@
+/*
+ * Navegação do site — fonte única para cabeçalho, mega-menu, menu mobile e rodapé.
+ * Espelha navegacao.md (v1.0, D-011). Alterar os dois em conjunto.
+ */
+
+export interface Link {
+  rotulo: string;
+  href: string;
+}
+
+export interface Subcategoria {
+  rotulo: string;
+  slug: string;
+  /** Liga para fora do catálogo (ex.: Roupeiros → landing por medida). */
+  href?: string;
+}
+
+export interface Categoria {
+  rotulo: string;
+  slug: string;
+  /** Título da página quando difere do rótulo do menu. */
+  titulo?: string;
+  subcategorias: Subcategoria[];
+}
+
+export const categorias: Categoria[] = [
+  {
+    rotulo: 'Quartos',
+    slug: 'quartos',
+    subcategorias: [
+      { rotulo: 'Camas', slug: 'camas' },
+      { rotulo: 'Mesas de cabeceira', slug: 'mesas-de-cabeceira' },
+      { rotulo: 'Cómodas', slug: 'comodas' },
+      { rotulo: 'Roupeiros', slug: 'roupeiros', href: '/roupeiros-por-medida' },
+    ],
+  },
+  {
+    rotulo: 'Colchões',
+    slug: 'colchoes',
+    titulo: 'Universo do sono',
+    subcategorias: [
+      { rotulo: 'Colchões', slug: 'colchoes' },
+      { rotulo: 'Bases e estrados', slug: 'bases-e-estrados' },
+      // Almofadas e têxteis: confirmar com o cliente se faz parte da oferta.
+    ],
+  },
+  {
+    rotulo: 'Salas de estar',
+    slug: 'salas-de-estar',
+    subcategorias: [
+      { rotulo: 'Bases de TV', slug: 'bases-de-tv' },
+      { rotulo: 'Mesas de centro', slug: 'mesas-de-centro' },
+      { rotulo: 'Estantes', slug: 'estantes' },
+    ],
+  },
+  {
+    rotulo: 'Salas de jantar',
+    slug: 'salas-de-jantar',
+    subcategorias: [
+      { rotulo: 'Aparadores', slug: 'aparadores' },
+      { rotulo: 'Mesas de refeição', slug: 'mesas-de-refeicao' },
+      { rotulo: 'Cadeiras', slug: 'cadeiras' },
+      { rotulo: 'Vitrines', slug: 'vitrines' },
+    ],
+  },
+  {
+    rotulo: 'Sofás',
+    slug: 'sofas',
+    subcategorias: [
+      { rotulo: 'Sofás de 3 e 2 lugares', slug: 'sofas-3-e-2-lugares' },
+      { rotulo: 'Sofás-cama', slug: 'sofas-cama' },
+      { rotulo: 'Chaiselongs e sofás de canto', slug: 'chaiselongs-e-sofas-de-canto' },
+      { rotulo: 'Cadeirões, poltronas e pufes', slug: 'cadeiroes-poltronas-e-pufes' },
+    ],
+  },
+  {
+    rotulo: 'Entrada e arrumação',
+    slug: 'entrada-e-arrumacao',
+    subcategorias: [
+      { rotulo: 'Sapateiras', slug: 'sapateiras' },
+      { rotulo: 'Consolas', slug: 'consolas' },
+      { rotulo: 'Camiseiros', slug: 'camiseiros' },
+      { rotulo: 'Espelhos', slug: 'espelhos' },
+      { rotulo: 'Bengaleiros e cabides', slug: 'bengaleiros-e-cabides' },
+    ],
+  },
+];
+
+export const porMedida: Link[] = [
+  { rotulo: 'Roupeiros por medida', href: '/roupeiros-por-medida' },
+  { rotulo: 'Cozinhas por medida', href: '/cozinhas-por-medida' },
+  { rotulo: 'Portas e chão', href: '/portas-e-chao' },
+];
+
+export const aLoja: Link[] = [
+  { rotulo: 'Sobre nós', href: '/sobre' },
+  { rotulo: 'Serviços', href: '/servicos' },
+  { rotulo: 'Perguntas frequentes', href: '/perguntas-frequentes' },
+  { rotulo: 'Contactos e horário', href: '/contactos' },
+];
+
+/** Itens de topo do cabeçalho, pela ordem em que aparecem. */
+export const menuPrincipal = [
+  { rotulo: 'Produtos', tipo: 'mega' },
+  { rotulo: 'Por medida', tipo: 'mega-medida' },
+  { rotulo: 'Inspiração', tipo: 'link', href: '/inspiracao' },
+  { rotulo: 'Projetos', tipo: 'link', href: '/projetos' },
+  { rotulo: 'A loja', tipo: 'dropdown' },
+] as const;
+
+/** Só aparece no menu quando há campanha ativa (ligado no CMS). */
+export const promocoes: Link = { rotulo: 'Promoções', href: '/promocoes' };
+
+export const comoFunciona: Link = { rotulo: 'Como funciona', href: '/roupeiros-por-medida#como-funciona' };
+
+export const orcamento: Link = { rotulo: 'Orçamento', href: '/orcamento' };
+export const marcarVisita: Link = { rotulo: 'Marcar visita', href: '/contactos#visita' };
+
+export const rodape = {
+  ajuda: [
+    { rotulo: 'Pedir orçamento', href: '/orcamento' },
+    { rotulo: 'Entrega e montagem', href: '/servicos#entrega-e-montagem' },
+    { rotulo: 'Assistência técnica', href: '/servicos#assistencia-tecnica' },
+    { rotulo: 'Perguntas frequentes', href: '/perguntas-frequentes' },
+  ],
+  aLoja: [
+    { rotulo: 'Sobre nós', href: '/sobre' },
+    { rotulo: 'Projetos', href: '/projetos' },
+    { rotulo: 'Inspiração', href: '/inspiracao' },
+    { rotulo: 'Contactos', href: '/contactos' },
+  ],
+  legal: [
+    { rotulo: 'Termos e Condições', href: '/termos' },
+    { rotulo: 'Política de Privacidade', href: '/privacidade' },
+    { rotulo: 'Política de Cookies', href: '/cookies' },
+  ],
+  livroReclamacoes: { rotulo: 'Livro de Reclamações', href: 'https://www.livroreclamacoes.pt/' },
+} satisfies Record<string, Link[] | Link>;
+
+export const urlCategoria = (c: Categoria) => `/${c.slug}`;
+
+export const urlSubcategoria = (c: Categoria, s: Subcategoria) => s.href ?? `/${c.slug}/${s.slug}`;

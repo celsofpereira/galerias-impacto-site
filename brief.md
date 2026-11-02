@@ -47,6 +47,7 @@ Famílias e casais da Margem Sul (Seixal, Corroios, Amora, Almada, Barreiro) que
 | Ficheiro | Para quê |
 |---|---|
 | [spec.md](spec.md) | Especificação completa: páginas, design, conteúdos, requisitos técnicos |
+| [navegacao.md](navegacao.md) | Estrutura do menu, catálogo, URLs e redirecionamentos |
 | [decisoes.md](decisoes.md) | Registo das decisões tomadas, com data e motivo |
 | [pendentes.md](pendentes.md) | O que falta decidir ou receber, e quem é responsável |
 | [memory.md](memory.md) | Contexto e notas de trabalho (site atual, URLs antigos) |

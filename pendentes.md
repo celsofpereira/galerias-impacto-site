@@ -11,11 +11,12 @@ O que falta decidir, receber ou fazer. Quando um ponto fica resolvido, regista-s
 
 | # | Pendente | Responsável | Notas |
 |---|---|---|---|
-| P-01 | **Stack técnica:** framework, CMS e alojamento | LT | Decidido que é à medida (D-007). Falta escolher a tecnologia e quem atualiza o catálogo. Depois de decidir, preencher "Stack" e "Comandos" no `CLAUDE.md`. |
 | P-02 | **Aprovação da mockup da homepage** (v2) | Cliente | Registar a data e as alterações pedidas. |
 | P-03 | **Preços:** mostrar nos produtos ou só "Pedir orçamento"? | Cliente | Afeta o `ProductCard`, a página de produto e os filtros. |
 | P-04 | **Catálogo:** quantos produtos e categorias? Há exportação ou ficheiro? | Cliente | Define o modelo de dados e o esforço de migração. |
-| P-05 | **Domínio e alojamento:** quem gere o domínio e o DNS? | Cliente | Necessário para o ambiente de testes e o lançamento. |
+| P-05 | **Domínio:** quem gere o domínio e o DNS? | Cliente | O alojamento já está decidido (Netlify, D-010). O domínio é preciso para o lançamento. |
+| P-24 | **Contas:** Sanity, Netlify e Plausible | LT | De preferência em nome da LT ou do cliente, não de uma pessoa. A Sanity é precisa para o modelo de dados; a Netlify para as pré-visualizações. |
+| P-25 | **Quem atualiza o catálogo:** a loja ou a LT? | Cliente + LT | Define o nível de simplicidade do editor e se é preciso formação. |
 
 ## 🟠 Necessários antes do lançamento
 
@@ -35,9 +36,10 @@ O que falta decidir, receber ou fazer. Quando um ponto fica resolvido, regista-s
 | # | Pendente | Responsável | Notas |
 |---|---|---|---|
 | P-14 | **Formulários:** para onde vão os pedidos (email, CRM)? Que anti-spam? | Cliente + LT | Email atual: galeriasimpacto1@gmail.com |
-| P-15 | **Analítica:** GA4 ou Plausible? | LT | Eventos: orçamento, WhatsApp, `tel:`, "Como chegar". Com GA4 é preciso banner de consentimento. |
 | P-16 | **Páginas `/inspiracao` e `/projetos`:** entram na v1? | Cliente + LT | Dependem de P-10. |
-| P-17 | **Filtros de categoria:** além da subcategoria, filtrar por material, cor ou preço? | LT | Depende de P-03 e P-04. |
+| P-26 | **Marcas:** com que marcas trabalha a loja (por exemplo, Molaflex)? | Cliente | Para o filtro "Marca" nos colchões (navegacao.md Q6). |
+| P-27 | **"Em exposição na loja":** a loja consegue manter esta etiqueta atualizada? | Cliente | Se não conseguir, a etiqueta e o filtro saem (navegacao.md Q7). |
+| P-28 | **Perguntas frequentes:** lista de perguntas e respostas | Cliente + LT | Para `/perguntas-frequentes`. A LT faz o rascunho a partir dos pedidos mais comuns. |
 | P-18 | **Textos legais:** termos, privacidade e cookies | Cliente | Ligação ao Livro de Reclamações. |
 
 ## ⚪ Podem esperar
@@ -54,5 +56,8 @@ O que falta decidir, receber ou fazer. Quando um ponto fica resolvido, regista-s
 
 | # | Pendente | Decisão |
 |---|---|---|
+| P-17 | Filtros de categoria | D-011 (2026-11-02): filtros de navegacao.md §2 |
+| P-01 | Stack técnica: framework, CMS e alojamento | D-010 (2026-11-02): Astro + Sanity + Netlify |
+| P-15 | Analítica: GA4 ou Plausible? | D-010 (2026-11-02): Plausible |
 | — | Site em Wix ou à medida? | D-007 (2026-10-26): à medida |
 | — | Animações: manual ou moodboard? | D-006 (2026-10-26): segue-se o moodboard |

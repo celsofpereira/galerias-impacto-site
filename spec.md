@@ -30,28 +30,9 @@ Conceito de trabalho (não altera o nome da marca): **"Impacto Living — Design
 
 ## 4. Mapa do site
 
-```
-/                               Homepage
-/quartos                        ├─ camas · mesas de cabeceira · cómodas
-/universo-do-sono               ├─ colchões e colchoaria
-/salas-de-estar                 ├─ bases TV · mesas de centro · estantes
-/salas-de-jantar                ├─ aparadores · mesas de refeição · cadeiras · vitrines
-/sofas                          ├─ 3 e 2 lugares / sofás-cama · chaiselong / canto · cadeirões / poltronas / poufs
-/pecas-diversas                 ├─ sapateiras / consolas · camiseiros / espelhos · bengaleiros / cabides
-/roupeiros-por-medida           Landing de solução por medida
-/cozinhas-por-medida            Landing de solução por medida
-/portas-e-chao                  Landing de solução
-/[categoria]/[produto]          Página de produto
-/inspiracao                     Ambientes completos ❓
-/projetos                       Projetos realizados ❓
-/servicos                       Entrega, montagem, transporte, assistência
-/sobre                          História desde 1990, equipa, loja
-/contactos                      Contactos, mapa, horário, formulário
-/pedir-orcamento                Formulário de orçamento
-/termos · /privacidade · /cookies
-```
+A navegação completa está em **[navegacao.md](navegacao.md)** (aprovada a 2026-11-02, D-011): catálogo em três níveis (categoria → subcategoria → produto), mega-menu, menu mobile por níveis, rodapé, mapa de URLs e redirecionamentos 301. A lista de orçamento faz o papel do carrinho (`/orcamento`).
 
-**Preservar SEO:** redirecionamentos 301 de todos os URLs antigos (lista completa em `memory.md`).
+**Preservar SEO:** redirecionamentos 301 de todos os URLs antigos (tabela em `navegacao.md` §7, aplicada em `netlify.toml`).
 
 ## 5. Páginas
 
