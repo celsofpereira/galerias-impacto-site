@@ -28,3 +28,6 @@ Contexto e notas de trabalho que não são decisões nem pendentes.
 /cozinhas-por-medida  /roupeiros-por-medida  /portas-e-chao  /transporte-montagem
 /politica-privacidade
 ```
+
+## Repositório
+- GitHub (privado): https://github.com/celsofpereira/galerias-impacto-site — ramo `main`. Ligado em 2026-11-02.
