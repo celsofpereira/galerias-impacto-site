@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esboço 02 — Herói e WhatsApp</title>
+<link rel="stylesheet" href="../../node_modules/@fontsource/poppins/400.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource/poppins/600.css">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  body { margin: 0; font: var(--corpo); color: var(--tinta); background: var(--fundo-alt); }
+  .pagina { max-width: 1400px; margin: 0 auto; padding: var(--espaco-6) var(--espaco-4); display: grid; gap: var(--espaco-7); }
+  h1.doc { font: var(--titulo-2); margin: 0; }
+  .estado { font: var(--corpo-sm); color: var(--tinta-suave); margin: var(--espaco-2) 0 0; }
+  h2.doc { font: var(--titulo-3); margin: 0 0 var(--espaco-4); }
+  .quadros { display: flex; gap: var(--espaco-6); align-items: flex-start; flex-wrap: wrap; }
+  .rotulo-quadro { font: var(--legenda); color: var(--tinta-suave); margin-bottom: var(--espaco-2); }
+
+  /* Quadro */
+  .ecra { position: relative; overflow: hidden; background: var(--noite); box-shadow: var(--sombra-2); }
+  .ecra--desktop { width: 960px; height: 540px; }
+  .ecra--mobile { width: 390px; height: 760px; }
+  .seq { position: absolute; inset: 0; }
+  .ecra img.foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; animation: sequencia 36s linear infinite; }
+  .ecra img.foto:first-child { opacity: 1; }
+  @keyframes sequencia {
+    0% { opacity: 0; transform: scale(1); }
+    3.3% { opacity: 1; }
+    16.7% { opacity: 1; }
+    20% { opacity: 0; transform: scale(1.08); }
+    100% { opacity: 0; transform: scale(1.08); }
+  }
+  .ecra:hover img.foto { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) { .ecra img.foto { animation: none; } }
+  .ecra .veu { position: absolute; inset: 0; background: linear-gradient(90deg, var(--veu) 0%, var(--veu) 45%, transparent 85%); }
+  .ecra--mobile .veu { background: linear-gradient(0deg, var(--veu) 0%, var(--veu) 55%, transparent 90%); }
+
+  /* Cabeçalho transparente (simplificado) */
+  .cab { position: absolute; inset: 0 0 auto; z-index: 2; color: var(--sobre-noite); font: var(--legenda); }
+  .cab__topo { display: flex; justify-content: space-between; padding: 6px 24px; border-bottom: 1px solid color-mix(in srgb, var(--sobre-noite) 20%, transparent); }
+  .cab__linha { display: flex; align-items: center; gap: 18px; padding: 12px 24px; font-weight: 600; }
+  .cab__linha img { width: 96px; }
+  .cab__linha .dir { margin-left: auto; display: flex; gap: 12px; align-items: center; }
+  .cab__linha .caixa { border: 1px solid var(--sobre-noite); padding: 6px 12px; }
+  .ecra--mobile .cab__topo { padding: 6px 16px; }
+  .ecra--mobile .cab__linha { padding: 10px 16px; }
+
+  /* Herói */
+  .heroi { position: absolute; z-index: 1; color: var(--sobre-noite); display: grid; gap: var(--espaco-4); }
+  .ecra--desktop .heroi { left: 48px; bottom: 64px; max-width: 540px; }
+  .ecra--mobile .heroi { left: 16px; right: 16px; bottom: 88px; } /* acima do botão de WhatsApp */
+  .sobretitulo { font: var(--sobretitulo); letter-spacing: .08em; text-transform: uppercase; margin: 0; }
+  .titulo { font: var(--display-xl); letter-spacing: -.02em; margin: 0; }
+  .ecra--desktop .titulo { font-size: 56px; }
+  .ecra--mobile .titulo { font-size: 36px; }
+  .apoio { font: var(--corpo-lg); margin: 0; }
+  .ecra--mobile .apoio { font: var(--corpo); }
+  .botoes { display: flex; gap: var(--espaco-3); flex-wrap: wrap; margin-top: var(--espaco-2); }
+  .btn { display: inline-flex; align-items: center; min-height: var(--altura-botao); padding: 0 var(--espaco-5); font: var(--botao); border: 1px solid transparent; }
+  .btn--primario { background: var(--laranja); color: var(--sobre-laranja); }
+  .btn--contorno-claro { border-color: var(--sobre-noite); color: var(--sobre-noite); }
+  .ecra--mobile .btn { flex: 1; justify-content: center; }
+
+  /* WhatsApp fixo */
+  .wa { position: absolute; z-index: 3; right: 24px; bottom: 24px; display: inline-flex; align-items: center; justify-content: center;
+        width: 56px; height: 56px; border-radius: var(--raio-pilula); background: var(--whatsapp); color: var(--noite);
+        font: var(--botao); box-shadow: var(--sombra-2); }
+  .ecra--mobile .wa { right: 16px; bottom: 16px; padding: 0; width: 56px; justify-content: center; }
+  .ecra--mobile .wa span { display: none; }
+
+  /* Etiquetas de origem */
+  .tag { display: inline-block; margin-left: 6px; padding: 0 5px; font: 600 10px/16px var(--fonte); border-radius: var(--raio-1); vertical-align: middle; letter-spacing: 0; text-transform: none; }
+  .S { background: var(--sucesso-suave); color: var(--sucesso); }
+  .A { background: var(--info-suave); color: var(--info); }
+  .P { background: var(--laranja-suave); color: var(--laranja-texto); }
+
+  table { width: 100%; border-collapse: collapse; background: var(--superficie); font: var(--corpo-sm); }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--linha); vertical-align: top; }
+  th { font-weight: 600; background: var(--fundo-alt); }
+  .notas { background: var(--superficie); padding: var(--espaco-5); font: var(--corpo-sm); }
+  .notas li + li { margin-top: var(--espaco-2); }
+</style>
+</head>
+<body>
+<div class="pagina">
+  <header>
+    <h1 class="doc">Esboço 02 — Herói da homepage e botão de WhatsApp</h1>
+    <p class="estado">Versão 3 · **aprovado** (D-013) · 2026-11-02 · Título B, sobretítulo e WhatsApp só com o símbolo já aprovados · Origem: <span class="tag S">S</span> site atual <span class="tag A">A</span> já aprovado <span class="tag P">P</span> proposta nova</p>
+  </header>
+
+  <section>
+    <h2 class="doc">Quadros</h2>
+    <div class="quadros">
+      <div>
+        <p class="rotulo-quadro">Desktop · 1440px (escala 2/3)</p>
+        <div class="ecra ecra--desktop">
+          <div class="seq"><img class="foto" src="../assets/heroi/heroi-01-roupeiro-correr.jpg" alt="" style="animation-delay:0s"><img class="foto" src="../assets/heroi/heroi-02-cozinha.jpg" alt="" style="animation-delay:6s"><img class="foto" src="../assets/heroi/heroi-03-closet.jpg" alt="" style="animation-delay:12s"><img class="foto" src="../assets/heroi/heroi-04-cozinha.jpg" alt="" style="animation-delay:18s"><img class="foto" src="../assets/heroi/heroi-05-roupeiro-vidro.jpg" alt="" style="animation-delay:24s"><img class="foto" src="../assets/heroi/heroi-06-ripados.jpg" alt="" style="animation-delay:30s"></div>
+          <div class="veu"></div>
+          <div class="cab">
+            <div class="cab__topo"><span>Orçamentos gratuitos · Transporte em viaturas próprias · Assistência técnica ao cliente</span><span>Contacto 212 588 975</span></div>
+            <div class="cab__linha"><img src="../assets/logo-negativo.png" alt=""><span>Produtos ▾</span><span>Por medida ▾</span><span>Inspiração</span><span>Projetos</span><span>A loja ▾</span><span class="dir"><span>Orçamento</span><span class="caixa">Marcar visita</span></span></div>
+          </div>
+          <div class="heroi">
+            <p class="sobretitulo">Desde 1990 em Corroios <span class="tag A">A</span></p>
+            <p class="titulo">Apaixone-se pela sua casa <span class="tag S">S</span></p>
+            <p class="apoio">Visite-nos em Corroios, garantimos a melhor qualidade-preço! <span class="tag S">S</span></p>
+            <div class="botoes">
+              <span class="btn btn--primario">Pedir orçamento <span class="tag A">A</span></span>
+              <span class="btn btn--contorno-claro">Visite-nos! <span class="tag S">S</span></span>
+            </div>
+          </div>
+          <span class="wa" aria-label="WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></span>
+        </div>
+      </div>
+
+      <div>
+        <p class="rotulo-quadro">Mobile · 390px</p>
+        <div class="ecra ecra--mobile">
+          <div class="seq"><img class="foto" src="../assets/heroi/heroi-01-roupeiro-correr.jpg" alt="" style="animation-delay:0s"><img class="foto" src="../assets/heroi/heroi-02-cozinha.jpg" alt="" style="animation-delay:6s"><img class="foto" src="../assets/heroi/heroi-03-closet.jpg" alt="" style="animation-delay:12s"><img class="foto" src="../assets/heroi/heroi-04-cozinha.jpg" alt="" style="animation-delay:18s"><img class="foto" src="../assets/heroi/heroi-05-roupeiro-vidro.jpg" alt="" style="animation-delay:24s"><img class="foto" src="../assets/heroi/heroi-06-ripados.jpg" alt="" style="animation-delay:30s"></div>
+          <div class="veu"></div>
+          <div class="cab">
+            <div class="cab__topo"><span>Orçamentos gratuitos</span><span>Contacto 212 588 975</span></div>
+            <div class="cab__linha"><img src="../assets/logo-negativo.png" alt=""><span class="dir">🔍 📞 📋 ☰</span></div>
+          </div>
+          <div class="heroi">
+            <p class="sobretitulo">Desde 1990 em Corroios</p>
+            <p class="titulo">Apaixone-se pela sua casa</p>
+            <p class="apoio">Visite-nos em Corroios, garantimos a melhor qualidade-preço!</p>
+            <div class="botoes">
+              <span class="btn btn--primario">Pedir orçamento</span>
+              <span class="btn btn--contorno-claro">Visite-nos!</span>
+            </div>
+          </div>
+          <span class="wa" aria-label="WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="doc">Copy e origem</h2>
+    <table>
+      <tr><th>Elemento</th><th>Texto</th><th>Origem</th><th>Alternativa</th></tr>
+      <tr><td>Sobretítulo</td><td>Desde 1990 em Corroios</td><td><span class="tag A">A</span></td><td>—</td></tr>
+      <tr><td>Título</td><td>Apaixone-se pela sua casa</td><td><span class="tag S">S</span> slider do site atual (opção B aprovada)</td><td>—</td></tr>
+      <tr><td>Texto de apoio</td><td>Visite-nos em Corroios, garantimos a melhor qualidade-preço!</td><td><span class="tag S">S</span> (página de cozinhas). Correção: "qualidade preço" → "qualidade-preço"</td><td>—</td></tr>
+      <tr><td>Botão principal (laranja, o único do ecrã)</td><td>Pedir orçamento → /orcamento</td><td><span class="tag A">A</span> (navegação, D-011)</td><td>"Contacte-nos" <span class="tag S">S</span> (botão do herói atual)</td></tr>
+      <tr><td>Botão secundário (contorno claro)</td><td>Visite-nos! → /contactos#visita</td><td><span class="tag S">S</span> (botão da homepage atual)</td><td>—</td></tr>
+      <tr><td>Imagem</td><td><b>6 fotografias em loop</b>, sem botão de pausa: cada uma fica 6 s, passa para a seguinte em 1,2 s e tem um zoom lento de 8% (36 s por volta). Ordem: roupeiro de correr · cozinha · closet de canto · cozinha · roupeiro com vidro · ripados com sala. Marcas de água retiradas (corte da faixa de baixo). Ficheiros em <code>design/assets/heroi/</code>.</td><td><span class="tag A">A</span> (sequência, ordem e sem pausa aprovados) · <span class="tag P">P</span> 6.ª foto: ripados</td><td>6.ª foto: cozinha-14 (madeira)</td></tr>
+      <tr><td>WhatsApp</td><td>Só o símbolo, em todos os ecrãs</td><td><span class="tag A">A</span></td><td>—</td></tr>
+      <tr><td>WhatsApp: leitor de ecrã</td><td>"Falar connosco no WhatsApp: +351 912 470 416"</td><td><span class="tag P">P</span></td><td>—</td></tr>
+    </table>
+  </section>
+
+  <section class="notas">
+    <h2 class="doc">Comportamento e regras</h2>
+    <ul>
+      <li><b>Herói:</b> fotografia a toda a largura, com véu `veu` do lado do texto. Ocupa 85% da altura do ecrã em desktop e 90% em mobile. O cabeçalho fica transparente por cima e passa a `noite` com o scroll (já construído).</li>
+      <li><b>Entrada:</b> o texto aparece com fade e sobe 16px (500 ms). Desliga com `prefers-reduced-motion`.</li>
+      <li><b>Sequência:</b> a primeira foto carrega com prioridade (é o LCP) e as outras só depois de a página carregar, por isso a velocidade não piora. Imagens em AVIF/WebP com `srcset`. Com `prefers-reduced-motion` fica parada na primeira foto.</li><li><b>Sem pausa:</b> para cumprir a acessibilidade (WCAG 2.2.2) sem botão visível, a sequência para quando o rato está sobre o herói ou quando o foco do teclado lá entra, e fica parada na primeira foto com <code>prefers-reduced-motion</code>.</li>
+      <li><b>WhatsApp:</b> fixo no canto inferior direito em todas as páginas, em forma de pílula (`raio-pilula`). Fundo `whatsapp` com texto e ícone em `noite`, porque o branco sobre este verde não tem contraste suficiente. Abre wa.me/351912470416. Sobe acima do banner de cookies quando este estiver visível.</li>
+      <li><b>Um só botão laranja</b> por ecrã: o "Pedir orçamento" do herói.</li>
+    </ul>
+  </section>
+</div>
+</body>
+</html>

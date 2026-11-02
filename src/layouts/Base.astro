@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Cabecalho from '../components/Cabecalho.astro';
 import Rodape from '../components/Rodape.astro';
+import BotaoWhatsApp from '../components/BotaoWhatsApp.astro';
 
 interface Props {
   title: string;
@@ -32,5 +33,6 @@ const plausibleDomain = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
     <Cabecalho transparente={cabecalhoTransparente} />
     <slot />
     <Rodape />
+    <BotaoWhatsApp />
   </body>
 </html>

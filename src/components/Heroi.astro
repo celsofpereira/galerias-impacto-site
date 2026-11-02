@@ -1,0 +1,214 @@
+---
+// Herói da homepage — esboço 02 aprovado (D-013).
+// Sequência de fotografias em loop com efeito de vídeo; sem botão de pausa
+// (pára com rato/foco em cima e com prefers-reduced-motion).
+// Só a 1.ª foto tem prioridade alta (LCP); as restantes pedem-se com prioridade baixa.
+import { Picture } from 'astro:assets';
+import { orcamento } from '../data/navegacao';
+import roupeiroCorrer from '../assets/heroi/heroi-01-roupeiro-correr.jpg';
+import cozinha1 from '../assets/heroi/heroi-02-cozinha.jpg';
+import closet from '../assets/heroi/heroi-03-closet.jpg';
+import cozinha2 from '../assets/heroi/heroi-04-cozinha.jpg';
+import roupeiroVidro from '../assets/heroi/heroi-05-roupeiro-vidro.jpg';
+import ripados from '../assets/heroi/heroi-06-ripados.jpg';
+
+const fotos = [
+  { src: roupeiroCorrer, alt: 'Quarto com roupeiro por medida de portas de correr em madeira e bordeaux' },
+  { src: cozinha1, alt: 'Cozinha por medida com ilha e vitrine' },
+  { src: closet, alt: 'Closet de canto por medida com prateleiras e cabides' },
+  { src: cozinha2, alt: 'Cozinha por medida em cinzento com nicho em madeira' },
+  { src: roupeiroVidro, alt: 'Quarto com roupeiro de portas em vidro' },
+  { src: ripados, alt: 'Sala com parede em ripado de madeira e cadeirões' },
+];
+
+// Cada foto fica 6 s; a volta completa dura fotos × 6 s.
+const SEGUNDOS = 6;
+const duracao = fotos.length * SEGUNDOS;
+---
+
+<section class="heroi" aria-label="Destaque" style={`--duracao-sequencia: ${duracao}s`}>
+  <div class="heroi__fotos">
+    {fotos.map((f, i) => (
+      <div class="heroi__foto" style={`animation-delay: ${i * SEGUNDOS - 1.2}s`}>
+        <Picture
+          src={f.src}
+          alt={i === 0 ? f.alt : ''}
+          formats={['avif', 'webp']}
+          widths={[640, 1024, 1440, 1920, 2560]}
+          sizes="100vw"
+          loading={i === 0 ? 'eager' : 'lazy'}
+          fetchpriority={i === 0 ? 'high' : 'low'}
+          decoding="async"
+        />
+      </div>
+    ))}
+  </div>
+  <div class="heroi__veu"></div>
+
+  <div class="contentor heroi__conteudo">
+    <p class="heroi__sobretitulo">Desde 1990 em Corroios</p>
+    <h1 class="heroi__titulo">Apaixone-se pela sua casa</h1>
+    <p class="heroi__apoio">Visite-nos em Corroios, garantimos a melhor qualidade&#8209;preço!</p>
+    <div class="heroi__botoes">
+      <a class="botao botao--lg botao--primario" href={orcamento.href}>Pedir orçamento</a>
+      <a class="botao botao--lg botao--contorno-claro" href="/contactos#visita">Visite-nos!</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .heroi {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: max(560px, 90svh);
+    overflow: hidden;
+    color: var(--sobre-noite);
+    background: var(--noite);
+  }
+
+  .heroi__fotos,
+  .heroi__foto,
+  .heroi__veu {
+    position: absolute;
+    inset: 0;
+  }
+
+  .heroi__foto {
+    opacity: 0;
+    animation: sequencia var(--duracao-sequencia) linear infinite;
+  }
+
+  .heroi__foto:first-child {
+    opacity: 1;
+  }
+
+  .heroi__foto :global(picture) {
+    display: block;
+    height: 100%;
+  }
+
+  .heroi__foto :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Cada foto: entra (1,2 s), fica, sai (1,2 s); zoom lento de 8% */
+  @keyframes sequencia {
+    0% {
+      opacity: 0;
+      transform: scale(1);
+    }
+    3.3% {
+      opacity: 1;
+    }
+    16.7% {
+      opacity: 1;
+    }
+    20% {
+      opacity: 0;
+      transform: scale(1.08);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.08);
+    }
+  }
+
+  .heroi:hover .heroi__foto,
+  .heroi:focus-within .heroi__foto {
+    animation-play-state: paused;
+  }
+
+  .heroi__veu {
+    background: linear-gradient(0deg, var(--veu) 0%, var(--veu) 45%, transparent 85%);
+  }
+
+  .heroi__conteudo {
+    position: relative;
+    width: 100%;
+    padding-top: 160px;
+    padding-bottom: calc(var(--espaco-8) + var(--espaco-6));
+  }
+
+  .heroi__conteudo > * {
+    max-width: 640px;
+    animation: entrada var(--duracao-entrada) var(--easing) both;
+  }
+
+  .heroi__conteudo > :nth-child(2) {
+    animation-delay: 80ms;
+  }
+
+  .heroi__conteudo > :nth-child(3) {
+    animation-delay: 160ms;
+  }
+
+  .heroi__conteudo > :nth-child(4) {
+    animation-delay: 240ms;
+  }
+
+  @keyframes entrada {
+    from {
+      opacity: 0;
+      transform: translateY(var(--entrada-deslocamento));
+    }
+  }
+
+  .heroi__sobretitulo {
+    font: var(--sobretitulo);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .heroi__titulo {
+    margin-top: var(--espaco-4);
+    font: var(--display-xl);
+    letter-spacing: -0.02em;
+  }
+
+  .heroi__apoio {
+    margin-top: var(--espaco-4);
+    font: var(--corpo-lg);
+  }
+
+  .heroi__botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-3);
+    margin-top: var(--espaco-6);
+  }
+
+  .heroi__botoes .botao {
+    flex: 1 1 auto;
+  }
+
+  @media (min-width: 768px) {
+    .heroi {
+      min-height: max(600px, 85svh);
+    }
+
+    .heroi__veu {
+      background: linear-gradient(90deg, var(--veu) 0%, var(--veu) 40%, transparent 80%);
+    }
+
+    .heroi__conteudo {
+      padding-bottom: var(--espaco-9);
+    }
+
+    .heroi__botoes .botao {
+      flex: 0 0 auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .heroi__foto {
+      animation: none;
+    }
+
+    .heroi__conteudo > * {
+      animation: none;
+    }
+  }
+</style>

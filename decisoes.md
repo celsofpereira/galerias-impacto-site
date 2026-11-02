@@ -5,6 +5,22 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-014 · 2026-11-02 · Ajuste ao copy do herói
+**Decisão:** o sobretítulo passa a "Desde 1990 em Corroios" e o texto de apoio a "Visite-nos em Corroios, garantimos a melhor qualidade-preço!" (sem "no Seixal"). Substitui esta parte da D-013.
+
+---
+
+### D-013 · 2026-11-02 · Herói da homepage e botão de WhatsApp (esboço 02)
+**Decisão:** aprovada a versão 3 do [esboço 02](design/esbocos/02-heroi-whatsapp.html):
+- **Herói:** sobretítulo "Desde 1990 · Corroios, Seixal", título "Apaixone-se pela sua casa" (vem do site), texto "Visite-nos em Corroios, no Seixal, garantimos a melhor qualidade-preço!", botões "Pedir orçamento" (laranja) e "Visite-nos!" (contorno).
+- **Imagem:** 6 fotografias do site atual em loop, com efeito de vídeo (6 s por foto, transição suave e zoom lento), **sem botão de pausa**. Para manter a acessibilidade, a sequência para com o rato ou o foco em cima e fica parada na primeira foto com `prefers-reduced-motion`. A sexta foto é a dos ripados.
+- **Marcas de água** retiradas com o corte da faixa de baixo de cozinha-05, cozinha-06 e ripados (`design/assets/heroi/`).
+- **WhatsApp:** botão fixo em todas as páginas, só com o símbolo (fundo verde, símbolo em `noite`).
+
+**Porquê:** uma sequência de fotos é mais leve e mais fácil de atualizar do que um vídeo, com o mesmo efeito. Tirar a marca de água dá um aspeto premium.
+
+---
+
 ### D-012 · 2026-11-02 · Copy do site atual e esboço aprovado do cabeçalho e rodapé
 **Decisão:**
 - **Regra permanente:** usa-se sempre o copy do site atual. Texto novo só com aprovação do Celso. Antes de construir qualquer componente ou página há um esboço (HTML local em `design/esbocos/`) para aprovar.
