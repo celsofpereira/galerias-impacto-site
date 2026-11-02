@@ -215,6 +215,9 @@ const fotosMedida: Record<string, string | undefined> = {
     const atualizar = () => cabecalho.classList.toggle('cabecalho--solido', window.scrollY > 24);
     atualizar();
     window.addEventListener('scroll', atualizar, { passive: true });
+    // Página aberta já a meio (âncora, voltar atrás): confirmar depois de carregar
+    window.addEventListener('load', atualizar);
+    window.addEventListener('hashchange', atualizar);
   }
 
   // Mega-menus e dropdown: clique/teclado (o hover é CSS)
@@ -335,6 +338,7 @@ const fotosMedida: Record<string, string | undefined> = {
 
   .barra-topo__contacto a {
     font-weight: 600;
+    color: var(--laranja);
     text-decoration: none;
   }
 
@@ -368,6 +372,7 @@ const fotosMedida: Record<string, string | undefined> = {
   }
 
   .nav__link {
+    position: relative;
     display: inline-flex;
     align-items: center;
     gap: var(--espaco-1);
@@ -382,12 +387,27 @@ const fotosMedida: Record<string, string | undefined> = {
     cursor: pointer;
   }
 
-  .nav__link .icone {
+  .nav__link :global(.icone) {
     transition: transform var(--duracao-rapida) var(--easing);
   }
 
-  .nav__link:hover {
-    color: var(--laranja);
+  /* Sublinhado laranja ao passar o rato ou com o painel aberto */
+  .nav__link::after {
+    content: '';
+    position: absolute;
+    right: var(--espaco-3);
+    bottom: 6px;
+    left: var(--espaco-3);
+    height: 2px;
+    background: var(--laranja);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--duracao-rapida) var(--easing);
+  }
+
+  .nav__link:hover::after,
+  .nav__item:has(> [aria-expanded='true']) > .nav__link::after {
+    transform: scaleX(1);
   }
 
   /* Painéis: abertos por hover (CSS) ou por clique (aria-expanded) */
@@ -415,7 +435,7 @@ const fotosMedida: Record<string, string | undefined> = {
     transform: none;
   }
 
-  .nav__item:has(> [aria-expanded='true']) .nav__link .icone {
+  .nav__item:has(> [aria-expanded='true']) .nav__link :global(.icone) {
     transform: rotate(180deg);
   }
 
@@ -525,8 +545,8 @@ const fotosMedida: Record<string, string | undefined> = {
     font-weight: 500;
   }
 
-  .faixa-servicos .icone,
-  .medida__faixa .icone {
+  .faixa-servicos :global(.icone),
+  .medida__faixa :global(.icone) {
     color: var(--indigo);
   }
 

@@ -15,6 +15,7 @@
 }
 
 html {
+  scroll-padding-top: 140px; /* cabeçalho fixo não tapa os alvos de âncora */
   -webkit-text-size-adjust: 100%;
 }
 
@@ -115,6 +116,31 @@ a {
   color: var(--noite);
   background: var(--sobre-noite);
   border-color: var(--sobre-noite);
+}
+
+/* Entrada gradual no scroll (spec §6.3): fade + subida, uma vez por elemento.
+   Só esconde quando há JS (classe .js no <html>). */
+.js [data-entrada] {
+  opacity: 0;
+  transform: translateY(var(--entrada-deslocamento));
+  transition: opacity var(--duracao-entrada) var(--easing), transform var(--duracao-entrada) var(--easing);
+  transition-delay: var(--atraso, 0ms);
+}
+
+.js [data-entrada].visivel {
+  opacity: 1;
+  transform: none;
+}
+
+/* Secções da homepage */
+.seccao {
+  padding-block: var(--espaco-8);
+}
+
+@media (min-width: 1100px) {
+  .seccao {
+    padding-block: var(--espaco-10);
+  }
 }
 
 .sr-only {

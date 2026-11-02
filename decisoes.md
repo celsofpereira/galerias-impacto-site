@@ -5,6 +5,42 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-017 · 2026-11-02 · Laranja nos pormenores (esboço 04)
+**Decisão:** aprovado o [esboço 04](design/esbocos/04-laranja-pormenores.html). O laranja passa a aparecer nos pormenores:
+- sublinhado nos itens do menu (hover e painel aberto);
+- telefone da barra de topo e telefones do rodapé;
+- traço antes do sobretítulo do herói;
+- linha no topo da faixa de serviços, com os ícones em laranja (o moodboard prevalece sobre o índigo do manual);
+- traço por cima dos títulos de secção;
+- setas dos mosaicos, barra na base ao passar o rato e etiqueta "Por medida" (fundo laranja, texto `sobre-laranja`);
+- traço por baixo dos títulos das colunas do rodapé.
+
+As regras da marca mantêm-se: nunca texto branco sobre laranja, um só botão laranja por ecrã, laranja em cerca de 10% do ecrã. **Daqui em diante, as secções novas seguem este padrão** (traço laranja nos títulos, pormenores interativos em laranja).
+
+---
+
+### D-016 · 2026-11-02 · Tema claro fixo e tratamento das imagens
+**Decisão:**
+- **O site fica sempre no tema claro** (`data-theme="light"` e `color-scheme: light`), mesmo com o browser ou o sistema em modo escuro. O tema escuro continua em `design/tokens.css` para uma ativação futura.
+- **Tratamento das fotos** (aprovado depois do esboço 03b): recortar já no formato em que a foto aparece (por exemplo, 3:4 nos mosaicos), sem ampliar, com um ligeiro alisamento dos defeitos de compressão, +4% de luz, +10% de saturação, +5% de contraste e nitidez suave. A sombra sobre os mosaicos é mais leve (noite a 50%, 35% da altura) e o nome leva uma sombra no texto.
+- Fotos novas em Quartos (q22) e Colchões (q31), ambas da página de quartos do site atual. **A foto do interior da loja (Molaflex/Black Friday) não pode ser usada em lado nenhum.**
+
+**Porquê:** com o modo escuro do browser, a homepage ficava toda azul-noite a partir do herói. As fotos ficavam pixelizadas porque eram ampliadas e esticadas para preencher o mosaico.
+
+---
+
+### D-015 · 2026-11-02 · Faixa de serviços e "Descobrir por divisão" (esboço 03)
+**Decisão:** aprovado o [esboço 03](design/esbocos/03-servicos-categorias.html):
+- **Faixa de serviços** a seguir ao herói: Orçamentos grátis · Entregas grátis · Montagem grátis · Assistência grátis, com os textos de /transporte-montagem (três deles encurtados, aprovados) e o link "Saiba mais". "Promoções vantajosas" fica fora da homepage.
+- **Secção de categorias** com o título **"Descobrir por divisão"** e a introdução do site ("Colocamos ao seu dispor vários artigos de mobiliário…").
+- **8 mosaicos 3:4 em 4×2** (2 colunas no mobile): as 6 categorias, mais Roupeiros e Cozinhas por medida com a etiqueta "Por medida". Portas e chão fica no menu.
+- Fotos do site atual, limpas, em `design/assets/categorias/`.
+
+**Porquê (4×2):** 8 mosaicos fecham certo nas 2 colunas do mobile e nas 4 do desktop, e com 4 colunas a secção fica mais compacta.
+**Notas para o fim:** P-29 a P-32.
+
+---
+
 ### D-014 · 2026-11-02 · Ajuste ao copy do herói
 **Decisão:** o sobretítulo passa a "Desde 1990 em Corroios" e o texto de apoio a "Visite-nos em Corroios, garantimos a melhor qualidade-preço!" (sem "no Seixal"). Substitui esta parte da D-013.
 

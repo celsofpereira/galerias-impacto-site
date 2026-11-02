@@ -1,0 +1,135 @@
+---
+// Faixa de serviços — esboço 03 aprovado (D-015). Copy de /transporte-montagem do site atual.
+import Icone from './Icone.astro';
+
+const servicos = [
+  {
+    icone: 'orcamento',
+    titulo: 'Orçamentos grátis',
+    texto: 'Fornecemos orçamentos para todos os nossos produtos, incluindo a respetiva entrega, montagem e assistência técnica.',
+    curto: '',
+  },
+  {
+    icone: 'entrega',
+    titulo: 'Entregas grátis',
+    texto: 'A entrega e montagem dos artigos é grátis num raio de 30 km a partir da nossa loja.',
+    nota: 'Entregas em qualquer ponto do país com viaturas próprias mediante orçamento.',
+    curto: 'Num raio de 30 km',
+  },
+  {
+    icone: 'montagem',
+    titulo: 'Montagem grátis',
+    texto: 'Técnicos especializados garantem a montagem da sua mobília em perfeitas condições sem custos adicionais.',
+    curto: '',
+  },
+  {
+    icone: 'assistencia',
+    titulo: 'Assistência grátis',
+    texto: 'Resolvemos o seu problema gratuitamente* durante os primeiros 2 anos.',
+    nota: '*Apenas mobiliário fornecido pelas Galerias Impacto.',
+    curto: 'Durante os primeiros 2 anos*',
+  },
+] as const;
+---
+
+<section class="servicos" aria-label="Serviços">
+  <div class="contentor">
+    <ul class="servicos__grelha">
+      {servicos.map((s, i) => (
+        <li class="servico" data-entrada style={`--atraso: ${i * 80}ms`}>
+          <Icone nome={s.icone} tamanho={32} />
+          <h2 class="servico__titulo">{s.titulo}</h2>
+          <p class="servico__texto">{s.texto}</p>
+          {'nota' in s && <p class="servico__nota">{s.nota}</p>}
+          {s.curto && <p class="servico__curto">{s.curto}</p>}
+        </li>
+      ))}
+    </ul>
+    <a class="servicos__mais" href="/servicos">
+      Saiba mais <Icone nome="seta-direita" tamanho={20} />
+    </a>
+  </div>
+</section>
+
+<style>
+  .servicos {
+    padding-block: var(--espaco-7);
+    background: var(--fundo-alt);
+    border-top: 3px solid var(--laranja);
+  }
+
+  .servicos__grelha {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--espaco-5) var(--espaco-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .servico {
+    display: grid;
+    align-content: start;
+    gap: var(--espaco-2);
+  }
+
+  /* Laranja nos pormenores (D-017; o moodboard prevalece sobre o índigo do manual) */
+  .servico :global(.icone),
+  .servicos__mais :global(.icone) {
+    color: var(--laranja);
+  }
+
+  .servico__titulo {
+    margin-top: var(--espaco-2);
+    font: var(--titulo-4);
+  }
+
+  .servico__texto,
+  .servico__nota,
+  .servico__curto {
+    font: var(--corpo-sm);
+    color: var(--tinta-suave);
+  }
+
+  .servico__nota {
+    font: var(--legenda);
+    color: var(--tinta-suave);
+  }
+
+  /* Mobile: só título e versão curta */
+  .servico__texto,
+  .servico__nota {
+    display: none;
+  }
+
+  .servicos__mais {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espaco-2);
+    min-height: var(--altura-botao);
+    margin-top: var(--espaco-5);
+    font: var(--botao);
+    color: var(--indigo);
+    text-decoration: none;
+  }
+
+  .servicos__mais:hover {
+    color: var(--laranja-texto);
+  }
+
+  @media (min-width: 900px) {
+    .servicos__grelha {
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--espaco-6);
+    }
+
+    .servico__texto,
+    .servico__nota {
+      display: block;
+    }
+
+    .servico__curto {
+      display: none;
+    }
+  }
+</style>

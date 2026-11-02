@@ -1,0 +1,32 @@
+/* Esboço 04 — laranja nos pormenores (proposta). Regras: nunca texto branco sobre laranja;
+   um só botão laranja por ecrã; laranja-vivo só ≥24px; texto pequeno em laranja-texto. */
+
+/* 1. Cabeçalho: sublinhado laranja no hover/aberto; número de telefone em laranja */
+.nav__link { position: relative; }
+.nav__link::after { content: ""; position: absolute; left: var(--espaco-3); right: var(--espaco-3); bottom: 6px; height: 2px; background: var(--laranja); transform: scaleX(0); transform-origin: left; transition: transform var(--duracao-rapida) var(--easing); }
+.nav__link:hover::after, .nav__item:has(> [aria-expanded='true']) > .nav__link::after { transform: scaleX(1); }
+.nav__link:hover { color: inherit !important; }
+.barra-topo__contacto a { color: var(--laranja); }
+.lista-orcamento__contador { background: var(--laranja); }
+
+/* 2. Herói: traço laranja antes do sobretítulo */
+.heroi__sobretitulo { display: flex; align-items: center; gap: var(--espaco-3); }
+.heroi__sobretitulo::before { content: ""; width: 32px; height: 2px; background: var(--laranja); }
+
+/* 3. Serviços: ícones em laranja e traço laranja no topo da faixa */
+.servicos { border-top: 3px solid var(--laranja); }
+.servico .icone { color: var(--laranja) !important; }
+.servicos__mais .icone { color: var(--laranja); }
+
+/* 4. Títulos de secção: traço laranja curto por cima */
+.cabeca__titulo::before { content: ""; display: block; width: 48px; height: 3px; margin-bottom: var(--espaco-4); background: var(--laranja); }
+
+/* 5. Mosaicos: seta laranja, barra laranja na base ao passar o rato, etiqueta "Por medida" laranja */
+.mosaico__seta { color: var(--laranja); }
+.mosaico::before { content: ""; position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 4px; background: var(--laranja); transform: scaleX(0); transform-origin: left; transition: transform var(--duracao-entrada) var(--easing); }
+.mosaico:hover::before { transform: scaleX(1); }
+.mosaico__etiqueta { background: var(--laranja) !important; color: var(--sobre-laranja) !important; }
+
+/* 6. Rodapé: traço laranja nos títulos e telefones em laranja */
+.rodape h2::after { content: ""; display: block; width: 32px; height: 2px; margin-top: var(--espaco-2); background: var(--laranja); }
+.rodape__tel { color: var(--laranja); }

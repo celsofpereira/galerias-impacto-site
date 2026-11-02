@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esboço 03 — Serviços e categorias</title>
+<link rel="stylesheet" href="../../node_modules/@fontsource/poppins/400.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource/poppins/500.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource/poppins/600.css">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  body { margin: 0; font: var(--corpo); color: var(--tinta); background: var(--linha); }
+  .doc { max-width: 1260px; margin: 0 auto; padding: var(--espaco-6) var(--espaco-4); display: grid; gap: var(--espaco-7); }
+  .doc h1 { font: var(--titulo-2); margin: 0; }
+  .doc .estado { font: var(--corpo-sm); color: var(--tinta-suave); margin: var(--espaco-2) 0 0; }
+  .doc h2.t { font: var(--titulo-3); margin: 0 0 var(--espaco-3); }
+  .rotulo { font: var(--legenda); color: var(--tinta-suave); margin: 0 0 var(--espaco-2); }
+  .quadro { background: var(--fundo); box-shadow: var(--sombra-2); }
+  .quadro--mobile { width: 390px; }
+  .contentor { max-width: var(--contentor); margin: 0 auto; padding: 0 var(--espaco-4); }
+
+  /* Fim do herói (referência) */
+  .fim-heroi { height: 72px; background: linear-gradient(0deg, var(--noite), color-mix(in srgb, var(--noite) 70%, transparent)), url(../assets/heroi/heroi-01-roupeiro-correr.jpg) center 70% / cover; color: var(--sobre-noite); font: var(--legenda); display: flex; align-items: center; justify-content: center; }
+
+  /* Faixa de serviços */
+  .servicos { background: var(--fundo-alt); padding: var(--espaco-7) 0; }
+  .servicos__grelha { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--espaco-6); }
+  .servico { display: grid; gap: var(--espaco-2); align-content: start; }
+  .servico svg { color: var(--indigo); }
+  .servico h3 { font: var(--titulo-4); margin: var(--espaco-2) 0 0; }
+  .servico p { font: var(--corpo-sm); color: var(--tinta-suave); margin: 0; }
+  .servico .nota { font: var(--legenda); }
+  .servicos__mais { margin-top: var(--espaco-6); font: var(--botao); color: var(--indigo); display: inline-flex; gap: var(--espaco-2); align-items: center; }
+
+  /* Categorias */
+  .categorias { padding: var(--espaco-10) 0; }
+  .cabeca { display: flex; justify-content: space-between; align-items: end; gap: var(--espaco-6); margin-bottom: var(--espaco-7); }
+  .cabeca h2 { font: var(--titulo-1); margin: 0; }
+  .cabeca p { font: var(--corpo-lg); color: var(--tinta-suave); max-width: var(--coluna-texto); margin: var(--espaco-3) 0 0; }
+  .grelha { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--espaco-5); }
+  .mosaico { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; color: var(--sobre-noite); text-decoration: none; }
+  .mosaico img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--duracao-entrada) var(--easing); }
+  .mosaico:hover img { transform: scale(1.03); }
+  .mosaico::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--veu) 0%, transparent 45%); }
+  .mosaico .nome { position: absolute; z-index: 1; left: var(--espaco-4); right: var(--espaco-4); bottom: var(--espaco-4); font: var(--titulo-4); display: flex; justify-content: space-between; align-items: center; }
+  .etiqueta { position: absolute; z-index: 1; top: var(--espaco-3); left: var(--espaco-3); background: var(--sobre-noite); color: var(--noite); font: var(--sobretitulo); letter-spacing: .08em; text-transform: uppercase; padding: 4px 8px; }
+
+  /* Mobile */
+  .quadro--mobile .servicos { padding: var(--espaco-7) 0; }
+  .quadro--mobile .servicos__grelha { grid-template-columns: 1fr 1fr; gap: var(--espaco-5) var(--espaco-4); }
+  .quadro--mobile .categorias { padding: var(--espaco-8) 0; }
+  .quadro--mobile .cabeca { display: block; margin-bottom: var(--espaco-5); }
+  .quadro--mobile .cabeca h2 { font: var(--titulo-2); }
+  .quadro--mobile .cabeca p { font: var(--corpo); }
+  .quadro--mobile .grelha { grid-template-columns: 1fr 1fr; gap: var(--espaco-3); }
+  .quadro--mobile .mosaico .nome { font: 600 15px/1.3 var(--fonte); left: var(--espaco-3); bottom: var(--espaco-3); }
+
+  .tag { display: inline-block; margin-left: 4px; padding: 0 5px; font: 600 10px/16px var(--fonte); border-radius: var(--raio-1); vertical-align: middle; letter-spacing: 0; text-transform: none; }
+  .S { background: var(--sucesso-suave); color: var(--sucesso); }
+  .A { background: var(--info-suave); color: var(--info); }
+  .P { background: var(--laranja-suave); color: var(--laranja-texto); }
+  .SP { background: var(--indigo-suave); color: var(--indigo); }
+  table { width: 100%; border-collapse: collapse; background: var(--superficie); font: var(--corpo-sm); }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--linha); vertical-align: top; }
+  th { background: var(--fundo-alt); font-weight: 600; }
+  .notas { background: var(--superficie); padding: var(--espaco-5); font: var(--corpo-sm); }
+  .notas ul { margin: 0; padding-left: 20px; } .notas li + li { margin-top: var(--espaco-2); }
+</style>
+</head>
+<body>
+<div class="doc">
+  <header>
+    <h1>Esboço 03 — Faixa de serviços e categorias</h1>
+    <p class="estado">**Aprovado** (D-015, título "Descobrir por divisão", 8 mosaicos) · 2026-11-02 · Vem logo a seguir ao herói da homepage · Origem: <span class="tag S">S</span> site atual <span class="tag SP">S→P</span> texto do site encurtado <span class="tag A">A</span> já aprovado <span class="tag P">P</span> proposta nova</p>
+  </header>
+
+  <!-- ============ DESKTOP ============ -->
+  <section>
+    <p class="rotulo">Desktop · 1200px</p>
+    <div class="quadro">
+      <div class="fim-heroi">↑ fim do herói</div>
+
+      <section class="servicos">
+        <div class="contentor">
+          <div class="servicos__grelha">
+            <div class="servico">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v3H9zM7 5.5H5V21h14V5.5h-2M8.5 11h7M8.5 15h4"/></svg>
+              <h3>Orçamentos grátis <span class="tag S">S</span></h3>
+              <p>Fornecemos orçamentos para todos os nossos produtos, incluindo a respetiva entrega, montagem e assistência técnica. <span class="tag SP">S→P</span></p>
+            </div>
+            <div class="servico">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm10 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg>
+              <h3>Entregas grátis <span class="tag S">S</span></h3>
+              <p>A entrega e montagem dos artigos é grátis num raio de 30 km a partir da nossa loja. <span class="tag S">S</span></p>
+              <p class="nota">Entregas em qualquer ponto do país com viaturas próprias mediante orçamento. <span class="tag S">S</span></p>
+            </div>
+            <div class="servico">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5a4 4 0 0 0 4.9 4.9L21 12l-9 9-3-3 9-9-1.6-1.6M3 21l4-4"/></svg>
+              <h3>Montagem grátis <span class="tag S">S</span></h3>
+              <p>Técnicos especializados garantem a montagem da sua mobília em perfeitas condições sem custos adicionais. <span class="tag SP">S→P</span></p>
+            </div>
+            <div class="servico">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+              <h3>Assistência grátis <span class="tag S">S</span></h3>
+              <p>Resolvemos o seu problema gratuitamente* durante os primeiros 2 anos. <span class="tag SP">S→P</span></p>
+              <p class="nota">*Apenas mobiliário fornecido pelas Galerias Impacto. <span class="tag S">S</span></p>
+            </div>
+          </div>
+          <a class="servicos__mais">Saiba mais <span class="tag S">S</span> →</a>
+        </div>
+      </section>
+
+      <section class="categorias">
+        <div class="contentor">
+          <div class="cabeca">
+            <div>
+              <h2>Artigos de mobiliário <span class="tag S">S</span></h2>
+              <p>Colocamos ao seu dispor vários artigos de mobiliário, nomeadamente mobiliário diverso, estofos, roupeiros por medida, cozinhas, chão, ripados e colchoaria. <span class="tag S">S</span></p>
+            </div>
+          </div>
+          <div class="grelha">
+            <a class="mosaico"><img src="../assets/categorias/quartos.jpg" alt=""><span class="nome">Quartos →</span></a>
+            <a class="mosaico"><img src="../assets/categorias/colchoes.jpg" alt=""><span class="nome">Colchões →</span></a>
+            <a class="mosaico"><img src="../assets/categorias/salas-de-estar.jpg" alt=""><span class="nome">Salas de estar →</span></a>
+            <a class="mosaico"><img src="../assets/categorias/salas-de-jantar.jpg" alt=""><span class="nome">Salas de jantar →</span></a>
+            <a class="mosaico"><img src="../assets/categorias/sofas.jpg" alt=""><span class="nome">Sofás →</span></a>
+            <a class="mosaico"><img src="../assets/categorias/entrada-e-arrumacao.jpg" alt="" style="object-position: 20% center"><span class="nome">Entrada e arrumação →</span></a>
+            <a class="mosaico"><span class="etiqueta">Por medida</span><img src="../assets/categorias/roupeiros-por-medida.jpg" alt=""><span class="nome">Roupeiros por medida →</span></a>
+            <a class="mosaico"><span class="etiqueta">Por medida</span><img src="../assets/categorias/cozinhas-por-medida.jpg" alt=""><span class="nome">Cozinhas por medida →</span></a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ============ MOBILE ============ -->
+  <section>
+    <p class="rotulo">Mobile · 390px</p>
+    <div class="quadro quadro--mobile">
+      <div class="fim-heroi">↑ fim do herói</div>
+      <section class="servicos">
+        <div class="contentor">
+          <div class="servicos__grelha">
+            <div class="servico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v3H9zM7 5.5H5V21h14V5.5h-2M8.5 11h7M8.5 15h4"/></svg><h3>Orçamentos grátis</h3></div>
+            <div class="servico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm10 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg><h3>Entregas grátis</h3><p>Num raio de 30 km</p></div>
+            <div class="servico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5a4 4 0 0 0 4.9 4.9L21 12l-9 9-3-3 9-9-1.6-1.6M3 21l4-4"/></svg><h3>Montagem grátis</h3></div>
+            <div class="servico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><h3>Assistência grátis</h3><p>Durante os primeiros 2 anos*</p></div>
+          </div>
+          <a class="servicos__mais">Saiba mais →</a>
+        </div>
+      </section>
+      <section class="categorias">
+        <div class="contentor">
+          <div class="cabeca">
+            <h2>Artigos de mobiliário</h2>
+            <p>Colocamos ao seu dispor vários artigos de mobiliário, nomeadamente mobiliário diverso, estofos, roupeiros por medida, cozinhas, chão, ripados e colchoaria.</p>
+          </div>
+          <div class="grelha">
+            <a class="mosaico"><img src="../assets/categorias/quartos.jpg" alt=""><span class="nome">Quartos</span></a>
+            <a class="mosaico"><img src="../assets/categorias/colchoes.jpg" alt=""><span class="nome">Colchões</span></a>
+            <a class="mosaico"><img src="../assets/categorias/salas-de-estar.jpg" alt=""><span class="nome">Salas de estar</span></a>
+            <a class="mosaico"><img src="../assets/categorias/salas-de-jantar.jpg" alt=""><span class="nome">Salas de jantar</span></a>
+            <a class="mosaico"><img src="../assets/categorias/sofas.jpg" alt=""><span class="nome">Sofás</span></a>
+            <a class="mosaico"><img src="../assets/categorias/entrada-e-arrumacao.jpg" alt="" style="object-position: 20% center"><span class="nome">Entrada e arrumação</span></a>
+            <a class="mosaico"><span class="etiqueta">Por medida</span><img src="../assets/categorias/roupeiros-por-medida.jpg" alt=""><span class="nome">Roupeiros por medida</span></a>
+            <a class="mosaico"><span class="etiqueta">Por medida</span><img src="../assets/categorias/cozinhas-por-medida.jpg" alt=""><span class="nome">Cozinhas por medida</span></a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ============ COPY ============ -->
+  <section>
+    <h2 class="t">Copy e origem</h2>
+    <table>
+      <tr><th>Elemento</th><th>Texto</th><th>Origem (galeriasimpacto.com)</th></tr>
+      <tr><td>4 títulos de serviço</td><td>Orçamentos grátis · Entregas grátis · Montagem grátis · Assistência grátis</td><td><span class="tag S">S</span> títulos de /transporte-montagem, com a maiúscula de "Grátis" corrigida</td></tr>
+      <tr><td>Orçamentos</td><td>Fornecemos orçamentos para todos os nossos produtos, incluindo a respetiva entrega, montagem e assistência técnica.</td><td><span class="tag SP">S→P</span> cortei "mas também orçamentos à medida das soluções dos nossos clientes"</td></tr>
+      <tr><td>Entregas</td><td>A entrega e montagem dos artigos é grátis num raio de 30 km a partir da nossa loja. / Entregas em qualquer ponto do país com viaturas próprias mediante orçamento.</td><td><span class="tag S">S</span> homepage ("30Km" → "30 km")</td></tr>
+      <tr><td>Montagem</td><td>Técnicos especializados garantem a montagem da sua mobília em perfeitas condições sem custos adicionais.</td><td><span class="tag SP">S→P</span> original: "Nas Galerias Impacto existem técnicos especializados que garantem…"</td></tr>
+      <tr><td>Assistência</td><td>Resolvemos o seu problema gratuitamente* durante os primeiros 2 anos. / *Apenas mobiliário fornecido pelas Galerias Impacto.</td><td><span class="tag SP">S→P</span> original: "Contacte-nos que nós resolvemos o seu problema gratuitamente*…"</td></tr>
+      <tr><td>Link</td><td>Saiba mais → /servicos</td><td><span class="tag S">S</span></td></tr>
+      <tr><td>Mobile (serviços)</td><td>Só o título, mais "Num raio de 30 km" e "Durante os primeiros 2 anos*"</td><td><span class="tag SP">S→P</span> versão curta</td></tr>
+      <tr><td>Título da secção</td><td>Artigos de mobiliário</td><td><span class="tag S">S</span> (homepage; "Mobiliário" passa a minúscula). Alternativa <span class="tag P">P</span>: "Descobrir por divisão" (spec)</td></tr>
+      <tr><td>Introdução</td><td>Colocamos ao seu dispor vários artigos de mobiliário, nomeadamente mobiliário diverso, estofos, roupeiros por medida, cozinhas, chão, ripados e colchoaria.</td><td><span class="tag S">S</span> (homepage)</td></tr>
+      <tr><td>8 mosaicos</td><td>Quartos · Colchões · Salas de estar · Salas de jantar · Sofás · Entrada e arrumação · Roupeiros por medida · Cozinhas por medida</td><td><span class="tag A">A</span> (navegação, D-011)</td></tr>
+      <tr><td>Etiqueta</td><td>Por medida</td><td><span class="tag A">A</span></td></tr>
+    </table>
+  </section>
+
+  <section class="notas">
+    <h2 class="t">Estrutura e decisões a tomar</h2>
+    <ul>
+      <li><b>Serviços:</b> faixa em <code>fundo-alt</code> logo a seguir ao herói, com 4 colunas no desktop e 2×2 no mobile. Ícones de linha em <code>indigo</code>. Ficou de fora "Promoções vantajosas", porque a spec tira as promoções da homepage. Se o quiser de volta, entra como 5.º serviço.</li>
+      <li><b>Categorias:</b> grelha de 8 mosaicos 3:4, com 4 colunas no desktop e 2 no mobile. A fotografia ocupa o mosaico todo e o nome fica em baixo, sobre um véu. Ao passar o rato há um zoom de 3%. Os dois mosaicos por medida levam a etiqueta "Por medida". Portas e chão fica de fora para a grelha ficar 4×2; continua no menu. A alternativa são 9 mosaicos em 3×3, como no site atual.</li>
+      <li><b>Fotografias:</b> todas do site atual, limpas em <code>design/assets/categorias/</code>. Colchões usa o lado esquerdo do interior da loja, sem o cartaz da Black Friday. Nos sofás e na cozinha-18 cortei a marca de água. As fotos de quarto (738px) e sofás (900px) são pequenas e ficam aceitáveis no mosaico, mas convém ter versões maiores (P-06).</li>
+      <li>Entrada gradual no scroll (fade e subida de 16px), mosaico a mosaico.</li>
+    </ul>
+  </section>
+</div>
+</body>
+</html>

@@ -1,0 +1,216 @@
+---
+// "Descobrir por divisão" — esboço 03 aprovado (D-015). 8 mosaicos 3:4 (4×2 / 2 colunas no mobile).
+import { Image } from 'astro:assets';
+import Icone from './Icone.astro';
+import { categorias, porMedida, urlCategoria } from '../data/navegacao';
+import quartos from '../assets/categorias/quartos.jpg';
+import colchoes from '../assets/categorias/colchoes.jpg';
+import salasDeEstar from '../assets/categorias/salas-de-estar.jpg';
+import salasDeJantar from '../assets/categorias/salas-de-jantar.jpg';
+import sofas from '../assets/categorias/sofas.jpg';
+import entradaEArrumacao from '../assets/categorias/entrada-e-arrumacao.jpg';
+import roupeiros from '../assets/categorias/roupeiros-por-medida.jpg';
+import cozinhas from '../assets/categorias/cozinhas-por-medida.jpg';
+
+const fotos: Record<string, ImageMetadata> = {
+  quartos,
+  colchoes,
+  'salas-de-estar': salasDeEstar,
+  'salas-de-jantar': salasDeJantar,
+  sofas,
+  'entrada-e-arrumacao': entradaEArrumacao,
+  '/roupeiros-por-medida': roupeiros,
+  '/cozinhas-por-medida': cozinhas,
+};
+
+const mosaicos = [
+  ...categorias.map((c) => ({ rotulo: c.rotulo, href: urlCategoria(c), foto: fotos[c.slug], medida: false })),
+  ...porMedida
+    .filter((m) => m.href !== '/portas-e-chao')
+    .map((m) => ({ rotulo: m.rotulo, href: m.href, foto: fotos[m.href], medida: true })),
+];
+---
+
+<section class="seccao" aria-labelledby="descobrir-titulo">
+  <div class="contentor">
+    <header class="cabeca" data-entrada>
+      <h2 id="descobrir-titulo" class="cabeca__titulo">Descobrir por divisão</h2>
+      <p class="cabeca__texto">
+        Colocamos ao seu dispor vários artigos de mobiliário, nomeadamente mobiliário diverso, estofos, roupeiros por
+        medida, cozinhas, chão, ripados e colchoaria.
+      </p>
+    </header>
+
+    <ul class="grelha">
+      {mosaicos.map((m, i) => (
+        <li data-entrada style={`--atraso: ${(i % 4) * 80}ms`}>
+          <a class="mosaico" href={m.href}>
+            <Image
+              src={m.foto}
+              alt=""
+              widths={[320, 480, 640, 900]}
+              sizes="(min-width: 1100px) 285px, (min-width: 900px) 25vw, 50vw"
+              loading="lazy"
+              decoding="async"
+            />
+            {m.medida && <span class="mosaico__etiqueta">Por medida</span>}
+            <span class="mosaico__nome">
+              {m.rotulo}
+              <Icone nome="seta-direita" tamanho={20} class="mosaico__seta" />
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .cabeca {
+    margin-bottom: var(--espaco-6);
+  }
+
+  .cabeca__titulo {
+    font: var(--titulo-2);
+  }
+
+  .cabeca__titulo::before {
+    content: '';
+    display: block;
+    width: 48px;
+    height: 3px;
+    margin-bottom: var(--espaco-4);
+    background: var(--laranja);
+  }
+
+  .cabeca__texto {
+    max-width: var(--coluna-texto);
+    margin-top: var(--espaco-3);
+    font: var(--corpo);
+    color: var(--tinta-suave);
+  }
+
+  .grelha {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--espaco-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .mosaico {
+    position: relative;
+    display: block;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    color: var(--sobre-noite);
+    text-decoration: none;
+    background: var(--fundo-alt);
+  }
+
+  .mosaico :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--duracao-entrada) var(--easing);
+  }
+
+  .mosaico::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, color-mix(in srgb, var(--noite) 50%, transparent) 0%, transparent 35%);
+  }
+
+  /* Barra laranja que cresce na base ao passar o rato */
+  .mosaico::before {
+    content: '';
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    background: var(--laranja);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--duracao-entrada) var(--easing);
+  }
+
+  .mosaico:hover::before {
+    transform: scaleX(1);
+  }
+
+  .mosaico:hover :global(img) {
+    transform: scale(1.03);
+  }
+
+  .mosaico__etiqueta {
+    position: absolute;
+    z-index: 1;
+    top: var(--espaco-3);
+    left: var(--espaco-3);
+    padding: var(--espaco-1) var(--espaco-2);
+    font: var(--sobretitulo);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sobre-laranja);
+    background: var(--laranja);
+  }
+
+  .mosaico__nome {
+    position: absolute;
+    z-index: 1;
+    right: var(--espaco-3);
+    bottom: var(--espaco-3);
+    left: var(--espaco-3);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espaco-2);
+    font: var(--titulo-4);
+    font-size: 15px;
+    text-shadow: 0 1px 6px color-mix(in srgb, var(--noite) 50%, transparent);
+  }
+
+  .mosaico__nome :global(.mosaico__seta) {
+    display: none;
+    color: var(--laranja);
+    transition: transform var(--duracao-rapida) var(--easing);
+  }
+
+  .mosaico:hover :global(.mosaico__seta) {
+    transform: translateX(var(--espaco-1));
+  }
+
+  @media (min-width: 900px) {
+    .cabeca {
+      margin-bottom: var(--espaco-7);
+    }
+
+    .cabeca__titulo {
+      font: var(--titulo-1);
+    }
+
+    .cabeca__texto {
+      font: var(--corpo-lg);
+    }
+
+    .grelha {
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--espaco-5);
+    }
+
+    .mosaico__nome {
+      right: var(--espaco-4);
+      bottom: var(--espaco-4);
+      left: var(--espaco-4);
+      font: var(--titulo-4);
+    }
+
+    .mosaico__nome :global(.mosaico__seta) {
+      display: block;
+    }
+  }
+</style>

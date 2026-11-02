@@ -35,7 +35,7 @@ const duracao = fotos.length * SEGUNDOS;
           alt={i === 0 ? f.alt : ''}
           formats={['avif', 'webp']}
           widths={[640, 1024, 1440, 1920, 2560]}
-          sizes="100vw"
+          sizes="(max-width: 767px) 340vw, 100vw"
           loading={i === 0 ? 'eager' : 'lazy'}
           fetchpriority={i === 0 ? 'high' : 'low'}
           decoding="async"
@@ -157,9 +157,19 @@ const duracao = fotos.length * SEGUNDOS;
   }
 
   .heroi__sobretitulo {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-3);
     font: var(--sobretitulo);
     letter-spacing: 0.08em;
     text-transform: uppercase;
+  }
+
+  .heroi__sobretitulo::before {
+    content: '';
+    width: 32px;
+    height: 2px;
+    background: var(--laranja);
   }
 
   .heroi__titulo {

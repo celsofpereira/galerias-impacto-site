@@ -17,10 +17,12 @@ const plausibleDomain = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
 ---
 
 <!doctype html>
-<html lang="pt-PT">
+<html lang="pt-PT" data-theme="light">
   <head>
     <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -34,5 +36,24 @@ const plausibleDomain = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
     <slot />
     <Rodape />
     <BotaoWhatsApp />
+    <script>
+      // Entrada gradual: marca [data-entrada] como visível quando entra no ecrã
+      const entradas = document.querySelectorAll('[data-entrada]');
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver(
+          (itens) =>
+            itens.forEach((i) => {
+              if (i.isIntersecting) {
+                i.target.classList.add('visivel');
+                obs.unobserve(i.target);
+              }
+            }),
+          { rootMargin: '0px 0px -10% 0px' },
+        );
+        entradas.forEach((el) => obs.observe(el));
+      } else {
+        entradas.forEach((el) => el.classList.add('visivel'));
+      }
+    </script>
   </body>
 </html>

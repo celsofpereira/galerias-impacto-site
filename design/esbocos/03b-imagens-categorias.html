@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-PT"><head><meta charset="utf-8"><title>Esboço 03b — Imagens das categorias</title>
+<link rel="stylesheet" href="../../node_modules/@fontsource/poppins/400.css"><link rel="stylesheet" href="../../node_modules/@fontsource/poppins/600.css">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+body{margin:0;font:var(--corpo);color:var(--tinta);background:var(--fundo)}
+.doc{max-width:1200px;margin:0 auto;padding:var(--espaco-6) var(--espaco-4);display:grid;gap:var(--espaco-6)}
+h1{font:var(--titulo-2);margin:0} h2{font:var(--titulo-3);margin:0 0 var(--espaco-3)} p{margin:0}
+.sub{font:var(--corpo-sm);color:var(--tinta-suave)}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--espaco-4)}
+.m{position:relative;aspect-ratio:3/4;overflow:hidden;color:var(--sobre-noite);display:block}
+.m img{width:100%;height:100%;object-fit:cover}
+.m::after{content:"";position:absolute;inset:0}
+.antes::after{background:linear-gradient(0deg,var(--veu) 0%,transparent 50%)}
+.depois::after{background:linear-gradient(0deg,color-mix(in srgb,var(--noite) 45%,transparent) 0%,transparent 30%)}
+.n{position:absolute;z-index:1;left:16px;right:16px;bottom:14px;font:var(--titulo-4);text-shadow:0 1px 6px rgba(20,22,64,.45)}
+.et{position:absolute;z-index:1;top:12px;left:12px;background:var(--sobre-noite);color:var(--noite);font:var(--sobretitulo);letter-spacing:.08em;text-transform:uppercase;padding:4px 8px}
+.lado{display:grid;grid-template-columns:1fr 1fr;gap:var(--espaco-4)} .lado img{width:100%;display:block}
+.lado p{font:var(--legenda);color:var(--tinta-suave);margin-top:6px}
+ul{font:var(--corpo-sm);margin:0;padding-left:20px} li+li{margin-top:6px}
+</style></head><body><div class="doc">
+<header><h1>Esboço 03b — Melhoria das imagens das categorias</h1>
+<p class="sub">Por aprovar · 2026-11-02 · Fotos novas para Quartos e Colchões (do site atual) · A foto do interior da loja deixa de ser usada</p></header>
+<section><h2>Depois — fotos tratadas e sombra mais leve</h2><div class="g"><a class="m depois"><img src="../assets/categorias/quartos.jpg" alt=""><span class="n">Quartos →</span></a><a class="m depois"><img src="../assets/categorias/colchoes.jpg" alt=""><span class="n">Colchões →</span></a><a class="m depois"><img src="../assets/categorias/salas-de-estar.jpg" alt=""><span class="n">Salas de estar →</span></a><a class="m depois"><img src="../assets/categorias/salas-de-jantar.jpg" alt=""><span class="n">Salas de jantar →</span></a><a class="m depois"><img src="../assets/categorias/sofas.jpg" alt=""><span class="n">Sofás →</span></a><a class="m depois"><img src="../assets/categorias/entrada-e-arrumacao.jpg" alt=""><span class="n">Entrada e arrumação →</span></a><a class="m depois"><img src="../assets/categorias/roupeiros-por-medida.jpg" alt=""><span class="et">Por medida</span><span class="n">Roupeiros por medida →</span></a><a class="m depois"><img src="../assets/categorias/cozinhas-por-medida.jpg" alt=""><span class="et">Por medida</span><span class="n">Cozinhas por medida →</span></a></div></section>
+<section><h2>Antes — fotos originais com a sombra atual</h2><div class="g"><a class="m antes"><img src="../assets/categorias/antes/quartos.jpg" alt=""><span class="n">Quartos →</span></a><a class="m antes"><img src="../assets/categorias/antes/colchoes.jpg" alt=""><span class="n">Colchões →</span></a><a class="m antes"><img src="../assets/categorias/antes/salas-de-estar.jpg" alt=""><span class="n">Salas de estar →</span></a><a class="m antes"><img src="../assets/categorias/antes/salas-de-jantar.jpg" alt=""><span class="n">Salas de jantar →</span></a><a class="m antes"><img src="../assets/categorias/antes/sofas.jpg" alt=""><span class="n">Sofás →</span></a><a class="m antes"><img src="../assets/categorias/antes/entrada-e-arrumacao.jpg" alt=""><span class="n">Entrada e arrumação →</span></a><a class="m antes"><img src="../assets/categorias/antes/roupeiros-por-medida.jpg" alt=""><span class="et">Por medida</span><span class="n">Roupeiros por medida →</span></a><a class="m antes"><img src="../assets/categorias/antes/cozinhas-por-medida.jpg" alt=""><span class="et">Por medida</span><span class="n">Cozinhas por medida →</span></a></div></section>
+<section><h2>O que foi feito</h2><ul>
+<li><b>Quartos:</b> nova foto em alta resolução (2362 px) da página de quartos do site atual. Substitui a de 738 px.</li>
+<li><b>Colchões:</b> nova foto, uma cama com cabeceira estofada e colchão em destaque (página de quartos). A foto do interior da loja fica proibida em todo o site.</li>
+<li><b>Tratamento em todas:</b> sem ampliação (as fotos ficam no tamanho original, ou reduzidas a 1200 px), ligeiro alisamento dos defeitos de compressão, +4% de luz, +10% de saturação, +5% de contraste e nitidez suave.</li>
+<li><b>Sombra sobre o mosaico:</b> mais leve e mais curta (30% da altura em vez de 50%). O nome mantém a legibilidade com uma sombra suave no texto.</li>
+</ul></section>
+</div></body></html>
