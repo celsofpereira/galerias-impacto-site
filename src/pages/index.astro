@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Galerias Impacto — Mobiliário em Corroios, Seixal"
+  description="Mobiliário, roupeiros e cozinhas por medida em Corroios, Seixal. A melhor qualidade-preço, desde 1990."
+>
+  <main class="em-construcao">
+    <p class="sobretitulo">Em construção</p>
+    <h1>Apaixone-se pela sua casa</h1>
+    <p>A melhor qualidade-preço, desde 1990.</p>
+  </main>
+</Base>
+
+<style>
+  .em-construcao {
+    min-height: 100svh;
+    display: grid;
+    place-content: center;
+    gap: var(--espaco-4);
+    padding: var(--espaco-6);
+    background: var(--noite);
+    color: var(--sobre-noite);
+    text-align: center;
+  }
+
+  .sobretitulo {
+    font: var(--sobretitulo);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    font: var(--display-xl);
+    letter-spacing: -0.02em;
+  }
+</style>
