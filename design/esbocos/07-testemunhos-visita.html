@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esboço 07 — Testemunhos e visita à loja</title>
+<link rel="stylesheet" href="../../node_modules/@fontsource/poppins/400.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource/poppins/500.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource/poppins/600.css">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  body { margin: 0; font: var(--corpo); color: var(--tinta); background: var(--linha); }
+  .doc { max-width: 1260px; margin: 0 auto; padding: var(--espaco-6) var(--espaco-4); display: grid; gap: var(--espaco-7); }
+  .doc > header h1 { font: var(--titulo-2); margin: 0; }
+  .estado { font: var(--corpo-sm); color: var(--tinta-suave); margin: var(--espaco-2) 0 0; }
+  .rotulo { font: var(--legenda); color: var(--tinta-suave); margin: 0 0 var(--espaco-2); }
+  .quadro { background: var(--fundo); box-shadow: var(--sombra-2); }
+  .quadro--mobile { width: 390px; }
+  .contentor { max-width: var(--contentor); margin: 0 auto; padding: 0 var(--espaco-4); }
+  h2.t { font: var(--titulo-3); margin: 0 0 var(--espaco-3); }
+  p { margin: 0; }
+
+  .traco { width: 48px; height: 3px; background: var(--laranja); margin-bottom: var(--espaco-4); }
+  .sobretitulo { font: var(--sobretitulo); letter-spacing: .08em; text-transform: uppercase; color: var(--laranja-texto); margin-bottom: var(--espaco-2); }
+  .h2 { font: var(--titulo-1); margin: 0; }
+
+  /* Testemunhos */
+  .testemunhos { background: var(--fundo-alt); padding: var(--espaco-10) 0; }
+  .testemunho { display: grid; grid-template-columns: 1fr 2fr; gap: var(--espaco-8); align-items: start; }
+  .citacao { position: relative; margin: 0; padding-top: var(--espaco-7); }
+  .citacao::before { content: "“"; position: absolute; top: -24px; left: -6px; font: 600 120px/1 var(--fonte); color: var(--laranja); }
+  .citacao p { font: 500 26px/1.5 var(--fonte); }
+  .autor { display: flex; align-items: center; gap: var(--espaco-3); margin-top: var(--espaco-5); }
+  .avatar { width: 48px; height: 48px; border-radius: var(--raio-pilula); background: var(--indigo); color: var(--sobre-noite); display: grid; place-items: center; font: 600 16px/1 var(--fonte); }
+  .autor strong { display: block; font: var(--titulo-4); }
+  .autor div > span { font: var(--corpo-sm); color: var(--tinta-suave); }
+  .nota-p09 { margin-top: var(--espaco-5); font: var(--legenda); color: var(--tinta-suave); border-left: 2px solid var(--laranja); padding-left: var(--espaco-3); }
+
+  /* Visite-nos */
+  .visita { padding: var(--espaco-10) 0; }
+  .visita__grelha { display: grid; grid-template-columns: 1.15fr 1fr; gap: var(--espaco-7); align-items: start; margin-top: var(--espaco-7); }
+  .fotos { display: grid; grid-template-columns: 2fr 1fr; gap: var(--espaco-3); }
+  .fotos img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+  .fotos figure { margin: 0; }
+  .fotos figcaption { font: var(--legenda); color: var(--tinta-suave); margin-top: 6px; }
+  .info { display: grid; gap: var(--espaco-5); }
+  .info h3 { font: var(--titulo-4); margin: 0 0 var(--espaco-2); display: flex; align-items: center; gap: var(--espaco-2); }
+  .info h3 svg { color: var(--laranja); }
+  .info p { font: var(--corpo); color: var(--tinta-suave); }
+  .info .forte { color: var(--tinta); }
+  .tel { font: var(--titulo-3); color: var(--tinta); }
+  .botoes { display: flex; gap: var(--espaco-3); flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 var(--espaco-6); font: var(--botao); border: 1px solid var(--indigo); color: var(--indigo); }
+  .btn--primario { background: var(--laranja); border-color: var(--laranja); color: var(--sobre-laranja); }
+  .mapa { margin-top: var(--espaco-7); height: 320px; position: relative; overflow: hidden; background:
+      linear-gradient(90deg, color-mix(in srgb, var(--linha) 70%, transparent) 1px, transparent 1px) 0 0 / 48px 48px,
+      linear-gradient(0deg, color-mix(in srgb, var(--linha) 70%, transparent) 1px, transparent 1px) 0 0 / 48px 48px,
+      var(--fundo-alt); display: grid; place-items: center; text-align: center; }
+  .mapa .pin { width: 44px; height: 44px; color: var(--laranja); }
+  .mapa p { font: var(--corpo-sm); color: var(--tinta-suave); max-width: 420px; margin-top: var(--espaco-2); }
+  .mapa .btn { margin-top: var(--espaco-4); min-height: 44px; background: var(--superficie); }
+
+  /* Mobile */
+  .quadro--mobile .testemunhos, .quadro--mobile .visita { padding: var(--espaco-8) 0; }
+  .quadro--mobile .h2 { font: var(--titulo-2); }
+  .quadro--mobile .testemunho, .quadro--mobile .visita__grelha { grid-template-columns: 1fr; gap: var(--espaco-5); }
+  .quadro--mobile .citacao p { font: 500 19px/1.5 var(--fonte); }
+  .quadro--mobile .mapa { height: 240px; }
+  .quadro--mobile .botoes .btn { flex: 1; justify-content: center; }
+
+  .tag { display: inline-block; margin-left: 4px; padding: 0 5px; font: 600 10px/16px var(--fonte); border-radius: var(--raio-1); vertical-align: middle; letter-spacing: 0; text-transform: none; }
+  .S { background: var(--sucesso-suave); color: var(--sucesso); }
+  .A { background: var(--info-suave); color: var(--info); }
+  .P { background: var(--laranja-suave); color: var(--laranja-texto); }
+  .SP { background: var(--indigo-suave); color: var(--indigo); }
+  table { width: 100%; border-collapse: collapse; background: var(--superficie); font: var(--corpo-sm); }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--linha); vertical-align: top; }
+  th { background: var(--fundo-alt); font-weight: 600; }
+  .notas { background: var(--superficie); padding: var(--espaco-5); font: var(--corpo-sm); }
+  .notas ul { margin: 0; padding-left: 20px; } .notas li + li { margin-top: var(--espaco-2); }
+</style>
+</head>
+<body>
+<div class="doc">
+  <header>
+    <h1>Esboço 07 — Testemunhos e "Visite-nos"</h1>
+    <p class="estado"><b>Aprovado</b> (D-020) · 2026-11-02 · Últimas secções da homepage, a seguir a "Inspiração" e antes do rodapé · Origem: <span class="tag S">S</span> site <span class="tag SP">S→P</span> site corrigido <span class="tag A">A</span> aprovado <span class="tag P">P</span> proposta</p>
+  </header>
+
+  <template id="modelo">
+    <section class="testemunhos">
+      <div class="contentor testemunho">
+        <div>
+          <div class="traco"></div>
+          <p class="sobretitulo">Testemunhos <span class="tag S">S</span></p>
+          <h2 class="h2">O que dizem os nossos clientes <span class="tag S">S</span></h2>
+        </div>
+        <div>
+          <blockquote class="citacao">
+            <p>Excelente trabalho. Acabamentos e materiais de ótima qualidade. Fiquei muito satisfeita com o meu roupeiro. Muito obrigada a toda a equipe, que para além de excelentes profissionais, são prestáveis e muito simpáticos. <span class="tag S">S</span></p>
+          </blockquote>
+          <div class="autor"><span class="avatar">CS</span><div><strong>Carla Sousa <span class="tag S">S</span></strong><span>Roupeiro por medida <span class="tag P">P</span></span></div></div>
+          <p class="nota-p09">Quando houver mais testemunhos (P-09), este bloco passa a carrossel de 3, com setas e pontos.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="visita">
+      <div class="contentor">
+        <div class="traco"></div>
+        <p class="sobretitulo">A loja <span class="tag A">A</span></p>
+        <h2 class="h2">Visite-nos! <span class="tag S">S</span></h2>
+
+        <div class="visita__grelha">
+          <div class="fotos">
+            <figure><img src="../assets/visita/fachada.jpg" alt=""><figcaption>A nossa loja em Corroios</figcaption></figure>
+            <figure><img src="../assets/visita/carrinha.jpg" alt=""><figcaption>Transporte em viaturas próprias <span class="tag A">A</span></figcaption></figure>
+          </div>
+          <div class="info">
+            <div>
+              <h3><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Zm0-8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></svg>Morada <span class="tag P">P</span></h3>
+              <p class="forte">Rua Cidade Lourenço Marques, nº 9<br>Quinta de São Nicolau<br>2855-134 Corroios, Seixal <span class="tag A">A</span></p>
+              <p>Estamos situados na Quinta de São Nicolau, em Corroios, junto à pastelaria Santa Isabel e parque infantil <span class="tag S">S</span></p>
+            </div>
+            <div>
+              <h3><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Horário de funcionamento <span class="tag A">A</span></h3>
+              <p class="forte">Segunda a sábado, das 09h às 13h e das 15h às 19h.</p>
+              <p>Domingos e feriados: encerrado.<br>Em julho e agosto, ao sábado, encerramos às 13h. <span class="tag A">A</span></p>
+            </div>
+            <div>
+              <h3><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z"/></svg>Contacto <span class="tag S">S</span></h3>
+              <p><span class="tel">212 588 975</span><br><small>(Custo de chamada para rede fixa nacional)</small> <span class="tag A">A</span></p>
+            </div>
+            <div class="botoes">
+              <span class="btn btn--primario">Como chegar <span class="tag A">A</span></span>
+              <span class="btn">Marcar visita <span class="tag A">A</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mapa">
+          <div>
+            <svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Zm0-8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></svg>
+            <p>GPS: 38.642084, -9.158079 <span class="tag S">S</span></p>
+            <span class="btn">Mostrar mapa <span class="tag P">P</span></span>
+            <p>O mapa do Google só carrega depois deste clique, para não usar cookies sem autorização. <span class="tag P">P</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </template>
+
+  <section><p class="rotulo">Desktop · 1200px</p><div class="quadro" data-bloco></div></section>
+  <section><p class="rotulo">Mobile · 390px</p><div class="quadro quadro--mobile" data-bloco></div></section>
+
+  <section>
+    <h2 class="t">Copy e origem</h2>
+    <table>
+      <tr><th>Elemento</th><th>Texto</th><th>Origem</th></tr>
+      <tr><td>Testemunhos: sobretítulo e título</td><td>Testemunhos · O que dizem os nossos clientes</td><td><span class="tag S">S</span> homepage atual</td></tr>
+      <tr><td>Testemunho</td><td>Excelente trabalho. … são prestáveis e muito simpáticos.</td><td><span class="tag S">S</span> tal e qual (é uma citação; "equipe" mantém-se como a cliente escreveu)</td></tr>
+      <tr><td>Autora</td><td>Carla Sousa · Roupeiro por medida</td><td><span class="tag S">S</span> nome · <span class="tag P">P</span> "Roupeiro por medida", tirado do próprio texto</td></tr>
+      <tr><td>Visita: sobretítulo e título</td><td>A loja · Visite-nos!</td><td><span class="tag A">A</span> menu · <span class="tag S">S</span> botão da homepage atual</td></tr>
+      <tr><td>Legendas das fotos</td><td>A nossa loja em Corroios · Transporte em viaturas próprias</td><td><span class="tag P">P</span> · <span class="tag A">A</span></td></tr>
+      <tr><td>Morada, horário, telefone</td><td>como no rodapé</td><td><span class="tag A">A</span> (D-012, <code>loja.ts</code>)</td></tr>
+      <tr><td>Como chegar até à loja</td><td>Estamos situados na Quinta de São Nicolau, em Corroios, junto à pastelaria Santa Isabel e parque infantil</td><td><span class="tag S">S</span> homepage atual</td></tr>
+      <tr><td>Títulos dos blocos</td><td>Morada · Horário de funcionamento · Contacto</td><td><span class="tag P">P</span> · <span class="tag A">A</span> · <span class="tag S">S</span></td></tr>
+      <tr><td>Botões</td><td>Como chegar (laranja) · Marcar visita</td><td><span class="tag A">A</span></td></tr>
+      <tr><td>Mapa</td><td>Mostrar mapa · O mapa do Google só carrega depois deste clique…</td><td><span class="tag P">P</span></td></tr>
+    </table>
+  </section>
+
+  <section class="notas">
+    <h2 class="t">Estrutura e notas</h2>
+    <ul>
+      <li><b>Testemunhos</b> em <code>fundo-alt</code>: o título à esquerda e a citação grande à direita, com as aspas em laranja. Só há um testemunho real. Quando houver três (P-09), passa a carrossel.</li>
+      <li><b>Visite-nos</b> em fundo branco: duas fotos (a fachada e a carrinha) e, ao lado, morada, horário, telefone e os botões "Como chegar" (laranja, abre o Google Maps com o caminho) e "Marcar visita". "Marcar visita" leva a <code>/contactos#visita</code>, como no cabeçalho.</li>
+      <li><b>Mapa</b>: o Google Maps instala cookies de terceiros, por isso o mapa só carrega quando a pessoa clica em "Mostrar mapa" (RGPD; não obriga ao banner de cookies para o mapa).</li>
+      <li><b>Fachada:</b> a única foto que existe tem 680px e fica um pouco suave. Está registada em P-07 (fotos da loja e da equipa). A foto do interior com o cartaz Black Friday continua proibida.</li>
+    </ul>
+  </section>
+</div>
+<script>
+  document.querySelectorAll('[data-bloco]').forEach(b => b.append(document.getElementById('modelo').content.cloneNode(true)));
+</script>
+</body>
+</html>

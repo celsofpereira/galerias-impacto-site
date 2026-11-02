@@ -5,6 +5,20 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-021 · 2026-11-02 · Testemunhos: os 12 do site, em carrossel
+**Decisão:** a secção de testemunhos passa a ter os **12 testemunhos reais** do carrossel do site atual (enviados pelo Celso em capturas de ecrã; a leitura automática do site só tinha apanhado o primeiro). O texto é o do site, com a ortografia atualizada para o AO90 (projecto → projeto, efectuado → efetuado, espectaculares → espetaculares, excepcionais → excecionais), como já se tinha feito com "equipa". Carrossel sem passagem automática: setas simples, contador "01 / 12" e barra de progresso laranja ([esboço 07b](design/esbocos/07b-controlos-testemunhos.html), opção A, escolhida em vez dos 12 pontos com setas em caixa), deslizar no telemóvel e setas do teclado. Dados em `src/data/testemunhos.ts`.
+**Resolve:** P-09.
+
+---
+
+### D-020 · 2026-11-02 · Testemunhos e "Visite-nos!" (esboço 07)
+**Decisão:** aprovado o [esboço 07](design/esbocos/07-testemunhos-visita.html):
+- **Testemunhos** (`fundo-alt`): "Testemunhos" e "O que dizem os nossos clientes" (vêm do site), com a citação real da Carla Sousa e "Roupeiro por medida". **"equipe" corrigido para "equipa".** Passa a carrossel quando houver 3 testemunhos (P-09). Os dados ficam em `src/data/testemunhos.ts`.
+- **Visite-nos!** (âncora `#visita`): fotos da fachada e da carrinha, morada com a referência do site (pastelaria Santa Isabel e parque infantil), horário, telefone, e os botões "Como chegar" (laranja) e "Marcar visita".
+- **Mapa do Google só ao clicar** em "Mostrar mapa" (RGPD: não instala cookies de terceiros sem uma ação da pessoa).
+
+---
+
 ### D-019 · 2026-11-02 · Inspiração para a casa (esboço 06)
 **Decisão:** aprovada a versão 2 do [esboço 06](design/esbocos/06-inspiracao.html):
 - Sobretítulo "Inspiração", título "Temos os móveis certos para o seu lar." (vem do site) e o link "Ver mais inspiração".

@@ -1,0 +1,222 @@
+---
+// "Visite-nos!" — esboço 07 aprovado (D-020). Mapa do Google só carrega ao clicar (RGPD).
+import { Image } from 'astro:assets';
+import Icone from './Icone.astro';
+import CabecaSeccao from './CabecaSeccao.astro';
+import { marcarVisita } from '../data/navegacao';
+import { loja } from '../data/loja';
+import fachada from '../assets/visita/fachada.jpg';
+import carrinha from '../assets/visita/carrinha.jpg';
+
+const geral = loja.telefones[0];
+---
+
+<section class="seccao visita" id="visita" aria-labelledby="visita-titulo">
+  <div class="contentor">
+    <CabecaSeccao id="visita-titulo" sobretitulo="A loja" titulo="Visite-nos!" />
+
+    <div class="visita__grelha">
+      <div class="fotos" data-entrada>
+        <figure>
+          <Image src={fachada} alt="Fachada da loja Galerias Impacto em Corroios" widths={[480, 680]} sizes="(min-width: 900px) 420px, 66vw" loading="lazy" decoding="async" />
+          <figcaption>A nossa loja em Corroios</figcaption>
+        </figure>
+        <figure>
+          <Image src={carrinha} alt="Carrinha de entregas das Galerias Impacto" widths={[320, 480]} sizes="(min-width: 900px) 210px, 33vw" loading="lazy" decoding="async" />
+          <figcaption>Transporte em viaturas próprias</figcaption>
+        </figure>
+      </div>
+
+      <div class="info" data-entrada style="--atraso: 120ms">
+        <div>
+          <h3 class="info__titulo"><Icone nome="local" />Morada</h3>
+          <address class="info__forte">
+            {loja.morada.map((l) => <span>{l}</span>)}
+          </address>
+          <p class="info__texto">{loja.situacao}</p>
+        </div>
+        <div>
+          <h3 class="info__titulo"><Icone nome="relogio" />{loja.horario.titulo}</h3>
+          <p class="info__forte">{loja.horario.linhas[0]}</p>
+          {loja.horario.linhas.slice(1).map((l) => <p class="info__texto">{l}</p>)}
+        </div>
+        <div>
+          <h3 class="info__titulo"><Icone nome="telefone" />Contacto</h3>
+          <a class="info__tel" href={`tel:${geral.tel}`}>{geral.numero}</a>
+          <p class="info__legenda">{geral.aviso}</p>
+        </div>
+        <div class="info__botoes">
+          <a class="botao botao--lg botao--primario" href={loja.comoChegar} target="_blank" rel="noopener">Como chegar</a>
+          <a class="botao botao--lg botao--contorno" href={marcarVisita.href}>{marcarVisita.rotulo}</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="mapa" data-mapa>
+      <div class="mapa__aviso">
+        <Icone nome="local" tamanho={44} />
+        <p>{loja.gps.texto}</p>
+        <button class="botao botao--contorno mapa__botao" type="button" data-mostrar-mapa>Mostrar mapa</button>
+        <p>O mapa do Google só carrega depois deste clique, para não usar cookies sem autorização.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { loja } from '../data/loja';
+
+  document.querySelectorAll<HTMLElement>('[data-mapa]').forEach((mapa) => {
+    mapa.querySelector('[data-mostrar-mapa]')?.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = loja.mapaEmbed;
+      iframe.title = 'Mapa: Galerias Impacto em Corroios';
+      iframe.loading = 'lazy';
+      iframe.referrerPolicy = 'no-referrer-when-downgrade';
+      mapa.replaceChildren(iframe);
+      iframe.focus();
+    });
+  });
+</script>
+
+<style>
+  .visita__grelha {
+    display: grid;
+    gap: var(--espaco-6);
+  }
+
+  .fotos {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--espaco-3);
+    align-items: start;
+  }
+
+  .fotos figure {
+    margin: 0;
+  }
+
+  .fotos :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .fotos figcaption {
+    margin-top: var(--espaco-2);
+    font: var(--legenda);
+    color: var(--tinta-suave);
+  }
+
+  .info {
+    display: grid;
+    gap: var(--espaco-5);
+  }
+
+  .info__titulo {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-2);
+    margin-bottom: var(--espaco-2);
+    font: var(--titulo-4);
+  }
+
+  .info__titulo :global(.icone) {
+    color: var(--laranja);
+  }
+
+  .info__forte {
+    display: grid;
+    font: var(--corpo);
+    font-style: normal;
+  }
+
+  .info__texto {
+    font: var(--corpo);
+    color: var(--tinta-suave);
+  }
+
+  .info__forte + .info__texto {
+    margin-top: var(--espaco-1);
+  }
+
+  .info__tel {
+    font: var(--titulo-3);
+    text-decoration: none;
+  }
+
+  .info__tel:hover {
+    color: var(--laranja-texto);
+  }
+
+  .info__legenda {
+    font: var(--legenda);
+    color: var(--tinta-suave);
+  }
+
+  .info__botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-3);
+  }
+
+  .info__botoes .botao {
+    flex: 1 1 auto;
+  }
+
+  .mapa {
+    display: grid;
+    place-items: center;
+    height: 240px;
+    margin-top: var(--espaco-7);
+    overflow: hidden;
+    text-align: center;
+    background:
+      linear-gradient(90deg, color-mix(in srgb, var(--linha) 70%, transparent) 1px, transparent 1px) 0 0 / 48px 48px,
+      linear-gradient(0deg, color-mix(in srgb, var(--linha) 70%, transparent) 1px, transparent 1px) 0 0 / 48px 48px,
+      var(--fundo-alt);
+  }
+
+  .mapa__aviso {
+    display: grid;
+    justify-items: center;
+    gap: var(--espaco-2);
+    max-width: 440px;
+    padding: var(--espaco-4);
+    font: var(--corpo-sm);
+    color: var(--tinta-suave);
+  }
+
+  .mapa__aviso :global(.icone) {
+    color: var(--laranja);
+  }
+
+  .mapa__botao {
+    margin-block: var(--espaco-2);
+    background: var(--superficie);
+  }
+
+  .mapa :global(iframe) {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  @media (min-width: 900px) {
+    .visita__grelha {
+      grid-template-columns: 1.15fr 1fr;
+      gap: var(--espaco-7);
+      align-items: start;
+    }
+
+    .info__botoes .botao {
+      flex: 0 0 auto;
+    }
+
+    .mapa {
+      height: 320px;
+    }
+  }
+</style>

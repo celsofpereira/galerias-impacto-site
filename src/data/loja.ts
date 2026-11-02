@@ -14,12 +14,14 @@ export interface Telefone {
 
 const FIXA = '(Custo de chamada para rede fixa nacional)';
 const MOVEL = '(Custo de chamada para rede móvel nacional)';
+const DESTINO_MAPA = 'Galerias Impacto, Rua Cidade de Lourenço Marques 9, 2855-134 Corroios, Seixal';
 
 export const loja = {
   nome: 'Galerias Impacto',
   morada: ['Rua Cidade Lourenço Marques, nº 9', 'Quinta de São Nicolau', '2855-134 Corroios, Seixal'],
   gps: { lat: 38.642084, lng: -9.158079, texto: 'GPS: 38.642084, -9.158079' },
   referencia: 'junto à pastelaria Santa Isabel e parque infantil',
+  situacao: 'Estamos situados na Quinta de São Nicolau, em Corroios, junto à pastelaria Santa Isabel e parque infantil',
   horario: {
     titulo: 'Horário de funcionamento',
     linhas: [
@@ -42,7 +44,10 @@ export const loja = {
     { rotulo: 'Instagram', href: 'https://www.instagram.com/galeriasimpacto/' },
     // Facebook: confirmar galeriasimpacto vs galeriasimpactoo (P-13).
   ],
-  comoChegar: 'https://www.google.com/maps/dir/?api=1&destination=38.642084,-9.158079',
+  // Mapas pela morada + nome da loja (não pelas coordenadas GPS do site atual, que caem
+  // ~45 m ao lado, na Praceta Cidade do Lobito). Nome oficial da rua: "Rua Cidade de Lourenço Marques".
+  comoChegar: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(DESTINO_MAPA)}`,
+  mapaEmbed: `https://www.google.com/maps?q=${encodeURIComponent(DESTINO_MAPA)}&z=17&output=embed`,
 } as const;
 
 /** Faixa de serviços (ícones do site atual). */

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esboço 07b — Navegação dos testemunhos</title>
+<link rel="stylesheet" href="../../node_modules/@fontsource/poppins/400.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource/poppins/500.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource/poppins/600.css">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  body { margin: 0; font: var(--corpo); color: var(--tinta); background: var(--linha); }
+  .doc { max-width: 1240px; margin: 0 auto; padding: var(--espaco-6) var(--espaco-4); display: grid; gap: var(--espaco-6); }
+  h1 { font: var(--titulo-2); margin: 0; } .estado { font: var(--corpo-sm); color: var(--tinta-suave); margin: 6px 0 0; }
+  .opcao h2 { font: var(--titulo-3); margin: 0 0 4px; } .opcao > p { font: var(--corpo-sm); color: var(--tinta-suave); margin: 0 0 var(--espaco-3); }
+  .quadro { background: var(--fundo-alt); padding: var(--espaco-8) var(--espaco-7); box-shadow: var(--sombra-2); }
+  .grelha { display: grid; grid-template-columns: 1fr 2fr; gap: var(--espaco-8); align-items: start; }
+  .traco { width: 48px; height: 3px; background: var(--laranja); margin-bottom: var(--espaco-4); }
+  .sobre { font: var(--sobretitulo); letter-spacing: .08em; text-transform: uppercase; color: var(--laranja-texto); margin: 0 0 8px; }
+  .h2 { font: var(--titulo-1); margin: 0; }
+  blockquote { position: relative; margin: 0; padding-top: var(--espaco-7); }
+  blockquote::before { content: "“"; position: absolute; top: -24px; left: 0; font: 600 120px/1 var(--fonte); color: var(--laranja); }
+  blockquote p { font: 500 26px/1.5 var(--fonte); margin: 0; }
+  .autor { display: flex; align-items: center; gap: 12px; margin-top: var(--espaco-5); }
+  .av { width: 48px; height: 48px; border-radius: 999px; background: var(--indigo); color: var(--sobre-noite); display: grid; place-items: center; font: 600 16px/1 var(--fonte); }
+  .autor strong { display: block; font: var(--titulo-4); } .autor small { font: var(--corpo-sm); color: var(--tinta-suave); }
+  .seta { background: none; border: 0; padding: 0; width: 44px; height: 44px; display: grid; place-items: center; color: var(--tinta); cursor: pointer; }
+  .seta svg { width: 28px; height: 28px; }
+
+  /* A — contador + barra de progresso */
+  .a .ctl { display: flex; align-items: center; gap: var(--espaco-4); margin-top: var(--espaco-7); }
+  .a .num { font: 600 15px/1 var(--fonte); font-variant-numeric: tabular-nums; min-width: 64px; }
+  .a .num span { color: var(--tinta-suave); font-weight: 400; }
+  .a .barra { flex: 1; height: 2px; background: var(--linha); position: relative; max-width: 360px; }
+  .a .barra i { position: absolute; left: 0; top: 0; bottom: 0; width: 8.33%; background: var(--laranja); }
+
+  /* B — setas grandes nas laterais da citação */
+  .b .cit { display: grid; grid-template-columns: 44px 1fr 44px; gap: var(--espaco-4); align-items: center; }
+  .b .cont { font: var(--legenda); color: var(--tinta-suave); text-align: center; margin-top: var(--espaco-5); letter-spacing: .08em; }
+
+  /* C — vários testemunhos lado a lado, a deslizar */
+  .c .cab { display: flex; justify-content: space-between; align-items: end; margin-bottom: var(--espaco-6); }
+  .c .setas { display: flex; gap: 4px; }
+  .c .cartoes { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--espaco-5); }
+  .c .cartao { background: var(--superficie); padding: var(--espaco-6) var(--espaco-5) var(--espaco-5); border-top: 3px solid var(--laranja); }
+  .c .cartao p { font: 400 16px/1.6 var(--fonte); margin: 0; }
+  .c .cartao .autor { margin-top: var(--espaco-4); } .c .av { width: 40px; height: 40px; font-size: 14px; }
+  .c .mais { font: var(--legenda); color: var(--tinta-suave); margin-top: var(--espaco-4); }
+</style>
+</head>
+<body>
+<div class="doc">
+  <header><h1>Esboço 07b — Navegação dos testemunhos</h1>
+  <p class="estado"><b>Escolhida a opção A</b> (D-021) · 2026-11-02 · Três alternativas aos 12 pontos com setas em caixa. Em todas: sem passagem automática, desliza no telemóvel, setas do teclado.</p></header>
+
+  <section class="opcao a">
+    <h2>A — Contador e barra de progresso (recomendada)</h2>
+    <p>Setas simples, sem caixa, um contador "01 / 12" e uma linha fina que se vai enchendo a laranja. Discreto e com ar premium.</p>
+    <div class="quadro"><div class="grelha">
+      <div><div class="traco"></div><p class="sobre">Testemunhos</p><h3 class="h2">O que dizem os nossos clientes</h3></div>
+      <div>
+        <blockquote><p>Excelente trabalho. Acabamentos e materiais de ótima qualidade. Fiquei muito satisfeita com o meu roupeiro. Muito obrigada a toda a equipa, que para além de excelentes profissionais, são prestáveis e muito simpáticos.</p></blockquote>
+        <div class="autor"><span class="av">CS</span><div><strong>Carla Sousa</strong><small>Roupeiro por medida</small></div></div>
+        <div class="ctl">
+          <button class="seta" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <span class="num">01 <span>/ 12</span></span>
+          <div class="barra"><i></i></div>
+          <button class="seta" aria-label="Seguinte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="opcao b">
+    <h2>B — Setas ao lado da citação</h2>
+    <p>Setas finas de cada lado do texto, como no site atual, mas sem pontos; só "1 de 12" por baixo.</p>
+    <div class="quadro"><div class="grelha">
+      <div><div class="traco"></div><p class="sobre">Testemunhos</p><h3 class="h2">O que dizem os nossos clientes</h3></div>
+      <div>
+        <div class="cit">
+          <button class="seta" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+          <div>
+            <blockquote><p>Excelente trabalho. Acabamentos e materiais de ótima qualidade. Fiquei muito satisfeita com o meu roupeiro. Muito obrigada a toda a equipa, que para além de excelentes profissionais, são prestáveis e muito simpáticos.</p></blockquote>
+            <div class="autor"><span class="av">CS</span><div><strong>Carla Sousa</strong><small>Roupeiro por medida</small></div></div>
+          </div>
+          <button class="seta" aria-label="Seguinte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+        <p class="cont">1 DE 12</p>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="opcao c">
+    <h2>C — Três testemunhos de cada vez</h2>
+    <p>Mostra três cartões lado a lado (um no telemóvel), com as setas junto ao título. Vê-se logo que há muitos clientes satisfeitos; as citações ficam em letra menor.</p>
+    <div class="quadro">
+      <div class="cab">
+        <div><div class="traco"></div><p class="sobre">Testemunhos</p><h3 class="h2">O que dizem os nossos clientes</h3></div>
+        <div class="setas">
+          <button class="seta" aria-label="Anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button class="seta" aria-label="Seguintes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="cartoes">
+        <div class="cartao"><p>Excelente trabalho. Acabamentos e materiais de ótima qualidade. Fiquei muito satisfeita com o meu roupeiro. Muito obrigada a toda a equipa, que para além de excelentes profissionais, são prestáveis e muito simpáticos.</p><div class="autor"><span class="av">CS</span><div><strong>Carla Sousa</strong><small>Roupeiro por medida</small></div></div></div>
+        <div class="cartao"><p>Atendimento em loja muito atencioso e simpático, excelente comunicação e disponibilidade de ajudar. Em casa muito bons profissionais e um trabalho bem feito.</p><div class="autor"><span class="av">PD</span><div><strong>Pedro Duarte</strong></div></div></div>
+        <div class="cartao"><p>Ótimo trabalho com precisão a partir de um projeto idealizado e feito à mão. Recomendo a qualquer um.</p><div class="autor"><span class="av">RG</span><div><strong>Rui Gabriel</strong></div></div></div>
+      </div>
+      <p class="mais">1–3 de 12</p>
+    </div>
+  </section>
+</div>
+</body>
+</html>

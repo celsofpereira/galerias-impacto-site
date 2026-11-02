@@ -25,7 +25,6 @@ O que falta decidir, receber ou fazer. Quando um ponto fica resolvido, regista-s
 |---|---|---|
 | P-06 | **Fotografias em alta resolução** do catálogo | As atuais vêm do Wix. Avaliar se é preciso uma sessão fotográfica. |
 | P-07 | **Fotos da loja, fachada e equipa** | Há uma fachada provisória em `design/assets/loja/fachada.webp`. |
-| P-09 | **Mais 2 testemunhos reais**, com autorização | Só existe o de Carla Sousa. |
 | P-10 | **Projetos realizados:** fotos, localidade e tipo | Para `/projetos` e para a homepage. As localidades estão como marcador. |
 | P-11 | **Confirmar os 4 passos do processo por medida** (visita → medição → projeto → montagem) | |
 | P-12 | **Logótipo vetorial oficial** (SVG, AI ou EPS) | Só há PNG de 500px. A versão negativa foi derivada. |
@@ -59,6 +58,7 @@ Notas que não bloqueiam a construção. Resolvem-se todas no fim, numa só rond
 | P-29 | **Fotos pequenas nas categorias:** sofás (756px), colchões (900px), salas de jantar (1000px) | Ampliadas e tratadas (esboço 03b), mas originais maiores seriam melhores (ligado a P-06). Quartos já tem foto nova em alta resolução. |
 | P-30 | **Originais sem marca de água:** cozinha-05, cozinha-06, cozinha-18, ripados e sofás | Por agora a marca de água foi cortada da imagem (`design/assets/heroi/`, `design/assets/categorias/`). Com os originais, deixa de ser preciso cortar. |
 | P-33 | **Acabamentos dos roupeiros e cozinhas:** lista e amostras (cores, materiais, portas) | Previstos na spec para "Soluções por medida". O site atual não tem esta informação. Pedir ao cliente. |
+| P-34 | **Morada e mapa:** link oficial da ficha do Google da loja e nome exato da rua | O GPS do site atual (38.642084, -9.158079) cai na Praceta Cidade do Lobito, a ~45 m. O "Como chegar" passou a usar a morada e o nome da loja. Nos mapas a rua é "Rua Cidade de Lourenço Marques" (com "de"), e o texto "sobre" do site também usa "de"; o rodapé do site não. Confirmar com o cliente qual usar e o link do Google Business. |
 | P-32 | **Rótulo do 212 588 975:** "Assistente de direção" (site) ou "Geral" (spec antiga)? | Confirmar com o cliente. |
 
 ## Resolvidos
@@ -67,6 +67,7 @@ Notas que não bloqueiam a construção. Resolvem-se todas no fim, numa só rond
 |---|---|---|
 | P-08 | Foto de cozinha | 2026-11-02: 15 fotos do site atual em `design/assets/site-atual/cozinhas/` (mais 15 de portas e chão) |
 | P-19 | Login/registo: remover? | D-012 (2026-11-02): removido |
+| P-09 | Mais testemunhos reais | D-021 (2026-11-02): os 12 testemunhos do carrossel do site atual |
 | P-17 | Filtros de categoria | D-011 (2026-11-02): filtros de navegacao.md §2 |
 | P-01 | Stack técnica: framework, CMS e alojamento | D-010 (2026-11-02): Astro + Sanity + Netlify |
 | P-15 | Analítica: GA4 ou Plausible? | D-010 (2026-11-02): Plausible |
