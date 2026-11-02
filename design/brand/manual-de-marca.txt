@@ -1,0 +1,863 @@
+MANUAL DE MARCA · DESIGN SYSTEM
+
+Galerias
+Impacto
+
+Mobiliário & design em Corroios, Seixal — desde 1990.
+
+Versão 1.0 · outubro de 2026 · Preparado por LT Marketing Digital
+Índice
+
+01  Essência e regras
+
+02  Paleta de cores
+
+03  Tipografia
+
+04  Espaço, forma e sombra
+
+05  Logótipo
+
+06  Iconografia e fotografia
+
+07  Tom de voz
+
+08  Componentes
+
+09  Aplicações
+
+10  Informação da loja
+
+Galerias Impacto · Manual de marca  2
+01 Essência e regras
+
+Galerias Impacto é uma loja de mobiliário em Corroios, Seixal, desde 1990: quartos, salas, sofás,
+colchões e, sobretudo, roupeiros e cozinhas por medida. A marca é uma loja de bairro que trata o
+cliente pelo nome — próxima, de confiança, com a melhor relação qualidade‑preço. Este sistema
+serve o site, as redes sociais, os anúncios e os materiais de loja e impressão.
+
+Regras rápidas
+
+    Laranja ( laranja ) e índigo ( indigo ) vêm do logótipo e são a assinatura. O azul‑noite ( noite ) é o
+    fundo escuro da marca.
+    Tudo em Poppins. Títulos SemiBold 600, texto Regular 400, preços Bold 700.
+    Cantos retos ( raio-0 ) por omissão — como o losango do símbolo.
+    Nunca texto branco sobre laranja: use sobre-laranja (azul‑noite).
+    Fotografia real de ambientes, luminosa, com o móvel como herói.
+    Português de Portugal, tratamento por "você" implícito ("Visite-nos", "Peça o seu orçamento").
+
+Cor
+
+A paleta tem dois temas: Claro (o principal, do site e da impressão) e Escuro (modo escuro do site e
+peças noturnas). Use sempre o token, nunca o hex.
+
+Papel         Token                 Claro                Onde
+Assinatura     laranja              #E87C32
+                                                         Botão primário, blocos, promoções,
+                                                         símbolo
+
+Assinatura    indigo                #282B80              Links, ícones, telefones, títulos de
+                                                         cartão
+
+Fundo escuro  noite                 #141640              Faixa de menu, botão secundário,
+                                    #E54B1C              rodapé, posts
+Ação de       laranja-vivo          #1E1E1E / #565656
+destaque      tinta / tinta-suave                        Subtítulos ≥24px, preço em destaque,
+                                                         foco
+Texto
+                                                         Texto principal / secundário
+
+Fundos        fundo / fundo-alt /   #FFFFFF / #F5F5F5 /  Página / secções alternadas /
+              superficie            #FFFFFF              cartões
+
+Pares obrigatórios
+
+     tinta e tinta-suave sobre fundo , fundo-alt ou superficie .
+    Sobre laranja : só sobre-laranja (6:1). Branco sobre laranja fica em 2,9:1 — proibido, mesmo em
+    títulos.
+    Sobre noite : sobre-noite ou laranja .
+    Laranja em texto: laranja-texto para texto até 24px; laranja-vivo apenas em títulos de 24px ou
+    mais (3,9:1).
+
+Galerias Impacto · Manual de marca                                                                          3
+     laranja-suave e indigo-suave são fundos tingidos; levam laranja-texto / indigo ou tinta .
+    Estados ( sucesso , erro , info ) levam sempre uma palavra ou ícone — a cor nunca está sozinha.
+
+Proporção: fundos claros dominam (~70%), noite estrutura (~20%), laranja pontua (~10%). Um só
+botão laranja por ecrã ou peça.
+
+Tipografia
+
+Poppins (Google Fonts) — geométrica e arredondada, próxima das letras do logótipo. Pesos: 400,
+500, 600, 700.
+
+    Herói: display (56px). Em mobile, titulo-1 .
+    Título de secção: titulo-1 em tinta , seguido de subtítulo titulo-2 / titulo-3 em laranja-vivo — o
+    padrão do site ("Testemunhos" / "O que dizem os nossos clientes").
+    Texto: corpo (16px) na web; corpo-sm para apoio; legenda para notas legais.
+    Preços: preco em laranja-texto ; preço antigo em corpo-sm riscado, tinta-suave .
+    Botões e menu: botao , sem maiúsculas forçadas. Maiúsculas só no sobretitulo .
+    Redes sociais e impressão: social-titulo , social-texto , social-preco e cartaz-titulo (medidas
+    para uma tela de 1080px ou para formato grande).
+    Alinhamento à esquerda; centrado só em títulos de secção curtos e posts.
+
+Espaço e grelha
+
+    Escala: espaco-1 4 → espaco-9 96. Não inventar valores intermédios.
+    Contentor máximo contentor (1200px), margens laterais espaco-6 em desktop e espaco-4 em
+    mobile.
+    Grelha de produtos: 4 colunas em desktop, 2 em tablet e mobile, gap espaco-5 .
+    Secções com padding vertical espaco-9 (desktop) / espaco-8 (mobile), alternando fundo e
+     fundo-alt .
+    Texto corrido no máximo coluna-texto (680px).
+
+Forma, sombra e estados
+
+    Cantos raio-0 em botões, cartões, imagens e faixas. raio-1 em campos e etiquetas; raio-2 em
+    painéis flutuantes; raio-pilula só no botão de WhatsApp e em avatares.
+    Sombras mínimas: sombra-1 no hover de cartões e no cabeçalho fixo; sombra-2 em elementos
+    flutuantes. Nada de sombras decorativas.
+    Hover: o botão primário passa de laranja a noite (e o secundário ao contrário); cartões ganham
+     sombra-1 e a imagem faz zoom de 3%.
+    Foco: contorno sólido de 2px em foco , afastado 2px. Nunca remover.
+    Desativado: opacidade 0,45, sem hover.
+    Movimento: 150–200ms, ease-out. Sem animações de entrada nem parallax.
+
+Galerias Impacto · Manual de marca  4
+Fotografia
+
+    Ambientes reais e luminosos, paredes claras, luz natural; o móvel ocupa pelo menos metade da
+    imagem.
+    Roupeiros e cozinhas: de frente ou a 3/4, portas fechadas e um detalhe com portas abertas.
+    Fotografias da loja e da equipa dão confiança — use-as em "Visite-nos" e testemunhos.
+    Proporções: 4:3 em cartões de produto, 3:4 em categorias, 16:9 ou 21:9 em heróis e banners.
+    Texto sobre fotografia apenas com o véu veu por baixo e sobre-noite .
+    Evitar: imagens de banco genéricas com pessoas encenadas, filtros fortes, fundos recortados
+    com sombra artificial.
+
+Iconografia
+
+Ícones de linha, 24px, traço 1,75, terminações arredondadas, em indigo (ou sobre-noite sobre
+noite ). Use o componente Icon (herda a cor) ou os SVG do grupo Icones. Um ícone acompanha
+sempre um rótulo; não usar emoji em site, anúncios ou impressão.
+
+Componentes
+
+Botão, Etiqueta, Campo, Ícone, Cabeçalho, Título de secção, Mosaico de categoria, Cartão de
+produto, Faixa de serviços, Testemunho, Bloco de contactos, Banner promocional, Etiqueta de preço,
+Post social e Botão de WhatsApp. Cada um tem guia e pré-visualização próprios.
+Mais detalhe em Logótipo, Tom de voz, Aplicações e Informação da loja.
+
+Galerias Impacto · Manual de marca                                                                  5
+02 Paleta de cores
+
+Cada cor é um token com valor para o tema Claro (principal) e Escuro. Use sempre o nome
+do token.
+
+Claro    Escuro                          Claro    Escuro                             Claro    Escuro
+
+#FFFFFF  #12132E                         #F5F5F5  #1A1B3F                            #FFFFFF  #1C1D45
+
+fundo                                    fundo-alt                                   superficie
+
+Fundo de página. Base para tinta,        Secções alternadas e faixas de serviço      Cartões, painéis, campos de
+tinta-suave, indigo, laranja-texto.      (o cinza-claro do site atual). Leva tinta,  formulário. Leva tinta e tinta-suave.
+                                         tinta-suave e laranja-texto.
+
+Claro    Escuro                          Claro    Escuro                             Claro    Escuro
+
+#DBDBDB  #2E3070                         #757575  #7A7CB8                            #1E1E1E  #F5F5F5
+
+linha                                    linha-forte                                 tinta
+
+Divisórias e contornos decorativos (não  Contorno de campos, checkboxes e            Texto principal e títulos sobre fundo,
+chega a 3:1 — nunca é o único limite de  botão contorno: ≥3:1 sobre fundo,           fundo-alt e superficie (≥14:1).
+um controlo).                            fundo-alt e superficie.
+
+Claro    Escuro                          Claro    Escuro                             Claro    Escuro
+
+#565656  #B9BADF                         #E87C32  #E87C32                            #141640  #141640
+
+tinta-suave                              laranja                                     sobre-laranja
+
+Texto secundário, legendas,              Laranja do logótipo — cor-assinatura.       Texto e ícones sobre laranja e
+metadados sobre fundo, fundo-alt e       Preenchimentos: botão primário,             whatsapp (6:1).
+superficie (≥6.7:1).                     blocos, etiquetas de promoção,
+                                         símbolo. Texto sobre ele: sobre-laranja
+                                         (nunca branco: 2.9:1).
+
+Claro    Escuro                          Claro    Escuro                             Claro    Escuro
+
+#E54B1C  #FF8A57                         #B4461A  #F2A06A                            #FAE8DB  #3A2418
+
+laranja-vivo                             laranja-texto                               laranja-suave
+
+Laranja de ação do site atual. Só em     Laranja para texto pequeno, links de        Fundo tingido de promoções e
+títulos ≥24px (subtítulos de secção,     destaque e preço sobre fundo, fundo-        destaques; leva laranja-texto ou tinta.
+preços em destaque) e no anel de         alt, superficie e laranja-suave (≥4.6:1).
+foco: 3.9:1 sobre fundo, 3.6:1 sobre
+fundo-alt.
+
+Galerias Impacto · Manual de marca                                                                                            6
+Claro           Escuro                      Claro    Escuro                          Claro    Escuro
+
+#282B80         #A8A9D0                     #ECECF6  #26285C                         #141640  #23256B
+
+indigo                                      indigo-suave                             noite
+
+Índigo do logótipo. Links, ícones, títulos  Fundo tingido de informação, etiqueta    Azul-noite das faixas de menu, botões
+de cartão, números de telefone sobre        'Por medida', chips de categoria; leva   secundários, rodapé e blocos de
+fundo, fundo-alt e superficie (≥6:1). Não   indigo ou tinta.                         marca. Texto sobre ela: sobre-noite.
+usar como preenchimento — para
+blocos escuros use noite.
+
+Claro           Escuro                      Claro    Escuro                          Claro    Escuro
+
+#F5F5F5         #F5F5F5                     #E54B1C  #FF8A57                         #1E7B47  #5FC48E
+
+sobre-noite                                 foco                                     sucesso
+
+Texto e ícones sobre noite (≥12:1).         Anel de foco (2px sólido, 2px de         Confirmações e 'Em stock' — sempre
+Laranja também lê sobre noite (6:1          afastamento). ≥3.6:1 sobre fundo,        com palavra ou ícone. Sobre fundo,
+claro, 4.7:1 escuro).                       fundo-alt, superficie e noite.           superficie e sucesso-suave.
+
+Claro           Escuro                      Claro    Escuro                          Claro    Escuro
+
+#E6F4EC         #173326                     #C92828  #F08A8A                         #FDECEC  #3A1C24
+
+sucesso-suave                               erro                                     erro-suave
+
+Fundo de mensagens de sucesso.              Erros de formulário e alertas (vermelho  Fundo de mensagens de erro.
+                                            da paleta do site) — sempre com texto.
+                                            Sobre fundo, superficie e erro-suave.
+
+Claro           Escuro                      Claro    Escuro                          Claro    Escuro
+
+#165478         #7CC1EB                     #E5F1F8  #16304A                         #25D366  #25D366
+
+info                                        info-suave                               whatsapp
+
+Avisos informativos (prazos de entrega,     Fundo de avisos informativos.            Só o botão flutuante de WhatsApp;
+horários de verão). Sobre fundo,                                                     texto/ícone em sobre-laranja (8.7:1).
+superficie e info-suave.
+
+Claro           Escuro
+
+rgba(20, 22, 6  rgba(8, 9, 30,
+4, 0.55)        0.65)
+
+veu
+
+Película sobre fotografia para texto
+sobre-noite em banners e posts.
+
+Galerias Impacto · Manual de marca                                                                                          7
+03 Tipografia
+
+Poppins (Google Fonts) — pesos 400, 500, 600 e 700. Fallback: "Helvetica Neue", Arial, sans-
+serif.
+
+Títulos
+
+display                                  Apaixone-se
+                                         pela sua Casa
+56px / 1.1 · 600 · -0.01em
+Título de herói — um por página. Em      Roupeiros por
+mobile desce para titulo-1.              Medida
+
+titulo-1
+
+44px / 1.2 · 600
+Título de secção (H2 do site) em tinta.
+
+titulo-2                                 Visite-nos em Corroios – Seixal
+
+28px / 1.3 · 600
+Subtítulo de secção em laranja-vivo,
+ou título de bloco em tinta.
+
+titulo-3                                 O que dizem os nossos clientes
+
+22px / 1.4 · 600
+
+Títulos de cartão grande, subtítulos em
+laranja-vivo (só ≥24px) ou laranja-
+texto.
+
+titulo-4                                 Sofá Vidal 3+2 lugares
+
+18px / 1.4 · 600
+Nome de produto, títulos de cartão,
+rótulos de serviço.
+
+Texto
+
+corpo-lg                                 Garantimos a melhor qualidade preço, com
+                                         entrega e montagem grátis até 30 km.
+18px / 1.6 · 400
+Introdução de secção e texto de herói.
+
+Galerias Impacto · Manual de marca                                                            8
+corpo                                  Roupeiros com ou sem portas de correr, feitos à medida
+                                       do seu espaço.
+16px / 1.6 · 400
+Texto corrido em web.
+
+corpo-sm                               Segunda a sábado, 09h–13h e 15h–19h.
+
+14px / 1.4 · 400
+Texto de apoio, rodapé, descrições de
+cartão (o corpo do site atual).
+
+legenda                                (Custo de chamada para rede fixa nacional)
+
+12px / 1.4 · 400
+Notas legais, custo de chamada,
+créditos.
+
+sobretitulo                            DESDE 1990
+
+12px / 1.4 · 600 · 0.08em
+
+Sobretítulo em maiúsculas acima de
+títulos, em laranja-texto ou tinta-
+suave.
+
+botao                                  Pedir orçamento
+
+14px / 1.4 · 600
+Texto de botões e itens de menu.
+
+preco                                  499 €
+
+28px / 1.1 · 700
+Preço em cartão de produto, em
+laranja-texto (ou tinta).
+
+Redes sociais e impressão
+
+social-titulo                          Roupeiros
+                                       por medida (reduzido
+72px / 1.05 · 700 · -0.01em
+                                       de 72px)
+Título de post/story numa tela de
+1080px. Máx. 3 linhas.
+
+Galerias Impacto · Manual de marca                                                 9
+social-texto                          Orçamento grátis na
+                                      loja
+36px / 1.3 · 500
+Linha de apoio em posts de 1080px.    -30% (reduzido de 120px)
+
+social-preco                          Saldos (reduzido de 160px)
+
+120px / 1 · 700
+Preço ou desconto em destaque em
+posts e etiquetas de loja.
+
+cartaz-titulo
+
+160px / 1 · 700
+Montras, mupis e lonas (A1+), lido a
+distância.
+
+Galerias Impacto · Manual de marca                                10
+04 Espaço, forma e sombra
+
+Espaçamento
+
+Token      Valor                                   Uso
+ espaco-1  4px                                     Ícone↔texto em etiquetas; ajustes finos.
+                                                   Gap entre ícone e texto em botões; entre etiquetas.
+ espaco- 8px
+2                                                  Padding vertical de botões md; gap de listas compactas.
+
+ espaco-   12px                                    Padding de cartões pequenos; margem lateral em mobile.
+3
+                                                   Padding de cartões; gap da grelha de produtos; padding horizontal
+ espaco-   16px                                    de botões.
+4                                                  Entre título de secção e conteúdo; margem lateral em desktop.
+
+ espaco-   24px                                    Entre blocos dentro de uma secção.
+5
+                                                   Padding vertical de secção em mobile; margem de segurança em
+ espaco-   32px                                    posts (1080px).
+6                                                  Padding vertical de secção em desktop.
+
+ espaco-   48px                     Uso
+7                                   Por omissão: botões, cartões, imagens, faixas — a marca é de cantos retos,
+                                    como o losango do símbolo e o site atual.
+ espaco-   64px                     Campos de formulário, etiquetas (Badge), pesquisa.
+8                                   Painéis flutuantes (aviso de cookies, menus abertos).
+                                    Selos promocionais grandes em posts e montra.
+ espaco-   96px                     Botão flutuante de WhatsApp, avatares, pontos de carrossel.
+9
+
+Cantos
+
+Token      Valor
+
+raio-0     0px
+
+ raio-1    4px
+ raio-2    10px
+ raio-3    24px
+ raio-     999px
+pilula
+
+Galerias Impacto · Manual de marca                                                                                    11
+Sombras
+
+Token            Valor                             Uso
+ sombra-1        0 2px 8px rgba(20, 22, 64, 0.08)  Cartões de produto em hover; cabeçalho fixo.
+
+sombra-2 0 8px 24px rgba(20, 22, 64, 0.16)         Elementos flutuantes: WhatsApp, cookies, menus.
+
+Layout           Valor              Uso
+                 1200px             Largura máxima do conteúdo no site.
+  Token          680px              Largura máxima de blocos de texto corrido.
+   contentor     44px               Altura mínima de botões e campos (alvo de toque).
+   coluna-texto
+   altura-botao
+
+Galerias Impacto · Manual de marca                                                                  12
+05 Logótipo
+
+Principal — fundos claros           Negativo — sobre noite  Símbolo
+
+O logótipo combina o símbolo — um losango laranja com uma espiral, evocação de uma voluta de
+móvel clássico — com o logotipo "Galerias impacto" em índigo e o descritor "mobiliário & design".
+
+Versões
+
+Ficheiro (grupo Logos)              Quando
+ galerias-impacto-logo.png
+                                    Versão principal, sobre fundo , fundo-alt ou fotografia muito clara.
+ galerias-impacto-logo-
+negativo.png                        Sobre noite , fotografia escura com veu e no tema Escuro. O texto passa a
+                                    branco; o símbolo mantém-se laranja.
+ galerias-impacto-
+simbolo.png                         Só o símbolo: avatar de redes sociais, favicon, marca d'água, carimbo em
+                                    etiquetas.
+
+Regras
+
+    Área de proteção: à volta do logótipo, deixe livre a altura do "G" de Galerias.
+    Tamanho mínimo: 120px de largura em ecrã; 30mm em impressão. Abaixo disso, use só o
+    símbolo (mínimo 24px / 8mm).
+    Posição: canto superior esquerdo no site; canto inferior (esquerdo ou direito) em posts e
+    anúncios, sempre dentro da margem espaco-8 .
+    O descritor "mobiliário & design" só é removido quando o logótipo fica abaixo do tamanho
+    mínimo — nesse caso use o símbolo.
+
+Não fazer
+
+    Não recolorir, aplicar gradientes, contornos ou sombras.
+    Não esticar, rodar ou alterar a proporção.
+    Não colocar a versão principal sobre noite ou laranja — o índigo desaparece.
+    Não colocar o símbolo sobre laranja .
+
+Galerias Impacto · Manual de marca                                                                             13
+Não recriar o logótipo em texto Poppins.
+
+Os ficheiros atuais são PNG (500px) recolhidos do site. Para impressão e grande formato é necessário o
+original vetorial (AI, EPS, PDF ou SVG); a versão negativa foi derivada do PNG e deve ser substituída pela
+oficial quando existir.
+
+Galerias Impacto · Manual de marca                                                                          14
+06 Iconografia e fotografia
+
+12 ícones de linha (24px, traço 1,75). No site use o componente Icon , que herda a cor.
+
+assistencia    cama                 email      entrega                    horario  localizacao
+
+medida         mensagem             orcamento  promocao                   sofa     telefone
+
+Fotografia
+
+Ambientes reais e luminosos, o móvel como herói. Exemplos do site atual:
+
+hero.webp                                      estar.webp
+
+roupeiro.webp                                  sofa.webp
+
+Galerias Impacto · Manual de marca                                                              15
+Fotografias de ambiente do site atual (4:3, 480 × 360, pré-visualização). Ilustram o estilo: luz natural,
+paredes claras, o móvel como herói.
+
+     hero.webp — roupeiro por medida com portas de correr (madeira e bordeaux).
+     sofa.webp — sofás 3+2 lugares em cinza (a imagem original traz o logótipo incrustado no canto
+    — evitar esse hábito em fotografias novas).
+     estar.webp — sala de estar branca com tampos em madeira.
+     roupeiro.webp — roupeiro de correr com espelho, instalado em casa de cliente.
+
+Para produção usar os originais em alta resolução.
+
+Galerias Impacto · Manual de marca  16
+07 Tom de voz
+
+Falamos como o vendedor da loja que conhece o cliente: próximo, prático e de confiança.
+Entusiasmo sim, gritaria não.
+
+Princípios
+
+      1. Próximo — linguagem simples, frases curtas, tratamento por "você" implícito: "Visite-nos",
+         "Peça o seu orçamento". Nunca "tu".
+
+     2. Concreto — dizer o que o cliente ganha: "Entrega e montagem grátis até 30 km", "Orçamento
+         gratuito na loja", "Desde 1990".
+
+     3. Local — Corroios e o Seixal são parte da identidade: "a sua loja de móveis no Seixal".
+     4. Honesto — preços claros, condições à vista, sem asteriscos escondidos.
+
+Escrita
+
+    Português de Portugal (AO90): "ótima", "receção", "atual".
+    Maiúscula só no início da frase e em nomes próprios: "Roupeiros por medida", não "Roupeiros Por
+    Medida". (O site atual usa maiúsculas em cada palavra — corrigir nas próximas peças.)
+    No máximo um ponto de exclamação por peça.
+    Números: "499 €" (espaço antes do €), "30 km", "09h–13h", telefones em grupos de três: 212 588
+    975.
+    Botões começam com verbo: "Pedir orçamento", "Ver roupeiros", "Ligar agora", "Marcar visita".
+
+ 📍 📞 Emoji: nunca no site, anúncios ou impressão. Nas redes sociais, só na legenda do post e com
+
+    função ( morada, telefone), no máximo dois.
+
+Frases da marca
+
+    Assinatura: "Apaixone-se pela sua casa"
+    Promessa: "A melhor qualidade‑preço, desde 1990"
+    Por medida: "Roupeiros e cozinhas feitos à medida do seu espaço"
+    Serviço: "Entrega e montagem grátis num raio de 30 km"
+    Convite: "Visite-nos em Corroios – Seixal"
+
+Galerias Impacto · Manual de marca                                                                   17
+Exemplos                                            Escreva
+                                                    "Roupeiros por medida"
+  Em vez de                                         "Sofás com até 30% de desconto. Só este mês."
+  "Empower Growth" (texto de modelo no site atual)  "Ver todos os sofás"
+  "COMPRE JÁ!!! PREÇOS IMBATÍVEIS!!!"               "Ligue 212 588 975 ou passe pela loja"
+  "Clique aqui"
+  "Contacte-nos para mais informações"
+
+Galerias Impacto · Manual de marca                                                                 18
+08 Componentes
+
+16 componentes React (namespace GaleriasImpacto ) com estilos ligados aos tokens. Pré-
+visualizações no tema Claro.
+
+Botão Button
+
+Botão de ação: o laranja primario é o convite principal ("Pedir orçamento"), uma vez por ecrã.
+
+Fornece: children (texto começado por verbo), variant , opcional size , icon / iconRight , href (vira link),
+ fullWidth .
+
+Variante        Quando
+ primario       Ação principal — laranja com texto sobre-laranja ; hover passa a noite .
+
+secundario      Ação forte alternativa, faixas de categoria — noite .
+
+contorno        Ações secundárias em fundos claros — indigo .
+
+contorno-claro  Sobre fotografia com veu ou sobre noite .
+
+texto           Ligações discretas ("Ver todos").
+
+Faça: rótulos curtos com verbo; no máximo dois botões lado a lado.
+Não faça: texto branco sobre laranja; dois primario no mesmo ecrã; maiúsculas forçadas.
+Altura mínima altura-botao (44px); cantos raio-0 .
+
+Etiqueta Badge
+
+Etiqueta curta sobre produtos e listas: promoção, novidade, por medida ou estado.
+
+Fornece: children (1–3 palavras) e tone .
+
+     promo — laranja : descontos ("-30%", "Promoção").
+     novo — noite : "Novo", "Exclusivo loja".
+     medida — indigo-suave : "Por medida", "Feito à medida".
+     info / sucesso / erro — estados ("Entrega em 2 semanas", "Em stock", "Esgotado"); a palavra carrega o
+    significado, a cor só reforça.
+    Uma etiqueta por cartão; nunca sobre o rosto de pessoas na fotografia.
+
+Galerias Impacto · Manual de marca                                                                            19
+Campo de formulário Field
+
+Campo de formulário com rótulo, ajuda e erro — para pedidos de orçamento e contacto.
+Fornece: label (sempre visível), name , opcional as ( input / select / textarea ), type , options , placeholder ,
+ hint , error , required .
+
+    Rótulo por cima, nunca só placeholder.
+    Contorno linha-forte (3:1); foco com anel foco ; erro com contorno erro e a mensagem começa por "Erro:".
+    Pedir só o essencial: nome, telefone, o que procura, medidas aproximadas.
+    Cantos raio-1 .
+
+Ícone Icon
+
+Ícone de linha 24px com traço 1,75 que herda a cor do texto ( currentColor ).
+Fornece: name (ver lista), opcional size e label (só quando o ícone está sozinho e tem significado).
+Nomes: orcamento, assistencia, entrega, promocao, telefone, mensagem, localizacao, horario, email, medida,
+cama, sofa, pesquisa, seta.
+
+    Cor: indigo em fundos claros, sobre-noite sobre noite , sobre-laranja dentro de blocos laranja .
+    Sempre acompanhado de rótulo visível ou label .
+    Tamanhos: 20 (botões), 24 (texto), 28–32 (serviços), 96 (posts).
+
+Galerias Impacto · Manual de marca  20
+Logótipo Logo
+
+O logótipo da marca a partir dos ficheiros do grupo Logos.
+Fornece: variant e height (px). auto mostra a versão principal no tema Claro e a negativa no Escuro.
+
+     principal sobre fundos claros; negativo sobre noite e fotografia escura; simbolo abaixo de 120px de
+    largura.
+    Altura recomendada: 64px no cabeçalho, 40px em anúncios, 110px em posts de 1080px.
+    Fora deste sistema passe src com o URL do ficheiro no seu projeto.
+    Regras de uso completas na secção Logótipo.
+
+Cabeçalho do site SiteHeader
+
+Cabeçalho do site: logótipo, pesquisa, telefone principal e faixa de categorias em noite .
+Fornece: opcional items (categorias), active , phone , homeHref .
+
+    A faixa noite com itens sobre-noite é herdada do site atual; a categoria ativa fica em laranja com
+    sublinhado.
+    Botão de pesquisa em laranja . Telefone em indigo , clicável ( tel: ).
+    Em mobile (consumidor implementa): logótipo + ícones de pesquisa/telefone/menu; categorias num painel.
+    Fixo no topo com sombra-1 após scroll.
+
+Galerias Impacto · Manual de marca  21
+Título de secção SectionHeading
+
+Título de secção com subtítulo em laranja — o padrão de abertura de cada bloco do site.
+Fornece: title , opcional subtitle , eyebrow , align ( centro / esquerda ), as .
+
+     title em titulo-1 / tinta ; subtitle em titulo-2 / laranja-vivo (por isso sempre ≥24px).
+    Título curto (2–4 palavras); subtítulo com o benefício ou o convite.
+    Uma por secção; seguida de espaco-6 até ao conteúdo.
+
+Mosaico de categoria CategoryTile
+
+Mosaico de categoria: fotografia 3:4 com faixa noite e o nome da categoria.
+Fornece: label , image (URL), href .
+
+    Usar em grelha de 3–5 colunas para as categorias principais (Quartos, Sofás, Cozinhas, Roupeiros…).
+    Fotografia de ambiente, sem texto incrustado.
+    Hover: zoom de 3% e rótulo em laranja .
+
+Galerias Impacto · Manual de marca                                                                       22
+Cartão de produto ProductCard
+
+Cartão de produto para grelhas de catálogo, landing pages e destaques.
+Fornece: title , image (4:3), opcional category , description , price , oldPrice , badge + badgeTone , cta , href .
+
+    Preço em preco / laranja-texto ; preço antigo riscado em tinta-suave (lido como "Antes …").
+    Uma etiqueta no máximo ( promo , novo , medida ).
+    Grelha: 4 colunas desktop, 2 mobile, gap espaco-5 .
+    Sem preço (artigos por medida): use badge="Por medida" e cta="Pedir orçamento" .
+
+Faixa de serviços ServiceStrip
+
+Faixa com as quatro vantagens da loja, cada uma com ícone num bloco laranja .
+
+Fornece: opcional items ( {icon,title,text} ) — por omissão os quatro serviços reais — e tone ( claro em fundo-
+alt , ou noite ).
+
+    Colocar logo após o herói e antes do rodapé.
+    Títulos com 2–4 palavras; texto de apoio numa linha.
+    Não acrescentar mais de 4 itens.
+
+Galerias Impacto · Manual de marca  23
+Testemunho Testimonial
+
+Testemunho de cliente: citação, nome e contexto.
+Fornece: quote (texto real do cliente, com autorização), author , opcional detail (ex.: "Roupeiro por medida,
+Amora").
+
+    Só testemunhos verdadeiros e identificáveis; nunca inventar.
+    Citação até 40 palavras; aspas em laranja , nome em indigo .
+    Em carrossel de 3 ou grelha de 2–3.
+
+Bloco de contactos ContactBlock
+
+Bloco de contactos: morada, horário, email e os telefones por departamento.
+Fornece: opcional contacts ( {label,phone,note} ); por omissão os quatro números da loja.
+
+    Telefones em indigo , clicáveis, com a nota legal do custo da chamada em legenda .
+    Usar na página Contactos, no rodapé e no fim de landing pages.
+    Dados oficiais na secção Informação da loja.
+
+Galerias Impacto · Manual de marca                                                                             24
+Banner promocional PromoBanner
+
+Banner promocional para herói do site, faixas de campanha e anúncios display.
+
+Fornece: title , opcional variant ( heroi , anuncio , faixa ), eyebrow , text , image , cta / ctaHref ,
+ secondaryCta .
+
+    Com fotografia, o texto assenta no veu em sobre-noite ; sem fotografia, fundo noite .
+     heroi : título display , máximo dois botões. anuncio : 300×250 a 600 px, um botão, logótipo negativo no
+    canto. faixa : uma linha de campanha com botão.
+    Título até 8 palavras.
+
+Galerias Impacto · Manual de marca                                                                            25
+Etiqueta de preço PriceTag
+
+Etiqueta de preço para a loja (90 × 55 mm ou A6) — sempre no tema Claro.
+Fornece: name , price , opcional oldPrice , details , badge (ex.: "-25%"), reference .
+
+    Preço em laranja-texto a 56px; nome em indigo ; faixa de topo laranja .
+    Imprimir em papel mate branco; não plastificar com brilho.
+    Uma etiqueta por artigo, sempre com referência.
+
+Galerias Impacto · Manual de marca                                                      26
+Post para redes sociais SocialPost
+
+Modelo de post para Instagram e Facebook numa tela de 1080px (escalada na pré-visualização).
+
+Fornece: title , opcional modelo ( produto , promocao , testemunho ), formato ( quadrado 1080², retrato
+1080×1350, story 1080×1920), text , highlight (preço ou desconto), eyebrow , image , footer , scale (1 para
+exportar).
+
+    Margem de segurança espaco-8 (64px); logótipo sempre presente no rodapé.
+    Título até 8 palavras em social-titulo ; destaques em social-preco / laranja .
+    Story: manter 250px livres em cima e em baixo.
+    Legenda do post segue o Tom de voz.
+
+Galerias Impacto · Manual de marca                                                                           27
+Botão de WhatsApp WhatsAppButton
+
+Botão de conversa por WhatsApp — o único elemento verde da marca.
+Fornece: opcional number (por omissão +351 912 470 416), label , floating (fixo no canto inferior direito).
+
+    Fixo em todas as páginas do site, canto inferior direito, sombra-2 , raio-pilula .
+    Texto e ícone em sobre-laranja (azul-noite) sobre o verde.
+    Rótulo convidativo: "Fale connosco", "Peça orçamento por WhatsApp".
+
+Galerias Impacto · Manual de marca                                                                           28
+09 Aplicações
+
+Site e landing pages
+
+    Estrutura do topo: SiteHeader (logótipo, pesquisa, telefone e faixa de menu em noite ).
+    Primeira dobra: PromoBanner variante heroi com uma fotografia de ambiente, um título display
+    e no máximo dois botões (primário + contorno).
+    Depois: ServiceStrip (orçamentos gratuitos, assistência técnica, transporte próprio, promoções),
+    grelha de CategoryTile , destaque de roupeiros por medida, Testimonial , ContactBlock .
+    Landing pages de campanha: herói, 3–6 ProductCard , faixa de serviços, formulário curto (nome,
+    telefone, o que procura) e WhatsAppButton .
+    O botão de WhatsApp fica fixo no canto inferior direito em todas as páginas.
+
+Redes sociais
+
+Use o componente SocialPost como base. Tela de trabalho 1080px de largura, margem de
+segurança espaco-8 (64px).
+
+Formato         Tamanho             Uso
+
+Quadrado        1080 × 1080         Feed — produto, promoção
+
+Retrato         1080 × 1350         Feed — o formato preferido (ocupa mais ecrã)
+
+Story / Reel    1080 × 1920         Stories; deixar 250px livres em cima e em baixo
+
+Três modelos: Produto (fotografia + nome + preço em etiqueta laranja), Promoção (fundo noite ,
+social-preco em laranja ), Testemunho (citação em social-texto sobre fundo-alt ).
+Logótipo sempre presente: negativo sobre noite , principal sobre claro.
+Texto na imagem: no máximo 8 palavras no título.
+Legenda do post: frase de abertura, benefício, morada/telefone, 3–5 hashtags locais (#Seixal
+#Corroios #MóveisSeixal #RoupeirosPorMedida).
+
+Anúncios (Meta e Google)
+
+Rede            Tamanhos
+Meta            1080 × 1080, 1080 × 1350, 1080 × 1920
+Google Display  300 × 250, 336 × 280, 728 × 90, 300 × 600, 320 × 100, 1200 × 628
+
+Variante anuncio do PromoBanner : fotografia, título curto, um botão laranja ("Pedir orçamento",
+"Ver promoção").
+Formatos pequenos (728 × 90, 320 × 100): só símbolo, uma frase e o botão.
+Menos de 20% da área com texto.
+
+Galerias Impacto · Manual de marca                                                    29
+Impressão e loja
+
+    Folhetos A5/A4, montra, lonas e viaturas usam cartaz-titulo / social-titulo e blocos lisos de noite
+    e laranja .
+    Etiquetas de preço na loja: componente PriceTag (formato 90 × 55 mm ou A6).
+    Margens de impressão: 3mm de sangria, 5mm de margem de segurança.
+
+Cores para impressão (aproximações — confirmar com prova da gráfica):
+
+Token                               RGB         CMYK de partida
+ laranja                            232 124 50  C0 M60 Y85 K0
+
+laranja-vivo                        229 75 28   C0 M80 Y95 K0
+
+indigo                              40 43 128   C100 M95 Y5 K10
+
+noite                               20 22 64    C100 M95 Y30 K50
+
+tinta                               30 30 30    C0 M0 Y0 K90
+
+Peça à gráfica uma correspondência Pantone com prova física para o laranja e o índigo antes de
+imprimir viaturas, lonas ou papelaria.
+
+Galerias Impacto · Manual de marca                                                              30
+10 Informação da loja
+
+Use exatamente estes dados em todas as peças. Fonte: galeriasimpacto.com.
+
+Morada
+
+Rua Cidade Lourenço Marques, nº 9 Quinta de São Nicolau 2855-134 Corroios, Seixal GPS: 38.642084,
+-9.158079 — junto à Pastelaria Santa Isabel e ao parque infantil.
+
+Horário
+
+    Segunda a sábado: 09h–13h e 15h–19h
+    Domingos e feriados: encerrado
+    Julho e agosto: ao sábado encerra às 13h
+    Orçamentos de roupeiros e cozinhas: chegar pelo menos 1h antes do fecho.
+
+Contactos
+
+Assunto                                        Número                      Nota
+
+Geral / Assistente de direção                  212 588 975                 Rede fixa nacional
+
+Coordenação da loja e equipas de distribuição  929 143 784                 Rede móvel nacional
+
+Roupeiros por medida, colchões, mobiliário em geral 917 041 180            Rede móvel nacional
+
+Cozinhas, portas e chão                        913 887 539                 Rede móvel nacional
+
+WhatsApp                                       +351 912 470 416
+
+Email                                          galeriasimpacto1@gmail.com
+
+Por lei, junto a números móveis e fixos indique "(Chamada para a rede móvel nacional)" ou "
+(Chamada para a rede fixa nacional)" em legenda .
+
+Serviços
+
+    Orçamentos gratuitos
+    Assistência técnica ao cliente
+    Transporte em viaturas próprias para todo o país (sob orçamento)
+    Entrega e montagem grátis num raio de 30 km da loja
+    Promoções vantajosas
+
+Galerias Impacto · Manual de marca                                                                 31
+Categorias
+
+Peças diversas · Quartos · Universo do sono · Salas de jantar · Salas de estar · Sofás · Cozinhas ·
+Roupeiros · Portas e chão
+
+Ligações obrigatórias no site
+
+Livro de Reclamações · Termos e Condições · Política de Privacidade · Política de Cookies
+
+Galerias Impacto · Manual de marca                                                                   32
+

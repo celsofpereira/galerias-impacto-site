@@ -1,0 +1,143 @@
+/*
+ * Galerias Impacto — design tokens
+ * Fonte: design/brand/Galerias-Impacto-Manual-de-Marca.pdf (v1.0, out. 2026)
+ * Usar sempre o token, nunca o hex.
+ */
+
+:root {
+  /* Cor — tema Claro (principal) */
+  --fundo: #FFFFFF;
+  --fundo-alt: #F5F5F5;
+  --superficie: #FFFFFF;
+  --linha: #DBDBDB;
+  --linha-forte: #757575;
+  --tinta: #1E1E1E;
+  --tinta-suave: #565656;
+  --laranja: #E87C32;
+  --sobre-laranja: #141640;
+  --laranja-vivo: #E54B1C;
+  --laranja-texto: #B4461A;
+  --laranja-suave: #FAE8DB;
+  --indigo: #282B80;
+  --indigo-suave: #ECECF6;
+  --noite: #141640;
+  --sobre-noite: #F5F5F5;
+  --foco: #E54B1C;
+  --sucesso: #1E7B47;
+  --sucesso-suave: #E6F4EC;
+  --erro: #C92828;
+  --erro-suave: #FDECEC;
+  --info: #165478;
+  --info-suave: #E5F1F8;
+  --whatsapp: #25D366;
+  --veu: rgba(20, 22, 64, 0.55);
+
+  /* Tipografia — Poppins 400/500/600/700 */
+  --fonte: "Poppins", "Helvetica Neue", Arial, sans-serif;
+  --display-xl: 600 clamp(40px, 5vw + 1rem, 72px)/1.05 var(--fonte); /* herói da homepage; letter-spacing: -0.02em */
+  --display: 600 56px/1.1 var(--fonte);       /* letter-spacing: -0.01em */
+  --titulo-1: 600 44px/1.2 var(--fonte);
+  --titulo-2: 600 28px/1.3 var(--fonte);
+  --titulo-3: 600 22px/1.4 var(--fonte);
+  --titulo-4: 600 18px/1.4 var(--fonte);
+  --corpo-lg: 400 18px/1.6 var(--fonte);
+  --corpo: 400 16px/1.6 var(--fonte);
+  --corpo-sm: 400 14px/1.4 var(--fonte);
+  --legenda: 400 12px/1.4 var(--fonte);
+  --sobretitulo: 600 12px/1.4 var(--fonte);   /* letter-spacing: 0.08em; uppercase */
+  --botao: 600 14px/1.4 var(--fonte);
+  --preco: 700 28px/1.1 var(--fonte);
+
+  /* Espaço — não inventar valores intermédios */
+  --espaco-1: 4px;
+  --espaco-2: 8px;
+  --espaco-3: 12px;
+  --espaco-4: 16px;
+  --espaco-5: 24px;
+  --espaco-6: 32px;
+  --espaco-7: 48px;
+  --espaco-8: 64px;
+  --espaco-9: 96px;
+  --espaco-10: 128px; /* secções principais da homepage em desktop */
+
+  /* Cantos */
+  --raio-0: 0px;      /* omissão: botões, cartões, imagens, faixas */
+  --raio-1: 4px;      /* campos, etiquetas, pesquisa */
+  --raio-2: 10px;     /* painéis flutuantes */
+  --raio-3: 24px;     /* selos promocionais grandes */
+  --raio-pilula: 999px; /* WhatsApp, avatares, pontos de carrossel */
+
+  /* Sombras */
+  --sombra-1: 0 2px 8px rgba(20, 22, 64, 0.08);
+  --sombra-2: 0 8px 24px rgba(20, 22, 64, 0.16);
+
+  /* Layout */
+  --contentor: 1200px;
+  --coluna-texto: 680px;
+  --altura-botao: 44px;
+
+  /* Movimento — ajustado ao moodboard (2026-10-26) */
+  --duracao-rapida: 180ms;   /* hover, botões, cartões */
+  --duracao-entrada: 500ms;  /* entrada de imagens no scroll, transições de secção */
+  --easing: ease-out;
+  --entrada-deslocamento: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duracao-rapida: 0ms;
+    --duracao-entrada: 0ms;
+    --entrada-deslocamento: 0px;
+  }
+}
+
+/* Cor — tema Escuro */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fundo: #12132E;
+    --fundo-alt: #1A1B3F;
+    --superficie: #1C1D45;
+    --linha: #2E3070;
+    --linha-forte: #7A7CB8;
+    --tinta: #F5F5F5;
+    --tinta-suave: #B9BADF;
+    --laranja-vivo: #FF8A57;
+    --laranja-texto: #F2A06A;
+    --laranja-suave: #3A2418;
+    --indigo: #A8A9D0;
+    --indigo-suave: #26285C;
+    --noite: #23256B;
+    --foco: #FF8A57;
+    --sucesso: #5FC48E;
+    --sucesso-suave: #173326;
+    --erro: #F08A8A;
+    --erro-suave: #3A1C24;
+    --info: #7CC1EB;
+    --info-suave: #16304A;
+    --veu: rgba(8, 9, 30, 0.65);
+  }
+}
+
+:root[data-theme="dark"] {
+  --fundo: #12132E;
+  --fundo-alt: #1A1B3F;
+  --superficie: #1C1D45;
+  --linha: #2E3070;
+  --linha-forte: #7A7CB8;
+  --tinta: #F5F5F5;
+  --tinta-suave: #B9BADF;
+  --laranja-vivo: #FF8A57;
+  --laranja-texto: #F2A06A;
+  --laranja-suave: #3A2418;
+  --indigo: #A8A9D0;
+  --indigo-suave: #26285C;
+  --noite: #23256B;
+  --foco: #FF8A57;
+  --sucesso: #5FC48E;
+  --sucesso-suave: #173326;
+  --erro: #F08A8A;
+  --erro-suave: #3A1C24;
+  --info: #7CC1EB;
+  --info-suave: #16304A;
+  --veu: rgba(8, 9, 30, 0.65);
+}

@@ -1,0 +1,959 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galerias Impacto — Mobiliário &amp; design em Corroios, Seixal</title>
+<meta name="description" content="Mobiliário, roupeiros e cozinhas por medida em Corroios, Seixal, desde 1990. Orçamento gratuito e entrega e montagem grátis até 30 km.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+.gi{
+  --fundo:#FFFFFF;--fundo-alt:#F5F5F5;--superficie:#FFFFFF;--linha:#DBDBDB;--linha-forte:#757575;
+  --tinta:#1E1E1E;--tinta-suave:#565656;--laranja:#E87C32;--sobre-laranja:#141640;--laranja-vivo:#E54B1C;
+  --laranja-texto:#B4461A;--laranja-suave:#FAE8DB;--indigo:#282B80;--indigo-suave:#ECECF6;--noite:#141640;
+  --sobre-noite:#F5F5F5;--foco:#E54B1C;--whatsapp:#25D366;--sucesso:#1E7B47;--sucesso-suave:#E6F4EC;
+  --campo-noite:rgba(245,245,245,.1);--linha-campo-noite:rgba(245,245,245,.55);
+  --veu:rgba(20,22,64,.55);--veu-forte:rgba(20,22,64,.82);--veu-zero:rgba(20,22,64,0);--linha-noite:rgba(245,245,245,.22);
+  --fonte:"Poppins","Helvetica Neue",Arial,sans-serif;
+  --espaco-1:4px;--espaco-2:8px;--espaco-3:12px;--espaco-4:16px;--espaco-5:24px;--espaco-6:32px;--espaco-7:48px;--espaco-8:64px;--espaco-9:96px;--espaco-10:128px;
+  --raio-1:4px;--raio-2:10px;--raio-pilula:999px;
+  --sombra-1:0 2px 8px rgba(20,22,64,.08);--sombra-2:0 8px 24px rgba(20,22,64,.16);
+  --contentor:1200px;--coluna-texto:680px;--altura-botao:44px;
+  --duracao-rapida:180ms;--duracao-entrada:500ms;--easing:ease-out;--entrada-deslocamento:16px;
+  font-family:var(--fonte);color:var(--tinta);background:var(--fundo);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+.gi[data-tema="escuro"]{
+  --fundo:#12132E;--fundo-alt:#1A1B3F;--superficie:#1C1D45;--linha:#2E3070;--linha-forte:#7A7CB8;
+  --tinta:#F5F5F5;--tinta-suave:#B9BADF;--laranja-vivo:#FF8A57;--laranja-texto:#F2A06A;--laranja-suave:#3A2418;
+  --indigo:#A8A9D0;--indigo-suave:#26285C;--noite:#23256B;--foco:#FF8A57;--sucesso:#5FC48E;--sucesso-suave:#173326;
+  --veu:rgba(8,9,30,.65);--veu-forte:rgba(8,9,30,.85);--veu-zero:rgba(8,9,30,0);
+}
+@media (prefers-reduced-motion: reduce){.gi{--duracao-rapida:0ms;--duracao-entrada:0ms;--entrada-deslocamento:0px}}
+.gi *,.gi *::before,.gi *::after{box-sizing:border-box}
+:where(.gi) a{color:inherit;text-decoration:none}
+.gi img{display:block;max-width:100%}
+.gi h1,.gi h2,.gi h3,.gi h4,.gi p,.gi ul,.gi ol,.gi figure,.gi blockquote{margin:0;padding:0}
+.gi ul,.gi ol{list-style:none}
+.gi :focus-visible{outline:2px solid var(--foco);outline-offset:2px}
+.gi svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.gi svg.i-20{width:20px;height:20px}
+.gi svg.i-28{width:28px;height:28px}
+
+/* Movimento: entrada no scroll */
+.gi.is-ready [data-reveal]{opacity:0;transform:translateY(var(--entrada-deslocamento));transition:opacity var(--duracao-entrada) var(--easing),transform var(--duracao-entrada) var(--easing)}
+.gi.is-ready [data-reveal].is-in{opacity:1;transform:none}
+.gi.is-ready .d1{transition-delay:70ms}.gi.is-ready .d2{transition-delay:140ms}.gi.is-ready .d3{transition-delay:210ms}
+@media (prefers-reduced-motion: reduce){.gi.is-ready [data-reveal]{opacity:1;transform:none}}
+
+/* Layout */
+.wrap{max-width:calc(var(--contentor) + 2 * var(--espaco-6));margin:0 auto;padding:0 var(--espaco-6)}
+.sec{padding:var(--espaco-10) 0}
+.sec-alt{background:var(--fundo-alt)}
+.sec-noite{background:var(--noite);color:var(--sobre-noite)}
+
+/* Tipografia */
+.sobretitulo{font-size:12px;line-height:1.4;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--laranja-texto)}
+.sec-noite .sobretitulo,.hero .sobretitulo{color:var(--laranja)}
+.t1{font-size:clamp(32px,2.2vw + 14px,44px);line-height:1.2;font-weight:600;letter-spacing:-.01em}
+.t2{font-size:28px;line-height:1.3;font-weight:600;color:var(--laranja-vivo)}
+.sec-noite .t2{color:var(--laranja)}
+.t4{font-size:18px;line-height:1.4;font-weight:600}
+.lead{font-size:18px;line-height:1.6}
+.small{font-size:14px;line-height:1.4}
+.legenda{font-size:12px;line-height:1.4}
+.muted{color:var(--tinta-suave)}
+
+.sh{display:flex;flex-direction:column;gap:var(--espaco-3);margin-bottom:var(--espaco-7)}
+.sh-row{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--espaco-5);flex-wrap:wrap;margin-bottom:var(--espaco-7)}
+.sh-row .sh{margin-bottom:0}
+.sh-centro{align-items:center;text-align:center}
+
+/* Botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--espaco-2);min-height:var(--altura-botao);padding:0 var(--espaco-5);font:600 14px/1.4 var(--fonte);border:1.5px solid transparent;border-radius:0;cursor:pointer;transition:background-color var(--duracao-rapida) var(--easing),color var(--duracao-rapida) var(--easing),border-color var(--duracao-rapida) var(--easing)}
+.btn-lg{min-height:52px;padding:0 var(--espaco-6);font-size:15px}
+.btn-primario{background:var(--laranja);color:var(--sobre-laranja)}
+.btn-primario:hover{background:var(--noite);color:var(--sobre-noite)}
+.sec-noite .btn-primario:hover{background:var(--sobre-noite);color:var(--noite)}
+.btn-secundario{background:var(--noite);color:var(--sobre-noite)}
+.btn-secundario:hover{background:var(--laranja);color:var(--sobre-laranja)}
+.btn-contorno{border-color:var(--indigo);color:var(--indigo)}
+.btn-contorno:hover{background:var(--indigo-suave)}
+.btn-contorno-claro{border-color:var(--sobre-noite);color:var(--sobre-noite)}
+.btn-contorno-claro:hover{background:var(--sobre-noite);color:var(--noite)}
+.btn-texto{display:inline-flex;align-items:center;gap:var(--espaco-2);font:600 14px/1.4 var(--fonte);color:var(--indigo);min-height:var(--altura-botao)}
+.btn-texto svg{transition:transform var(--duracao-rapida) var(--easing)}
+.btn-texto:hover svg{transform:translateX(4px)}
+.sec-noite .btn-texto{color:var(--sobre-noite)}
+.btns{display:flex;flex-wrap:wrap;gap:var(--espaco-3)}
+
+.badge{display:inline-flex;align-items:center;min-height:24px;padding:0 var(--espaco-2);border-radius:var(--raio-1);font-size:12px;font-weight:600;line-height:1.4}
+.badge-medida{background:var(--indigo-suave);color:var(--indigo)}
+
+/* Cabeçalho */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:50;color:var(--sobre-noite);transition:background-color var(--duracao-rapida) var(--easing),box-shadow var(--duracao-rapida) var(--easing)}
+.gi.is-scrolled .hdr,.gi.menu-forcado .hdr{background:var(--noite);box-shadow:var(--sombra-1)}
+.hdr-in{display:flex;align-items:center;gap:var(--espaco-6);height:96px;transition:height var(--duracao-rapida) var(--easing)}
+.gi.is-scrolled .hdr-in{height:80px}
+.logo{position:relative;display:block;height:64px;aspect-ratio:500/246;flex:none}
+.gi.is-scrolled .logo{height:52px}
+.logo img{width:100%;height:100%;object-fit:contain}
+.nav{display:flex;align-items:center;gap:var(--espaco-1);flex:1;justify-content:center}
+.nav-link{display:inline-flex;align-items:center;gap:var(--espaco-1);min-height:var(--altura-botao);padding:0 var(--espaco-3);font:500 14px/1.4 var(--fonte);color:var(--sobre-noite);background:none;border:0;cursor:pointer;position:relative}
+.nav-link::after{content:"";position:absolute;left:var(--espaco-3);right:var(--espaco-3);bottom:8px;height:2px;background:var(--laranja);transform:scaleX(0);transform-origin:left;transition:transform var(--duracao-rapida) var(--easing)}
+.nav-link:hover::after,.nav-item:hover>.nav-link::after,.nav-item:focus-within>.nav-link::after,.gi.menu-forcado .nav-item>.nav-link::after{transform:scaleX(1)}
+.nav-link svg{transition:transform var(--duracao-rapida) var(--easing)}
+.nav-item:hover>.nav-link svg,.gi.menu-forcado .nav-item>.nav-link svg{transform:rotate(180deg)}
+.hdr-acoes{display:flex;align-items:center;gap:var(--espaco-2)}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--espaco-2);min-width:var(--altura-botao);min-height:var(--altura-botao);padding:0 var(--espaco-3);background:none;border:0;color:var(--sobre-noite);font:500 14px/1.4 var(--fonte);cursor:pointer}
+.icon-btn:hover{color:var(--laranja)}
+.hdr-tel{font-weight:600}
+.so-mobile{display:none}
+.util{background:var(--noite);color:var(--sobre-noite);font-size:12px;line-height:1.4;overflow:hidden;max-height:40px;transition:max-height var(--duracao-rapida) var(--easing)}
+.gi.is-scrolled .util{max-height:0}
+.util-in{display:flex;align-items:center;justify-content:space-between;gap:var(--espaco-5);height:40px}
+.util-in p{display:flex;gap:var(--espaco-5);align-items:center}
+.util-in p span+span::before{content:"·";margin-right:var(--espaco-5);color:var(--laranja)}
+.util a{font-weight:600}
+.util a:hover{color:var(--laranja)}
+.pesq{display:flex;align-items:center;gap:var(--espaco-2);height:var(--altura-botao);width:240px;padding:0 var(--espaco-3);border:1px solid var(--linha-campo-noite);border-radius:var(--raio-1);background:var(--campo-noite);color:var(--sobre-noite);transition:border-color var(--duracao-rapida) var(--easing)}
+.pesq:focus-within{border-color:var(--sobre-noite)}
+.pesq input{flex:1;min-width:0;background:none;border:0;outline:0;color:inherit;font:400 14px/1.4 var(--fonte)}
+.pesq input::placeholder{color:var(--sobre-noite);opacity:.85}
+.btn-sm{min-height:var(--altura-botao);padding:0 var(--espaco-4)}
+@media (max-width: 1240px){.pesq{width:190px}}
+
+/* Mega menu */
+.mega{position:absolute;left:0;right:0;top:100%;background:var(--superficie);color:var(--tinta);box-shadow:var(--sombra-2);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity var(--duracao-rapida) var(--easing),transform var(--duracao-rapida) var(--easing),visibility var(--duracao-rapida)}
+.nav-item:hover .mega,.nav-item:focus-within .mega,.gi.menu-forcado .mega{opacity:1;visibility:visible;transform:none}
+.mega-in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.15fr);gap:var(--espaco-6) var(--espaco-7);padding-top:var(--espaco-7);padding-bottom:var(--espaco-7)}
+.mega-grupo h3{font-size:16px;line-height:1.4;font-weight:600;margin-bottom:var(--espaco-3)}
+.mega-grupo h3 a:hover{color:var(--laranja-texto)}
+.mega-grupo li a{display:block;padding:6px 0;font-size:14px;line-height:1.4;color:var(--tinta-suave)}
+.mega-grupo li a:hover{color:var(--laranja-texto)}
+.mega-destaque{grid-row:span 2;grid-column:4;display:flex;flex-direction:column;gap:var(--espaco-3)}
+.mega-destaque .ph-img{aspect-ratio:4/3;overflow:hidden}
+.mega-destaque img{width:100%;height:100%;object-fit:cover;transition:transform var(--duracao-entrada) var(--easing)}
+.mega-destaque:hover img{transform:scale(1.03)}
+.mega-servicos{background:var(--fundo-alt)}
+.mega-servicos ul{display:flex;flex-wrap:wrap;gap:var(--espaco-2) var(--espaco-6);padding-top:var(--espaco-4);padding-bottom:var(--espaco-4)}
+.mega-servicos a{display:inline-flex;align-items:center;gap:var(--espaco-2);min-height:var(--altura-botao);font-size:14px;font-weight:500}
+.mega-servicos svg{color:var(--indigo)}
+.mega-servicos a:hover{color:var(--laranja-texto)}
+
+/* Chips */
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:var(--espaco-2);margin-top:var(--espaco-6)}
+.chips .muted{margin-right:var(--espaco-2)}
+.chip{display:inline-flex;align-items:center;min-height:var(--altura-botao);padding:0 var(--espaco-4);border-radius:var(--raio-1);background:var(--indigo-suave);color:var(--indigo);font-size:14px;font-weight:500;transition:background-color var(--duracao-rapida) var(--easing),color var(--duracao-rapida) var(--easing)}
+.chip:hover{background:var(--indigo);color:var(--fundo)}
+
+/* Separadores e amostras */
+.tabs{display:inline-flex;border:1px solid var(--linha-noite);align-self:flex-start;margin-bottom:var(--espaco-7)}
+.tab{min-height:var(--altura-botao);padding:0 var(--espaco-5);background:none;border:0;color:var(--sobre-noite);font:600 14px/1.4 var(--fonte);cursor:pointer;transition:background-color var(--duracao-rapida) var(--easing),color var(--duracao-rapida) var(--easing)}
+.tab:hover{color:var(--laranja)}
+.tab.is-on{background:var(--sobre-noite);color:var(--noite)}
+.painel{animation:painel-in var(--duracao-entrada) var(--easing)}
+@keyframes painel-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.amostras{display:flex;flex-direction:column;gap:var(--espaco-3)}
+.amostras-lista{display:flex;flex-wrap:wrap;gap:var(--espaco-3)}
+.sw{position:relative;width:48px;height:48px;overflow:hidden;padding:0;border:0;cursor:pointer;background:var(--fundo-alt);transition:transform var(--duracao-rapida) var(--easing)}
+.sw img{position:absolute;top:0;left:0;max-width:none;width:1000%}
+.sw:hover{transform:scale(1.06)}
+.sw.is-on{outline:2px solid var(--laranja);outline-offset:3px}
+.sw-nome{font-size:14px;line-height:1.4}
+.sw-nome strong{color:var(--laranja);font-weight:600}
+.passos-intro{margin-top:var(--espaco-9);display:flex;flex-direction:column;gap:var(--espaco-2)}
+.projeto-txt .sobretitulo{color:var(--tinta-suave)}
+
+/* Fecho com formulário */
+.fecho{position:relative;overflow:hidden;color:var(--sobre-noite);background:var(--noite)}
+.fecho-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fecho-veu{position:absolute;inset:0;background:linear-gradient(90deg,var(--veu-forte) 0%,var(--veu) 60%,var(--veu) 100%)}
+.fecho-in{position:relative;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--espaco-8);align-items:center;padding-top:var(--espaco-10);padding-bottom:var(--espaco-10)}
+.fecho-txt{display:flex;flex-direction:column;gap:var(--espaco-5)}
+.fecho-txt .sobretitulo{color:var(--laranja)}
+.fecho-txt a{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.form{background:var(--superficie);color:var(--tinta);padding:var(--espaco-6);display:flex;flex-direction:column;gap:var(--espaco-4);box-shadow:var(--sombra-2)}
+.campo{display:flex;flex-direction:column;gap:6px}
+.campo label{font-size:14px;line-height:1.4;font-weight:600}
+.campo label span{font-weight:400;color:var(--tinta-suave)}
+.campo input,.campo select{min-height:var(--altura-botao);padding:0 var(--espaco-3);border:1px solid var(--linha-forte);border-radius:var(--raio-1);background:var(--superficie);color:var(--tinta);font:400 16px/1.4 var(--fonte)}
+.campo input:focus,.campo select:focus{outline:2px solid var(--foco);outline-offset:2px}
+.consent{display:flex;gap:var(--espaco-3);align-items:flex-start;font-size:12px;line-height:1.4;color:var(--tinta-suave)}
+.consent input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--indigo)}
+.consent a{color:var(--indigo);text-decoration:underline}
+.form .btn{width:100%}
+.ok{display:flex;gap:var(--espaco-3);align-items:flex-start;padding:var(--espaco-4);background:var(--sucesso-suave);color:var(--tinta);border-left:0}
+.ok svg{color:var(--sucesso);flex:none}
+
+/* Gaveta mobile */
+.gaveta{position:fixed;top:0;right:0;bottom:0;width:min(360px,88%);background:var(--superficie);color:var(--tinta);box-shadow:var(--sombra-2);z-index:60;display:flex;flex-direction:column;overflow:auto}
+.gaveta-top{display:flex;align-items:center;justify-content:space-between;padding:var(--espaco-3) var(--espaco-4);border-bottom:1px solid var(--linha)}
+.gaveta-top .icon-btn{color:var(--tinta)}
+.gaveta details{border-bottom:1px solid var(--linha)}
+.gaveta summary{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:0 var(--espaco-4);font-weight:600;cursor:pointer;list-style:none}
+.gaveta summary::-webkit-details-marker{display:none}
+.gaveta details[open] summary svg{transform:rotate(180deg)}
+.gaveta details ul{padding:0 var(--espaco-4) var(--espaco-3)}
+.gaveta details li a{display:block;padding:10px 0;font-size:14px;color:var(--tinta-suave)}
+.gaveta-link{display:flex;align-items:center;min-height:56px;padding:0 var(--espaco-4);font-weight:600;border-bottom:1px solid var(--linha)}
+.gaveta-pe{margin-top:auto;padding:var(--espaco-5) var(--espaco-4);background:var(--fundo-alt);display:flex;flex-direction:column;gap:var(--espaco-3)}
+.gaveta-pe a.tel{display:flex;align-items:center;gap:var(--espaco-2);color:var(--indigo);font-weight:600}
+.veu-gaveta{position:fixed;inset:0;background:var(--veu);z-index:55;border:0;padding:0;cursor:pointer}
+
+/* Herói */
+.hero{position:relative;min-height:clamp(600px,56vw,880px);display:flex;align-items:flex-end;color:var(--sobre-noite);overflow:hidden;background:var(--noite)}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.hero-veu{position:absolute;inset:0;background:linear-gradient(90deg,var(--veu-forte) 0%,var(--veu) 38%,var(--veu-zero) 72%),linear-gradient(180deg,var(--veu) 0%,var(--veu-zero) 28%)}
+.hero-in{position:relative;width:100%;padding-bottom:var(--espaco-9);display:flex;align-items:flex-end;justify-content:space-between;gap:var(--espaco-6)}
+.hero-txt{max-width:640px;display:flex;flex-direction:column;gap:var(--espaco-5)}
+.display-xl{font-size:clamp(40px,5vw + 1rem,72px);line-height:1.05;font-weight:600;letter-spacing:-.02em}
+.hero-txt .lead{max-width:520px;opacity:.92}
+.hero-legenda{display:flex;align-items:center;gap:var(--espaco-3);font-size:12px;line-height:1.4;opacity:.85;max-width:260px}
+.hero-legenda::before{content:"";width:32px;height:1px;background:currentColor;flex:none}
+
+/* Faixa de serviços */
+.servicos{background:var(--fundo-alt);padding:var(--espaco-7) 0}
+.servicos ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--espaco-6)}
+.servico{display:flex;gap:var(--espaco-4);align-items:flex-start}
+.servico-ico{width:56px;height:56px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--laranja);color:var(--sobre-laranja)}
+.servico h3{font-size:16px;line-height:1.4;font-weight:600;margin-bottom:2px}
+
+/* Mosaico de categoria */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--espaco-5)}
+.tile{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;background:var(--fundo-alt)}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform var(--duracao-entrada) var(--easing)}
+.tile:hover img{transform:scale(1.03)}
+.tile-faixa{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:var(--espaco-3);padding:var(--espaco-4) var(--espaco-5);background:var(--noite);color:var(--sobre-noite)}
+.tile-faixa span{font-size:18px;line-height:1.4;font-weight:600;transition:color var(--duracao-rapida) var(--easing)}
+.tile-faixa svg{transition:transform var(--duracao-rapida) var(--easing)}
+.tile:hover .tile-faixa span{color:var(--laranja)}
+.tile:hover .tile-faixa svg{transform:translateX(4px);color:var(--laranja)}
+.ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--espaco-2);width:100%;height:100%;color:var(--tinta-suave);border:1.5px dashed var(--linha-forte);text-align:center;padding:var(--espaco-5)}
+.tile .ph{padding-bottom:88px}
+
+/* Por medida */
+.medida-top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--espaco-8);align-items:center}
+.medida-txt{display:flex;flex-direction:column;gap:var(--espaco-5)}
+.medida-txt .lead{opacity:.9}
+.checks{display:flex;flex-direction:column;gap:var(--espaco-3)}
+.checks li{display:flex;gap:var(--espaco-3);align-items:flex-start}
+.checks svg{color:var(--laranja);margin-top:2px}
+.medida-img{position:relative;aspect-ratio:4/3;overflow:hidden}
+.medida-img img{width:100%;height:100%;object-fit:cover}
+.medida-img .badge{position:absolute;top:var(--espaco-4);left:var(--espaco-4)}
+.passos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--espaco-6);margin-top:var(--espaco-9)}
+.passo{position:relative;padding-top:var(--espaco-6);display:flex;flex-direction:column;gap:var(--espaco-3)}
+.passo::before{content:"";position:absolute;top:0;left:0;right:calc(-1 * var(--espaco-6));height:1px;background:var(--linha-noite);transform-origin:left;transition:transform 900ms var(--easing)}
+.passo:last-child::before{right:0}
+.gi.is-ready .passo[data-reveal]::before{transform:scaleX(0)}
+.gi.is-ready .passo[data-reveal].is-in::before{transform:scaleX(1)}
+.passo::after{content:"";position:absolute;top:-5px;left:0;width:11px;height:11px;background:var(--laranja);transform:rotate(45deg)}
+.passo-num{display:flex;align-items:center;justify-content:space-between;color:var(--laranja)}
+.passo-num .sobretitulo{color:var(--laranja)}
+.passo-num svg{color:var(--sobre-noite)}
+.passo p{opacity:.82}
+.medida-cta{display:flex;align-items:center;justify-content:space-between;gap:var(--espaco-5);flex-wrap:wrap;margin-top:var(--espaco-8);padding-top:var(--espaco-6);border-top:1px solid var(--linha-noite)}
+
+/* Projetos */
+.projetos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--espaco-5)}
+.projeto{display:flex;flex-direction:column;background:var(--superficie);transition:box-shadow var(--duracao-rapida) var(--easing)}
+.projeto:hover{box-shadow:var(--sombra-1)}
+.projeto-img{position:relative;aspect-ratio:4/3;overflow:hidden}
+.projeto-img img{width:100%;height:100%;object-fit:cover;transition:transform var(--duracao-entrada) var(--easing)}
+.projeto:hover .projeto-img img{transform:scale(1.03)}
+.projeto-img .badge{position:absolute;top:var(--espaco-3);left:var(--espaco-3)}
+.projeto-txt{padding:var(--espaco-4) 0 var(--espaco-2);display:flex;flex-direction:column;gap:var(--espaco-1)}
+.projeto:hover h3{color:var(--laranja-texto)}
+.projeto h3{transition:color var(--duracao-rapida) var(--easing)}
+
+/* Inspiração */
+.inspiracao{padding-top:var(--espaco-10)}
+.amb{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:var(--fundo-alt)}
+.amb-img{width:100%;height:100%;object-fit:cover}
+.hs{position:absolute;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:var(--raio-pilula);background:var(--superficie);border:2px solid var(--noite);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:var(--sombra-2);transition:transform var(--duracao-rapida) var(--easing),background-color var(--duracao-rapida) var(--easing)}
+.hs::before{content:"";width:10px;height:10px;border-radius:var(--raio-pilula);background:var(--laranja)}
+.hs::after{content:"";position:absolute;inset:-8px;border-radius:var(--raio-pilula);border:2px solid var(--superficie);opacity:0;animation:pulso 2.4s var(--easing) infinite}
+.hs:hover,.hs.is-on{transform:scale(1.12)}
+.hs.is-on{background:var(--laranja)}
+.hs.is-on::before{background:var(--sobre-laranja)}
+@keyframes pulso{0%{opacity:.7;transform:scale(.7)}70%,100%{opacity:0;transform:scale(1.25)}}
+@media (prefers-reduced-motion: reduce){.hs::after{animation:none}}
+.pop{position:absolute;width:280px;display:flex;gap:var(--espaco-3);padding:var(--espaco-3);background:var(--superficie);color:var(--tinta);border-radius:var(--raio-2);box-shadow:var(--sombra-2);animation:pop-in var(--duracao-rapida) var(--easing)}
+.pop-d{transform:translate(32px,-50%)}
+.pop-e{transform:translate(calc(-100% - 32px),-50%)}
+@keyframes pop-in{from{opacity:0}to{opacity:1}}
+.pop-thumb{width:72px;height:72px;flex:none;overflow:hidden}
+.pop-thumb img{width:100%;height:100%;object-fit:cover}
+.pop-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pop-txt h4{font-size:15px;line-height:1.4;font-weight:600}
+.pop-txt a{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;color:var(--laranja-texto);margin-top:auto}
+.amb-pe{display:flex;align-items:center;justify-content:space-between;gap:var(--espaco-5);flex-wrap:wrap;padding-top:var(--espaco-5);padding-bottom:var(--espaco-10)}
+.amb-lista{display:none}
+
+/* Testemunhos */
+.testemunhos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--espaco-5)}
+.testemunho{display:flex;flex-direction:column;gap:var(--espaco-4);padding:var(--espaco-6);background:var(--superficie)}
+.aspas{font-size:56px;line-height:.6;font-weight:600;color:var(--laranja);height:28px}
+.testemunho blockquote{font-size:17px;line-height:1.6}
+.testemunho .autor{margin-top:auto;padding-top:var(--espaco-4);border-top:1px solid var(--linha)}
+.testemunho .autor strong{display:block;font-size:16px;font-weight:600;color:var(--indigo)}
+.testemunho-ph{background:none;border:1.5px dashed var(--linha-forte)}
+.testemunho-ph blockquote{color:var(--tinta-suave)}
+
+/* Visite-nos */
+.visita{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--espaco-8);align-items:center}
+.visita-fotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--espaco-4)}
+.visita-fotos .f{overflow:hidden;aspect-ratio:4/3}
+.visita-fotos .f-grande{grid-column:span 2;aspect-ratio:16/10}
+.visita-fotos img{width:100%;height:100%;object-fit:cover}
+.visita-fotos .f-grande img{object-position:50% 50%}
+.visita-txt{display:flex;flex-direction:column;gap:var(--espaco-5)}
+.info{display:flex;flex-direction:column;gap:var(--espaco-4)}
+.info li{display:flex;gap:var(--espaco-3);align-items:flex-start}
+.info svg{color:var(--indigo);margin-top:1px}
+.info a.tel{color:var(--indigo);font-weight:600}
+
+/* Rodapé */
+.rodape{background:var(--noite);color:var(--sobre-noite);padding:var(--espaco-9) 0 var(--espaco-6)}
+.rod-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:var(--espaco-7)}
+.rod-grid h3{font-size:14px;line-height:1.4;font-weight:600;color:var(--laranja);margin-bottom:var(--espaco-4)}
+.rod-col{display:flex;flex-direction:column;gap:var(--espaco-3)}
+.rod-col a:hover{color:var(--laranja)}
+.rod-tel a{font-weight:600;font-size:16px}
+.rod-tel .legenda{opacity:.75}
+.rod-tel{display:flex;flex-direction:column}
+.rod-fim{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--espaco-4);margin-top:var(--espaco-8);padding-top:var(--espaco-5);border-top:1px solid var(--linha-noite);font-size:12px;line-height:1.4}
+.rod-fim nav{display:flex;flex-wrap:wrap;gap:var(--espaco-2) var(--espaco-5)}
+.rod-fim a{text-decoration:underline;text-underline-offset:3px}
+.rod-fim a:hover{color:var(--laranja)}
+.rodape .logo{height:72px}
+
+/* WhatsApp */
+.wa{position:fixed;right:var(--espaco-5);bottom:var(--espaco-5);z-index:40;display:inline-flex;align-items:center;gap:var(--espaco-2);min-height:52px;padding:0 var(--espaco-5) 0 var(--espaco-4);border-radius:var(--raio-pilula);background:var(--whatsapp);color:var(--sobre-laranja);font:600 14px/1.4 var(--fonte);box-shadow:var(--sombra-2);transition:transform var(--duracao-rapida) var(--easing)}
+.wa:hover{transform:translateY(-2px)}
+
+/* Mobile */
+@media (max-width: 960px){
+  .nav,.so-desktop{display:none}
+  .so-mobile{display:inline-flex}
+  .hdr-in{height:76px;gap:var(--espaco-3);justify-content:space-between}
+  .gi.is-scrolled .hdr-in{height:68px}
+  .logo,.gi.is-scrolled .logo{height:60px}
+  .hdr-acoes{gap:0}
+  .servicos ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .medida-top,.visita,.fecho-in{grid-template-columns:minmax(0,1fr)}
+  .util-in{justify-content:center}
+  .util-in .so-desktop{display:none}
+  .passos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .projetos,.testemunhos{grid-template-columns:minmax(0,1fr)}
+  .rod-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width: 640px){
+  .wrap{padding:0 var(--espaco-4)}
+  .sec{padding:var(--espaco-8) 0}
+  .inspiracao{padding-top:var(--espaco-8)}
+  .amb-pe{padding-bottom:var(--espaco-8)}
+  .hero{min-height:640px}
+  .hero-veu{background:linear-gradient(0deg,var(--veu-forte) 0%,var(--veu) 45%,var(--veu-zero) 80%),linear-gradient(180deg,var(--veu) 0%,var(--veu-zero) 25%)}
+  .hero-in{padding-bottom:var(--espaco-7);flex-direction:column;align-items:flex-start}
+  .hero-legenda{display:none}
+  .btns .btn{flex:1 1 100%}
+  .servicos ul{grid-template-columns:minmax(0,1fr);gap:var(--espaco-5)}
+  .servico-ico{width:48px;height:48px}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--espaco-3)}
+  .tile-faixa{padding:var(--espaco-3)}
+  .tile-faixa span{font-size:15px}
+  .tile-faixa svg{display:none}
+  .tile .ph{padding-bottom:64px}
+  .t2{font-size:22px}
+  .sh,.sh-row{margin-bottom:var(--espaco-6)}
+  .passos{grid-template-columns:minmax(0,1fr);margin-top:var(--espaco-8)}
+  .medida-top{gap:var(--espaco-6)}
+  .amb{aspect-ratio:4/3}
+  .hs{width:32px;height:32px;margin:-16px 0 0 -16px}
+  .pop{display:none}
+  .amb-lista{display:flex;gap:var(--espaco-3);overflow-x:auto;padding:var(--espaco-4) var(--espaco-4) 0;scroll-snap-type:x mandatory}
+  .amb-lista a{flex:0 0 78%;scroll-snap-align:start;display:flex;gap:var(--espaco-3);padding:var(--espaco-3);background:var(--fundo-alt)}
+  .amb-lista .pop-thumb{width:64px;height:64px}
+  .testemunho{padding:var(--espaco-5)}
+  .visita-fotos{gap:var(--espaco-3)}
+  .rod-grid{grid-template-columns:minmax(0,1fr);gap:var(--espaco-6)}
+  .fecho-in{padding-top:var(--espaco-8);padding-bottom:var(--espaco-8);gap:var(--espaco-6)}
+  .fecho-veu{background:var(--veu-forte)}
+  .form{padding:var(--espaco-5)}
+  .tabs{margin-bottom:var(--espaco-6)}
+  .util-in p span+span{display:none}
+  .wa span{display:none}
+  .wa{padding:0;width:56px;justify-content:center}
+}
+
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="gi" data-tema="claro">
+
+<header class="hdr">
+  <div class="util">
+    <div class="wrap util-in">
+      <p><span>Orçamento gratuito na loja</span><span>Entrega e montagem grátis até 30 km</span></p>
+      <p class="so-desktop"><span>Segunda a sábado, 09h–13h e 15h–19h</span><span><a href="tel:+351212588975">212 588 975</a></span></p>
+    </div>
+  </div>
+  <div class="wrap hdr-in">
+    <a class="logo" href="#inicio" aria-label="Galerias Impacto — página inicial">
+      <img src="img/logo-negativo.png" alt="">
+    </a>
+    <nav class="nav" aria-label="Navegação principal">
+      <div class="nav-item">
+        <button class="nav-link" type="button" aria-haspopup="true">Coleções <svg class="i i-20" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="mega">
+          <div class="wrap mega-in">
+            <div class="mega-grupo"><h3><a href="#colecoes">Quartos</a></h3><ul><li><a href="#colecoes">Camas</a></li><li><a href="#colecoes">Mesas de cabeceira</a></li><li><a href="#colecoes">Cómodas</a></li></ul></div>
+            <div class="mega-grupo"><h3><a href="#colecoes">Salas de estar</a></h3><ul><li><a href="#colecoes">Bases de TV</a></li><li><a href="#colecoes">Mesas de centro</a></li><li><a href="#colecoes">Estantes</a></li></ul></div>
+            <div class="mega-grupo"><h3><a href="#colecoes">Salas de jantar</a></h3><ul><li><a href="#colecoes">Aparadores</a></li><li><a href="#colecoes">Mesas de refeição</a></li><li><a href="#colecoes">Cadeiras</a></li><li><a href="#colecoes">Vitrines</a></li></ul></div>
+            <a class="mega-destaque" href="#medida">
+              <div class="ph-img"><img src="img/roupeiro-aberto.jpg" alt="Roupeiro por medida com interior iluminado"></div>
+              <span class="badge badge-medida" style="align-self: flex-start">Por medida</span>
+              <span class="t4">Roupeiros e cozinhas feitos à medida do seu espaço</span>
+              <span class="btn-texto">Ver soluções por medida <svg class="i i-20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+            <div class="mega-grupo"><h3><a href="#colecoes">Sofás</a></h3><ul><li><a href="#colecoes">Sofás de 3 e 2 lugares e sofás-cama</a></li><li><a href="#colecoes">Chaiselongs e sofás de canto</a></li><li><a href="#colecoes">Cadeirões, poltronas e pufes</a></li></ul></div>
+            <div class="mega-grupo"><h3><a href="#colecoes">Peças diversas</a></h3><ul><li><a href="#colecoes">Sapateiras e consolas</a></li><li><a href="#colecoes">Camiseiros e espelhos</a></li><li><a href="#colecoes">Bengaleiros e cabides</a></li></ul></div>
+            <div class="mega-grupo"><h3>Mais</h3><ul><li><a href="#colecoes">Universo do sono</a></li><li><a href="#medida">Cozinhas por medida</a></li><li><a href="#medida">Roupeiros por medida</a></li><li><a href="#colecoes">Portas e chão</a></li></ul></div>
+          </div>
+          <div class="mega-servicos">
+            <ul class="wrap">
+              <li><a href="#orcamento"><svg class="i i-20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>Orçamento gratuito</a></li>
+              <li><a href="#loja"><svg class="i i-20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Entrega e montagem grátis até 30 km</a></li>
+              <li><a href="#loja"><svg class="i i-20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Transporte para todo o país</a></li>
+              <li><a href="#contactos"><svg class="i i-20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><path d="M4 14h3v5H5a1 1 0 0 1-1-1zM20 14h-3v5h2a1 1 0 0 0 1-1z"/></svg>Assistência técnica</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <a class="nav-link" href="#medida">Por medida</a>
+      <a class="nav-link" href="#inspiracao">Inspiração</a>
+      <a class="nav-link" href="#projetos">Projetos</a>
+      <a class="nav-link" href="#loja">A loja</a>
+    </nav>
+    <div class="hdr-acoes">
+      <label class="pesq so-desktop"><svg class="i i-20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Procurar sofás, roupeiros…" aria-label="Pesquisar no site"></label>
+      <a class="btn btn-sm btn-contorno-claro so-desktop" href="#loja">Marcar visita</a>
+      <button class="icon-btn so-mobile" type="button" aria-label="Pesquisar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <a class="icon-btn so-mobile" href="tel:+351212588975" aria-label="Ligar 212 588 975"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+      <button class="icon-btn so-mobile" type="button" aria-label="Abrir menu" aria-expanded="false" data-toggle-nav><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div data-gaveta hidden>
+  <button class="veu-gaveta" type="button" aria-label="Fechar menu" data-toggle-nav></button>
+  <div class="gaveta" role="dialog" aria-label="Menu">
+    <div class="gaveta-top">
+      <span class="t4">Menu</span>
+      <button class="icon-btn" type="button" aria-label="Fechar menu" data-toggle-nav><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <details open="">
+      <summary>Coleções <svg class="i i-20" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <ul>
+        <li><a href="#colecoes">Quartos</a></li><li><a href="#colecoes">Universo do sono</a></li><li><a href="#colecoes">Salas de estar</a></li><li><a href="#colecoes">Salas de jantar</a></li><li><a href="#colecoes">Sofás</a></li><li><a href="#colecoes">Peças diversas</a></li><li><a href="#colecoes">Portas e chão</a></li>
+      </ul>
+    </details>
+    <details>
+      <summary>Por medida <svg class="i i-20" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <ul><li><a href="#medida">Roupeiros por medida</a></li><li><a href="#medida">Cozinhas por medida</a></li></ul>
+    </details>
+    <a class="gaveta-link" href="#inspiracao">Inspiração</a>
+    <a class="gaveta-link" href="#projetos">Projetos</a>
+    <a class="gaveta-link" href="#loja">A loja</a>
+    <div class="gaveta-pe">
+      <a class="tel" href="tel:+351212588975"><svg class="i i-20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>212 588 975</a>
+      <span class="legenda muted">(Chamada para a rede fixa nacional)</span>
+      <a class="btn btn-secundario" href="#loja">Marcar visita</a>
+    </div>
+  </div>
+</div>
+
+<main id="inicio">
+
+<section class="hero" aria-label="Destaque">
+  <img class="hero-img" src="img/hero-roupeiro.jpg" alt="Quarto com roupeiro por medida de portas de correr em madeira e bordeaux">
+  <div class="hero-veu"></div>
+  <div class="wrap hero-in">
+    <div class="hero-txt">
+      <p class="sobretitulo">Desde 1990 · Corroios, Seixal</p>
+      <h1 class="display-xl">Apaixone-se pela sua casa</h1>
+      <p class="lead">Mobiliário, roupeiros e cozinhas por medida, pensados para viver melhor.</p>
+      <div class="btns">
+        <a class="btn btn-lg btn-primario" href="#orcamento">Pedir orçamento</a>
+        <a class="btn btn-lg btn-contorno-claro" href="#colecoes">Ver coleções</a>
+      </div>
+    </div>
+    <p class="hero-legenda">Roupeiro por medida com portas de correr em madeira e bordeaux</p>
+  </div>
+</section>
+
+<section class="servicos" aria-label="Serviços">
+  <div class="wrap">
+    <ul>
+      <li class="servico" data-reveal=""><span class="servico-ico"><svg class="i i-28" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><div><h3>Orçamentos gratuitos</h3><p class="small muted">Peça o seu na loja, sem compromisso.</p></div></li>
+      <li class="servico d1" data-reveal=""><span class="servico-ico"><svg class="i i-28" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><path d="M4 14h3v5H5a1 1 0 0 1-1-1zM20 14h-3v5h2a1 1 0 0 0 1-1z"/></svg></span><div><h3>Assistência técnica</h3><p class="small muted">Apoio ao cliente depois da compra.</p></div></li>
+      <li class="servico d2" data-reveal=""><span class="servico-ico"><svg class="i i-28" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span><div><h3>Transporte próprio</h3><p class="small muted">Para todo o país, sob orçamento.</p></div></li>
+      <li class="servico d3" data-reveal=""><span class="servico-ico"><svg class="i i-28" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span><div><h3>Entrega e montagem grátis</h3><p class="small muted">Num raio de 30 km da loja.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="colecoes">
+  <div class="wrap">
+    <div class="sh-row">
+      <div class="sh" data-reveal="">
+        <p class="sobretitulo">Coleções</p>
+        <h2 class="t1">Descubra por divisão</h2>
+        <p class="t2">Encontre o que procura para cada espaço</p>
+      </div>
+      <a class="btn-texto" href="#colecoes">Ver todas as categorias <svg class="i i-20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="tiles">
+      <a class="tile" href="#colecoes" data-reveal=""><img src="img/sala-estar.jpg" alt="Sala de estar branca com tampos em madeira" style="object-position: 30% 50%"><span class="tile-faixa"><span>Salas de estar</span><svg class="i i-20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="tile d1" href="#colecoes" data-reveal=""><img src="img/sala-jantar.jpg" alt="Sala de jantar com mesa branca e vitrine em madeira" style="object-position: 45% 50%"><span class="tile-faixa"><span>Salas de jantar</span><svg class="i i-20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="tile d2" href="#colecoes" data-reveal=""><img src="img/quarto.jpg" alt="Quarto com cama branca e mesas de cabeceira" style="object-position: 28% 50%"><span class="tile-faixa"><span>Quartos</span><svg class="i i-20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="tile" href="#colecoes" data-reveal=""><img src="img/sofas.jpg" alt="Sofás de 3 e 2 lugares em cinza" style="object-position: 28% 50%"><span class="tile-faixa"><span>Sofás</span><svg class="i i-20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="tile d1" href="#medida" data-reveal=""><img src="img/roupeiro-aberto.jpg" alt="Roupeiro por medida aberto com prateleiras iluminadas" style="object-position: 42% 50%"><span class="tile-faixa"><span>Roupeiros</span><svg class="i i-20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="tile d2" href="#medida" data-reveal=""><span class="ph"><svg class="i i-28" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 8"/></svg><span class="small">Fotografia de cozinha a produzir</span></span><span class="tile-faixa"><span>Cozinhas</span><svg class="i i-20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </div>
+    <div class="chips" data-reveal="">
+      <span class="small muted">Mais procurados:</span>
+      <a class="chip" href="#colecoes">Camas</a>
+      <a class="chip" href="#colecoes">Colchões</a>
+      <a class="chip" href="#colecoes">Sofás-cama</a>
+      <a class="chip" href="#colecoes">Mesas de refeição</a>
+      <a class="chip" href="#colecoes">Cómodas</a>
+      <a class="chip" href="#medida">Roupeiros de correr</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-noite" id="medida">
+  <div class="wrap">
+    <div class="sh" data-reveal="" style="margin-bottom: 0">
+      <p class="sobretitulo">Por medida</p>
+      <div class="tabs" role="tablist" aria-label="Soluções por medida">
+        <button class="tab is-on" type="button" role="tab" aria-selected="true" data-tab="r">Roupeiros</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="c">Cozinhas</button>
+      </div>
+    </div>
+    <div data-reveal="">
+    <div data-painel="r">
+    <div class="medida-top painel" role="tabpanel">
+      <div class="medida-txt">
+        <h2 class="t1">Roupeiros feitos à medida do seu espaço</h2>
+        <p class="lead">Desenhados para a sua casa, do chão ao teto. Escolha portas, interiores e acabamentos; nós medimos, fazemos e montamos.</p>
+        <ul class="checks">
+          <li><svg class="i i-20" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg><span>Portas de correr ou de batente</span></li>
+          <li><svg class="i i-20" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg><span>Interiores organizados: gavetas, prateleiras e cabides</span></li>
+          <li><svg class="i i-20" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg><span>Materiais e acabamentos à sua escolha</span></li>
+        </ul>
+        <div class="amostras">
+          <div class="amostras-lista" role="radiogroup" aria-label="Acabamentos">
+            <button class="sw is-on" type="button" role="radio" aria-checked="true" aria-label="Madeira" data-sw="0"><img src="img/hero-roupeiro.jpg" alt="" style="transform: translate(-50%, -32%)"></button>
+            <button class="sw" type="button" role="radio" aria-checked="false" aria-label="Lacado bordeaux" data-sw="1"><img src="img/hero-roupeiro.jpg" alt="" style="transform: translate(-58%, -66%)"></button>
+            <button class="sw" type="button" role="radio" aria-checked="false" aria-label="Espelho" data-sw="2"><img src="img/projeto-espelho.jpg" alt="" style="width: 800%; transform: translate(-46%, -48%)"></button>
+            <button class="sw" type="button" role="radio" aria-checked="false" aria-label="Vidro lacado azul" data-sw="3"><img src="img/projeto-vidro.jpg" alt="" style="transform: translate(-14%, -38%)"></button>
+            <button class="sw" type="button" role="radio" aria-checked="false" aria-label="Madeira clara" data-sw="4"><img src="img/roupeiro-aberto.jpg" alt="" style="transform: translate(-64%, -30%)"></button>
+          </div>
+          <p class="sw-nome">Acabamento: <strong data-sw-nome>Madeira</strong> <span style="opacity: 0.75">· veja todos na loja</span></p>
+        </div>
+      </div>
+      <figure class="medida-img">
+        <img src="img/projeto-closet.jpg" alt="Closet por medida em L com iluminação nas prateleiras">
+        <span class="badge badge-medida">Feito à medida</span>
+      </figure>
+    </div>
+    </div>
+    <div data-painel="c" hidden>
+    <div class="medida-top painel" role="tabpanel">
+      <div class="medida-txt">
+        <h2 class="t1">Cozinhas à medida da sua rotina</h2>
+        <p class="lead">Cozinhas desenhadas para o seu espaço, com móveis, tampos e acabamentos à escolha.</p>
+        <ul class="checks">
+          <li><svg class="i i-20" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg><span>Projeto adaptado às medidas da sua cozinha</span></li>
+          <li><svg class="i i-20" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg><span>Móveis, tampos e acabamentos à escolha</span></li>
+          <li><svg class="i i-20" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg><span>Linha direta para cozinhas: <a href="tel:+351913887539" style="font-weight: 600; text-decoration: underline">913 887 539</a> <span class="legenda" style="opacity: 0.75">(Chamada para a rede móvel nacional)</span></span></li>
+        </ul>
+      </div>
+      <figure class="medida-img">
+        <span class="ph" style="border-color: var(--linha-noite); color: var(--sobre-noite)"><svg class="i i-28" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 8"/></svg><span class="small">Fotografia de cozinha a produzir</span></span>
+      </figure>
+    </div>
+    </div>
+    </div>
+    <div class="passos-intro" data-reveal="">
+      <p class="sobretitulo">Como funciona</p>
+      <h3 class="t2">Cada projeto começa por uma conversa</h3>
+    </div>
+    <ol class="passos" style="margin-top: var(--espaco-7)">
+      <li class="passo" data-reveal="">
+        <div class="passo-num"><span class="sobretitulo">01</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 4l9 6v10H3z"/><path d="M9 20v-6h6v6"/></svg></div>
+        <h3 class="t4">Visita à loja</h3>
+        <p class="small">Veja materiais e acabamentos ao vivo e conte-nos o que procura.</p>
+      </li>
+      <li class="passo d1" data-reveal="">
+        <div class="passo-num"><span class="sobretitulo">02</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17 17 3l4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/></svg></div>
+        <h3 class="t4">Medição</h3>
+        <p class="small">Medimos o espaço ao pormenor para tirar partido de cada centímetro.</p>
+      </li>
+      <li class="passo d2" data-reveal="">
+        <div class="passo-num"><span class="sobretitulo">03</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L20 8l-4-4L4 16z"/><path d="m14 6 4 4"/></svg></div>
+        <h3 class="t4">Projeto e orçamento</h3>
+        <p class="small">Recebe uma proposta à medida, com orçamento gratuito.</p>
+      </li>
+      <li class="passo d3" data-reveal="">
+        <div class="passo-num"><span class="sobretitulo">04</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></div>
+        <h3 class="t4">Entrega e montagem</h3>
+        <p class="small">Com viaturas e equipa próprias, grátis até 30 km da loja.</p>
+      </li>
+    </ol>
+    <div class="medida-cta" data-reveal="">
+      <p class="lead">Traga as medidas aproximadas e fazemos o orçamento na hora.</p>
+      <div class="btns">
+        <a class="btn btn-lg btn-primario" href="#orcamento">Pedir orçamento</a>
+        <a class="btn btn-lg btn-contorno-claro" href="#projetos">Ver projetos</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="projetos">
+  <div class="wrap">
+    <div class="sh-row">
+      <div class="sh" data-reveal="">
+        <p class="sobretitulo">Projetos</p>
+        <h2 class="t1">Projetos realizados</h2>
+        <p class="t2">Casas reais, feitas à medida</p>
+      </div>
+      <a class="btn-texto" href="#projetos">Ver todos os projetos <svg class="i i-20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="projetos">
+      <a class="projeto" href="#projetos" data-reveal="">
+        <div class="projeto-img"><img src="img/projeto-espelho.jpg" alt="Roupeiro de correr com espelho instalado em casa de cliente"><span class="badge badge-medida">Por medida</span></div>
+        <div class="projeto-txt"><p class="sobretitulo">Roupeiro · [Localidade] · [Ano]</p><h3 class="t4">Roupeiro de correr com espelho</h3></div>
+      </a>
+      <a class="projeto d1" href="#projetos" data-reveal="">
+        <div class="projeto-img"><img src="img/projeto-vidro.jpg" alt="Roupeiro com portas de correr em vidro lacado e espelho"><span class="badge badge-medida">Por medida</span></div>
+        <div class="projeto-txt"><p class="sobretitulo">Roupeiro · [Localidade] · [Ano]</p><h3 class="t4">Portas em vidro lacado e espelho</h3></div>
+      </a>
+      <a class="projeto d2" href="#projetos" data-reveal="">
+        <div class="projeto-img"><img src="img/roupeiro-aberto.jpg" alt="Roupeiro com módulo aberto iluminado e portas de batente"><span class="badge badge-medida">Por medida</span></div>
+        <div class="projeto-txt"><p class="sobretitulo">Roupeiro · [Localidade] · [Ano]</p><h3 class="t4">Módulo aberto com iluminação</h3></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="inspiracao sec-alt" id="inspiracao">
+  <div class="wrap">
+    <div class="sh-row">
+      <div class="sh" data-reveal="">
+        <p class="sobretitulo">Inspiração</p>
+        <h2 class="t1">Inspiração para a casa</h2>
+        <p class="t2">Ambientes completos, peça a peça</p>
+      </div>
+      <p class="small muted" style="max-width: 320px">Toque nos pontos para conhecer cada peça deste ambiente.</p>
+    </div>
+  </div>
+  <div class="amb" data-reveal="">
+    <img class="amb-img" src="img/ambiente-entrada.jpg" alt="Entrada com consola, espelho, cadeira azul e aparador de duas portas">
+    <button class="hs is-on" type="button" style="left: 24.6%; top: 64%" aria-label="Consola com prateleira" aria-expanded="true" data-hs="0"></button>
+    <button class="hs" type="button" style="left: 26.5%; top: 30%" aria-label="Espelho retangular" aria-expanded="false" data-hs="1"></button>
+    <button class="hs" type="button" style="left: 60.4%; top: 63%" aria-label="Cadeira estofada" aria-expanded="false" data-hs="2"></button>
+    <button class="hs" type="button" style="left: 79.7%; top: 62%" aria-label="Aparador de duas portas" aria-expanded="false" data-hs="3"></button>
+    <div data-pop="0">
+      <div class="pop pop-d" style="left: 24.6%; top: 64%">
+        <div class="pop-thumb"><img src="img/ambiente-entrada.jpg" alt="" style="object-position: 22% 70%"></div>
+        <div class="pop-txt"><span class="legenda muted">Peças diversas</span><h4>Consola com prateleira</h4><a href="#colecoes">Ver peça <svg class="i i-20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+    </div>
+    <div data-pop="1" hidden>
+      <div class="pop pop-d" style="left: 26.5%; top: 30%">
+        <div class="pop-thumb"><img src="img/ambiente-entrada.jpg" alt="" style="object-position: 26% 32%"></div>
+        <div class="pop-txt"><span class="legenda muted">Camiseiros e espelhos</span><h4>Espelho retangular</h4><a href="#colecoes">Ver peça <svg class="i i-20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+    </div>
+    <div data-pop="2" hidden>
+      <div class="pop pop-e" style="left: 60.4%; top: 63%">
+        <div class="pop-thumb"><img src="img/ambiente-entrada.jpg" alt="" style="object-position: 60% 62%"></div>
+        <div class="pop-txt"><span class="legenda muted">Salas de jantar</span><h4>Cadeira estofada</h4><a href="#colecoes">Ver peça <svg class="i i-20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+    </div>
+    <div data-pop="3" hidden>
+      <div class="pop pop-e" style="left: 79.7%; top: 62%">
+        <div class="pop-thumb"><img src="img/ambiente-entrada.jpg" alt="" style="object-position: 80% 62%"></div>
+        <div class="pop-txt"><span class="legenda muted">Salas de jantar</span><h4>Aparador de duas portas</h4><a href="#colecoes">Ver peça <svg class="i i-20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+    </div>
+  </div>
+  <div class="amb-lista" aria-label="Peças deste ambiente">
+    <a href="#colecoes"><span class="pop-thumb"><img src="img/ambiente-entrada.jpg" alt="" style="object-position: 22% 70%"></span><span class="pop-txt"><span class="legenda muted">Peças diversas</span><span class="t4" style="font-size: 15px">Consola com prateleira</span></span></a>
+    <a href="#colecoes"><span class="pop-thumb"><img src="img/ambiente-entrada.jpg" alt="" style="object-position: 26% 32%"></span><span class="pop-txt"><span class="legenda muted">Camiseiros e espelhos</span><span class="t4" style="font-size: 15px">Espelho retangular</span></span></a>
+    <a href="#colecoes"><span class="pop-thumb"><img src="img/ambiente-entrada.jpg" alt="" style="object-position: 60% 62%"></span><span class="pop-txt"><span class="legenda muted">Salas de jantar</span><span class="t4" style="font-size: 15px">Cadeira estofada</span></span></a>
+    <a href="#colecoes"><span class="pop-thumb"><img src="img/ambiente-entrada.jpg" alt="" style="object-position: 80% 62%"></span><span class="pop-txt"><span class="legenda muted">Salas de jantar</span><span class="t4" style="font-size: 15px">Aparador de duas portas</span></span></a>
+  </div>
+  <div class="wrap amb-pe">
+    <p class="small muted">4 peças neste ambiente · disponíveis na loja</p>
+    <a class="btn-texto" href="#inspiracao">Ver mais ambientes <svg class="i i-20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+
+<section class="sec" id="testemunhos">
+  <div class="wrap">
+    <div class="sh sh-centro" data-reveal="">
+      <p class="sobretitulo">Clientes</p>
+      <h2 class="t1">Testemunhos</h2>
+      <p class="t2">O que dizem os nossos clientes</p>
+    </div>
+    <div class="testemunhos">
+      <figure class="testemunho sec-alt" data-reveal="">
+        <span class="aspas" aria-hidden="true">“</span>
+        <blockquote>Excelente trabalho. Acabamentos e materiais de ótima qualidade. Fiquei muito satisfeita com o meu roupeiro. Muito obrigada a toda a equipe, que para além de excelentes profissionais, são prestáveis e muito simpáticos.</blockquote>
+        <figcaption class="autor"><strong>Carla Sousa</strong><span class="small muted">Roupeiro por medida</span></figcaption>
+      </figure>
+      <figure class="testemunho testemunho-ph d1" data-reveal="">
+        <span class="aspas" aria-hidden="true">“</span>
+        <blockquote>[Testemunho real a recolher, com autorização do cliente — até 40 palavras.]</blockquote>
+        <figcaption class="autor"><strong>[Nome do cliente]</strong><span class="small muted">[Produto · Localidade]</span></figcaption>
+      </figure>
+      <figure class="testemunho testemunho-ph d2" data-reveal="">
+        <span class="aspas" aria-hidden="true">“</span>
+        <blockquote>[Testemunho real a recolher, com autorização do cliente — até 40 palavras.]</blockquote>
+        <figcaption class="autor"><strong>[Nome do cliente]</strong><span class="small muted">[Produto · Localidade]</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-alt" id="loja">
+  <div class="wrap visita">
+    <div class="visita-fotos">
+      <div class="f f-grande" data-reveal=""><img src="img/fachada.webp" alt="Fachada da loja Galerias Impacto em Corroios"></div>
+      <div class="f d1" data-reveal=""><img src="img/carrinha.jpg" alt="Viatura própria da Galerias Impacto"></div>
+      <div class="f d2" data-reveal=""><span class="ph"><svg class="i i-28" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 8"/></svg><span class="small">Fotografia da equipa a produzir</span></span></div>
+    </div>
+    <div class="visita-txt" data-reveal="">
+      <p class="sobretitulo">A loja</p>
+      <h2 class="t1">Visite-nos em Corroios – Seixal</h2>
+      <p class="lead muted">Há mais de 30 anos a mobilar casas da Margem Sul. Venha ver as peças ao vivo e fale connosco.</p>
+      <ul class="info">
+        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Rua Cidade Lourenço Marques, nº 9, Quinta de São Nicolau, 2855-134 Corroios, Seixal<br><span class="small muted">Junto à Pastelaria Santa Isabel e ao parque infantil</span></span></li>
+        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Segunda a sábado, 09h–13h e 15h–19h<br><span class="small muted">Domingos e feriados encerrado · Em julho e agosto, ao sábado encerra às 13h</span></span></li>
+        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><a class="tel" href="tel:+351212588975">212 588 975</a><br><span class="legenda muted">(Chamada para a rede fixa nacional)</span></span></li>
+      </ul>
+      <p class="small muted">Para orçamentos de roupeiros e cozinhas, chegue pelo menos 1h antes do fecho.</p>
+      <div class="btns">
+        <a class="btn btn-secundario" href="https://www.google.com/maps/search/?api=1&amp;query=38.642084,-9.158079">Como chegar</a>
+        <a class="btn btn-contorno" href="tel:+351212588975">Ligar agora</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fecho" id="orcamento">
+  <img class="fecho-img" src="img/sala-estar.jpg" alt="">
+  <div class="fecho-veu"></div>
+  <div class="wrap fecho-in">
+    <div class="fecho-txt" data-reveal="">
+      <p class="sobretitulo">Orçamento gratuito</p>
+      <h2 class="t1">Conte-nos o que procura</h2>
+      <p class="lead">Preparamos um orçamento sem compromisso. Se preferir, ligue <a href="tel:+351212588975">212 588 975</a> ou fale connosco por <a href="https://wa.me/351912470416">WhatsApp</a>.</p>
+      <p class="legenda" style="opacity: 0.8">(Chamada para a rede fixa nacional)</p>
+    </div>
+    <div class="d1" data-reveal="">
+      <div data-form>
+        <form class="form" data-submit aria-label="Pedido de orçamento">
+          <div class="campo"><label for="f-nome">Nome</label><input id="f-nome" name="nome" type="text" autocomplete="name" required=""></div>
+          <div class="campo"><label for="f-tel">Telefone</label><input id="f-tel" name="telefone" type="tel" autocomplete="tel" required=""></div>
+          <div class="campo"><label for="f-o-que">O que procura</label>
+            <select id="f-o-que" name="procura">
+              <option>Roupeiro por medida</option>
+              <option>Cozinha por medida</option>
+              <option>Sofás</option>
+              <option>Quarto</option>
+              <option>Sala de estar ou de jantar</option>
+              <option>Colchões</option>
+              <option>Portas e chão</option>
+              <option>Outro</option>
+            </select>
+          </div>
+          <div class="campo"><label for="f-medidas">Medidas aproximadas <span>(opcional)</span></label><input id="f-medidas" name="medidas" type="text" placeholder="Ex.: 2,40 m de largura × 2,60 m de altura"></div>
+          <label class="consent"><input type="checkbox" required=""><span>Aceito ser contactado(a) sobre este pedido, nos termos da <a href="#contactos">Política de Privacidade</a>.</span></label>
+          <button class="btn btn-lg btn-primario" type="submit">Pedir orçamento</button>
+        </form>
+      </div>
+      <div data-ok hidden>
+        <div class="form painel" role="status">
+          <div class="ok"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><div><strong>Pedido enviado.</strong><p class="small">Obrigado. Vamos contactá-lo(a) para preparar o seu orçamento.</p></div></div>
+          <button class="btn-texto" type="button" style="background: none; border: 0; cursor: pointer; padding: 0" data-reset>Fazer outro pedido</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape" id="contactos">
+  <div class="wrap">
+    <div class="rod-grid">
+      <div class="rod-col">
+        <a class="logo" href="#inicio" aria-label="Galerias Impacto — página inicial">
+          <img src="img/logo-negativo.png" alt="">
+        </a>
+        <p class="small" style="opacity: 0.85; max-width: 260px">A melhor qualidade‑preço, desde 1990. Mobiliário, roupeiros e cozinhas por medida em Corroios, Seixal.</p>
+      </div>
+      <div class="rod-col">
+        <h3>Contactos</h3>
+        <div class="rod-tel"><span class="legenda" style="opacity: 0.75">Geral</span><a href="tel:+351212588975">212 588 975</a><span class="legenda">(Chamada para a rede fixa nacional)</span></div>
+        <div class="rod-tel"><span class="legenda" style="opacity: 0.75">Roupeiros por medida, colchões, mobiliário em geral</span><a href="tel:+351917041180">917 041 180</a><span class="legenda">(Chamada para a rede móvel nacional)</span></div>
+        <div class="rod-tel"><span class="legenda" style="opacity: 0.75">Cozinhas, portas e chão</span><a href="tel:+351913887539">913 887 539</a><span class="legenda">(Chamada para a rede móvel nacional)</span></div>
+        <div class="rod-tel"><span class="legenda" style="opacity: 0.75">Coordenação da loja e entregas</span><a href="tel:+351929143784">929 143 784</a><span class="legenda">(Chamada para a rede móvel nacional)</span></div>
+        <a class="small" href="mailto:galeriasimpacto1@gmail.com">galeriasimpacto1@gmail.com</a>
+      </div>
+      <div class="rod-col">
+        <h3>Horário</h3>
+        <p class="small">Segunda a sábado<br>09h–13h e 15h–19h</p>
+        <p class="small" style="opacity: 0.8">Domingos e feriados encerrado</p>
+        <p class="small" style="opacity: 0.8">Julho e agosto: sábado até às 13h</p>
+      </div>
+      <div class="rod-col">
+        <h3>Coleções</h3>
+        <a class="small" href="#colecoes">Quartos</a>
+        <a class="small" href="#colecoes">Universo do sono</a>
+        <a class="small" href="#colecoes">Salas de estar</a>
+        <a class="small" href="#colecoes">Salas de jantar</a>
+        <a class="small" href="#colecoes">Sofás</a>
+        <a class="small" href="#medida">Roupeiros por medida</a>
+        <a class="small" href="#medida">Cozinhas por medida</a>
+        <a class="small" href="#colecoes">Portas e chão</a>
+      </div>
+    </div>
+    <div class="rod-fim">
+      <span>© 2026 Galerias Impacto · Mobiliário &amp; design</span>
+      <nav aria-label="Ligações legais">
+        <a href="https://www.livroreclamacoes.pt">Livro de Reclamações</a>
+        <a href="#contactos">Termos e Condições</a>
+        <a href="#contactos">Política de Privacidade</a>
+        <a href="#contactos">Política de Cookies</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/351912470416" aria-label="Fale connosco por WhatsApp">
+  <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/></svg>
+  <span>Fale connosco</span>
+</a>
+
+</div>
+<script>
+(function () {
+  var root = document.querySelector('.gi');
+  var q = function (sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); };
+  var tema = new URLSearchParams(location.search).get('tema');
+  if (tema === 'escuro') root.setAttribute('data-tema', 'escuro');
+
+  // Cabeçalho: passa a sólido após scroll
+  var onScroll = function () { root.classList.toggle('is-scrolled', window.scrollY > 80); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Entrada gradual no scroll
+  var reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduz && 'IntersectionObserver' in window) {
+    root.classList.add('is-ready');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    q('[data-reveal]').forEach(function (el) { io.observe(el); });
+  }
+
+  // Menu mobile
+  var gaveta = document.querySelector('[data-gaveta]');
+  var abrir = document.querySelector('.hdr [data-toggle-nav]');
+  var setNav = function (open) {
+    gaveta.hidden = !open;
+    abrir.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (!open) abrir.focus();
+  };
+  q('[data-toggle-nav]').forEach(function (b) { b.addEventListener('click', function () { setNav(gaveta.hidden); }); });
+  q('[data-gaveta] a').forEach(function (a) { a.addEventListener('click', function () { setNav(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !gaveta.hidden) setNav(false); });
+
+  // Pontos do ambiente
+  var hsAtual = 0;
+  q('[data-hs]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var i = Number(b.getAttribute('data-hs'));
+      hsAtual = hsAtual === i ? -1 : i;
+      q('[data-hs]').forEach(function (x) {
+        var on = Number(x.getAttribute('data-hs')) === hsAtual;
+        x.classList.toggle('is-on', on);
+        x.setAttribute('aria-expanded', on ? 'true' : 'false');
+      });
+      q('[data-pop]').forEach(function (p) { p.hidden = Number(p.getAttribute('data-pop')) !== hsAtual; });
+    });
+  });
+
+  // Separadores Roupeiros / Cozinhas
+  q('[data-tab]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = b.getAttribute('data-tab');
+      q('[data-tab]').forEach(function (x) {
+        var on = x === b;
+        x.classList.toggle('is-on', on);
+        x.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      q('[data-painel]').forEach(function (p) { p.hidden = p.getAttribute('data-painel') !== t; });
+    });
+  });
+
+  // Amostras de acabamentos
+  var nomes = ['Madeira', 'Lacado bordeaux', 'Espelho', 'Vidro lacado azul', 'Madeira clara'];
+  q('[data-sw]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      q('[data-sw]').forEach(function (x) {
+        var on = x === b;
+        x.classList.toggle('is-on', on);
+        x.setAttribute('aria-checked', on ? 'true' : 'false');
+      });
+      document.querySelector('[data-sw-nome]').textContent = nomes[Number(b.getAttribute('data-sw'))];
+    });
+  });
+
+  // Formulário de orçamento (protótipo: não envia dados)
+  var form = document.querySelector('[data-submit]');
+  var boxForm = document.querySelector('[data-form]');
+  var boxOk = document.querySelector('[data-ok]');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    boxForm.hidden = true;
+    boxOk.hidden = false;
+  });
+  document.querySelector('[data-reset]').addEventListener('click', function () {
+    form.reset();
+    boxOk.hidden = true;
+    boxForm.hidden = false;
+  });
+})();
+</script>
+</body>
+</html>
