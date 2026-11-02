@@ -1,0 +1,533 @@
+---
+// Inspiração para a casa — esboço 06 aprovado (D-019).
+// Ambientes com pontos clicáveis sobre as peças; fotos a toda a largura.
+import { Image } from 'astro:assets';
+import Icone from './Icone.astro';
+import CabecaSeccao from './CabecaSeccao.astro';
+import { categorias, urlCategoria, urlSubcategoria } from '../data/navegacao';
+
+const fotos = import.meta.glob<{ default: ImageMetadata }>('../assets/inspiracao/*.jpg', { eager: true });
+const foto = (nome: string) => fotos[`../assets/inspiracao/${nome}.jpg`].default;
+
+/** URL de uma categoria ou subcategoria a partir dos dados da navegação (nunca à mão). */
+const url = (cat: string, sub?: string) => {
+  const c = categorias.find((x) => x.slug === cat)!;
+  if (!sub) return urlCategoria(c);
+  return urlSubcategoria(c, c.subcategorias.find((s) => s.slug === sub)!);
+};
+
+interface Peca {
+  nome: string;
+  /** Linha por cima do nome: categoria (peça Toronto) ou ambiente (peça sem foto própria). */
+  rotulo: string;
+  img: string;
+  href: string;
+  x: number;
+  y: number;
+  /** Peça à venda em separado, com foto de produto: pode ir para o orçamento. */
+  produto?: boolean;
+}
+
+const ambientes: { id: string; nome: string; foto: string; pecas: Peca[] }[] = [
+  {
+    id: 'sala-estar-toronto',
+    nome: 'Sala de estar Toronto',
+    foto: 'sala-estar-toronto',
+    pecas: [
+      { nome: 'Base TV Toronto', rotulo: 'Salas de estar · Bases de TV', img: 'base-tv-toronto', href: url('salas-de-estar', 'bases-de-tv'), x: 44, y: 60, produto: true },
+      { nome: 'Estante Toronto', rotulo: 'Salas de estar · Estantes', img: 'estante-toronto', href: url('salas-de-estar', 'estantes'), x: 59, y: 39, produto: true },
+      { nome: 'Mesa de centro Toronto', rotulo: 'Salas de estar · Mesas de centro', img: 'mesa-centro-toronto', href: url('salas-de-estar', 'mesas-de-centro'), x: 57, y: 69, produto: true },
+      { nome: 'Móvel bar Toronto', rotulo: 'Salas de jantar', img: 'movel-bar-toronto', href: url('salas-de-jantar'), x: 82, y: 44, produto: true },
+    ],
+  },
+  {
+    id: 'sala-jantar-toronto',
+    nome: 'Sala de jantar Toronto',
+    foto: 'sala-jantar-toronto',
+    pecas: [
+      { nome: 'Mesa extensível Toronto', rotulo: 'Salas de jantar · Mesas de refeição', img: 'mesa-extensivel-toronto', href: url('salas-de-jantar', 'mesas-de-refeicao'), x: 40, y: 64, produto: true },
+      { nome: 'Aparador Toronto', rotulo: 'Salas de jantar · Aparadores', img: 'aparador-toronto', href: url('salas-de-jantar', 'aparadores'), x: 64, y: 62, produto: true },
+    ],
+  },
+  {
+    id: 'quarto-toronto',
+    nome: 'Quarto Toronto',
+    foto: 'quarto-toronto',
+    pecas: [
+      { nome: 'Cama Toronto', rotulo: 'Quartos · Camas', img: 'cama-toronto', href: url('quartos', 'camas'), x: 44, y: 73, produto: true },
+      { nome: 'Mesas de cabeceira', rotulo: 'Quarto Toronto', img: 'mesa-cabeceira-toronto', href: url('quartos', 'mesas-de-cabeceira'), x: 26, y: 71 },
+      { nome: 'Cómodas', rotulo: 'Quarto Toronto', img: 'comoda-toronto', href: url('quartos', 'comodas'), x: 13, y: 76 },
+      { nome: 'Camiseiros', rotulo: 'Quarto Toronto', img: 'camiseiro-toronto', href: url('entrada-e-arrumacao', 'camiseiros'), x: 89, y: 69 },
+      { nome: 'Cadeirões, poltronas e pufes', rotulo: 'Quarto Toronto', img: 'cadeirao-toronto', href: url('sofas', 'cadeiroes-poltronas-e-pufes'), x: 70, y: 70 },
+    ],
+  },
+  {
+    id: 'sala-estar-milao',
+    nome: 'Sala de estar Milão',
+    foto: 'sala-estar-milao',
+    pecas: [
+      { nome: 'Bases de TV', rotulo: 'Sala de estar Milão', img: 'base-tv-milao', href: url('salas-de-estar', 'bases-de-tv'), x: 57, y: 62 },
+      { nome: 'Mesas de centro', rotulo: 'Sala de estar Milão', img: 'mesa-centro-milao', href: url('salas-de-estar', 'mesas-de-centro'), x: 31, y: 75 },
+      { nome: 'Consolas', rotulo: 'Sala de estar Milão', img: 'consola-milao', href: url('entrada-e-arrumacao', 'consolas'), x: 93, y: 52 },
+      { nome: 'Cadeirões, poltronas e pufes', rotulo: 'Sala de estar Milão', img: 'cadeirao-milao', href: url('sofas', 'cadeiroes-poltronas-e-pufes'), x: 14, y: 56 },
+    ],
+  },
+];
+
+/** Cartão do ponto: abre para o lado com mais espaço. */
+const lado = (p: Peca) => [p.x > 65 ? 'esq' : p.x < 35 ? 'dir' : 'centro', p.y < 40 ? 'baixo' : 'cima'];
+---
+
+<section class="seccao inspiracao" aria-labelledby="inspiracao-titulo" data-inspiracao>
+  <div class="contentor">
+    <div class="topo">
+      <CabecaSeccao id="inspiracao-titulo" sobretitulo="Inspiração" titulo="Temos os móveis certos para o seu lar." />
+      <a class="ver-mais" href="/inspiracao">Ver mais inspiração <Icone nome="seta-direita" tamanho={20} /></a>
+    </div>
+
+    <div class="separadores" role="tablist" aria-label="Ambientes">
+      {ambientes.map((a, i) => (
+        <button
+          class="separador"
+          type="button"
+          role="tab"
+          id={`sep-${a.id}`}
+          aria-controls={`amb-${a.id}`}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          tabindex={i === 0 ? 0 : -1}
+        >
+          {a.nome}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  {ambientes.map((a, i) => (
+    <div class="ambiente" role="tabpanel" id={`amb-${a.id}`} aria-labelledby={`sep-${a.id}`} hidden={i !== 0}>
+      <div class="ambiente__foto">
+        <Image
+          src={foto(a.foto)}
+          alt={a.nome}
+          widths={[640, 1024, 1440, 2000]}
+          sizes="100vw"
+          loading="lazy"
+          decoding="async"
+        />
+        {a.pecas.map((p, j) => (
+          <>
+            <button
+              class="ponto"
+              type="button"
+              style={`left: ${p.x}%; top: ${p.y}%`}
+              aria-expanded="false"
+              aria-controls={`peca-${a.id}-${j}`}
+              aria-label={p.nome}
+              data-ponto
+            >
+              <span aria-hidden="true">+</span>
+            </button>
+            <div
+              class:list={['peca-cartao', ...lado(p).map((l) => `peca-cartao--${l}`)]}
+              id={`peca-${a.id}-${j}`}
+              style={`left: ${p.x}%; top: ${p.y}%`}
+              hidden
+            >
+              <Image src={foto(p.img)} alt="" widths={[120, 200]} sizes="96px" loading="lazy" decoding="async" />
+              <div>
+                <p class="peca-cartao__rotulo">{p.rotulo}</p>
+                <p class="peca-cartao__nome">{p.nome}</p>
+                {p.produto ? (
+                  <>
+                    <button class="peca-acao" type="button" data-orcamento={JSON.stringify({ id: p.img, nome: p.nome, href: p.href })}>
+                      Adicionar ao orçamento <span aria-hidden="true">+</span>
+                    </button>
+                    <a class="peca-acao" href={p.href}>Ver peça <Icone nome="seta-direita" tamanho={16} /></a>
+                  </>
+                ) : (
+                  <a class="peca-acao" href={p.href}>Ver peças <Icone nome="seta-direita" tamanho={16} /></a>
+                )}
+              </div>
+            </div>
+          </>
+        ))}
+      </div>
+
+      <div class="contentor">
+        <h3 class="pecas-titulo">Peças deste ambiente</h3>
+        <ul class="pecas">
+          {a.pecas.map((p) => (
+            <li class="peca">
+              <Image src={foto(p.img)} alt="" widths={[300, 480]} sizes="(min-width: 900px) 270px, 62vw" loading="lazy" decoding="async" />
+              <div class="peca__corpo">
+                <span class="peca__rotulo">{p.rotulo}</span>
+                <span class="peca__nome">{p.nome}</span>
+                {p.produto ? (
+                  <button class="peca-acao" type="button" data-orcamento={JSON.stringify({ id: p.img, nome: p.nome, href: p.href })}>
+                    Adicionar ao orçamento <span aria-hidden="true">+</span>
+                  </button>
+                ) : (
+                  <a class="peca-acao" href={p.href}>Ver peças <Icone nome="seta-direita" tamanho={16} /></a>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  ))}
+</section>
+
+<script>
+  import { adicionarAoOrcamento } from '../scripts/orcamento';
+
+  document.querySelectorAll<HTMLElement>('[data-inspiracao]').forEach((seccao) => {
+    const separadores = [...seccao.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const pontos = [...seccao.querySelectorAll<HTMLButtonElement>('[data-ponto]')];
+
+    const fecharPontos = (exceto?: HTMLButtonElement) =>
+      pontos.forEach((p) => {
+        if (p === exceto) return;
+        p.setAttribute('aria-expanded', 'false');
+        document.getElementById(p.getAttribute('aria-controls')!)!.hidden = true;
+      });
+
+    // Separadores (setas do teclado mudam de ambiente)
+    const escolher = (sep: HTMLButtonElement) => {
+      fecharPontos();
+      separadores.forEach((s) => {
+        const ativo = s === sep;
+        s.setAttribute('aria-selected', String(ativo));
+        s.tabIndex = ativo ? 0 : -1;
+        document.getElementById(s.getAttribute('aria-controls')!)!.hidden = !ativo;
+      });
+    };
+    separadores.forEach((s, i) => {
+      s.addEventListener('click', () => escolher(s));
+      s.addEventListener('keydown', (e) => {
+        const passo = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!passo) return;
+        const proximo = separadores[(i + passo + separadores.length) % separadores.length];
+        escolher(proximo);
+        proximo.focus();
+      });
+    });
+
+    // Pontos sobre as peças
+    pontos.forEach((p) =>
+      p.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const abrir = p.getAttribute('aria-expanded') !== 'true';
+        fecharPontos(p);
+        p.setAttribute('aria-expanded', String(abrir));
+        document.getElementById(p.getAttribute('aria-controls')!)!.hidden = !abrir;
+      }),
+    );
+    seccao.querySelectorAll('.peca-cartao').forEach((c) => c.addEventListener('click', (e) => e.stopPropagation()));
+    document.addEventListener('click', () => fecharPontos());
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const aberto = pontos.find((p) => p.getAttribute('aria-expanded') === 'true');
+      fecharPontos();
+      aberto?.focus();
+    });
+
+    // Adicionar ao orçamento
+    seccao.querySelectorAll<HTMLButtonElement>('[data-orcamento]').forEach((b) =>
+      b.addEventListener('click', () => {
+        adicionarAoOrcamento(JSON.parse(b.dataset.orcamento!));
+        seccao.querySelectorAll<HTMLButtonElement>(`[data-orcamento='${b.dataset.orcamento}']`).forEach((igual) => {
+          igual.textContent = 'No seu orçamento ✓';
+          igual.disabled = true;
+        });
+      }),
+    );
+  });
+</script>
+
+<style>
+  .topo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0 var(--espaco-6);
+  }
+
+  .ver-mais {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espaco-2);
+    min-height: var(--altura-botao);
+    margin-bottom: var(--espaco-6);
+    font: var(--botao);
+    color: var(--indigo);
+    text-decoration: none;
+  }
+
+  .ver-mais :global(.icone),
+  .peca-acao :global(.icone) {
+    color: var(--laranja);
+  }
+
+  .ver-mais:hover {
+    color: var(--laranja-texto);
+  }
+
+  /* Separadores */
+  .separadores {
+    display: flex;
+    gap: var(--espaco-1);
+    margin-bottom: var(--espaco-4);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .separador {
+    flex: 0 0 auto;
+    min-height: var(--altura-botao);
+    padding-inline: var(--espaco-4);
+    font: var(--botao);
+    white-space: nowrap;
+    color: var(--tinta-suave);
+    background: none;
+    border: 0;
+    border-bottom: 2px solid var(--linha);
+    cursor: pointer;
+    transition: color var(--duracao-rapida) var(--easing), border-color var(--duracao-rapida) var(--easing);
+  }
+
+  .separador:hover {
+    color: var(--tinta);
+  }
+
+  .separador[aria-selected='true'] {
+    color: var(--tinta);
+    border-bottom-color: var(--laranja);
+  }
+
+  /* Ambiente a toda a largura */
+  .ambiente[hidden] {
+    display: none;
+  }
+
+  .ambiente__foto {
+    position: relative;
+  }
+
+  .ambiente__foto > :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .ponto {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    margin: -14px 0 0 -14px;
+    padding: 0;
+    font: 600 16px/1 var(--fonte);
+    color: var(--sobre-laranja);
+    background: var(--laranja);
+    border: 2px solid var(--sobre-noite);
+    border-radius: var(--raio-pilula);
+    box-shadow: var(--sombra-2);
+    cursor: pointer;
+    transition: background-color var(--duracao-rapida) var(--easing), transform var(--duracao-rapida) var(--easing);
+  }
+
+  /* Alvo de toque de 44px sem aumentar o círculo */
+  .ponto::before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+  }
+
+  .ponto::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border: 2px solid var(--laranja);
+    border-radius: inherit;
+    opacity: 0;
+    animation: pulsar 2.4s var(--easing) infinite;
+  }
+
+  @keyframes pulsar {
+    from {
+      opacity: 0.8;
+      transform: scale(0.8);
+    }
+    to {
+      opacity: 0;
+      transform: scale(1.4);
+    }
+  }
+
+  .ponto:hover {
+    transform: scale(1.1);
+  }
+
+  .ponto[aria-expanded='true'] {
+    color: var(--sobre-noite);
+    background: var(--noite);
+  }
+
+  .ponto[aria-expanded='true'] span {
+    transform: rotate(45deg);
+  }
+
+  .ponto span {
+    transition: transform var(--duracao-rapida) var(--easing);
+  }
+
+  .peca-cartao {
+    position: absolute;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: var(--espaco-3);
+    width: min(320px, 85vw);
+    padding: var(--espaco-3);
+    background: var(--superficie);
+    box-shadow: var(--sombra-2);
+  }
+
+  .peca-cartao[hidden] {
+    display: none;
+  }
+
+  .peca-cartao--centro { --tx: -50%; }
+  .peca-cartao--dir { --tx: -24px; }
+  .peca-cartao--esq { --tx: calc(-100% + 24px); }
+  .peca-cartao--cima { --ty: calc(-100% - 28px); }
+  .peca-cartao--baixo { --ty: 28px; }
+
+  .peca-cartao {
+    transform: translate(var(--tx), var(--ty));
+  }
+
+  .peca-cartao > :global(img) {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+  }
+
+  .peca-cartao__rotulo,
+  .peca__rotulo {
+    font: var(--legenda);
+    color: var(--tinta-suave);
+  }
+
+  .peca-cartao__nome {
+    margin-block: 2px var(--espaco-2);
+    font: var(--titulo-4);
+    font-size: 15px;
+  }
+
+  .peca-acao {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espaco-1);
+    min-height: 32px;
+    padding: 0;
+    font: var(--botao);
+    font-size: 13px;
+    color: var(--indigo);
+    text-align: left;
+    white-space: nowrap;
+    text-decoration: none;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .peca-acao span {
+    color: var(--laranja);
+  }
+
+  .peca-acao:hover {
+    color: var(--laranja-texto);
+  }
+
+  .peca-acao:disabled {
+    color: var(--sucesso);
+    cursor: default;
+  }
+
+  /* Peças deste ambiente */
+  .pecas-titulo {
+    margin-block: var(--espaco-6) var(--espaco-4);
+    font: var(--titulo-4);
+  }
+
+  .pecas {
+    display: flex;
+    gap: var(--espaco-3);
+    margin: 0;
+    padding: 0 0 var(--espaco-2);
+    overflow-x: auto;
+    list-style: none;
+    scroll-snap-type: x mandatory;
+  }
+
+  .peca {
+    flex: 0 0 62%;
+    background: var(--superficie);
+    border: 1px solid var(--linha);
+    scroll-snap-align: start;
+  }
+
+  .peca > :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  .peca__corpo {
+    display: grid;
+    gap: 2px;
+    padding: var(--espaco-3) var(--espaco-4) var(--espaco-4);
+  }
+
+  .peca__nome {
+    margin-bottom: var(--espaco-1);
+    font: var(--titulo-4);
+  }
+
+  @media (min-width: 900px) {
+    .ponto {
+      width: 36px;
+      height: 36px;
+      margin: -18px 0 0 -18px;
+      font-size: 20px;
+      border-width: 3px;
+    }
+
+    .peca-cartao {
+      grid-template-columns: 96px 1fr;
+    }
+
+    .peca-cartao > :global(img) {
+      width: 96px;
+      height: 96px;
+    }
+
+    .pecas {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: var(--espaco-4);
+      overflow: visible;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ponto::after {
+      animation: none;
+    }
+  }
+</style>

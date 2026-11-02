@@ -5,6 +5,19 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-019 · 2026-11-02 · Inspiração para a casa (esboço 06)
+**Decisão:** aprovada a versão 2 do [esboço 06](design/esbocos/06-inspiracao.html):
+- Sobretítulo "Inspiração", título "Temos os móveis certos para o seu lar." (vem do site) e o link "Ver mais inspiração".
+- **4 separadores:** Sala de estar, Sala de jantar e Quarto Toronto, e Sala de estar Milão. Fotos a toda a largura, todas na mesma proporção, sem marca de água.
+- **Pontos laranja** sobre as peças. As peças Toronto com foto de produto têm "Adicionar ao orçamento" e "Ver peça". As restantes (quarto Toronto e Milão) mostram o nome da categoria, um recorte do ambiente e "Ver peças".
+- "Peças deste ambiente" por baixo, a deslizar na horizontal no mobile.
+- Nomes da galeria corrigidos ("Móvel bar Toronto", "Mesa extensível Toronto").
+- Odessa e Viana ficam de fora: as fotos são demasiado pequenas para a largura toda.
+- O mosaico "Quartos" em "Descobrir por divisão" passa para a foto q44, para não repetir o Quarto Toronto.
+- "Adicionar ao orçamento" grava na lista de orçamento (`src/scripts/orcamento.ts`) e atualiza o contador do cabeçalho.
+
+---
+
 ### D-018 · 2026-11-02 · Soluções por medida (esboço 05)
 **Decisão:** aprovado o [esboço 05](design/esbocos/05-solucoes-por-medida.html), a seguir a "Descobrir por divisão", com fundo `fundo-alt`:
 - Sobretítulo "Por medida", título "Personalizados à sua medida" (adaptado do site) e a introdução "Especialistas em fazer clientes satisfeitos... Seja o próximo!".

@@ -208,6 +208,8 @@ const fotosMedida: Record<string, string | undefined> = {
 <div class="gaveta-veu" hidden data-fechar-gaveta></div>
 
 <script>
+  import { EVENTO, lerOrcamento } from '../scripts/orcamento';
+
   const cabecalho = document.querySelector<HTMLElement>('[data-cabecalho]')!;
 
   // Cabeçalho transparente passa a sólido após scroll
@@ -274,14 +276,13 @@ const fotosMedida: Record<string, string | undefined> = {
   });
 
   // Contador da lista de orçamento (guardada no browser)
-  try {
-    const itens = JSON.parse(localStorage.getItem('gi-orcamento') ?? '[]');
-    const contador = document.querySelector<HTMLElement>('[data-contador-orcamento]')!;
-    if (Array.isArray(itens) && itens.length) {
-      contador.textContent = String(itens.length);
-      contador.hidden = false;
-    }
-  } catch {}
+  const contador = document.querySelector<HTMLElement>('[data-contador-orcamento]')!;
+  const mostrarContador = (n: number) => {
+    contador.textContent = String(n);
+    contador.hidden = n === 0;
+  };
+  mostrarContador(lerOrcamento().length);
+  document.addEventListener(EVENTO, (e) => mostrarContador((e as CustomEvent<number>).detail));
 </script>
 
 <style>

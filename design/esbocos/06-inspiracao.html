@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esboço 06 — Inspiração para a casa</title>
+<link rel="stylesheet" href="../../node_modules/@fontsource/poppins/400.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource/poppins/500.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource/poppins/600.css">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  body { margin: 0; font: var(--corpo); color: var(--tinta); background: var(--linha); }
+  .doc { max-width: 1300px; margin: 0 auto; padding: var(--espaco-6) var(--espaco-4); display: grid; gap: var(--espaco-7); }
+  .doc > header h1 { font: var(--titulo-2); margin: 0; }
+  .estado { font: var(--corpo-sm); color: var(--tinta-suave); margin: var(--espaco-2) 0 0; }
+  .rotulo { font: var(--legenda); color: var(--tinta-suave); margin: 0 0 var(--espaco-2); }
+  .quadro { background: var(--fundo); box-shadow: var(--sombra-2); overflow: hidden; }
+  .quadro--mobile { width: 390px; }
+  .contentor { max-width: var(--contentor); margin: 0 auto; padding: 0 var(--espaco-4); }
+  h2.t { font: var(--titulo-3); margin: 0 0 var(--espaco-3); }
+
+  .inspiracao { padding: var(--espaco-10) 0; background: var(--fundo); }
+  .cabeca { display: flex; align-items: end; justify-content: space-between; gap: var(--espaco-6); margin-bottom: var(--espaco-6); }
+  .cabeca::before { content: none; }
+  .traco { width: 48px; height: 3px; background: var(--laranja); margin-bottom: var(--espaco-4); }
+  .sobretitulo { font: var(--sobretitulo); letter-spacing: .08em; text-transform: uppercase; color: var(--laranja-texto); margin: 0 0 var(--espaco-2); }
+  .cabeca h2 { font: var(--titulo-1); margin: 0; max-width: 640px; }
+  .ver-mais { font: var(--botao); color: var(--indigo); white-space: nowrap; }
+  .ver-mais b { color: var(--laranja); }
+
+  .separadores { display: flex; gap: var(--espaco-1); margin-bottom: var(--espaco-4); }
+  .separadores { overflow-x: auto; }
+  .separador { white-space: nowrap; min-height: var(--altura-botao); padding: 0 var(--espaco-5); font: var(--botao); color: var(--tinta-suave); background: none; border: 0; border-bottom: 2px solid var(--linha); cursor: pointer; }
+  .separador[aria-selected="true"] { color: var(--tinta); border-bottom-color: var(--laranja); }
+
+  /* Ambiente a toda a largura */
+  .ambiente { position: relative; }
+  .ambiente[hidden] { display: none; }
+  .ambiente > img { display: block; width: 100%; height: auto; }
+  .ponto { position: absolute; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: var(--raio-pilula); background: var(--laranja); color: var(--sobre-laranja); border: 3px solid var(--sobre-noite); box-shadow: var(--sombra-2); font: 600 20px/1 var(--fonte); display: grid; place-items: center; cursor: pointer; padding: 0; }
+  .ponto::after { content: ""; position: absolute; inset: -8px; border-radius: inherit; border: 2px solid var(--laranja); opacity: 0; animation: pulsar 2.4s var(--easing) infinite; }
+  @keyframes pulsar { 0% { transform: scale(.8); opacity: .8; } 100% { transform: scale(1.4); opacity: 0; } }
+  .ponto[aria-expanded="true"] { background: var(--noite); color: var(--sobre-noite); }
+  .cartao-peca { position: absolute; z-index: 2; width: 260px; background: var(--superficie); box-shadow: var(--sombra-2); display: grid; grid-template-columns: 88px 1fr; gap: var(--espaco-3); padding: var(--espaco-3); transform: translate(-50%, calc(-100% - 28px)); }
+  .cartao-peca[hidden] { display: none; }
+  .cartao-peca img { width: 88px; height: 88px; object-fit: contain; background: var(--sobre-noite); }
+  .cartao-peca .cat { font: var(--legenda); color: var(--tinta-suave); margin: 0; }
+  .cartao-peca .nome { font: var(--titulo-4); margin: 2px 0 var(--espaco-2); }
+  .cartao-peca a { font: var(--botao); font-size: 13px; color: var(--indigo); display: block; }
+  .cartao-peca a + a { margin-top: 4px; }
+
+  /* Peças do ambiente */
+  .pecas-titulo { font: var(--titulo-4); margin: var(--espaco-6) 0 var(--espaco-4); }
+  .pecas { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--espaco-4); }
+  .peca { background: var(--superficie); border: 1px solid var(--linha); }
+  .peca img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; background: #fff; }
+  .peca div { padding: var(--espaco-3) var(--espaco-4) var(--espaco-4); display: grid; gap: 2px; }
+  .peca .cat { font: var(--legenda); color: var(--tinta-suave); }
+  .peca .nome { font: var(--titulo-4); }
+  .peca .acao { margin-top: var(--espaco-2); font: var(--botao); font-size: 13px; color: var(--indigo); display: inline-flex; gap: 6px; align-items: center; }
+  .peca .acao b { color: var(--laranja); }
+
+  /* Mobile */
+  .quadro--mobile .inspiracao { padding: var(--espaco-8) 0; }
+  .quadro--mobile .cabeca { display: block; }
+  .quadro--mobile .cabeca h2 { font: var(--titulo-2); }
+  .quadro--mobile .ver-mais { display: inline-block; margin-top: var(--espaco-3); }
+  .quadro--mobile .separador { padding: 0 var(--espaco-3); flex: 1; }
+  .quadro--mobile .ponto { width: 28px; height: 28px; margin: -14px 0 0 -14px; font-size: 14px; border-width: 2px; }
+  .quadro--mobile .pecas { display: flex; overflow-x: auto; gap: var(--espaco-3); padding-bottom: var(--espaco-2); }
+  .quadro--mobile .peca { flex: 0 0 62%; }
+
+  .tag { display: inline-block; margin-left: 4px; padding: 0 5px; font: 600 10px/16px var(--fonte); border-radius: var(--raio-1); vertical-align: middle; letter-spacing: 0; text-transform: none; }
+  .S { background: var(--sucesso-suave); color: var(--sucesso); }
+  .A { background: var(--info-suave); color: var(--info); }
+  .P { background: var(--laranja-suave); color: var(--laranja-texto); }
+  .SP { background: var(--indigo-suave); color: var(--indigo); }
+  table { width: 100%; border-collapse: collapse; background: var(--superficie); font: var(--corpo-sm); }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--linha); vertical-align: top; }
+  th { background: var(--fundo-alt); font-weight: 600; }
+  .notas { background: var(--superficie); padding: var(--espaco-5); font: var(--corpo-sm); }
+  .notas ul { margin: 0; padding-left: 20px; } .notas li + li { margin-top: var(--espaco-2); }
+</style>
+</head>
+<body>
+<div class="doc">
+  <header>
+    <h1>Esboço 06 — Inspiração para a casa</h1>
+    <p class="estado">Versão 2 · <b>aprovado</b> (D-019) · 2026-11-02 · Homepage, a seguir a "Soluções por medida" · Interativo: experimente os separadores e os pontos laranja · Origem: <span class="tag S">S</span> site <span class="tag SP">S→P</span> site corrigido <span class="tag A">A</span> aprovado <span class="tag P">P</span> proposta</p>
+  </header>
+
+  <section>
+    <p class="rotulo">Desktop · 1300px (a foto ocupa a largura toda)</p>
+    <div class="quadro" data-bloco></div>
+  </section>
+
+  <section>
+    <p class="rotulo">Mobile · 390px</p>
+    <div class="quadro quadro--mobile" data-bloco></div>
+  </section>
+
+  <section>
+    <h2 class="t">Copy e origem</h2>
+    <table>
+      <tr><th>Elemento</th><th>Texto</th><th>Origem</th></tr>
+      <tr><td>Sobretítulo</td><td>Inspiração</td><td><span class="tag A">A</span> item do menu</td></tr>
+      <tr><td>Título</td><td>Temos os móveis certos para o seu lar.</td><td><span class="tag S">S</span> páginas de categoria do site</td></tr>
+      <tr><td>Link</td><td>Ver mais inspiração → /inspiracao</td><td><span class="tag P">P</span></td></tr>
+      <tr><td>Separadores</td><td>Sala de estar Toronto · Sala de jantar Toronto · Quarto Toronto · Sala de estar Milão</td><td><span class="tag S">S</span> nomes dos ambientes na galeria</td></tr>
+      <tr><td>Peças</td><td>Base TV Toronto · Estante Toronto · Mesa de centro Toronto · Móvel bar Toronto · Mesa extensível Toronto · Aparador Toronto</td><td><span class="tag SP">S→P</span> nomes da galeria, com correções ("Movél Bar" → "Móvel bar", "Extensivel" → "extensível", minúsculas)</td></tr>
+      <tr><td>Categoria de cada peça</td><td>Salas de estar · Bases de TV, …</td><td><span class="tag A">A</span> navegação</td></tr>
+      <tr><td>Ações</td><td>Adicionar ao orçamento · Ver peça</td><td><span class="tag A">A</span> "Adicionar ao orçamento" (D-011) · <span class="tag P">P</span> "Ver peça"</td></tr>
+      <tr><td>Peças sem foto própria</td><td>Nome da categoria (ex.: "Mesas de cabeceira", "Consolas") + nome do ambiente; ação "Ver peças" → categoria</td><td><span class="tag A">A</span> categorias · <span class="tag P">P</span> "Ver peças"</td></tr>
+      <tr><td>Título da lista</td><td>Peças deste ambiente</td><td><span class="tag P">P</span></td></tr>
+    </table>
+  </section>
+
+  <section class="notas">
+    <h2 class="t">Estrutura e notas</h2>
+    <ul>
+      <li><b>4 ambientes</b> (D-?): Sala de estar, Sala de jantar e Quarto Toronto + Sala de estar Milão. Toronto tem as peças à venda em separado (foto de produto, "Adicionar ao orçamento"); nas restantes peças (quarto Toronto e Milão) a miniatura é um recorte do ambiente e o ponto leva à categoria ("Ver peças").</li>
+      <li><b>Mosaico "Quartos"</b> em "Descobrir por divisão" passa para outra foto de quarto (q44), para não repetir o Quarto Toronto na homepage.</li>
+      <li><b>Ambientes da coleção Toronto</b> (galeria do site): a foto do ambiente e as peças vendidas em separado. É o padrão "ambiente com produtos" das referências (Vitra / West Elm).</li>
+      <li><b>Foto a toda a largura</b> (spec: secções de inspiração full-bleed). Os <b>pontos laranja</b> pulsam devagar; ao clicar abre-se um cartão com a foto da peça, o nome, a categoria, "Adicionar ao orçamento" e "Ver peça". Esc ou um clique fora fecha.</li>
+      <li><b>"Peças deste ambiente"</b> por baixo repete as peças em cartões. No mobile, onde os pontos são pequenos, é a forma principal de navegar (deslizar na horizontal).</li>
+      <li><b>Imagens:</b> marcas de água cortadas (ambientes) ou tapadas a branco (fotos de produto); tratamento aprovado. Ficheiros em <code>design/assets/inspiracao/</code>.</li>
+      <li>"Adicionar ao orçamento" junta a peça à lista de orçamento (o "carrinho", D-011). O contador do cabeçalho atualiza logo.</li>
+      <li>As páginas de produto ainda não existem: "Ver peça" liga para a categoria até lá.</li>
+    </ul>
+  </section>
+</div>
+
+<template id="modelo">
+  <section class="inspiracao">
+    <div class="contentor">
+      <div class="cabeca">
+        <div>
+          <div class="traco"></div>
+          <p class="sobretitulo">Inspiração <span class="tag A">A</span></p>
+          <h2>Temos os móveis certos para o seu lar. <span class="tag S">S</span></h2>
+        </div>
+        <a class="ver-mais">Ver mais inspiração <b>→</b> <span class="tag P">P</span></a>
+      </div>
+      <div class="separadores" role="tablist"></div>
+    </div>
+    <div class="ambientes"></div>
+    <div class="contentor">
+      <h3 class="pecas-titulo">Peças deste ambiente <span class="tag P">P</span></h3>
+      <div class="pecas"></div>
+    </div>
+  </section>
+</template>
+
+<script>
+const AMB = [
+  { nome: 'Sala de estar Toronto', foto: '../assets/inspiracao/sala-estar-toronto.jpg', pecas: [
+    { nome: 'Base TV Toronto', cat: 'Salas de estar · Bases de TV', img: 'base-tv-toronto', x: 44, y: 60, real: 1 },
+    { nome: 'Estante Toronto', cat: 'Salas de estar · Estantes', img: 'estante-toronto', x: 59, y: 39, real: 1 },
+    { nome: 'Mesa de centro Toronto', cat: 'Salas de estar · Mesas de centro', img: 'mesa-centro-toronto', x: 57, y: 69, real: 1 },
+    { nome: 'Móvel bar Toronto', cat: 'Salas de jantar', img: 'movel-bar-toronto', x: 82, y: 44, real: 1 },
+  ]},
+  { nome: 'Sala de jantar Toronto', foto: '../assets/inspiracao/sala-jantar-toronto.jpg', pecas: [
+    { nome: 'Mesa extensível Toronto', cat: 'Salas de jantar · Mesas de refeição', img: 'mesa-extensivel-toronto', x: 40, y: 64, real: 1 },
+    { nome: 'Aparador Toronto', cat: 'Salas de jantar · Aparadores', img: 'aparador-toronto', x: 64, y: 62, real: 1 },
+  ]},
+  { nome: 'Quarto Toronto', foto: '../assets/inspiracao/quarto-toronto.jpg', pecas: [
+    { nome: 'Cama Toronto', cat: 'Quartos · Camas', img: 'cama-toronto', x: 44, y: 73, real: 1 },
+    { nome: 'Mesas de cabeceira', cat: 'Quarto Toronto', img: 'mesa-cabeceira-toronto', x: 26, y: 71 },
+    { nome: 'Cómodas', cat: 'Quarto Toronto', img: 'comoda-toronto', x: 13, y: 76 },
+    { nome: 'Camiseiros', cat: 'Quarto Toronto', img: 'camiseiro-toronto', x: 89, y: 69 },
+    { nome: 'Cadeirões, poltronas e pufes', cat: 'Quarto Toronto', img: 'cadeirao-toronto', x: 70, y: 70 },
+  ]},
+  { nome: 'Sala de estar Milão', foto: '../assets/inspiracao/sala-estar-milao.jpg', pecas: [
+    { nome: 'Bases de TV', cat: 'Sala de estar Milão', img: 'base-tv-milao', x: 57, y: 62 },
+    { nome: 'Mesas de centro', cat: 'Sala de estar Milão', img: 'mesa-centro-milao', x: 31, y: 75 },
+    { nome: 'Consolas', cat: 'Sala de estar Milão', img: 'consola-milao', x: 93, y: 52 },
+    { nome: 'Cadeirões, poltronas e pufes', cat: 'Sala de estar Milão', img: 'cadeirao-milao', x: 14, y: 56 },
+  ]},
+];
+const IMG = n => `../assets/inspiracao/${n}.jpg`;
+
+document.querySelectorAll('[data-bloco]').forEach((bloco, b) => {
+  bloco.append(document.getElementById('modelo').content.cloneNode(true));
+  const seps = bloco.querySelector('.separadores'), ambs = bloco.querySelector('.ambientes'), lista = bloco.querySelector('.pecas');
+  const mostrarPecas = a => { lista.innerHTML = a.pecas.map(p => `<article class="peca"><img src="${IMG(p.img)}" alt=""><div><span class="cat">${p.cat}</span><span class="nome">${p.nome}</span>${p.real ? '<a class="acao">Adicionar ao orçamento <b>+</b></a>' : '<a class="acao">Ver peças <b>→</b></a>'}</div></article>`).join(''); };
+  AMB.forEach((a, i) => {
+    const t = document.createElement('button');
+    t.className = 'separador'; t.role = 'tab'; t.textContent = a.nome; t.setAttribute('aria-selected', i === 0);
+    seps.append(t);
+    const el = document.createElement('div');
+    el.className = 'ambiente'; el.hidden = i !== 0;
+    el.innerHTML = `<img src="${a.foto}" alt="${a.nome}">` + a.pecas.map((p, j) =>
+      `<button class="ponto" style="left:${p.x}%;top:${p.y}%" aria-expanded="false" aria-label="${p.nome}">+</button>
+       <div class="cartao-peca" hidden style="left:${p.x}%;top:${p.y}%"><img src="${IMG(p.img)}" alt=""><div><p class="cat">${p.cat}</p><p class="nome">${p.nome}</p>${p.real ? '<a>Adicionar ao orçamento +</a><a>Ver peça →</a>' : '<a>Ver peças →</a>'}</div></div>`).join('');
+    ambs.append(el);
+    el.querySelectorAll('.ponto').forEach(pt => pt.addEventListener('click', e => {
+      e.stopPropagation();
+      const aberto = pt.getAttribute('aria-expanded') === 'true';
+      el.querySelectorAll('.ponto').forEach(o => { o.setAttribute('aria-expanded', 'false'); o.textContent = '+'; o.nextElementSibling.hidden = true; });
+      if (!aberto) { pt.setAttribute('aria-expanded', 'true'); pt.textContent = '×'; pt.nextElementSibling.hidden = false; }
+    }));
+    t.addEventListener('click', () => {
+      seps.querySelectorAll('.separador').forEach(s => s.setAttribute('aria-selected', s === t));
+      ambs.querySelectorAll('.ambiente').forEach((x, k) => x.hidden = k !== i);
+      mostrarPecas(a);
+    });
+  });
+  mostrarPecas(AMB[0]);
+});
+document.addEventListener('click', () => document.querySelectorAll('.ponto[aria-expanded="true"]').forEach(p => p.click()));
+</script>
+</body>
+</html>
