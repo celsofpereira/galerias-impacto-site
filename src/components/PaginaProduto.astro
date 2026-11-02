@@ -24,6 +24,7 @@ const galeria = [produto.foto, ...(produto.galeria ?? [])].map(foto);
 const grandes = await Promise.all(galeria.map((g) => getImage({ src: g, width: Math.min(g.width, 1600), format: 'webp' })));
 
 const href = urlProduto(produto);
+const miniatura = await getImage({ src: galeria[0], width: 200, format: 'webp' });
 const telefone = telefoneDaCategoria(produto.categoria);
 const mensagemWhatsApp = `Olá! Gostava de saber mais sobre o ${produto.nome}.`;
 const whatsapp = `${loja.whatsapp.href}?text=${encodeURIComponent(mensagemWhatsApp)}`;
@@ -112,7 +113,7 @@ const schema = {
       <p class="preco"><strong>Preço sob consulta</strong> <span>Orçamento gratuito, sem compromisso</span></p>
 
       <div class="acoes">
-        <button class="botao botao--lg botao--primario" type="button" data-orcamento={JSON.stringify({ id: produto.slug, nome: produto.nome, href })}>
+        <button class="botao botao--lg botao--primario" type="button" data-orcamento={JSON.stringify({ id: produto.slug, nome: produto.nome, href, foto: miniatura.src, sub: sub.rotulo })}>
           Adicionar ao orçamento
         </button>
         <div class="acoes__linha">

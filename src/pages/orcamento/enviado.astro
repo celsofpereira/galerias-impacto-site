@@ -1,0 +1,73 @@
+---
+// Confirmação do pedido de orçamento — esboço 10 aprovado (D-024).
+import Base from '../../layouts/Base.astro';
+import Icone from '../../components/Icone.astro';
+import { loja } from '../../data/loja';
+---
+
+<Base title="Pedido enviado - Galerias Impacto - Seixal" description="Recebemos o seu pedido de orçamento." noindex>
+  <main class="contentor enviado">
+    <span class="enviado__ok" aria-hidden="true"><Icone nome="visto" tamanho={32} /></span>
+    <h1 class="enviado__titulo">Obrigado! Recebemos o seu pedido.</h1>
+    <p class="enviado__texto">Responderemos às suas mensagens com a maior brevidade possível.</p>
+    <div class="enviado__caixa">
+      <strong>Enquanto espera, visite-nos!</strong>
+      <span>{loja.morada.join(' · ')}</span>
+      <span>{loja.horario.linhas[0]}</span>
+    </div>
+    <a class="botao botao--lg botao--contorno" href="/">Voltar à página inicial</a>
+  </main>
+</Base>
+
+<script>
+  import { limparOrcamento } from '../../scripts/orcamento';
+
+  limparOrcamento();
+  // Conversão na analítica (Plausible), se estiver ativa
+  (window as { plausible?: (evento: string) => void }).plausible?.('Orçamento enviado');
+</script>
+
+<style>
+  .enviado {
+    display: grid;
+    justify-items: center;
+    gap: var(--espaco-4);
+    padding-block: var(--espaco-9);
+    text-align: center;
+  }
+
+  .enviado__ok {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    color: var(--sucesso);
+    background: var(--sucesso-suave);
+    border-radius: var(--raio-pilula);
+  }
+
+  .enviado__titulo {
+    font: var(--titulo-2);
+  }
+
+  .enviado__texto {
+    max-width: 560px;
+    color: var(--tinta-suave);
+  }
+
+  .enviado__caixa {
+    display: grid;
+    gap: var(--espaco-1);
+    margin-top: var(--espaco-3);
+    padding: var(--espaco-5) var(--espaco-6);
+    font: var(--corpo-sm);
+    text-align: left;
+    background: var(--fundo-alt);
+  }
+
+  @media (min-width: 900px) {
+    .enviado__titulo {
+      font: var(--titulo-1);
+    }
+  }
+</style>

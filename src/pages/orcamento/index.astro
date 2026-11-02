@@ -1,0 +1,526 @@
+---
+// Página de orçamento — esboço 10 aprovado (D-024). Netlify Forms (D-010).
+import Base from '../../layouts/Base.astro';
+import CabecaSeccao from '../../components/CabecaSeccao.astro';
+import Icone from '../../components/Icone.astro';
+import { categorias, porMedida, urlCategoria } from '../../data/navegacao';
+import { loja } from '../../data/loja';
+
+const telefone = loja.telefones[2];
+const atalhos = [
+  ...categorias.filter((c) => ['sofas', 'quartos'].includes(c.slug)).map((c) => ({ rotulo: c.rotulo, href: urlCategoria(c) })),
+  ...porMedida.filter((m) => m.href !== '/portas-e-chao').map((m) => ({ rotulo: m.rotulo, href: m.href })),
+];
+---
+
+<Base
+  title="Pedir orçamento - Galerias Impacto - Seixal"
+  description="Peça o seu orçamento gratuito e sem compromisso. Fornecemos orçamentos para todos os nossos produtos, incluindo a respetiva entrega, montagem e assistência técnica."
+>
+  <main class="contentor">
+    <nav class="migalhas" aria-label="Migalhas">
+      <a href="/">Início</a>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">Orçamento</span>
+    </nav>
+
+    <div class="topo">
+      <CabecaSeccao
+        id="orcamento-titulo"
+        titulo="Pedir orçamento"
+        texto="Fornecemos orçamentos para todos os nossos produtos, incluindo a respetiva entrega, montagem e assistência técnica, mas também orçamentos à medida das soluções dos nossos clientes."
+      />
+    </div>
+
+    <div class="grelha">
+      <section aria-labelledby="lista-titulo">
+        <h2 class="subtitulo" id="lista-titulo">
+          O seu orçamento <small aria-live="polite"><span data-n>0</span> produtos</small>
+        </h2>
+        <ul class="lista" data-lista></ul>
+
+        <div class="vazio" data-vazio>
+          <strong>O seu orçamento ainda não tem produtos.</strong>
+          <p>
+            Junte produtos com "Adicionar ao orçamento" ou descreva no formulário o que procura — por exemplo, um roupeiro ou
+            uma cozinha por medida.
+          </p>
+          <div class="vazio__atalhos">
+            {atalhos.map((a) => <a class="chip" href={a.href}>{a.rotulo}</a>)}
+          </div>
+        </div>
+
+        <a class="continuar" href={urlCategoria(categorias.find((c) => c.slug === 'sofas')!)}>
+          Continuar a ver produtos <Icone nome="seta-direita" tamanho={20} />
+        </a>
+
+        <div class="ajuda">
+          <strong>Tem dúvidas? Entre em contacto!</strong>
+          <a class="ajuda__tel" href={`tel:${telefone.tel}`}>{telefone.numero}</a>
+          <span>{telefone.departamentos[telefone.departamentos.length - 1]} · {telefone.aviso}</span>
+          <span>{loja.horario.notaOrcamentos}</span>
+        </div>
+      </section>
+
+      <form
+        class="formulario"
+        name="orcamento"
+        method="POST"
+        action="/orcamento/enviado"
+        data-netlify="true"
+        netlify-honeypot="campo-isco"
+        aria-labelledby="dados-titulo"
+        data-formulario
+      >
+        <input type="hidden" name="form-name" value="orcamento" />
+        <input type="hidden" name="produtos" data-campo-produtos />
+        <p class="isco" aria-hidden="true">
+          <label>Não preencher <input name="campo-isco" tabindex="-1" autocomplete="off" /></label>
+        </p>
+
+        <h2 class="subtitulo" id="dados-titulo">Os seus dados</h2>
+        <p class="formulario__intro">
+          Contacte-nos para esclarecer as suas dúvidas. Responderemos às suas mensagens com a maior brevidade possível.
+        </p>
+
+        <div class="campos2">
+          <label class="campo">Nome <input name="nome" autocomplete="name" required /></label>
+          <label class="campo">Telefone <input name="telefone" type="tel" autocomplete="tel" required /></label>
+        </div>
+        <div class="campos2">
+          <label class="campo">Email <input name="email" type="email" autocomplete="email" required /></label>
+          <label class="campo">
+            Localidade <span class="opcional">(opcional)</span>
+            <input name="localidade" autocomplete="address-level2" aria-describedby="ajuda-localidade" />
+            <span class="campo__ajuda" id="ajuda-localidade">Para sabermos se a entrega é grátis (até 30 km).</span>
+          </label>
+        </div>
+
+        <fieldset class="opcoes">
+          <legend>Como prefere ser contactado?</legend>
+          <label><input type="radio" name="contacto" value="Telefone" checked /> Telefone</label>
+          <label><input type="radio" name="contacto" value="WhatsApp" /> WhatsApp</label>
+          <label><input type="radio" name="contacto" value="Email" /> Email</label>
+        </fieldset>
+
+        <label class="campo">
+          Medidas aproximadas <span class="opcional">(opcional)</span>
+          <input name="medidas" placeholder="Ex.: parede de 3,20 m × 2,60 m de altura" aria-describedby="ajuda-medidas" />
+          <span class="campo__ajuda" id="ajuda-medidas">Útil para roupeiros e cozinhas por medida.</span>
+        </label>
+
+        <label class="campo">
+          Escreva a sua mensagem <span class="opcional">(opcional)</span>
+          <textarea name="mensagem" rows="5"></textarea>
+        </label>
+
+        <label class="consentimento">
+          <input type="checkbox" name="consentimento" value="Sim" required />
+          <span>Li e concordo com a <a href="/privacidade">política de privacidade</a>.</span>
+        </label>
+
+        <button class="botao botao--lg botao--primario" type="submit">Enviar pedido de orçamento</button>
+        <p class="formulario__nota">Orçamento gratuito e sem compromisso.</p>
+      </form>
+    </div>
+
+    <template data-modelo-item>
+      <li class="item">
+        <img alt="" width="96" height="72" loading="lazy" />
+        <div>
+          <small></small>
+          <a></a>
+        </div>
+        <button class="item__remover" type="button">Remover</button>
+      </li>
+    </template>
+  </main>
+</Base>
+
+<script>
+  import { lerOrcamento, removerDoOrcamento } from '../../scripts/orcamento';
+
+  const lista = document.querySelector<HTMLUListElement>('[data-lista]')!;
+  const vazio = document.querySelector<HTMLElement>('[data-vazio]')!;
+  const n = document.querySelector<HTMLElement>('[data-n]')!;
+  const modelo = document.querySelector<HTMLTemplateElement>('[data-modelo-item]')!;
+  const formulario = document.querySelector<HTMLFormElement>('[data-formulario]')!;
+  const campoProdutos = document.querySelector<HTMLInputElement>('[data-campo-produtos]')!;
+
+  const desenhar = () => {
+    const itens = lerOrcamento();
+    lista.replaceChildren(
+      ...itens.map((item) => {
+        const li = modelo.content.firstElementChild!.cloneNode(true) as HTMLLIElement;
+        const img = li.querySelector('img')!;
+        if (item.foto) img.src = item.foto;
+        else img.remove();
+        li.querySelector('small')!.textContent = item.sub ?? '';
+        const a = li.querySelector('a')!;
+        a.href = item.href;
+        a.textContent = item.nome;
+        const remover = li.querySelector('button')!;
+        remover.setAttribute('aria-label', `Remover ${item.nome}`);
+        remover.addEventListener('click', () => {
+          removerDoOrcamento(item.id);
+          desenhar();
+        });
+        return li;
+      }),
+    );
+    lista.hidden = itens.length === 0;
+    vazio.hidden = itens.length > 0;
+    n.textContent = String(itens.length);
+    campoProdutos.value = itens.map((i) => `${i.nome} — ${new URL(i.href, location.origin).href}`).join('\n');
+  };
+
+  desenhar();
+
+  // Marca os campos depois de a pessoa tentar enviar (o browser mostra a mensagem)
+  formulario.addEventListener('submit', () => desenhar());
+  formulario.addEventListener(
+    'invalid',
+    () => formulario.classList.add('tentou-enviar'),
+    true,
+  );
+</script>
+
+<style>
+  .migalhas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-2);
+    padding-block: var(--espaco-4);
+    font: var(--corpo-sm);
+    color: var(--tinta-suave);
+  }
+
+  .migalhas a {
+    color: inherit;
+  }
+
+  .topo {
+    padding-top: var(--espaco-4);
+  }
+
+  .grelha {
+    display: grid;
+    gap: var(--espaco-7);
+    padding-bottom: var(--espaco-8);
+  }
+
+  .subtitulo {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--espaco-3);
+    margin-bottom: var(--espaco-4);
+    font: var(--titulo-3);
+  }
+
+  .subtitulo small {
+    font: var(--corpo-sm);
+    color: var(--tinta-suave);
+  }
+
+  /* Lista */
+  .lista {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--linha);
+  }
+
+  .lista[hidden],
+  .vazio[hidden] {
+    display: none;
+  }
+
+  .lista :global(.item) {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: var(--espaco-1) var(--espaco-4);
+    align-items: center;
+    padding-block: var(--espaco-4);
+    border-bottom: 1px solid var(--linha);
+  }
+
+  .lista :global(.item img) {
+    grid-row: span 2;
+    width: 72px;
+    height: 54px;
+    object-fit: cover;
+    background: #fff;
+    border: 1px solid var(--linha);
+  }
+
+  .lista :global(.item small) {
+    display: block;
+    font: var(--legenda);
+    color: var(--tinta-suave);
+  }
+
+  .lista :global(.item a) {
+    font: 600 15px/1.4 var(--fonte);
+    text-decoration: none;
+  }
+
+  .lista :global(.item a:hover) {
+    color: var(--laranja-texto);
+  }
+
+  .lista :global(.item__remover) {
+    justify-self: start;
+    min-height: 32px;
+    padding: 0;
+    font: var(--corpo-sm);
+    color: var(--tinta-suave);
+    text-decoration: underline;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .lista :global(.item__remover:hover) {
+    color: var(--erro);
+  }
+
+  .vazio {
+    display: grid;
+    gap: var(--espaco-3);
+    padding: var(--espaco-5);
+    background: var(--fundo-alt);
+  }
+
+  .vazio strong {
+    font: var(--titulo-4);
+  }
+
+  .vazio p {
+    font: var(--corpo-sm);
+    color: var(--tinta-suave);
+  }
+
+  .vazio__atalhos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-2);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding-inline: var(--espaco-4);
+    font: var(--botao);
+    font-size: 13px;
+    color: var(--indigo);
+    text-decoration: none;
+    background: var(--indigo-suave);
+    border-radius: var(--raio-pilula);
+  }
+
+  .continuar {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espaco-2);
+    min-height: var(--altura-botao);
+    margin-top: var(--espaco-3);
+    font: var(--botao);
+    color: var(--indigo);
+    text-decoration: none;
+  }
+
+  .continuar :global(.icone) {
+    color: var(--laranja);
+  }
+
+  .ajuda {
+    display: grid;
+    gap: var(--espaco-2);
+    margin-top: var(--espaco-5);
+    padding: var(--espaco-5);
+    font: var(--corpo-sm);
+    background: var(--fundo-alt);
+  }
+
+  .ajuda strong {
+    font: var(--titulo-4);
+  }
+
+  .ajuda__tel {
+    font: var(--titulo-3);
+    text-decoration: none;
+  }
+
+  /* Formulário */
+  .formulario {
+    display: grid;
+    gap: var(--espaco-4);
+    padding: var(--espaco-5) var(--espaco-4);
+    background: var(--superficie);
+    border: 1px solid var(--linha);
+    border-top: 3px solid var(--laranja);
+  }
+
+  .formulario .subtitulo {
+    margin-bottom: 0;
+  }
+
+  .formulario__intro {
+    font: var(--corpo-sm);
+    color: var(--tinta-suave);
+  }
+
+  .isco {
+    position: absolute;
+    left: -9999px;
+  }
+
+  .campos2 {
+    display: grid;
+    gap: var(--espaco-4);
+  }
+
+  .campo {
+    display: block;
+    font: var(--corpo-sm);
+    font-weight: 500;
+  }
+
+  .opcional {
+    font-weight: 400;
+    color: var(--tinta-suave);
+  }
+
+  .campo input,
+  .campo textarea {
+    display: block;
+    width: 100%;
+    min-height: var(--altura-botao);
+    margin-top: var(--espaco-2);
+    padding: var(--espaco-2) var(--espaco-3);
+    font: var(--corpo);
+    color: var(--tinta);
+    background: var(--superficie);
+    border: 1px solid var(--linha-forte);
+    border-radius: var(--raio-1);
+  }
+
+  .campo textarea {
+    resize: vertical;
+  }
+
+  .tentou-enviar .campo :invalid {
+    border-color: var(--erro);
+    box-shadow: inset 0 0 0 1px var(--erro);
+  }
+
+  .campo__ajuda {
+    display: block;
+    margin-top: var(--espaco-1);
+    font: var(--legenda);
+    color: var(--tinta-suave);
+  }
+
+  .opcoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-2);
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .opcoes legend {
+    width: 100%;
+    margin-bottom: var(--espaco-2);
+    padding: 0;
+    font: var(--corpo-sm);
+    font-weight: 500;
+  }
+
+  .opcoes label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espaco-2);
+    min-height: var(--altura-botao);
+    padding-inline: var(--espaco-4);
+    font: var(--corpo-sm);
+    font-weight: 500;
+    border: 1px solid var(--linha-forte);
+    border-radius: var(--raio-pilula);
+    cursor: pointer;
+  }
+
+  .opcoes label:has(:checked) {
+    border-color: var(--laranja);
+    background: var(--laranja-suave);
+  }
+
+  .opcoes input,
+  .consentimento input {
+    accent-color: var(--laranja);
+  }
+
+  .consentimento {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--espaco-3);
+    font: var(--corpo-sm);
+  }
+
+  .consentimento input {
+    flex: 0 0 20px;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+  }
+
+  .consentimento a {
+    color: var(--indigo);
+  }
+
+  .tentou-enviar .consentimento :invalid {
+    outline: 2px solid var(--erro);
+    outline-offset: 2px;
+  }
+
+  .formulario__nota {
+    font: var(--legenda);
+    text-align: center;
+    color: var(--tinta-suave);
+  }
+
+  @media (min-width: 600px) {
+    .campos2 {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .lista :global(.item) {
+      grid-template-columns: 96px 1fr auto;
+    }
+
+    .lista :global(.item img) {
+      grid-row: auto;
+      width: 96px;
+      height: 72px;
+    }
+
+    .lista :global(.item__remover) {
+      min-height: var(--altura-botao);
+    }
+  }
+
+  @media (min-width: 900px) {
+    .grelha {
+      grid-template-columns: 1fr 1.1fr;
+      align-items: start;
+      padding-bottom: var(--espaco-9);
+    }
+
+    .formulario {
+      padding: var(--espaco-6);
+    }
+  }
+</style>

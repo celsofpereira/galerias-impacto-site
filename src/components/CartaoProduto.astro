@@ -1,6 +1,6 @@
 ---
 // Cartão de produto — esboço 08 aprovado (D-022). Sem preço até à decisão do P-03.
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import Icone from './Icone.astro';
 import { type Produto, urlProduto } from '../data/produtos';
 
@@ -14,6 +14,7 @@ interface Props {
 
 const { produto, foto, subcategoria, ordem } = Astro.props;
 const href = urlProduto(produto);
+const miniatura = await getImage({ src: foto, width: 200, format: 'webp' });
 ---
 
 <article
@@ -33,7 +34,7 @@ const href = urlProduto(produto);
     <h3 class="produto__nome"><a href={href}>{produto.nome}</a></h3>
   </div>
   <div class="produto__acoes">
-    <button class="produto__orcamento" type="button" data-orcamento={JSON.stringify({ id: produto.slug, nome: produto.nome, href })}>
+    <button class="produto__orcamento" type="button" data-orcamento={JSON.stringify({ id: produto.slug, nome: produto.nome, href, foto: miniatura.src, sub: subcategoria })}>
       Adicionar ao orçamento <span aria-hidden="true">+</span>
     </button>
     <a class="produto__ver" href={href}>Ver produto <Icone nome="seta-direita" tamanho={16} /></a>

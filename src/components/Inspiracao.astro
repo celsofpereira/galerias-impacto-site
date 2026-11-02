@@ -1,7 +1,7 @@
 ---
 // Inspiração para a casa — esboço 06 aprovado (D-019).
 // Ambientes com pontos clicáveis sobre as peças; fotos a toda a largura.
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import Icone from './Icone.astro';
 import CabecaSeccao from './CabecaSeccao.astro';
 import { categorias, urlCategoria, urlSubcategoria } from '../data/navegacao';
@@ -74,6 +74,19 @@ const ambientes: { id: string; nome: string; foto: string; pecas: Peca[] }[] = [
   },
 ];
 
+/** Dados para "Adicionar ao orçamento" (miniatura e subcategoria para a lista em /orcamento). */
+const itemOrcamento = async (p: Peca) =>
+  JSON.stringify({
+    id: p.img,
+    nome: p.nome,
+    href: p.href,
+    foto: (await getImage({ src: foto(p.img), width: 200, format: 'webp' })).src,
+    sub: p.rotulo.split(' · ').pop(),
+  });
+const itens = Object.fromEntries(
+  await Promise.all(ambientes.flatMap((a) => a.pecas.filter((p) => p.produto).map(async (p) => [p.img, await itemOrcamento(p)]))),
+);
+
 /** Cartão do ponto: abre para o lado com mais espaço. */
 const lado = (p: Peca) => [p.x > 65 ? 'esq' : p.x < 35 ? 'dir' : 'centro', p.y < 40 ? 'baixo' : 'cima'];
 ---
@@ -138,7 +151,7 @@ const lado = (p: Peca) => [p.x > 65 ? 'esq' : p.x < 35 ? 'dir' : 'centro', p.y <
                 <p class="peca-cartao__nome">{p.nome}</p>
                 {p.produto ? (
                   <>
-                    <button class="peca-acao" type="button" data-orcamento={JSON.stringify({ id: p.img, nome: p.nome, href: p.href })}>
+                    <button class="peca-acao" type="button" data-orcamento={itens[p.img]}>
                       Adicionar ao orçamento <span aria-hidden="true">+</span>
                     </button>
                     <a class="peca-acao" href={p.href}>Ver peça <Icone nome="seta-direita" tamanho={16} /></a>
@@ -162,7 +175,7 @@ const lado = (p: Peca) => [p.x > 65 ? 'esq' : p.x < 35 ? 'dir' : 'centro', p.y <
                 <span class="peca__rotulo">{p.rotulo}</span>
                 <span class="peca__nome">{p.nome}</span>
                 {p.produto ? (
-                  <button class="peca-acao" type="button" data-orcamento={JSON.stringify({ id: p.img, nome: p.nome, href: p.href })}>
+                  <button class="peca-acao" type="button" data-orcamento={itens[p.img]}>
                     Adicionar ao orçamento <span aria-hidden="true">+</span>
                   </button>
                 ) : (

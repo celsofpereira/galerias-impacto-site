@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esboço 10 — Página de orçamento</title>
+<link rel="stylesheet" href="../../node_modules/@fontsource/poppins/400.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource/poppins/500.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource/poppins/600.css">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  body { margin: 0; font: var(--corpo); color: var(--tinta); background: var(--linha); }
+  .doc { max-width: 1300px; margin: 0 auto; padding: var(--espaco-6) var(--espaco-4); display: grid; gap: var(--espaco-6); }
+  .doc > header h1 { font: var(--titulo-2); margin: 0; }
+  .estado { font: var(--corpo-sm); color: var(--tinta-suave); margin: 6px 0 0; }
+  .rotulo { font: var(--legenda); color: var(--tinta-suave); margin: 0 0 var(--espaco-2); display: flex; gap: var(--espaco-3); align-items: center; flex-wrap: wrap; }
+  .rotulo button { font: var(--botao); font-size: 12px; padding: 4px 10px; border: 1px solid var(--linha-forte); background: var(--superficie); cursor: pointer; }
+  .rotulo button[aria-pressed="true"] { background: var(--noite); color: var(--sobre-noite); border-color: var(--noite); }
+  .quadro { background: var(--fundo); box-shadow: var(--sombra-2); overflow: hidden; }
+  .quadro--mobile { width: 390px; }
+  .contentor { max-width: var(--contentor); margin: 0 auto; padding: 0 var(--espaco-4); }
+  p { margin: 0; }
+  .cab-falso { background: var(--noite); color: var(--sobre-noite); font: var(--legenda); padding: 14px 24px; }
+
+  .topo { padding: var(--espaco-7) 0 var(--espaco-6); }
+  .migalhas { font: var(--corpo-sm); color: var(--tinta-suave); margin-bottom: var(--espaco-3); }
+  .traco { width: 48px; height: 3px; background: var(--laranja); margin-bottom: var(--espaco-4); }
+  .topo h1 { font: var(--titulo-1); margin: 0; }
+  .topo p { font: var(--corpo-lg); color: var(--tinta-suave); max-width: var(--coluna-texto); margin-top: var(--espaco-3); }
+
+  .grelha { display: grid; grid-template-columns: 1fr 1.1fr; gap: var(--espaco-7); padding-bottom: var(--espaco-9); align-items: start; }
+  h2 { font: var(--titulo-3); margin: 0 0 var(--espaco-4); display: flex; justify-content: space-between; align-items: baseline; }
+  h2 small { font: var(--corpo-sm); color: var(--tinta-suave); }
+
+  /* Lista */
+  .lista { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linha); }
+  .item { display: grid; grid-template-columns: 96px 1fr auto; gap: var(--espaco-4); align-items: center; padding: var(--espaco-4) 0; border-bottom: 1px solid var(--linha); }
+  .item img { width: 96px; height: 72px; object-fit: cover; background: #fff; border: 1px solid var(--linha); }
+  .item small { display: block; font: var(--legenda); color: var(--tinta-suave); }
+  .item a { font: var(--titulo-4); font-size: 15px; color: var(--tinta); text-decoration: none; }
+  .remover { font: var(--corpo-sm); color: var(--tinta-suave); background: none; border: 0; text-decoration: underline; cursor: pointer; min-height: 44px; }
+  .continuar { display: inline-flex; gap: 6px; margin-top: var(--espaco-4); font: var(--botao); color: var(--indigo); }
+  .continuar b { color: var(--laranja); }
+  .vazio { padding: var(--espaco-6); background: var(--fundo-alt); display: grid; gap: var(--espaco-3); }
+  .vazio strong { font: var(--titulo-4); }
+  .vazio p { color: var(--tinta-suave); font: var(--corpo-sm); }
+  .vazio .chips { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
+  .chip { font: var(--botao); font-size: 13px; color: var(--indigo); background: var(--indigo-suave); padding: 8px 14px; border-radius: var(--raio-pilula); }
+  .ajuda { margin-top: var(--espaco-6); padding: var(--espaco-5); background: var(--fundo-alt); display: grid; gap: var(--espaco-2); font: var(--corpo-sm); }
+  .ajuda strong { font: var(--titulo-4); }
+  .ajuda .tel { font: var(--titulo-3); }
+
+  /* Formulário */
+  .form { background: var(--superficie); border: 1px solid var(--linha); border-top: 3px solid var(--laranja); padding: var(--espaco-6); display: grid; gap: var(--espaco-4); }
+  .campos2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-4); }
+  label { display: block; font: var(--corpo-sm); font-weight: 500; }
+  label > input, label > textarea { display: block; margin-top: 6px; }
+  label .opc { font-weight: 400; color: var(--tinta-suave); }
+  input, textarea, select { font: var(--corpo); color: var(--tinta); padding: 10px 12px; min-height: var(--altura-botao); border: 1px solid var(--linha-forte); border-radius: var(--raio-1); background: var(--superficie); box-sizing: border-box; width: 100%; }
+  textarea { min-height: 120px; resize: vertical; }
+  .ajuda-campo { display: block; margin-top: 4px; font: var(--legenda); color: var(--tinta-suave); font-weight: 400; }
+  fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
+  legend { font: var(--corpo-sm); font-weight: 500; margin-bottom: 6px; padding: 0; }
+  .opcoes { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
+  .opcoes label { display: inline-flex; align-items: center; gap: 8px; padding: 0 14px; min-height: 40px; border: 1px solid var(--linha-forte); border-radius: var(--raio-pilula); font-weight: 500; cursor: pointer; }
+  .opcoes input { width: auto; min-height: 0; margin: 0; accent-color: var(--laranja); }
+  .consent { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
+  .consent input { width: 20px; min-height: 20px; margin: 2px 0 0; accent-color: var(--laranja); flex: 0 0 20px; }
+  .consent a { color: var(--indigo); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 var(--espaco-6); font: var(--botao); background: var(--laranja); color: var(--sobre-laranja); border: 0; cursor: pointer; }
+  .nota { font: var(--legenda); color: var(--tinta-suave); text-align: center; }
+
+  /* Enviado */
+  .enviado { padding: var(--espaco-9) 0; text-align: center; display: grid; justify-items: center; gap: var(--espaco-4); }
+  .enviado .ok { width: 64px; height: 64px; border-radius: var(--raio-pilula); background: var(--sucesso-suave); color: var(--sucesso); display: grid; place-items: center; }
+  .enviado h1 { font: var(--titulo-1); margin: 0; }
+  .enviado p { color: var(--tinta-suave); max-width: 560px; }
+  .enviado .caixa { margin-top: var(--espaco-4); padding: var(--espaco-5) var(--espaco-6); background: var(--fundo-alt); display: grid; gap: 6px; text-align: left; font: var(--corpo-sm); }
+  .btn2 { display: inline-flex; align-items: center; min-height: 52px; padding: 0 var(--espaco-6); font: var(--botao); border: 1px solid var(--indigo); color: var(--indigo); }
+
+  /* Mobile */
+  .quadro--mobile .grelha { grid-template-columns: 1fr; gap: var(--espaco-6); }
+  .quadro--mobile .topo h1 { font: var(--titulo-2); }
+  .quadro--mobile .topo p { font: var(--corpo); }
+  .quadro--mobile .campos2 { grid-template-columns: 1fr; }
+  .quadro--mobile .form { padding: var(--espaco-5) var(--espaco-4); }
+  .quadro--mobile .item { grid-template-columns: 72px 1fr; }
+  .quadro--mobile .item img { width: 72px; height: 54px; }
+  .quadro--mobile .remover { grid-column: 2; justify-self: start; min-height: 32px; padding: 0; }
+  .quadro--mobile .enviado h1 { font: var(--titulo-2); }
+
+  .tag { display: inline-block; margin-left: 4px; padding: 0 5px; font: 600 10px/16px var(--fonte); border-radius: var(--raio-1); vertical-align: middle; letter-spacing: 0; text-transform: none; }
+  .S { background: var(--sucesso-suave); color: var(--sucesso); }
+  .A { background: var(--info-suave); color: var(--info); }
+  .P { background: var(--laranja-suave); color: var(--laranja-texto); }
+  .SP { background: var(--indigo-suave); color: var(--indigo); }
+  table { width: 100%; border-collapse: collapse; background: var(--superficie); font: var(--corpo-sm); }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--linha); vertical-align: top; }
+  th { background: var(--fundo-alt); font-weight: 600; }
+  .notas { background: var(--superficie); padding: var(--espaco-5); font: var(--corpo-sm); }
+  .notas h2 { font: var(--titulo-3); }
+  .notas ul { margin: 0; padding-left: 20px; } .notas li + li { margin-top: var(--espaco-2); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="doc">
+  <header>
+    <h1>Esboço 10 — Página de orçamento (/orcamento)</h1>
+    <p class="estado"><b>Aprovado</b> (D-024) · 2026-11-02 · O "checkout" do site: lista de orçamento + formulário. Use os botões por cima de cada quadro para ver os três estados. Origem: <span class="tag S">S</span> site <span class="tag SP">S→P</span> site adaptado <span class="tag A">A</span> aprovado <span class="tag P">P</span> proposta</p>
+  </header>
+
+  <template id="modelo">
+    <div class="cab-falso">Cabeçalho (sólido) · o contador do orçamento mostra 3</div>
+    <div data-estado="lista">
+      <div class="contentor topo">
+        <p class="migalhas">Início › Orçamento <span class="tag A">A</span></p>
+        <div class="traco"></div>
+        <h1>Pedir orçamento <span class="tag A">A</span></h1>
+        <p>Fornecemos orçamentos para todos os nossos produtos, incluindo a respetiva entrega, montagem e assistência técnica, mas também orçamentos à medida das soluções dos nossos clientes. <span class="tag S">S</span></p>
+      </div>
+      <div class="contentor grelha">
+        <div>
+          <h2>O seu orçamento <span class="tag P">P</span> <small data-n>3 produtos</small></h2>
+          <ul class="lista" data-lista>
+            <li class="item"><img src="../assets/produto-luna/luna-1.jpg" alt=""><div><small>Chaiselongs e sofás de canto</small><a>Sofá Luna 3+2 lugares + chaise com 2 pufes</a></div><button class="remover">Remover <span class="tag P">P</span></button></li>
+            <li class="item"><img src="../assets/inspiracao/mesa-centro-toronto.jpg" alt=""><div><small>Mesas de centro</small><a>Mesa de centro Toronto</a></div><button class="remover">Remover</button></li>
+            <li class="item"><img src="../assets/inspiracao/cama-toronto.jpg" alt=""><div><small>Camas</small><a>Cama Toronto</a></div><button class="remover">Remover</button></li>
+          </ul>
+          <div class="vazio" data-vazio hidden>
+            <strong>O seu orçamento ainda não tem produtos. <span class="tag P">P</span></strong>
+            <p>Junte produtos com "Adicionar ao orçamento" ou descreva no formulário o que procura — por exemplo, um roupeiro ou uma cozinha por medida. <span class="tag P">P</span></p>
+            <div class="chips"><span class="chip">Sofás</span><span class="chip">Quartos</span><span class="chip">Roupeiros por medida</span><span class="chip">Cozinhas por medida</span></div>
+          </div>
+          <a class="continuar">Continuar a ver produtos <b>→</b> <span class="tag P">P</span></a>
+          <div class="ajuda">
+            <strong>Tem dúvidas? Entre em contacto! <span class="tag A">A</span></strong>
+            <span class="tel">917 041 180</span>
+            <span>Mobiliário em geral · (Custo de chamada para rede móvel nacional) <span class="tag A">A</span></span>
+            <span>Para orçamentos de roupeiros e/ou cozinhas, pedimos que chegue sempre com o mínimo de 1h de antecedência em relação aos horários de fecho! <span class="tag A">A</span></span>
+          </div>
+        </div>
+
+        <form class="form" onsubmit="return false">
+          <h2>Os seus dados <span class="tag P">P</span></h2>
+          <p style="font: var(--corpo-sm); color: var(--tinta-suave);">Contacte-nos para esclarecer as suas dúvidas. Responderemos às suas mensagens com a maior brevidade possível. <span class="tag S">S</span></p>
+          <div class="campos2">
+            <label>Nome <span class="tag S">S</span><input autocomplete="name" required></label>
+            <label>Telefone <span class="tag S">S</span><input type="tel" autocomplete="tel" required></label>
+          </div>
+          <div class="campos2">
+            <label>Email <span class="opc">(opcional)</span> <span class="tag S">S</span><input type="email" autocomplete="email"></label>
+            <label>Localidade <span class="opc">(opcional)</span> <span class="tag SP">S→P</span><input autocomplete="address-level2"><span class="ajuda-campo">Para sabermos se a entrega é grátis (até 30 km). <span class="tag P">P</span></span></label>
+          </div>
+          <fieldset>
+            <legend>Como prefere ser contactado? <span class="tag P">P</span></legend>
+            <div class="opcoes">
+              <label><input type="radio" name="c" checked> Telefone</label>
+              <label><input type="radio" name="c"> WhatsApp</label>
+              <label><input type="radio" name="c"> Email</label>
+            </div>
+          </fieldset>
+          <label>Medidas aproximadas <span class="opc">(opcional)</span> <span class="tag A">A</span><input placeholder="Ex.: parede de 3,20 m × 2,60 m de altura"><span class="ajuda-campo">Útil para roupeiros e cozinhas por medida. <span class="tag P">P</span></span></label>
+          <label>Escreva a sua mensagem <span class="opc">(opcional)</span> <span class="tag S">S</span><textarea></textarea></label>
+          <label class="consent"><input type="checkbox" required><span>Li e concordo com a <a>política de privacidade</a>. <span class="tag S">S</span></span></label>
+          <button class="btn" data-enviar>Enviar pedido de orçamento <span class="tag P">P</span></button>
+          <p class="nota">Orçamento gratuito e sem compromisso. <span class="tag P">P</span></p>
+        </form>
+      </div>
+    </div>
+
+    <div data-estado="enviado" hidden>
+      <div class="contentor enviado">
+        <span class="ok"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span>
+        <h1>Obrigado! Recebemos o seu pedido. <span class="tag P">P</span></h1>
+        <p>Responderemos às suas mensagens com a maior brevidade possível. <span class="tag S">S</span></p>
+        <div class="caixa">
+          <strong>Enquanto espera, visite-nos! <span class="tag P">P</span></strong>
+          <span>Rua Cidade Lourenço Marques, nº 9 · Quinta de São Nicolau · 2855-134 Corroios, Seixal</span>
+          <span>Segunda a sábado, das 09h às 13h e das 15h às 19h. <span class="tag A">A</span></span>
+        </div>
+        <a class="btn2">Voltar à página inicial <span class="tag P">P</span></a>
+      </div>
+    </div>
+  </template>
+
+  <section>
+    <p class="rotulo">Desktop · 1200px <button data-ver="cheio" aria-pressed="true">Com produtos</button><button data-ver="vazio">Vazio</button><button data-ver="enviado">Enviado</button></p>
+    <div class="quadro" data-bloco></div>
+  </section>
+  <section>
+    <p class="rotulo">Mobile · 390px <button data-ver="cheio" aria-pressed="true">Com produtos</button><button data-ver="vazio">Vazio</button><button data-ver="enviado">Enviado</button></p>
+    <div class="quadro quadro--mobile" data-bloco></div>
+  </section>
+
+  <section>
+    <h2 style="font: var(--titulo-3); margin: 0 0 var(--espaco-3);">Copy e origem</h2>
+    <table>
+      <tr><th>Elemento</th><th>Texto</th><th>Origem</th></tr>
+      <tr><td>Título</td><td>Pedir orçamento</td><td><span class="tag A">A</span> (botão do herói)</td></tr>
+      <tr><td>Introdução</td><td>Fornecemos orçamentos para todos os nossos produtos, … à medida das soluções dos nossos clientes.</td><td><span class="tag S">S</span> /transporte-montagem (já aprovado no menu "Por medida")</td></tr>
+      <tr><td>Lista</td><td>O seu orçamento · N produtos · Remover · Continuar a ver produtos</td><td><span class="tag P">P</span></td></tr>
+      <tr><td>Lista vazia</td><td>O seu orçamento ainda não tem produtos. · Junte produtos com "Adicionar ao orçamento" ou descreva no formulário o que procura — por exemplo, um roupeiro ou uma cozinha por medida.</td><td><span class="tag P">P</span></td></tr>
+      <tr><td>Formulário: título e introdução</td><td>Os seus dados · Contacte-nos para esclarecer as suas dúvidas. Responderemos às suas mensagens com a maior brevidade possível.</td><td><span class="tag P">P</span> · <span class="tag S">S</span> /contactos</td></tr>
+      <tr><td>Campos</td><td>Nome · Telefone · Email (opcional) · Localidade (opcional) · Medidas aproximadas (opcional) · Escreva a sua mensagem (opcional)</td><td><span class="tag S">S</span> formulário de /contactos ("Morada" → "Localidade", só é preciso para a distância) · <span class="tag A">A</span> medidas (spec §5.5)</td></tr>
+      <tr><td>Ajudas dos campos</td><td>Para sabermos se a entrega é grátis (até 30 km). · Útil para roupeiros e cozinhas por medida. · Ex.: parede de 3,20 m × 2,60 m de altura</td><td><span class="tag P">P</span></td></tr>
+      <tr><td>Contacto preferido</td><td>Como prefere ser contactado? Telefone · WhatsApp · Email</td><td><span class="tag P">P</span></td></tr>
+      <tr><td>Consentimento</td><td>Li e concordo com a política de privacidade.</td><td><span class="tag S">S</span> /contactos (RGPD)</td></tr>
+      <tr><td>Botão (laranja)</td><td>Enviar pedido de orçamento · por baixo: Orçamento gratuito e sem compromisso.</td><td><span class="tag P">P</span> (no site: "Enviar")</td></tr>
+      <tr><td>Página de confirmação</td><td>Obrigado! Recebemos o seu pedido. · Responderemos às suas mensagens com a maior brevidade possível. · Enquanto espera, visite-nos! · Voltar à página inicial</td><td><span class="tag P">P</span> · <span class="tag S">S</span></td></tr>
+    </table>
+  </section>
+
+  <section class="notas">
+    <h2>Estrutura e notas</h2>
+    <ul>
+      <li><b>Lista à esquerda, formulário à direita</b> (empilhados no mobile, com a lista primeiro). Cada produto da lista tem foto, subcategoria, nome com link e "Remover".</li>
+      <li><b>Sem produtos também se pode pedir orçamento</b>, para quem quer algo por medida ou ainda não escolheu. A lista vazia mostra atalhos para as categorias.</li>
+      <li><b>Só Nome, Telefone e o consentimento são obrigatórios</b>: menos campos, mais pedidos. Os produtos da lista seguem automaticamente com o pedido.</li>
+      <li><b>Envio pela Netlify Forms</b> (D-010), com proteção anti-spam sem captcha. O email de destino fica por decidir (P-14). Validação acessível: erros por baixo do campo e foco no primeiro erro.</li>
+      <li>Depois de enviar, a lista esvazia e abre a <b>página de confirmação</b> (<code>/orcamento/enviado</code>), que conta como conversão na analítica (Plausible).</li>
+      <li>"Pedir orçamento" e "Solicite o seu orçamento" em todo o site passam a levar aqui.</li>
+    </ul>
+  </section>
+</div>
+<script>
+document.querySelectorAll('[data-bloco]').forEach(bloco => {
+  bloco.append(document.getElementById('modelo').content.cloneNode(true));
+  const sec = bloco.closest('section');
+  const lista = bloco.querySelector('[data-lista]'), vazio = bloco.querySelector('[data-vazio]'), n = bloco.querySelector('[data-n]');
+  const estado = v => {
+    sec.querySelectorAll('[data-ver]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ver === v));
+    bloco.querySelector('[data-estado="lista"]').hidden = v === 'enviado';
+    bloco.querySelector('[data-estado="enviado"]').hidden = v !== 'enviado';
+    lista.hidden = v === 'vazio'; vazio.hidden = v !== 'vazio';
+    n.textContent = v === 'vazio' ? '0 produtos' : `${lista.children.length} produtos`;
+  };
+  sec.querySelectorAll('[data-ver]').forEach(b => b.onclick = () => estado(b.dataset.ver));
+  lista.querySelectorAll('.remover').forEach(b => b.onclick = () => { b.closest('li').remove(); n.textContent = `${lista.children.length} produtos`; if (!lista.children.length) estado('vazio'); });
+  bloco.querySelector('[data-enviar]').onclick = () => estado('enviado');
+});
+</script>
+</body>
+</html>

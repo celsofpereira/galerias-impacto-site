@@ -4,6 +4,9 @@ export interface ItemOrcamento {
   id: string;
   nome: string;
   href: string;
+  /** Miniatura (URL) e subcategoria, para a lista em /orcamento. */
+  foto?: string;
+  sub?: string;
 }
 
 const CHAVE = 'gi-orcamento';
@@ -18,15 +21,29 @@ export function lerOrcamento(): ItemOrcamento[] {
   }
 }
 
+export function removerDoOrcamento(id: string) {
+  const itens = lerOrcamento().filter((i) => i.id !== id);
+  guardar(itens);
+  return itens;
+}
+
+export function limparOrcamento() {
+  guardar([]);
+}
+
+function guardar(itens: ItemOrcamento[]) {
+  try {
+    localStorage.setItem(CHAVE, JSON.stringify(itens));
+  } catch {}
+  document.dispatchEvent(new CustomEvent(EVENTO, { detail: itens.length }));
+}
+
 /** Junta um item (sem duplicados) e avisa o resto da página. Devolve false se já lá estava. */
 export function adicionarAoOrcamento(item: ItemOrcamento): boolean {
   const itens = lerOrcamento();
   if (itens.some((i) => i.id === item.id)) return false;
   itens.push(item);
-  try {
-    localStorage.setItem(CHAVE, JSON.stringify(itens));
-  } catch {}
-  document.dispatchEvent(new CustomEvent(EVENTO, { detail: itens.length }));
+  guardar(itens);
   return true;
 }
 

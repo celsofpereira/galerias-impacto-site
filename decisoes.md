@@ -5,6 +5,18 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-024 · 2026-11-02 · Página de orçamento (esboço 10)
+**Decisão:** aprovado o [esboço 10](design/esbocos/10-orcamento.html):
+- `/orcamento`: título "Pedir orçamento" com a introdução de /transporte-montagem. A lista de orçamento ("O seu orçamento", "Remover", "Continuar a ver produtos") fica à esquerda e o formulário ("Os seus dados") à direita.
+- **Campos:** Nome, Telefone e **Email obrigatórios** (o Celso acrescentou o email); Localidade (substitui "Morada": só serve para a distância de entrega), Medidas aproximadas e Mensagem opcionais; "Como prefere ser contactado?" (Telefone, WhatsApp, Email); consentimento "Li e concordo com a política de privacidade." (vem do site).
+- Botão laranja "Enviar pedido de orçamento" e a nota "Orçamento gratuito e sem compromisso.". Pode pedir-se orçamento com a lista vazia.
+- Envio pela **Netlify Forms** (`name="orcamento"`, anti-spam com campo isco). Os produtos da lista seguem num campo escondido.
+- `/orcamento/enviado`: "Obrigado! Recebemos o seu pedido.", a frase do site sobre a resposta, a morada, o horário e "Voltar à página inicial". A lista esvazia e conta como conversão no Plausible.
+
+**Falta:** o email de destino dos pedidos (P-14).
+
+---
+
 ### D-023 · 2026-11-02 · Modelo da página de produto (esboço 09)
 **Decisão:** aprovado o [esboço 09](design/esbocos/09-produto.html), no endereço `/[categoria]/[subcategoria]/[produto]`:
 - **Galeria** 4:3 com miniaturas, setas, deslizar no telemóvel, zoom ao passar o rato e foto em ecrã inteiro ao clicar.
