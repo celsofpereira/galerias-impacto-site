@@ -51,6 +51,10 @@ export const loja = {
 } as const;
 
 /** Faixa de serviços (ícones do site atual). */
+/** Telefone do departamento certo para cada categoria (cozinhas, portas e chão → 913; resto → 917). */
+export const telefoneDaCategoria = (categoria: string) =>
+  ['cozinhas-por-medida', 'portas-e-chao'].includes(categoria) ? loja.telefones[3] : loja.telefones[2];
+
 export const servicos = [
   'Orçamentos gratuitos',
   'Assistência técnica ao cliente',

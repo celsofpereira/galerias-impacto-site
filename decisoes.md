@@ -5,6 +5,18 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-023 · 2026-11-02 · Modelo da página de produto (esboço 09)
+**Decisão:** aprovado o [esboço 09](design/esbocos/09-produto.html), no endereço `/[categoria]/[subcategoria]/[produto]`:
+- **Galeria** 4:3 com miniaturas, setas, deslizar no telemóvel, zoom ao passar o rato e foto em ecrã inteiro ao clicar.
+- **Informação** (fixa ao fazer scroll no desktop): subcategoria, nome, características do site atual (corrigidas para o AO90: "incluídas", "sintéticos", "chaise"), "Preço sob consulta · Orçamento gratuito, sem compromisso".
+- **Ações:** "Adicionar ao orçamento" (laranja), WhatsApp com a mensagem "Olá! Gostava de saber mais sobre o [produto].", e Ligar para o departamento certo (917 041 180 para mobiliário, colchões e roupeiros; 913 887 539 para cozinhas, portas e chão).
+- Bloco de serviços (entregas, montagem, assistência) e "Também poderá gostar" (4 produtos da mesma subcategoria).
+- Schema.org `Product` para o Google.
+
+**Falta:** dimensões e materiais (P-36).
+
+---
+
 ### D-022 · 2026-11-02 · Modelo da página de categoria (esboço 08)
 **Decisão:** aprovado o [esboço 08](design/esbocos/08-categoria.html) como modelo para todas as categorias:
 - Herói curto com foto de ambiente, migalhas, título e "N produtos".

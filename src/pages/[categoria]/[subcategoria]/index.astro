@@ -1,8 +1,8 @@
 ---
-import Base from '../../layouts/Base.astro';
-import ListagemCategoria from '../../components/ListagemCategoria.astro';
-import { categorias } from '../../data/navegacao';
-import { produtosDaCategoria } from '../../data/produtos';
+import Base from '../../../layouts/Base.astro';
+import ListagemCategoria from '../../../components/ListagemCategoria.astro';
+import { categorias } from '../../../data/navegacao';
+import { produtosDaCategoria } from '../../../data/produtos';
 
 // Uma página por subcategoria (SEO); os chips filtram sem recarregar.
 export function getStaticPaths() {

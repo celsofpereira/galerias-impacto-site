@@ -1,0 +1,529 @@
+---
+// Página de produto — esboço 09 aprovado (D-023). Sem preço até à decisão do P-03.
+import { Image, getImage } from 'astro:assets';
+import Icone from './Icone.astro';
+import IconeWhatsApp from './IconeWhatsApp.astro';
+import CartaoProduto from './CartaoProduto.astro';
+import CabecaSeccao from './CabecaSeccao.astro';
+import { type Categoria, urlCategoria, urlSubcategoria } from '../data/navegacao';
+import { type Produto, relacionados, urlProduto } from '../data/produtos';
+import { loja, telefoneDaCategoria } from '../data/loja';
+
+interface Props {
+  produto: Produto;
+  categoria: Categoria;
+}
+
+const { produto, categoria } = Astro.props;
+const sub = categoria.subcategorias.find((s) => s.slug === produto.subcategoria)!;
+
+const ficheiros = import.meta.glob<{ default: ImageMetadata }>('../assets/produtos/*/*.jpg', { eager: true });
+const foto = (nome: string) => ficheiros[`../assets/produtos/${produto.categoria}/${nome}.jpg`].default;
+const galeria = [produto.foto, ...(produto.galeria ?? [])].map(foto);
+// Versão grande para a vista em ecrã inteiro
+const grandes = await Promise.all(galeria.map((g) => getImage({ src: g, width: Math.min(g.width, 1600), format: 'webp' })));
+
+const href = urlProduto(produto);
+const telefone = telefoneDaCategoria(produto.categoria);
+const mensagemWhatsApp = `Olá! Gostava de saber mais sobre o ${produto.nome}.`;
+const whatsapp = `${loja.whatsapp.href}?text=${encodeURIComponent(mensagemWhatsApp)}`;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: produto.nome,
+  category: `${categoria.rotulo} > ${sub.rotulo}`,
+  image: grandes.map((g) => new URL(g.src, Astro.site).href),
+  ...(produto.caracteristicas && { description: produto.caracteristicas.join('. ') + '.' }),
+  brand: { '@type': 'Brand', name: loja.nome },
+  url: new URL(href, Astro.site).href,
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+<div class="contentor">
+  <nav class="migalhas" aria-label="Migalhas">
+    <a href="/">Início</a>
+    <span aria-hidden="true">›</span>
+    <a href={urlCategoria(categoria)}>{categoria.rotulo}</a>
+    <span aria-hidden="true">›</span>
+    <a href={urlSubcategoria(categoria, sub)}>{sub.rotulo}</a>
+    <span aria-hidden="true">›</span>
+    <span aria-current="page">{produto.nome}</span>
+  </nav>
+
+  <section class="produto">
+    <div class="galeria" data-galeria aria-roledescription="galeria" aria-label={`Fotografias de ${produto.nome}`}>
+      <div class="galeria__principal">
+        <ul class="galeria__pista" data-pista>
+          {galeria.map((g, i) => (
+            <li class="galeria__item">
+              <button class="galeria__ampliar" type="button" aria-label={`Ampliar foto ${i + 1} de ${galeria.length}`} data-ampliar={i}>
+                <Image
+                  src={g}
+                  alt={i === 0 ? produto.nome : ''}
+                  widths={[480, 720, 1000, 1400]}
+                  sizes="(min-width: 900px) 640px, 100vw"
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  fetchpriority={i === 0 ? 'high' : 'auto'}
+                />
+              </button>
+            </li>
+          ))}
+        </ul>
+        <span class="galeria__lupa" aria-hidden="true"><Icone nome="pesquisa" tamanho={20} /></span>
+        {galeria.length > 1 && (
+          <div class="galeria__setas">
+            <button type="button" aria-label="Foto anterior" data-anterior><Icone nome="chevron-esquerda" /></button>
+            <button type="button" aria-label="Foto seguinte" data-seguinte><Icone nome="chevron-direita" /></button>
+          </div>
+        )}
+      </div>
+      {galeria.length > 1 && (
+        <div class="miniaturas">
+          {galeria.map((g, i) => (
+            <button type="button" aria-label={`Ver foto ${i + 1}`} aria-current={i === 0 ? 'true' : undefined} data-miniatura={i}>
+              <Image src={g} alt="" widths={[160, 240]} sizes="120px" loading="lazy" />
+            </button>
+          ))}
+        </div>
+      )}
+      <dialog class="ecra-inteiro" data-dialogo>
+        <img alt="" data-grande data-fontes={JSON.stringify(grandes.map((g) => g.src))} />
+        <form method="dialog"><button class="ecra-inteiro__fechar" aria-label="Fechar"><Icone nome="fechar" /></button></form>
+      </dialog>
+    </div>
+
+    <div class="info">
+      <div>
+        <p class="info__sub">{sub.rotulo}</p>
+        <h1 class="info__nome">{produto.nome}</h1>
+      </div>
+
+      {produto.caracteristicas && (
+        <ul class="caracteristicas">
+          {produto.caracteristicas.map((c) => (
+            <li><Icone nome="visto" tamanho={20} />{c}</li>
+          ))}
+        </ul>
+      )}
+
+      <p class="preco"><strong>Preço sob consulta</strong> <span>Orçamento gratuito, sem compromisso</span></p>
+
+      <div class="acoes">
+        <button class="botao botao--lg botao--primario" type="button" data-orcamento={JSON.stringify({ id: produto.slug, nome: produto.nome, href })}>
+          Adicionar ao orçamento
+        </button>
+        <div class="acoes__linha">
+          <a class="botao botao--lg botao--contorno" href={whatsapp} target="_blank" rel="noopener">
+            <IconeWhatsApp tamanho={20} />
+            WhatsApp
+          </a>
+          <a class="botao botao--lg botao--contorno" href={`tel:${telefone.tel}`}>
+            <Icone nome="telefone" tamanho={20} />{telefone.numero}
+          </a>
+        </div>
+        <p class="acoes__nota">{telefone.departamentos[telefone.departamentos.length - 1]} · {telefone.aviso}</p>
+      </div>
+
+      <ul class="servicos">
+        <li><Icone nome="entrega" /><span><strong>Entregas grátis</strong>Num raio de 30 km</span></li>
+        <li><Icone nome="montagem" /><span><strong>Montagem grátis</strong>Sem custos adicionais</span></li>
+        <li><Icone nome="assistencia" /><span><strong>Assistência grátis</strong>Durante os primeiros 2 anos*</span></li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<section class="seccao relacionados" aria-labelledby="relacionados-titulo">
+  <div class="contentor">
+    <CabecaSeccao id="relacionados-titulo" titulo="Também poderá gostar" />
+    <div class="relacionados__grelha">
+      {relacionados(produto).map((r, i) => (
+        <CartaoProduto
+          produto={r}
+          foto={foto(r.foto)}
+          subcategoria={categoria.subcategorias.find((s) => s.slug === r.subcategoria)!.rotulo}
+          ordem={i}
+        />
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { ligarBotoesOrcamento } from '../scripts/orcamento';
+
+  document.querySelectorAll<HTMLElement>('[data-galeria]').forEach((galeria) => {
+    const pista = galeria.querySelector<HTMLElement>('[data-pista]')!;
+    const itens = [...pista.children] as HTMLElement[];
+    const miniaturas = [...galeria.querySelectorAll<HTMLButtonElement>('[data-miniatura]')];
+    const dialogo = galeria.querySelector<HTMLDialogElement>('[data-dialogo]')!;
+    const grande = dialogo.querySelector<HTMLImageElement>('[data-grande]')!;
+    const fontes: string[] = JSON.parse(grande.dataset.fontes!);
+    let atual = 0;
+
+    const irPara = (i: number) => {
+      atual = (i + itens.length) % itens.length;
+      pista.scrollTo({ left: itens[atual].offsetLeft, behavior: 'smooth' });
+    };
+
+    // Índice segue o scroll (setas, miniaturas, deslizar)
+    let espera: number | undefined;
+    pista.addEventListener('scroll', () => {
+      clearTimeout(espera);
+      espera = window.setTimeout(() => {
+        atual = Math.round(pista.scrollLeft / pista.clientWidth);
+        miniaturas.forEach((m, j) => (j === atual ? m.setAttribute('aria-current', 'true') : m.removeAttribute('aria-current')));
+      }, 80);
+    });
+
+    galeria.querySelector('[data-anterior]')?.addEventListener('click', () => irPara(atual - 1));
+    galeria.querySelector('[data-seguinte]')?.addEventListener('click', () => irPara(atual + 1));
+    miniaturas.forEach((m, j) => m.addEventListener('click', () => irPara(j)));
+
+    // Zoom ao passar o rato (só com rato; o CSS faz o resto)
+    itens.forEach((item) => {
+      const img = item.querySelector('img')!;
+      item.addEventListener('mousemove', (e) => {
+        const r = item.getBoundingClientRect();
+        img.style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`;
+      });
+    });
+
+    // Ecrã inteiro
+    galeria.querySelectorAll<HTMLButtonElement>('[data-ampliar]').forEach((b) =>
+      b.addEventListener('click', () => {
+        grande.src = fontes[Number(b.dataset.ampliar)];
+        dialogo.showModal();
+      }),
+    );
+    dialogo.addEventListener('click', (e) => {
+      if (e.target === dialogo) dialogo.close();
+    });
+  });
+
+  ligarBotoesOrcamento();
+</script>
+
+<style>
+  .migalhas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-2);
+    padding-block: var(--espaco-4);
+    font: var(--corpo-sm);
+    color: var(--tinta-suave);
+  }
+
+  .migalhas a {
+    color: inherit;
+  }
+
+  .produto {
+    display: grid;
+    gap: var(--espaco-5);
+    padding-bottom: var(--espaco-8);
+  }
+
+  /* Galeria */
+  .galeria {
+    min-width: 0;
+  }
+
+  .galeria__principal {
+    position: relative;
+  }
+
+  .galeria__pista {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    list-style: none;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .galeria__pista::-webkit-scrollbar {
+    display: none;
+  }
+
+  .galeria__item {
+    flex: 0 0 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #fff; /* fundo das fotos de produto */
+    scroll-snap-align: start;
+  }
+
+  .galeria__ampliar {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    background: none;
+    border: 0;
+    cursor: zoom-in;
+  }
+
+  .galeria__ampliar :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--duracao-entrada) var(--easing);
+  }
+
+  @media (hover: hover) {
+    .galeria__item:hover :global(img) {
+      transform: scale(1.5);
+    }
+  }
+
+  .galeria__lupa {
+    position: absolute;
+    right: var(--espaco-3);
+    bottom: var(--espaco-3);
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    background: var(--superficie);
+    box-shadow: var(--sombra-1);
+    pointer-events: none;
+  }
+
+  .galeria__setas {
+    position: absolute;
+    inset: 50% var(--espaco-3) auto;
+    display: flex;
+    justify-content: space-between;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .galeria__setas button {
+    display: grid;
+    place-items: center;
+    width: var(--altura-botao);
+    height: var(--altura-botao);
+    padding: 0;
+    color: var(--tinta);
+    background: color-mix(in srgb, var(--superficie) 90%, transparent);
+    border: 0;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+
+  .galeria__setas button:hover {
+    color: var(--laranja-texto);
+  }
+
+  .miniaturas {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--espaco-2);
+    margin-top: var(--espaco-2);
+  }
+
+  .miniaturas button {
+    aspect-ratio: 4 / 3;
+    padding: 0;
+    overflow: hidden;
+    background: #fff;
+    border: 2px solid transparent;
+    cursor: pointer;
+  }
+
+  .miniaturas button[aria-current='true'] {
+    border-color: var(--laranja);
+  }
+
+  .miniaturas :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ecra-inteiro {
+    max-width: 95vw;
+    max-height: 95vh;
+    padding: 0;
+    background: #fff;
+    border: 0;
+  }
+
+  .ecra-inteiro::backdrop {
+    background: var(--veu);
+  }
+
+  .ecra-inteiro img {
+    display: block;
+    max-width: 95vw;
+    max-height: 95vh;
+    object-fit: contain;
+  }
+
+  .ecra-inteiro__fechar {
+    position: absolute;
+    top: var(--espaco-2);
+    right: var(--espaco-2);
+    display: grid;
+    place-items: center;
+    width: var(--altura-botao);
+    height: var(--altura-botao);
+    color: var(--tinta);
+    background: var(--superficie);
+    border: 0;
+    box-shadow: var(--sombra-1);
+    cursor: pointer;
+  }
+
+  /* Informação */
+  .info {
+    display: grid;
+    align-content: start;
+    gap: var(--espaco-5);
+  }
+
+  .info__sub {
+    font: var(--sobretitulo);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--laranja-texto);
+  }
+
+  .info__nome {
+    margin-top: var(--espaco-1);
+    font: var(--titulo-3);
+  }
+
+  .caracteristicas {
+    display: grid;
+    gap: var(--espaco-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .caracteristicas li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--espaco-2);
+  }
+
+  .caracteristicas :global(.icone) {
+    margin-top: 3px;
+    color: var(--laranja);
+  }
+
+  .preco {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--espaco-1) var(--espaco-2);
+    padding-block: var(--espaco-4);
+    border-block: 1px solid var(--linha);
+  }
+
+  .preco strong {
+    font: var(--titulo-4);
+  }
+
+  .preco span {
+    font: var(--corpo-sm);
+    color: var(--tinta-suave);
+  }
+
+  .acoes {
+    display: grid;
+    gap: var(--espaco-3);
+  }
+
+  .acoes__linha {
+    display: grid;
+    gap: var(--espaco-3);
+  }
+
+  .acoes .botao {
+    gap: var(--espaco-2);
+  }
+
+  .acoes .botao:disabled {
+    color: var(--sucesso);
+    background: none;
+    border-color: var(--sucesso);
+    cursor: default;
+  }
+
+  .acoes__nota {
+    font: var(--legenda);
+    text-align: center;
+    color: var(--tinta-suave);
+  }
+
+  .servicos {
+    display: grid;
+    gap: var(--espaco-3);
+    margin: 0;
+    padding: var(--espaco-4);
+    list-style: none;
+    background: var(--fundo-alt);
+  }
+
+  .servicos li {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-3);
+    font: var(--corpo-sm);
+  }
+
+  .servicos :global(.icone) {
+    color: var(--laranja);
+  }
+
+  .servicos strong {
+    display: block;
+  }
+
+  /* Relacionados */
+  .relacionados {
+    background: var(--fundo-alt);
+  }
+
+  .relacionados__grelha {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--espaco-3);
+  }
+
+  @media (min-width: 600px) {
+    .acoes__linha {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .produto {
+      grid-template-columns: 1.25fr 1fr;
+      gap: var(--espaco-8);
+      align-items: start;
+      padding-bottom: var(--espaco-9);
+    }
+
+    .info {
+      position: sticky;
+      top: var(--espaco-4);
+    }
+
+    .info__nome {
+      font: var(--titulo-2);
+    }
+
+    .relacionados__grelha {
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--espaco-4);
+    }
+  }
+</style>

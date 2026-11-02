@@ -42,6 +42,7 @@ const href = urlProduto(produto);
 
 <style>
   .produto {
+    container-type: inline-size;
     display: flex;
     flex-direction: column;
     background: var(--superficie);
@@ -183,7 +184,8 @@ const href = urlProduto(produto);
     color: var(--laranja-texto);
   }
 
-  @media (min-width: 900px) {
+  /* O layout depende da largura do próprio cartão (grelha de 3 ou de 4 colunas) */
+  @container (min-width: 300px) {
     .produto__corpo {
       padding: var(--espaco-4);
     }
@@ -193,10 +195,15 @@ const href = urlProduto(produto);
     }
 
     .produto__acoes {
+      padding: 0 var(--espaco-4) var(--espaco-4);
+    }
+  }
+
+  @container (min-width: 340px) {
+    .produto__acoes {
       flex-direction: row;
       align-items: center;
       justify-content: space-between;
-      padding: 0 var(--espaco-4) var(--espaco-4);
     }
   }
 </style>

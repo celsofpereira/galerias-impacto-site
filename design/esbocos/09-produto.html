@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esboço 09 — Página de produto (Sofá Luna)</title>
+<link rel="stylesheet" href="../../node_modules/@fontsource/poppins/400.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource/poppins/500.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource/poppins/600.css">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  body { margin: 0; font: var(--corpo); color: var(--tinta); background: var(--linha); }
+  .doc { max-width: 1300px; margin: 0 auto; padding: var(--espaco-6) var(--espaco-4); display: grid; gap: var(--espaco-6); }
+  .doc > header h1 { font: var(--titulo-2); margin: 0; }
+  .estado { font: var(--corpo-sm); color: var(--tinta-suave); margin: 6px 0 0; }
+  .rotulo { font: var(--legenda); color: var(--tinta-suave); margin: 0 0 var(--espaco-2); }
+  .quadro { background: var(--fundo); box-shadow: var(--sombra-2); overflow: hidden; }
+  .quadro--mobile { width: 390px; }
+  .contentor { max-width: var(--contentor); margin: 0 auto; padding: 0 var(--espaco-4); }
+  p { margin: 0; }
+  .cab-falso { background: var(--noite); color: var(--sobre-noite); font: var(--legenda); padding: 14px 24px; }
+
+  .migalhas { font: var(--corpo-sm); color: var(--tinta-suave); padding-block: var(--espaco-4); display: flex; flex-wrap: wrap; gap: 6px; }
+  .migalhas a { color: var(--tinta-suave); }
+
+  .produto { display: grid; grid-template-columns: 1.25fr 1fr; gap: var(--espaco-8); padding-bottom: var(--espaco-9); align-items: start; }
+
+  /* Galeria */
+  .galeria__principal { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #fff; cursor: zoom-in; }
+  .galeria__principal img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--duracao-entrada) var(--easing); }
+  .galeria__principal:hover img { transform: scale(1.5); }
+  .galeria__lupa { position: absolute; right: 12px; bottom: 12px; background: var(--superficie); width: 40px; height: 40px; display: grid; place-items: center; box-shadow: var(--sombra-1); }
+  .galeria__lupa svg { color: var(--tinta); }
+  .galeria__setas { position: absolute; inset: 50% 12px auto; display: flex; justify-content: space-between; transform: translateY(-50%); pointer-events: none; }
+  .galeria__setas button { pointer-events: auto; width: 44px; height: 44px; border: 0; background: color-mix(in srgb, var(--superficie) 90%, transparent); display: grid; place-items: center; cursor: pointer; }
+  .miniaturas { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--espaco-2); margin-top: var(--espaco-2); }
+  .miniaturas button { padding: 0; border: 2px solid transparent; background: #fff; aspect-ratio: 4 / 3; cursor: pointer; }
+  .miniaturas button[aria-current="true"] { border-color: var(--laranja); }
+  .miniaturas img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* Informação */
+  .info { display: grid; gap: var(--espaco-5); position: sticky; top: var(--espaco-4); }
+  .info__cat { font: var(--sobretitulo); letter-spacing: .08em; text-transform: uppercase; color: var(--laranja-texto); }
+  .info h2 { font: var(--titulo-2); margin: 6px 0 0; }
+  .caracteristicas { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espaco-2); }
+  .caracteristicas li { display: flex; gap: var(--espaco-2); align-items: flex-start; }
+  .caracteristicas svg { flex: 0 0 20px; color: var(--laranja); margin-top: 3px; }
+  .preco { display: flex; align-items: baseline; gap: var(--espaco-2); padding: var(--espaco-4) 0; border-block: 1px solid var(--linha); }
+  .preco strong { font: var(--titulo-4); }
+  .preco span { font: var(--corpo-sm); color: var(--tinta-suave); }
+  .acoes { display: grid; gap: var(--espaco-3); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 var(--espaco-5); font: var(--botao); border: 1px solid var(--indigo); color: var(--indigo); background: none; cursor: pointer; }
+  .btn--laranja { background: var(--laranja); border-color: var(--laranja); color: var(--sobre-laranja); }
+  .acoes__linha { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-3); }
+  .btn svg { flex: 0 0 auto; }
+  .tel-nota { font: var(--legenda); color: var(--tinta-suave); text-align: center; }
+  .servicos { list-style: none; margin: 0; padding: var(--espaco-4); background: var(--fundo-alt); display: grid; gap: var(--espaco-3); }
+  .servicos li { display: flex; gap: var(--espaco-3); align-items: center; font: var(--corpo-sm); }
+  .servicos svg { color: var(--laranja); flex: 0 0 24px; }
+  .servicos strong { display: block; font-weight: 600; }
+
+  /* Relacionados */
+  .relacionados { background: var(--fundo-alt); padding: var(--espaco-9) 0; }
+  .traco { width: 48px; height: 3px; background: var(--laranja); margin-bottom: var(--espaco-4); }
+  .relacionados h2 { font: var(--titulo-1); margin: 0 0 var(--espaco-6); }
+  .rel-grelha { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--espaco-4); }
+  .rel { background: var(--superficie); border: 1px solid var(--linha); }
+  .rel img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; background: #fff; }
+  .rel div { padding: var(--espaco-3) var(--espaco-4) var(--espaco-4); display: grid; gap: 2px; }
+  .rel small { font: var(--legenda); color: var(--tinta-suave); } .rel strong { font: var(--titulo-4); font-size: 15px; }
+
+  /* Mobile */
+  .quadro--mobile .produto { grid-template-columns: 1fr; gap: var(--espaco-5); padding-bottom: var(--espaco-8); }
+  .quadro--mobile .info { position: static; }
+  .quadro--mobile .info h2 { font: var(--titulo-3); }
+  .quadro--mobile .miniaturas { grid-template-columns: repeat(4, 1fr); }
+  .quadro--mobile .acoes__linha { grid-template-columns: 1fr; }
+  .quadro--mobile .relacionados { padding: var(--espaco-8) 0; }
+  .quadro--mobile .relacionados h2 { font: var(--titulo-2); }
+  .quadro--mobile .rel-grelha { grid-template-columns: 1fr 1fr; gap: var(--espaco-3); }
+
+  .tag { display: inline-block; margin-left: 4px; padding: 0 5px; font: 600 10px/16px var(--fonte); border-radius: var(--raio-1); vertical-align: middle; letter-spacing: 0; text-transform: none; }
+  .S { background: var(--sucesso-suave); color: var(--sucesso); }
+  .A { background: var(--info-suave); color: var(--info); }
+  .P { background: var(--laranja-suave); color: var(--laranja-texto); }
+  .SP { background: var(--indigo-suave); color: var(--indigo); }
+  table { width: 100%; border-collapse: collapse; background: var(--superficie); font: var(--corpo-sm); }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--linha); vertical-align: top; }
+  th { background: var(--fundo-alt); font-weight: 600; }
+  .notas { background: var(--superficie); padding: var(--espaco-5); font: var(--corpo-sm); }
+  .notas h2 { font: var(--titulo-3); margin: 0 0 var(--espaco-3); }
+  .notas ul { margin: 0; padding-left: 20px; } .notas li + li { margin-top: var(--espaco-2); }
+</style>
+</head>
+<body>
+<div class="doc">
+  <header>
+    <h1>Esboço 09 — Página de produto (exemplo: Sofá Luna)</h1>
+    <p class="estado"><b>Aprovado</b> (D-023) · 2026-11-02 · Modelo para todos os produtos (/sofas/chaiselongs-e-sofas-de-canto/sofa-luna) · Interativo: miniaturas, setas e zoom ao passar o rato · Origem: <span class="tag S">S</span> site <span class="tag SP">S→P</span> site corrigido <span class="tag A">A</span> aprovado <span class="tag P">P</span> proposta</p>
+  </header>
+
+  <template id="modelo">
+    <div class="cab-falso">Cabeçalho (sólido, <code>noite</code>)</div>
+    <div class="contentor">
+      <nav class="migalhas"><a>Início</a>›<a>Sofás</a>›<a>Chaiselongs e sofás de canto</a>›<span>Sofá Luna</span> <span class="tag A">A</span></nav>
+      <section class="produto">
+        <div class="galeria" data-galeria>
+          <div class="galeria__principal">
+            <img data-principal src="../assets/produto-luna/luna-1.jpg" alt="">
+            <span class="galeria__lupa"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm5-2 4 4M11 8v6M8 11h6"/></svg></span>
+            <div class="galeria__setas"><button data-ant aria-label="Foto anterior">‹</button><button data-seg aria-label="Foto seguinte">›</button></div>
+          </div>
+          <div class="miniaturas"></div>
+        </div>
+
+        <div class="info">
+          <div>
+            <p class="info__cat">Chaiselongs e sofás de canto <span class="tag A">A</span></p>
+            <h2>Sofá Luna 3+2 lugares + chaise com 2 pufes <span class="tag SP">S→P</span></h2>
+          </div>
+          <ul class="caracteristicas">
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Costas reclináveis</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Assento deslizante</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Baú integrado no modelo chaise</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>2 almofadas decorativas incluídas no mod. chaise</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Várias cores, tecidos e sintéticos <span class="tag SP">S→P</span></li>
+          </ul>
+          <div class="preco"><strong>Preço sob consulta</strong><span>Orçamento gratuito, sem compromisso <span class="tag P">P</span></span></div>
+          <div class="acoes">
+            <button class="btn btn--laranja" data-orc>Adicionar ao orçamento <span class="tag A">A</span></button>
+            <div class="acoes__linha">
+              <span class="btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2-.2-.3 0-.5.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.5.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3ZM12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.9 9.9 0 1 1 12 21.8Zm8.4-18.3A11.8 11.8 0 0 0 1.6 17.8L0 24l6.3-1.7A11.9 11.9 0 0 0 24 12a11.8 11.8 0 0 0-3.6-8.5Z"/></svg>WhatsApp <span class="tag A">A</span></span>
+              <span class="btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z"/></svg>917 041 180 <span class="tag S">S</span></span>
+            </div>
+            <p class="tel-nota">Mobiliário em geral · (Custo de chamada para rede móvel nacional) <span class="tag A">A</span></p>
+          </div>
+          <ul class="servicos">
+            <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm10 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg><span><strong>Entregas grátis</strong>Num raio de 30 km <span class="tag A">A</span></span></li>
+            <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5a4 4 0 0 0 4.9 4.9L21 12l-9 9-3-3 9-9-1.6-1.6M3 21l4-4"/></svg><span><strong>Montagem grátis</strong>Sem custos adicionais <span class="tag A">A</span></span></li>
+            <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Zm-3.5 9 2.5 2.5 4.5-5"/></svg><span><strong>Assistência grátis</strong>Durante os primeiros 2 anos* <span class="tag A">A</span></span></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <section class="relacionados">
+      <div class="contentor">
+        <div class="traco"></div>
+        <h2>Também poderá gostar <span class="tag P">P</span></h2>
+        <div class="rel-grelha">
+          <div class="rel"><img src="../assets/categoria-sofas/sofa-dennis.jpg" alt=""><div><small>Chaiselongs e sofás de canto</small><strong>Sofá Dennis 3+2 + canto</strong></div></div>
+          <div class="rel"><img src="../assets/categoria-sofas/sofa-sirio.jpg" alt=""><div><small>Chaiselongs e sofás de canto</small><strong>Sofá Sírio 3+2+1 lugares + canto</strong></div></div>
+          <div class="rel"><img src="../assets/categoria-sofas/sofa-stuart.jpg" alt=""><div><small>Chaiselongs e sofás de canto</small><strong>Sofá Stuart</strong></div></div>
+          <div class="rel"><img src="../assets/categoria-sofas/sofa-karol.jpg" alt=""><div><small>Chaiselongs e sofás de canto</small><strong>Sofá Karol</strong></div></div>
+        </div>
+      </div>
+    </section>
+  </template>
+
+  <section><p class="rotulo">Desktop · 1200px</p><div class="quadro" data-bloco></div></section>
+  <section><p class="rotulo">Mobile · 390px</p><div class="quadro quadro--mobile" data-bloco></div></section>
+
+  <section>
+    <h2 style="font: var(--titulo-3); margin: 0 0 var(--espaco-3);">Copy e origem</h2>
+    <table>
+      <tr><th>Elemento</th><th>Texto</th><th>Origem</th></tr>
+      <tr><td>Nome</td><td>Sofá Luna 3+2 lugares + chaise com 2 pufes</td><td><span class="tag SP">S→P</span> "Sofá Luna 3+2 Lug +Chaíse c/ 2 Poufs" (D-022)</td></tr>
+      <tr><td>Características</td><td>Costas reclináveis · Assento deslizante · Baú integrado no modelo chaise · 2 almofadas decorativas incluídas no mod. chaise · Várias cores, tecidos e sintéticos</td><td><span class="tag SP">S→P</span> página do produto no site: "Chaíse" → "chaise", "incluidas" → "incluídas", "sintécticos" → "sintéticos" (AO90)</td></tr>
+      <tr><td>Preço</td><td>Preço sob consulta · Orçamento gratuito, sem compromisso</td><td><span class="tag P">P</span> (até à decisão do P-03)</td></tr>
+      <tr><td>Botão principal (laranja)</td><td>Adicionar ao orçamento</td><td><span class="tag A">A</span></td></tr>
+      <tr><td>WhatsApp</td><td>WhatsApp → abre a conversa com "Olá! Gostava de saber mais sobre o Sofá Luna 3+2 lugares + chaise com 2 pufes."</td><td><span class="tag A">A</span> botão · <span class="tag P">P</span> mensagem pré-escrita</td></tr>
+      <tr><td>Telefone</td><td>917 041 180 · Mobiliário em geral · (Custo de chamada para rede móvel nacional)</td><td><span class="tag A">A</span> número do departamento certo (D-012)</td></tr>
+      <tr><td>Serviços</td><td>Entregas grátis · Montagem grátis · Assistência grátis, com textos curtos</td><td><span class="tag A">A</span> (D-015)</td></tr>
+      <tr><td>Relacionados</td><td>Também poderá gostar</td><td><span class="tag P">P</span> · 4 produtos da mesma subcategoria</td></tr>
+    </table>
+  </section>
+
+  <section class="notas">
+    <h2>Estrutura e notas</h2>
+    <ul>
+      <li><b>Galeria</b> 4:3 à esquerda, com as fotos do produto no site atual (o Luna tem 3; outros chegam a 14), miniaturas, setas e <b>zoom ao passar o rato</b>. No telemóvel desliza-se com o dedo e um toque abre a foto em ecrã inteiro.</li>
+      <li><b>Informação</b> à direita, fixa ao fazer scroll no desktop: subcategoria, nome, características (com o visto em laranja), "Preço sob consulta" e as ações.</li>
+      <li><b>Ações:</b> "Adicionar ao orçamento" (o único botão laranja), <b>WhatsApp</b> com uma mensagem já escrita com o nome do produto, e <b>Ligar</b> para o departamento certo: 917 041 180 para mobiliário, colchões e roupeiros; 913 887 539 para cozinhas, portas e chão.</li>
+      <li><b>Serviços</b> num bloco cinzento por baixo, a lembrar a entrega e montagem grátis e a assistência.</li>
+      <li><b>"Também poderá gostar"</b>: 4 produtos da mesma subcategoria, com o mesmo cartão da página de categoria.</li>
+      <li><b>Dimensões e materiais</b> (spec §5.3) não existem no site atual. A página está preparada para os mostrar quando o cliente os enviar (novo pendente). Também se gera o Schema.org <code>Product</code> para o Google.</li>
+    </ul>
+  </section>
+</div>
+<script>
+const FOTOS = ['luna-1', 'luna-2', 'luna-3'];
+document.querySelectorAll('[data-bloco]').forEach(bloco => {
+  bloco.append(document.getElementById('modelo').content.cloneNode(true));
+  const principal = bloco.querySelector('[data-principal]'), minis = bloco.querySelector('.miniaturas');
+  let atual = 0;
+  const mostrar = i => { atual = (i + FOTOS.length) % FOTOS.length; principal.src = `../assets/produto-luna/${FOTOS[atual]}.jpg`; minis.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-current', k === atual)); };
+  FOTOS.forEach((f, i) => { const b = document.createElement('button'); b.innerHTML = `<img src="../assets/produto-luna/${f}.jpg" alt="">`; b.onclick = () => mostrar(i); minis.append(b); });
+  bloco.querySelector('[data-ant]').onclick = () => mostrar(atual - 1);
+  bloco.querySelector('[data-seg]').onclick = () => mostrar(atual + 1);
+  const g = bloco.querySelector('.galeria__principal');
+  g.addEventListener('mousemove', e => { const r = g.getBoundingClientRect(); principal.style.transformOrigin = `${(e.clientX - r.left) / r.width * 100}% ${(e.clientY - r.top) / r.height * 100}%`; });
+  bloco.querySelector('[data-orc]').onclick = e => { e.currentTarget.textContent = 'No seu orçamento ✓'; };
+  mostrar(0);
+});
+</script>
+</body>
+</html>

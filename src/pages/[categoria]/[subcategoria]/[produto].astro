@@ -1,0 +1,24 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PaginaProduto from '../../../components/PaginaProduto.astro';
+import { categorias } from '../../../data/navegacao';
+import { produtos } from '../../../data/produtos';
+
+export function getStaticPaths() {
+  return produtos.map((p) => ({
+    params: { categoria: p.categoria, subcategoria: p.subcategoria, produto: p.slug },
+    props: { produto: p, categoria: categorias.find((c) => c.slug === p.categoria)! },
+  }));
+}
+
+const { produto, categoria } = Astro.props;
+const descricao = produto.caracteristicas
+  ? `${produto.nome}: ${produto.caracteristicas.join(', ').toLowerCase()}. Peça o seu orçamento gratuito em Corroios.`
+  : `${produto.nome} na Galerias Impacto, em Corroios. Peça o seu orçamento gratuito.`;
+---
+
+<Base title={`${produto.nome} - Galerias Impacto - Seixal`} description={descricao}>
+  <main>
+    <PaginaProduto produto={produto} categoria={categoria} />
+  </main>
+</Base>
