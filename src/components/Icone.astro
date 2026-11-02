@@ -1,0 +1,39 @@
+---
+// Ícones de linha 24px, traço 1,75 (manual de marca). Usar sempre com rótulo visível ou aria-label no pai.
+const caminhos = {
+  menu: 'M4 7h16M4 12h16M4 17h16',
+  fechar: 'M6 6l12 12M18 6 6 18',
+  pesquisa: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm5-2 4 4',
+  telefone: 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z',
+  orcamento: 'M9 4h6v3H9zM7 5.5H5V21h14V5.5h-2M8.5 11h7M8.5 15h7',
+  'seta-baixo': 'm6 9 6 6 6-6',
+  'seta-direita': 'M5 12h14M13 6l6 6-6 6',
+  'seta-esquerda': 'M19 12H5M11 6l-6 6 6 6',
+  'chevron-direita': 'm9 6 6 6-6 6',
+  'chevron-esquerda': 'm15 6-6 6 6 6',
+  visto: 'm5 12 5 5 9-10',
+  local: 'M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Zm0-8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z',
+  instagram: 'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Zm5 13a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm5-9.5h.01',
+} as const;
+
+interface Props {
+  nome: keyof typeof caminhos;
+  tamanho?: number;
+  class?: string;
+}
+
+const { nome, tamanho = 24, class: classe } = Astro.props;
+---
+
+<svg
+  class:list={['icone', classe]}
+  width={tamanho}
+  height={tamanho}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"><path d={caminhos[nome]} /></svg>

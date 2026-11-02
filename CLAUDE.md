@@ -18,6 +18,8 @@ Site para **Galerias Impacto** (projeto Compasso).
 - Ler `spec.md` antes de implementar qualquer funcionalidade; ver `pendentes.md` para saber o que ainda não está decidido.
 - Seguir o manual de marca (`design/brand/manual-de-marca.txt` para consulta rápida) e usar sempre os tokens de `design/tokens.css` — nunca hex soltos.
 - Nunca texto branco sobre laranja; um só botão laranja por ecrã; cantos retos por omissão.
+- **Copy:** usar sempre os textos do site atual (galeriasimpacto.com). Texto novo só quando o Celso aprovou essa proposta. Todo o texto que não vem do site é assinalado como proposta.
+- **Esboço primeiro:** antes de construir qualquer componente ou página, apresentar um esboço (estrutura e copy, com a origem de cada texto) e esperar aprovação. O esboço é um ficheiro HTML local em `design/esbocos/NN-nome.html`, o formato que gasta menos tokens.
 - Textos em PT-PT (AO90), tom de voz do manual; dados da loja exatamente como na secção 7.3 da spec.
 - Decisões novas → `decisoes.md` (nova entrada no topo; nunca apagar, substituir com nova entrada). Pendentes resolvidos → mover para "Resolvidos" em `pendentes.md` com a referência da decisão. Contexto e notas → `memory.md`.
 - Comunicar em português (PT-PT).

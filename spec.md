@@ -139,15 +139,23 @@ BoConcept (estrutura comercial) · ELBRA (posicionamento premium) · Vitra (insp
 - Convite: "Visite-nos em Corroios – Seixal"
 
 ### 7.3 Informação da loja (usar exatamente)
-- **Morada:** Rua Cidade Lourenço Marques, nº 9, Quinta de São Nicolau, 2855-134 Corroios, Seixal
-- **Horário:** segunda a sábado 09h–13h e 15h–19h · domingos e feriados encerrado · julho e agosto, sábado encerra às 13h · orçamentos de roupeiros/cozinhas: chegar ≥ 1h antes do fecho.
-- **Telefones:**
-  - 212 588 975 — Geral / assistente de direção *(chamada para a rede fixa nacional)*
-  - 929 143 784 — Coordenação da loja e equipas de distribuição *(chamada para a rede móvel nacional)*
-  - 917 041 180 — Roupeiros por medida, colchões, mobiliário em geral *(chamada para a rede móvel nacional)*
-  - 913 887 539 — Cozinhas, portas e chão *(chamada para a rede móvel nacional)*
+> Copy do site atual com as revisões aprovadas a 2026-11-02 (D-012). No código: `src/data/loja.ts`.
+
+- **Morada:** Rua Cidade Lourenço Marques, nº 9 · Quinta de São Nicolau · 2855-134 Corroios, Seixal · GPS: 38.642084, -9.158079
+- **Referência:** junto à pastelaria Santa Isabel e parque infantil
+- **Horário de funcionamento**
+  - Segunda a sábado, das 09h às 13h e das 15h às 19h.
+  - Domingos e feriados: encerrado.
+  - Em julho e agosto, ao sábado, encerramos às 13h.
+  - Para orçamentos de roupeiros e/ou cozinhas, pedimos que chegue sempre com o mínimo de 1h de antecedência em relação aos horários de fecho!
+- **Telefones** (aviso obrigatório junto a cada número):
+  - 212 588 975 — Assistente de direção *(Custo de chamada para rede fixa nacional)* ❓ rótulo a confirmar
+  - 929 143 784 — Coordenação da loja e equipas de distribuição *(Custo de chamada para rede móvel nacional)*
+  - 917 041 180 — Roupeiros por medida · Colchões e bases de descanso · Mobiliário em geral *(Custo de chamada para rede móvel nacional)*
+  - 913 887 539 — Cozinhas, portas e chão *(Custo de chamada para rede móvel nacional)*
 - **WhatsApp:** +351 912 470 416
 - **Email:** galeriasimpacto1@gmail.com
+- **Redes:** instagram.com/galeriasimpacto · Facebook ❓ (P-13)
 
 ### 7.4 Origem dos conteúdos
 - Textos e catálogo do site atual migrados e revistos segundo o tom de voz (corrigir maiúsculas e textos-modelo como "Empower Growth").

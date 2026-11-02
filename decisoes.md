@@ -5,6 +5,15 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-012 · 2026-11-02 · Copy do site atual e esboço aprovado do cabeçalho e rodapé
+**Decisão:**
+- **Regra permanente:** usa-se sempre o copy do site atual. Texto novo só com aprovação do Celso. Antes de construir qualquer componente ou página há um esboço (HTML local em `design/esbocos/`) para aprovar.
+- Aprovado o [esboço 01](design/esbocos/01-cabecalho-rodape.md) (cabeçalho, mega-menus, menu mobile e rodapé), com a **opção B**: o copy do site com correções de maiúsculas, gralhas e AO90 (tabela §4 do esboço). A spec §7.3 e `src/data/loja.ts` foram alinhados com este texto.
+- Aprovadas as propostas: remover "Iniciar Sessão | Registar" (resolve P-19), remover o crédito "Powered by Páginas Amarelas", pesquisa com "Procurar móveis…" e links "Ver tudo".
+- O aviso junto aos telefones passa a ser o do site: "(Custo de chamada para rede fixa/móvel nacional)".
+
+**Porquê:** é o texto que a loja já validou. As correções só tiram erros, sem mudar o sentido.
+
 ### D-011 · 2026-11-02 · Arquitetura de navegação aprovada
 **Decisão:** aprovada a [navegacao.md](navegacao.md) v1.0, que substitui o mapa da spec §4:
 - O site funciona como loja online sem checkout. A **lista de orçamento** substitui o carrinho ("Adicionar ao orçamento" → `/orcamento`). Fica guardada no browser, sem conta, e não há favoritos à parte.

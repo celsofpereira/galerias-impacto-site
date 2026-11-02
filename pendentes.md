@@ -25,12 +25,11 @@ O que falta decidir, receber ou fazer. Quando um ponto fica resolvido, regista-s
 |---|---|---|
 | P-06 | **Fotografias em alta resolução** do catálogo | As atuais vêm do Wix. Avaliar se é preciso uma sessão fotográfica. |
 | P-07 | **Fotos da loja, fachada e equipa** | Há uma fachada provisória em `design/assets/loja/fachada.webp`. |
-| P-08 | **Foto de cozinha** para a homepage e a landing de cozinhas | Está como marcador na mockup. |
 | P-09 | **Mais 2 testemunhos reais**, com autorização | Só existe o de Carla Sousa. |
 | P-10 | **Projetos realizados:** fotos, localidade e tipo | Para `/projetos` e para a homepage. As localidades estão como marcador. |
 | P-11 | **Confirmar os 4 passos do processo por medida** (visita → medição → projeto → montagem) | |
 | P-12 | **Logótipo vetorial oficial** (SVG, AI ou EPS) | Só há PNG de 500px. A versão negativa foi derivada. |
-| P-13 | **Redes sociais:** contas de Instagram e Facebook | |
+| P-13 | **Redes sociais:** confirmar o endereço do Facebook | No site: instagram.com/galeriasimpacto. O Facebook aparece como `galeriasimpacto` ou `galeriasimpactoo`. |
 
 ### Funcionalidades e técnica
 | # | Pendente | Responsável | Notas |
@@ -46,7 +45,6 @@ O que falta decidir, receber ou fazer. Quando um ponto fica resolvido, regista-s
 
 | # | Pendente | Responsável | Notas |
 |---|---|---|---|
-| P-19 | **Login/registo:** remover? | Cliente | Existe no site atual. Proposta: remover na v1. |
 | P-20 | **Venda online** (carrinho, checkout) | Cliente | Fora de âmbito na v1 (spec §9). |
 | P-21 | **Prazo e orçamento** do projeto | Cliente + LT | |
 | P-22 | **Análise manual** de Vitra, Crate & Barrel e Land-book | LT | Bloqueiam pedidos automáticos. |
@@ -56,6 +54,8 @@ O que falta decidir, receber ou fazer. Quando um ponto fica resolvido, regista-s
 
 | # | Pendente | Decisão |
 |---|---|---|
+| P-08 | Foto de cozinha | 2026-11-02: 15 fotos do site atual em `design/assets/site-atual/cozinhas/` (mais 15 de portas e chão) |
+| P-19 | Login/registo: remover? | D-012 (2026-11-02): removido |
 | P-17 | Filtros de categoria | D-011 (2026-11-02): filtros de navegacao.md §2 |
 | P-01 | Stack técnica: framework, CMS e alojamento | D-010 (2026-11-02): Astro + Sanity + Netlify |
 | P-15 | Analítica: GA4 ou Plausible? | D-010 (2026-11-02): Plausible |

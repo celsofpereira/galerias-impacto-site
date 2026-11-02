@@ -1,0 +1,250 @@
+---
+// Rodapé — esboço 01 aprovado (D-012).
+import Icone from './Icone.astro';
+import { categorias, porMedida, rodape, urlCategoria } from '../data/navegacao';
+import { loja } from '../data/loja';
+
+const ano = new Date().getFullYear();
+---
+
+<footer class="rodape" id="rodape">
+  <div class="contentor">
+    <div class="rodape__abertura">
+      <img src="/img/logo-negativo.png" alt="Galerias Impacto" width="500" height="246" loading="lazy" />
+      <p>Marque a sua visita com um dos nossos especialistas para um atendimento mais personalizado!</p>
+    </div>
+
+    <div class="rodape__colunas">
+      <nav aria-labelledby="rod-produtos">
+        <h2 id="rod-produtos">Produtos</h2>
+        <ul>{categorias.map((c) => <li><a href={urlCategoria(c)}>{c.rotulo}</a></li>)}</ul>
+      </nav>
+      <nav aria-labelledby="rod-medida">
+        <h2 id="rod-medida">Por medida</h2>
+        <ul>{porMedida.map((l) => <li><a href={l.href}>{l.rotulo}</a></li>)}</ul>
+      </nav>
+      <nav aria-labelledby="rod-ajuda">
+        <h2 id="rod-ajuda">Ajuda</h2>
+        <ul>{rodape.ajuda.map((l) => <li><a href={l.href}>{l.rotulo}</a></li>)}</ul>
+      </nav>
+      <nav aria-labelledby="rod-loja">
+        <h2 id="rod-loja">A loja</h2>
+        <ul>{rodape.aLoja.map((l) => <li><a href={l.href}>{l.rotulo}</a></li>)}</ul>
+      </nav>
+      <div>
+        <h2>Visite-nos</h2>
+        <address>
+          {loja.morada.map((linha) => <span>{linha}</span>)}
+          <span class="suave">{loja.gps.texto}</span>
+        </address>
+        <a class="rodape__seta" href={loja.comoChegar} target="_blank" rel="noopener">
+          <Icone nome="local" tamanho={20} /> Como chegar
+        </a>
+      </div>
+    </div>
+
+    <div class="rodape__info">
+      <div>
+        <h2>{loja.horario.titulo}</h2>
+        {loja.horario.linhas.map((l) => <p>{l}</p>)}
+        <p class="suave rodape__nota">{loja.horario.notaOrcamentos}</p>
+      </div>
+      <div>
+        <h2>Tem dúvidas? Entre em contacto!</h2>
+        <ul class="rodape__telefones">
+          {loja.telefones.map((t) => (
+            <li>
+              <a class="rodape__tel" href={`tel:${t.tel}`}>{t.numero}</a>
+              <span>{t.departamentos.join(' · ')}</span>
+              <span class="legenda">{t.aviso}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="rodape__outros">
+          <a href={loja.whatsapp.href} target="_blank" rel="noopener">WhatsApp {loja.whatsapp.numero}</a>
+          <a href={`mailto:${loja.email}`}>{loja.email}</a>
+          {loja.redes.map((r) => (
+            <a href={r.href} target="_blank" rel="noopener"><Icone nome="instagram" tamanho={20} /> {r.rotulo}</a>
+          ))}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="rodape__base">
+    <div class="contentor rodape__base-in">
+      <p>© {ano} Galerias Impacto. Todos os direitos reservados.</p>
+      <ul>
+        {rodape.legal.map((l) => <li><a href={l.href}>{l.rotulo}</a></li>)}
+        <li>
+          <a class="rodape__livro" href={rodape.livroReclamacoes.href} target="_blank" rel="noopener">
+            <img src="/img/livro-reclamacoes.png" alt={rodape.livroReclamacoes.rotulo} width="140" height="58" loading="lazy" />
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .rodape {
+    background: var(--noite);
+    color: var(--sobre-noite);
+    font: var(--corpo-sm);
+  }
+
+  .rodape a {
+    text-decoration: none;
+  }
+
+  .rodape a:hover {
+    color: var(--laranja);
+  }
+
+  h2 {
+    margin-bottom: var(--espaco-3);
+    font: var(--titulo-4);
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .suave,
+  .legenda {
+    opacity: 0.75;
+  }
+
+  .legenda {
+    font: var(--legenda);
+  }
+
+  .rodape__abertura {
+    display: grid;
+    gap: var(--espaco-4);
+    padding-block: var(--espaco-8) var(--espaco-7);
+  }
+
+  .rodape__abertura img {
+    width: 160px;
+    height: auto;
+  }
+
+  .rodape__abertura p {
+    max-width: var(--coluna-texto);
+    font: var(--titulo-3);
+  }
+
+  .rodape__colunas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--espaco-6) var(--espaco-5);
+    padding-block: var(--espaco-7);
+    border-top: 1px solid color-mix(in srgb, var(--sobre-noite) 15%, transparent);
+  }
+
+  .rodape__colunas li a {
+    display: inline-block;
+    padding-block: var(--espaco-2);
+  }
+
+  address {
+    display: grid;
+    gap: var(--espaco-1);
+    font-style: normal;
+  }
+
+  .rodape__seta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espaco-2);
+    min-height: var(--altura-botao);
+    font-weight: 600;
+  }
+
+  .rodape__info {
+    display: grid;
+    gap: var(--espaco-7);
+    padding-block: var(--espaco-7);
+    border-top: 1px solid color-mix(in srgb, var(--sobre-noite) 15%, transparent);
+  }
+
+  .rodape__info p + p {
+    margin-top: var(--espaco-1);
+  }
+
+  .rodape__nota {
+    margin-top: var(--espaco-4) !important;
+    max-width: 48ch;
+  }
+
+  .rodape__telefones {
+    display: grid;
+    gap: var(--espaco-4);
+  }
+
+  .rodape__telefones li {
+    display: grid;
+  }
+
+  .rodape__tel {
+    font: var(--titulo-4);
+  }
+
+  .rodape__outros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-2) var(--espaco-5);
+    margin-top: var(--espaco-5);
+  }
+
+  .rodape__outros a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espaco-2);
+    min-height: var(--altura-botao);
+  }
+
+  .rodape__base {
+    border-top: 1px solid color-mix(in srgb, var(--sobre-noite) 15%, transparent);
+  }
+
+  .rodape__base-in {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--espaco-3) var(--espaco-5);
+    padding-block: var(--espaco-5);
+    font: var(--legenda);
+  }
+
+  .rodape__base ul {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-2) var(--espaco-5);
+  }
+
+  .rodape__livro img {
+    width: 105px;
+    height: auto;
+  }
+
+  @media (min-width: 768px) {
+    .rodape__colunas {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .rodape__info {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .rodape__colunas {
+      grid-template-columns: repeat(4, 1fr) 1.4fr;
+    }
+  }
+</style>

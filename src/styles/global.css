@@ -53,6 +53,16 @@ a {
   outline-offset: 2px;
 }
 
+.icone {
+  flex-shrink: 0;
+}
+
+.contentor {
+  max-width: var(--contentor);
+  margin-inline: auto;
+  padding-inline: var(--espaco-4);
+}
+
 .sr-only {
   position: absolute;
   width: 1px;

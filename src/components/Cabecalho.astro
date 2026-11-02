@@ -1,0 +1,814 @@
+---
+// Cabeçalho, mega-menus e menu mobile — esboço 01 aprovado (D-012).
+import Icone from './Icone.astro';
+import {
+  categorias,
+  porMedida,
+  aLoja,
+  orcamento,
+  marcarVisita,
+  urlCategoria,
+  urlSubcategoria,
+} from '../data/navegacao';
+import { loja, servicos } from '../data/loja';
+
+interface Props {
+  /** Transparente sobre o herói (só na homepage). */
+  transparente?: boolean;
+}
+
+const { transparente = false } = Astro.props;
+const geral = loja.telefones[0];
+
+const fotosMedida: Record<string, string | undefined> = {
+  '/roupeiros-por-medida': '/img/projeto-closet.jpg',
+  '/cozinhas-por-medida': '/img/cozinha.jpg',
+  '/portas-e-chao': '/img/portas-e-chao.jpg',
+};
+---
+
+<header class:list={['cabecalho', { 'cabecalho--transparente': transparente }]} data-cabecalho>
+  <div class="barra-topo">
+    <div class="contentor barra-topo__in">
+      <p class="barra-topo__servicos">
+        <span>Orçamentos gratuitos</span>
+        <span>Transporte em viaturas próprias</span>
+        <span>Assistência técnica ao cliente</span>
+      </p>
+      <p class="barra-topo__contacto">
+        <span>Contacto</span>
+        <a href={`tel:${geral.tel}`}>{geral.numero}</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="contentor cabecalho__in">
+    <a class="logo" href="/" aria-label="Galerias Impacto — página inicial">
+      <img src="/img/logo-negativo.png" alt="" width="500" height="246" />
+    </a>
+
+    <nav class="nav" aria-label="Navegação principal">
+      <ul class="nav__lista">
+        <li class="nav__item" data-menu>
+          <button class="nav__link" type="button" aria-expanded="false" aria-controls="mega-produtos">
+            Produtos <Icone nome="seta-baixo" tamanho={20} />
+          </button>
+          <div class="painel mega" id="mega-produtos">
+            <div class="contentor mega__in">
+              <div class="mega__grelha">
+                {categorias.map((c) => (
+                  <div class="mega__grupo">
+                    <a class="mega__titulo" href={urlCategoria(c)}>{c.rotulo}</a>
+                    <ul>
+                      {c.subcategorias.map((s) => (
+                        <li><a href={urlSubcategoria(c, s)}>{s.rotulo}</a></li>
+                      ))}
+                      <li><a class="mega__ver-tudo" href={urlCategoria(c)}>Ver tudo</a></li>
+                    </ul>
+                  </div>
+                ))}
+              </div>
+              <a class="mega__destaque" href="/roupeiros-por-medida">
+                <span class="mega__foto"><img src="/img/roupeiro-aberto.jpg" alt="" loading="lazy" /></span>
+                <span class="mega__destaque-titulo">Roupeiros por medida</span>
+                <span>Também fazemos roupeiros e closets por medida com ou sem portas de correr.</span>
+                <span class="link-seta">Conheça a nossa oferta! <Icone nome="seta-direita" tamanho={20} /></span>
+              </a>
+            </div>
+            <div class="faixa-servicos">
+              <ul class="contentor faixa-servicos__in">
+                {servicos.map((s) => (
+                  <li><Icone nome="visto" tamanho={20} /> {s}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav__item" data-menu>
+          <button class="nav__link" type="button" aria-expanded="false" aria-controls="mega-medida">
+            Por medida <Icone nome="seta-baixo" tamanho={20} />
+          </button>
+          <div class="painel mega" id="mega-medida">
+            <div class="contentor medida__cartoes">
+              {porMedida.map((m) => (
+                <a class="medida__cartao" href={m.href}>
+                  <span class="mega__foto">
+                    {fotosMedida[m.href] ? <img src={fotosMedida[m.href]} alt="" loading="lazy" /> : <span class="mega__foto-vazia" />}
+                  </span>
+                  <span class="mega__destaque-titulo">{m.rotulo}</span>
+                </a>
+              ))}
+            </div>
+            <div class="medida__faixa">
+              <div class="contentor medida__faixa-in">
+                <p>
+                  <strong>Orçamentos grátis</strong>
+                  Fornecemos orçamentos para todos os nossos produtos, incluindo a respetiva entrega, montagem e assistência técnica, mas também orçamentos à medida das soluções dos nossos clientes.
+                </p>
+                <a class="botao botao--contorno" href={orcamento.href}>Solicite o seu orçamento</a>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav__item"><a class="nav__link" href="/inspiracao">Inspiração</a></li>
+        <li class="nav__item"><a class="nav__link" href="/projetos">Projetos</a></li>
+
+        <li class="nav__item nav__item--rel" data-menu>
+          <button class="nav__link" type="button" aria-expanded="false" aria-controls="menu-loja">
+            A loja <Icone nome="seta-baixo" tamanho={20} />
+          </button>
+          <ul class="painel dropdown" id="menu-loja">
+            {aLoja.map((l) => <li><a href={l.href}>{l.rotulo}</a></li>)}
+          </ul>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="acoes">
+      <form class="pesquisa" action="/pesquisa" method="get" role="search">
+        <label class="sr-only" for="pesquisa-q">Procurar móveis</label>
+        <Icone nome="pesquisa" tamanho={20} />
+        <input id="pesquisa-q" name="q" type="search" placeholder="Procurar móveis…" />
+      </form>
+      <a class="icone-botao so-mobile" href="/pesquisa" aria-label="Pesquisar"><Icone nome="pesquisa" /></a>
+      <a class="icone-botao so-mobile" href={`tel:${geral.tel}`} aria-label={`Ligar ${geral.numero}`}><Icone nome="telefone" /></a>
+      <a class="lista-orcamento" href={orcamento.href}>
+        <Icone nome="orcamento" />
+        <span class="lista-orcamento__rotulo">{orcamento.rotulo}</span>
+        <span class="lista-orcamento__contador" data-contador-orcamento hidden>0</span>
+      </a>
+      <a class="botao botao--contorno-claro so-desktop" href={marcarVisita.href}>{marcarVisita.rotulo}</a>
+      <button class="icone-botao so-mobile" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="gaveta" data-abrir-gaveta>
+        <Icone nome="menu" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Menu mobile por níveis -->
+<div class="gaveta" id="gaveta" role="dialog" aria-modal="true" aria-label="Menu" hidden data-gaveta>
+  <div class="gaveta__topo">
+    <span class="gaveta__titulo">Menu</span>
+    <button class="icone-botao" type="button" aria-label="Fechar menu" data-fechar-gaveta><Icone nome="fechar" /></button>
+  </div>
+
+  <div class="gaveta__paineis">
+    <div class="gaveta__painel" data-painel="raiz">
+      <ul>
+        <li><button type="button" data-ir="produtos">Produtos <Icone nome="chevron-direita" /></button></li>
+        <li><button type="button" data-ir="medida">Por medida <Icone nome="chevron-direita" /></button></li>
+        <li><a href="/inspiracao">Inspiração</a></li>
+        <li><a href="/projetos">Projetos</a></li>
+        <li><button type="button" data-ir="loja">A loja <Icone nome="chevron-direita" /></button></li>
+      </ul>
+      <div class="gaveta__pe">
+        <p>Tem dúvidas? Entre em contacto!</p>
+        <a class="gaveta__tel" href={`tel:${geral.tel}`}>{geral.numero}</a>
+        <p class="legenda">{geral.aviso}</p>
+        <a class="botao botao--contorno" href={marcarVisita.href}>{marcarVisita.rotulo}</a>
+      </div>
+    </div>
+
+    <div class="gaveta__painel" data-painel="produtos" hidden>
+      <button class="gaveta__voltar" type="button" data-ir="raiz"><Icone nome="chevron-esquerda" /> Produtos</button>
+      <ul>
+        {categorias.map((c) => (
+          <li><button type="button" data-ir={`cat-${c.slug}`}>{c.rotulo} <Icone nome="chevron-direita" /></button></li>
+        ))}
+      </ul>
+    </div>
+
+    {categorias.map((c) => (
+      <div class="gaveta__painel" data-painel={`cat-${c.slug}`} hidden>
+        <button class="gaveta__voltar" type="button" data-ir="produtos"><Icone nome="chevron-esquerda" /> {c.rotulo}</button>
+        <ul>
+          <li><a class="gaveta__ver-tudo" href={urlCategoria(c)}>Ver tudo</a></li>
+          {c.subcategorias.map((s) => <li><a href={urlSubcategoria(c, s)}>{s.rotulo}</a></li>)}
+        </ul>
+      </div>
+    ))}
+
+    <div class="gaveta__painel" data-painel="medida" hidden>
+      <button class="gaveta__voltar" type="button" data-ir="raiz"><Icone nome="chevron-esquerda" /> Por medida</button>
+      <ul>
+        {porMedida.map((m) => <li><a href={m.href}>{m.rotulo}</a></li>)}
+      </ul>
+    </div>
+
+    <div class="gaveta__painel" data-painel="loja" hidden>
+      <button class="gaveta__voltar" type="button" data-ir="raiz"><Icone nome="chevron-esquerda" /> A loja</button>
+      <ul>
+        {aLoja.map((l) => <li><a href={l.href}>{l.rotulo}</a></li>)}
+      </ul>
+    </div>
+  </div>
+</div>
+<div class="gaveta-veu" hidden data-fechar-gaveta></div>
+
+<script>
+  const cabecalho = document.querySelector<HTMLElement>('[data-cabecalho]')!;
+
+  // Cabeçalho transparente passa a sólido após scroll
+  if (cabecalho.classList.contains('cabecalho--transparente')) {
+    const atualizar = () => cabecalho.classList.toggle('cabecalho--solido', window.scrollY > 24);
+    atualizar();
+    window.addEventListener('scroll', atualizar, { passive: true });
+  }
+
+  // Mega-menus e dropdown: clique/teclado (o hover é CSS)
+  const menus = document.querySelectorAll<HTMLElement>('[data-menu]');
+  const fecharMenus = (exceto?: HTMLElement) =>
+    menus.forEach((m) => {
+      if (m !== exceto) m.querySelector('button')!.setAttribute('aria-expanded', 'false');
+    });
+  menus.forEach((m) => {
+    const botao = m.querySelector('button')!;
+    botao.addEventListener('click', () => {
+      const aberto = botao.getAttribute('aria-expanded') === 'true';
+      fecharMenus(m);
+      botao.setAttribute('aria-expanded', String(!aberto));
+    });
+    m.addEventListener('focusout', (e) => {
+      if (!m.contains(e.relatedTarget as Node)) botao.setAttribute('aria-expanded', 'false');
+    });
+  });
+  document.addEventListener('click', (e) => {
+    if (!(e.target as Element).closest('[data-menu]')) fecharMenus();
+  });
+
+  // Gaveta mobile
+  const gaveta = document.querySelector<HTMLElement>('[data-gaveta]')!;
+  const veu = document.querySelector<HTMLElement>('.gaveta-veu')!;
+  const abrir = document.querySelector<HTMLButtonElement>('[data-abrir-gaveta]')!;
+  const paineis = gaveta.querySelectorAll<HTMLElement>('[data-painel]');
+
+  const irPara = (id: string) => {
+    paineis.forEach((p) => (p.hidden = p.dataset.painel !== id));
+    gaveta.querySelector<HTMLElement>(`[data-painel="${id}"] :is(button, a)`)?.focus();
+  };
+  const fecharGaveta = () => {
+    gaveta.hidden = veu.hidden = true;
+    abrir.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+    abrir.focus();
+  };
+
+  abrir.addEventListener('click', () => {
+    gaveta.hidden = veu.hidden = false;
+    abrir.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+    irPara('raiz');
+  });
+  document.querySelectorAll('[data-fechar-gaveta]').forEach((el) => el.addEventListener('click', fecharGaveta));
+  gaveta.querySelectorAll<HTMLElement>('[data-ir]').forEach((b) => b.addEventListener('click', () => irPara(b.dataset.ir!)));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (!gaveta.hidden) fecharGaveta();
+    else fecharMenus();
+  });
+
+  // Contador da lista de orçamento (guardada no browser)
+  try {
+    const itens = JSON.parse(localStorage.getItem('gi-orcamento') ?? '[]');
+    const contador = document.querySelector<HTMLElement>('[data-contador-orcamento]')!;
+    if (Array.isArray(itens) && itens.length) {
+      contador.textContent = String(itens.length);
+      contador.hidden = false;
+    }
+  } catch {}
+</script>
+
+<style>
+  .cabecalho {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--noite);
+    color: var(--sobre-noite);
+    transition: background-color var(--duracao-rapida) var(--easing), box-shadow var(--duracao-rapida) var(--easing);
+  }
+
+  .cabecalho--transparente {
+    position: fixed;
+    inset: 0 0 auto;
+    background: transparent;
+  }
+
+  .cabecalho--transparente:hover,
+  .cabecalho--transparente:focus-within,
+  .cabecalho--solido {
+    background: var(--noite);
+    box-shadow: var(--sombra-1);
+  }
+
+  /* Barra de topo */
+  .barra-topo {
+    font: var(--legenda);
+    border-bottom: 1px solid color-mix(in srgb, var(--sobre-noite) 15%, transparent);
+  }
+
+  .barra-topo__in {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--espaco-4);
+    padding-block: var(--espaco-2);
+  }
+
+  .barra-topo__servicos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-2) var(--espaco-5);
+  }
+
+  .barra-topo__servicos span:not(:first-child) {
+    display: none;
+  }
+
+  .barra-topo__contacto {
+    display: flex;
+    gap: var(--espaco-2);
+    white-space: nowrap;
+  }
+
+  .barra-topo__contacto a {
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  /* Linha principal */
+  .cabecalho__in {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-5);
+    min-height: 72px;
+  }
+
+  .logo img {
+    width: 120px;
+    height: auto;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .nav__lista {
+    display: flex;
+    gap: var(--espaco-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nav__item--rel {
+    position: relative;
+  }
+
+  .nav__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espaco-1);
+    min-height: var(--altura-botao);
+    padding-inline: var(--espaco-3);
+    font: var(--botao);
+    color: inherit;
+    white-space: nowrap;
+    text-decoration: none;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .nav__link .icone {
+    transition: transform var(--duracao-rapida) var(--easing);
+  }
+
+  .nav__link:hover {
+    color: var(--laranja);
+  }
+
+  /* Painéis: abertos por hover (CSS) ou por clique (aria-expanded) */
+  .painel {
+    position: absolute;
+    top: 100%;
+    background: var(--superficie);
+    color: var(--tinta);
+    box-shadow: var(--sombra-2);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(calc(var(--espaco-2) * -1));
+    transition: opacity var(--duracao-rapida) var(--easing), transform var(--duracao-rapida) var(--easing), visibility var(--duracao-rapida);
+  }
+
+  .mega {
+    left: 0;
+    right: 0;
+  }
+
+  .nav__item:hover > .painel,
+  .nav__item:has(> [aria-expanded='true']) > .painel {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .nav__item:has(> [aria-expanded='true']) .nav__link .icone {
+    transform: rotate(180deg);
+  }
+
+  .mega__in {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: var(--espaco-7);
+    padding-block: var(--espaco-7);
+  }
+
+  .mega__grelha {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--espaco-6);
+  }
+
+  .mega__grupo ul {
+    margin: var(--espaco-3) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .mega__titulo,
+  .mega__destaque-titulo {
+    font: var(--titulo-4);
+    text-decoration: none;
+  }
+
+  .mega__grupo li a {
+    display: block;
+    padding-block: var(--espaco-1);
+    font: var(--corpo-sm);
+    color: var(--tinta-suave);
+    text-decoration: none;
+  }
+
+  .mega__grupo a:hover,
+  .medida__cartao:hover .mega__destaque-titulo {
+    color: var(--laranja-texto);
+  }
+
+  .mega__grupo .mega__ver-tudo {
+    font-weight: 600;
+    color: var(--indigo);
+  }
+
+  .mega__destaque,
+  .medida__cartao {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-3);
+    font: var(--corpo-sm);
+    text-decoration: none;
+  }
+
+  .mega__foto {
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--fundo-alt);
+  }
+
+  .mega__foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--duracao-entrada) var(--easing);
+  }
+
+  .mega__destaque:hover img,
+  .medida__cartao:hover img {
+    transform: scale(1.03);
+  }
+
+  .mega__foto-vazia {
+    display: block;
+    height: 100%;
+    background: var(--indigo-suave);
+  }
+
+  .link-seta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espaco-2);
+    font: var(--botao);
+    color: var(--indigo);
+  }
+
+  .faixa-servicos {
+    background: var(--fundo-alt);
+  }
+
+  .faixa-servicos__in {
+    margin-block: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-2) var(--espaco-6);
+    padding-block: var(--espaco-4);
+  }
+
+  .faixa-servicos li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espaco-2);
+    font: var(--corpo-sm);
+    font-weight: 500;
+  }
+
+  .faixa-servicos .icone,
+  .medida__faixa .icone {
+    color: var(--indigo);
+  }
+
+  .medida__cartoes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--espaco-5);
+    padding-block: var(--espaco-7);
+  }
+
+  .medida__faixa {
+    background: var(--fundo-alt);
+  }
+
+  .medida__faixa-in {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espaco-6);
+    padding-block: var(--espaco-5);
+  }
+
+  .medida__faixa p {
+    max-width: var(--coluna-texto);
+    font: var(--corpo-sm);
+  }
+
+  .medida__faixa strong {
+    display: block;
+    font: var(--titulo-4);
+    margin-bottom: var(--espaco-1);
+  }
+
+  .dropdown {
+    left: 0;
+    min-width: 240px;
+    margin: 0;
+    padding: var(--espaco-2) 0;
+    list-style: none;
+  }
+
+  .dropdown a {
+    display: block;
+    padding: var(--espaco-3) var(--espaco-4);
+    font: var(--corpo-sm);
+    text-decoration: none;
+  }
+
+  .dropdown a:hover {
+    background: var(--fundo-alt);
+    color: var(--laranja-texto);
+  }
+
+  /* Ações */
+  .acoes {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-2);
+    margin-left: auto;
+  }
+
+  .pesquisa {
+    display: none;
+    align-items: center;
+    gap: var(--espaco-2);
+    padding-inline: var(--espaco-3);
+    min-height: var(--altura-botao);
+    background: var(--superficie);
+    color: var(--tinta-suave);
+    border-radius: var(--raio-1);
+  }
+
+  .pesquisa input {
+    width: 180px;
+    font: var(--corpo-sm);
+    color: var(--tinta);
+    background: none;
+    border: 0;
+    outline: none;
+  }
+
+  .pesquisa:focus-within {
+    outline: 2px solid var(--foco);
+    outline-offset: 2px;
+  }
+
+  .icone-botao,
+  .lista-orcamento {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--espaco-2);
+    min-width: var(--altura-botao);
+    min-height: var(--altura-botao);
+    color: inherit;
+    text-decoration: none;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .lista-orcamento {
+    position: relative;
+    font: var(--botao);
+  }
+
+  .lista-orcamento__rotulo {
+    display: none;
+  }
+
+  .lista-orcamento__contador {
+    position: absolute;
+    top: var(--espaco-1);
+    left: 26px;
+    min-width: 18px;
+    padding-inline: var(--espaco-1);
+    font: var(--legenda);
+    font-weight: 700;
+    text-align: center;
+    color: var(--sobre-laranja);
+    background: var(--laranja);
+    border-radius: var(--raio-pilula);
+  }
+
+  .botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--altura-botao);
+    padding-inline: var(--espaco-5);
+    font: var(--botao);
+    text-decoration: none;
+    white-space: nowrap;
+    border: 1px solid currentColor;
+    border-radius: var(--raio-0);
+    transition: background-color var(--duracao-rapida) var(--easing), color var(--duracao-rapida) var(--easing);
+  }
+
+  .botao--contorno {
+    color: var(--indigo);
+  }
+
+  .botao--contorno:hover {
+    color: var(--sobre-noite);
+    background: var(--indigo);
+    border-color: var(--indigo);
+  }
+
+  .botao--contorno-claro {
+    color: var(--sobre-noite);
+  }
+
+  .botao--contorno-claro:hover {
+    color: var(--noite);
+    background: var(--sobre-noite);
+  }
+
+  .so-desktop {
+    display: none;
+  }
+
+  /* Gaveta mobile */
+  .gaveta {
+    position: fixed;
+    inset: 0 0 0 auto;
+    z-index: 70;
+    display: flex;
+    flex-direction: column;
+    width: min(400px, 100%);
+    background: var(--superficie);
+    color: var(--tinta);
+    box-shadow: var(--sombra-2);
+    overflow-y: auto;
+  }
+
+  .gaveta[hidden],
+  .gaveta-veu[hidden],
+  .gaveta__painel[hidden] {
+    display: none;
+  }
+
+  .gaveta-veu {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: var(--veu);
+  }
+
+  .gaveta__topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--espaco-2) var(--espaco-2) var(--espaco-2) var(--espaco-4);
+    border-bottom: 1px solid var(--linha);
+  }
+
+  .gaveta__titulo {
+    font: var(--titulo-4);
+  }
+
+  .gaveta__painel ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .gaveta__painel li > :is(a, button),
+  .gaveta__voltar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 56px;
+    padding-inline: var(--espaco-4);
+    font: var(--corpo);
+    font-weight: 500;
+    color: inherit;
+    text-align: left;
+    text-decoration: none;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--linha);
+    cursor: pointer;
+  }
+
+  .gaveta__voltar {
+    justify-content: flex-start;
+    gap: var(--espaco-2);
+    font-weight: 600;
+    background: var(--fundo-alt);
+  }
+
+  .gaveta__painel .gaveta__ver-tudo {
+    font-weight: 600;
+    color: var(--indigo);
+  }
+
+  .gaveta__pe {
+    display: grid;
+    gap: var(--espaco-2);
+    padding: var(--espaco-5) var(--espaco-4);
+  }
+
+  .gaveta__tel {
+    font: var(--titulo-3);
+    text-decoration: none;
+  }
+
+  .legenda {
+    font: var(--legenda);
+    color: var(--tinta-suave);
+  }
+
+  /* Tablet */
+  @media (min-width: 640px) {
+    .barra-topo__servicos span:not(:first-child) {
+      display: inline;
+    }
+  }
+
+  /* Desktop */
+  @media (min-width: 1100px) {
+    .nav,
+    .pesquisa,
+    .so-desktop {
+      display: flex;
+    }
+
+    .so-mobile {
+      display: none;
+    }
+
+    .lista-orcamento__rotulo {
+      display: inline;
+    }
+
+    .logo img {
+      width: 140px;
+    }
+
+    .cabecalho__in {
+      min-height: 80px;
+    }
+  }
+</style>
