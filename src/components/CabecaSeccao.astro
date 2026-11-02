@@ -1,0 +1,65 @@
+---
+// Cabeçalho de secção: traço laranja (D-017), sobretítulo opcional, título e introdução opcional.
+interface Props {
+  id: string;
+  titulo: string;
+  sobretitulo?: string;
+  texto?: string;
+}
+
+const { id, titulo, sobretitulo, texto } = Astro.props;
+---
+
+<header class="cabeca" data-entrada>
+  {sobretitulo && <p class="cabeca__sobretitulo">{sobretitulo}</p>}
+  <h2 id={id} class="cabeca__titulo">{titulo}</h2>
+  {texto && <p class="cabeca__texto">{texto}</p>}
+</header>
+
+<style>
+  .cabeca {
+    margin-bottom: var(--espaco-6);
+  }
+
+  .cabeca::before {
+    content: '';
+    display: block;
+    width: 48px;
+    height: 3px;
+    margin-bottom: var(--espaco-4);
+    background: var(--laranja);
+  }
+
+  .cabeca__sobretitulo {
+    margin-bottom: var(--espaco-2);
+    font: var(--sobretitulo);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--laranja-texto);
+  }
+
+  .cabeca__titulo {
+    font: var(--titulo-2);
+  }
+
+  .cabeca__texto {
+    max-width: var(--coluna-texto);
+    margin-top: var(--espaco-3);
+    font: var(--corpo);
+    color: var(--tinta-suave);
+  }
+
+  @media (min-width: 900px) {
+    .cabeca {
+      margin-bottom: var(--espaco-7);
+    }
+
+    .cabeca__titulo {
+      font: var(--titulo-1);
+    }
+
+    .cabeca__texto {
+      font: var(--corpo-lg);
+    }
+  }
+</style>

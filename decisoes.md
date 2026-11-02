@@ -5,6 +5,17 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-018 · 2026-11-02 · Soluções por medida (esboço 05)
+**Decisão:** aprovado o [esboço 05](design/esbocos/05-solucoes-por-medida.html), a seguir a "Descobrir por divisão", com fundo `fundo-alt`:
+- Sobretítulo "Por medida", título "Personalizados à sua medida" (adaptado do site) e a introdução "Especialistas em fazer clientes satisfeitos... Seja o próximo!".
+- Dois cartões, **Roupeiros** (copy do site, link "Conheça a nossa oferta!") e **Cozinhas** ("Na Galerias Impacto realizamos cozinhas por medida, à sua medida.", link "Ver cozinhas"), cada um com foto principal 4:3 e 3 miniaturas de **projetos reais** da galeria do site (`design/assets/medida/`).
+- **Como funciona:** 4 passos (Visita à loja · Medição · Projeto e orçamento · Montagem). Mantêm-se, mas o cliente ainda tem de os confirmar (P-11).
+- Fecho em `noite` com a nota dos orçamentos (1h antes do fecho) e o botão laranja "Solicite o seu orçamento".
+
+**Falta:** os acabamentos (P-33).
+
+---
+
 ### D-017 · 2026-11-02 · Laranja nos pormenores (esboço 04)
 **Decisão:** aprovado o [esboço 04](design/esbocos/04-laranja-pormenores.html). O laranja passa a aparecer nos pormenores:
 - sublinhado nos itens do menu (hover e painel aberto);

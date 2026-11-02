@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esboço 05 — Soluções por medida</title>
+<link rel="stylesheet" href="../../node_modules/@fontsource/poppins/400.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource/poppins/500.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource/poppins/600.css">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  body { margin: 0; font: var(--corpo); color: var(--tinta); background: var(--linha); }
+  .doc { max-width: 1260px; margin: 0 auto; padding: var(--espaco-6) var(--espaco-4); display: grid; gap: var(--espaco-7); }
+  .doc > header h1 { font: var(--titulo-2); margin: 0; }
+  .estado { font: var(--corpo-sm); color: var(--tinta-suave); margin: var(--espaco-2) 0 0; }
+  .rotulo { font: var(--legenda); color: var(--tinta-suave); margin: 0 0 var(--espaco-2); }
+  .quadro { background: var(--fundo); box-shadow: var(--sombra-2); }
+  .quadro--mobile { width: 390px; }
+  .contentor { max-width: var(--contentor); margin: 0 auto; padding: 0 var(--espaco-4); }
+  h2.t { font: var(--titulo-3); margin: 0 0 var(--espaco-3); }
+
+  /* Secção */
+  .medida { background: var(--fundo-alt); padding: var(--espaco-10) 0; }
+  .cabeca { margin-bottom: var(--espaco-7); }
+  .cabeca::before { content: ""; display: block; width: 48px; height: 3px; background: var(--laranja); margin-bottom: var(--espaco-4); }
+  .sobretitulo { font: var(--sobretitulo); letter-spacing: .08em; text-transform: uppercase; color: var(--laranja-texto); margin: 0 0 var(--espaco-2); }
+  .cabeca h2 { font: var(--titulo-1); margin: 0; }
+  .cabeca p { font: var(--corpo-lg); color: var(--tinta-suave); max-width: var(--coluna-texto); margin: var(--espaco-3) 0 0; }
+
+  .cartoes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-6); }
+  .cartao { background: var(--superficie); display: flex; flex-direction: column; }
+  .cartao__foto { aspect-ratio: 4 / 3; overflow: hidden; position: relative; }
+  .cartao__foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cartao__foto::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--laranja); }
+  .miniaturas { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--espaco-2); padding: var(--espaco-2) var(--espaco-2) 0; }
+  .miniaturas img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+  .cartao__corpo { padding: var(--espaco-5) var(--espaco-5) var(--espaco-6); display: grid; gap: var(--espaco-3); }
+  .cartao__corpo h3 { font: var(--titulo-3); margin: 0; }
+  .cartao__corpo p { font: var(--corpo); color: var(--tinta-suave); margin: 0; }
+  .link { font: var(--botao); color: var(--indigo); display: inline-flex; align-items: center; gap: var(--espaco-2); margin-top: var(--espaco-2); }
+  .link b { color: var(--laranja); font-weight: 600; }
+
+  .processo { margin-top: var(--espaco-8); }
+  .processo h3 { font: var(--titulo-3); margin: 0 0 var(--espaco-5); }
+  .passos { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--espaco-5); counter-reset: p; list-style: none; margin: 0; padding: 0; }
+  .passos li { border-top: 2px solid var(--linha); padding-top: var(--espaco-4); }
+  .passos li::before { counter-increment: p; content: "0" counter(p); display: block; font: var(--titulo-2); color: var(--laranja); margin-bottom: var(--espaco-2); }
+  .passos strong { font: var(--titulo-4); display: block; }
+  .passos span { font: var(--corpo-sm); color: var(--tinta-suave); }
+
+  .fecho { margin-top: var(--espaco-8); padding: var(--espaco-6); background: var(--noite); color: var(--sobre-noite); display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-6); }
+  .fecho p { margin: 0; max-width: 620px; font: var(--corpo); }
+  .btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 var(--espaco-6); font: var(--botao); background: var(--laranja); color: var(--sobre-laranja); white-space: nowrap; }
+
+  /* Mobile */
+  .quadro--mobile .medida { padding: var(--espaco-8) 0; }
+  .quadro--mobile .cabeca h2 { font: var(--titulo-2); }
+  .quadro--mobile .cabeca p { font: var(--corpo); }
+  .quadro--mobile .cartoes { grid-template-columns: 1fr; gap: var(--espaco-5); }
+  .quadro--mobile .passos { grid-template-columns: 1fr 1fr; gap: var(--espaco-4); }
+  .quadro--mobile .fecho { display: grid; gap: var(--espaco-4); padding: var(--espaco-5); }
+  .quadro--mobile .btn { justify-content: center; }
+
+  .tag { display: inline-block; margin-left: 4px; padding: 0 5px; font: 600 10px/16px var(--fonte); border-radius: var(--raio-1); vertical-align: middle; letter-spacing: 0; text-transform: none; }
+  .S { background: var(--sucesso-suave); color: var(--sucesso); }
+  .A { background: var(--info-suave); color: var(--info); }
+  .P { background: var(--laranja-suave); color: var(--laranja-texto); }
+  .SP { background: var(--indigo-suave); color: var(--indigo); }
+  table { width: 100%; border-collapse: collapse; background: var(--superficie); font: var(--corpo-sm); }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--linha); vertical-align: top; }
+  th { background: var(--fundo-alt); font-weight: 600; }
+  .notas { background: var(--superficie); padding: var(--espaco-5); font: var(--corpo-sm); }
+  .notas ul { margin: 0; padding-left: 20px; } .notas li + li { margin-top: var(--espaco-2); }
+</style>
+</head>
+<body>
+<div class="doc">
+  <header>
+    <h1>Esboço 05 — Soluções por medida</h1>
+    <p class="estado"><b>Aprovado</b> (D-018) · 2026-11-02 · Homepage, a seguir a "Descobrir por divisão" · Origem: <span class="tag S">S</span> site atual <span class="tag SP">S→P</span> site adaptado <span class="tag A">A</span> já aprovado <span class="tag P">P</span> proposta nova</p>
+  </header>
+
+  <!-- DESKTOP -->
+  <section>
+    <p class="rotulo">Desktop · 1200px</p>
+    <div class="quadro">
+      <section class="medida">
+        <div class="contentor">
+          <header class="cabeca">
+            <p class="sobretitulo">Por medida <span class="tag A">A</span></p>
+            <h2>Personalizados à sua medida <span class="tag SP">S→P</span></h2>
+            <p>Especialistas em fazer clientes satisfeitos... Seja o próximo! <span class="tag S">S</span></p>
+          </header>
+
+          <div class="cartoes">
+            <article class="cartao">
+              <div class="cartao__foto"><img src="../assets/medida/roupeiros-principal.jpg" alt=""></div>
+              <div class="miniaturas"><img src="../assets/medida/roupeiros-1.jpg" alt=""><img src="../assets/medida/roupeiros-2.jpg" alt=""><img src="../assets/medida/roupeiros-3.jpg" alt=""></div>
+              <div class="cartao__corpo">
+                <h3>Roupeiros por medida <span class="tag S">S</span></h3>
+                <p>Na Galerias Impacto realizamos roupeiros por medida, à sua medida. Também fazemos roupeiros e closets por medida com ou sem portas de correr. <span class="tag S">S</span></p>
+                <a class="link">Conheça a nossa oferta! <b>→</b> <span class="tag S">S</span></a>
+              </div>
+            </article>
+            <article class="cartao">
+              <div class="cartao__foto"><img src="../assets/medida/cozinhas-principal.jpg" alt=""></div>
+              <div class="miniaturas"><img src="../assets/medida/cozinhas-1.jpg" alt=""><img src="../assets/medida/cozinhas-branca.jpg" alt=""><img src="../assets/medida/cozinhas-3.jpg" alt=""></div>
+              <div class="cartao__corpo">
+                <h3>Cozinhas por medida <span class="tag A">A</span></h3>
+                <p>Na Galerias Impacto realizamos cozinhas por medida, à sua medida. <span class="tag SP">S→P</span></p>
+                <a class="link">Ver cozinhas <b>→</b> <span class="tag P">P</span></a>
+              </div>
+            </article>
+          </div>
+
+          <div class="processo">
+            <h3>Como funciona <span class="tag P">P</span> <span class="tag P">depende de P-11</span></h3>
+            <ol class="passos">
+              <li><strong>Visita à loja</strong><span>Conhece os materiais e acabamentos em Corroios.</span></li>
+              <li><strong>Medição</strong><span>Vamos a sua casa medir o espaço.</span></li>
+              <li><strong>Projeto e orçamento</strong><span>Desenhamos a solução e apresentamos o orçamento gratuito.</span></li>
+              <li><strong>Montagem</strong><span>Os nossos técnicos montam tudo em sua casa.</span></li>
+            </ol>
+          </div>
+
+          <div class="fecho">
+            <p>Para orçamentos de roupeiros e/ou cozinhas, pedimos que chegue sempre com o mínimo de 1h de antecedência em relação aos horários de fecho! <span class="tag A">A</span></p>
+            <span class="btn">Solicite o seu orçamento <span class="tag S">S</span></span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- MOBILE -->
+  <section>
+    <p class="rotulo">Mobile · 390px</p>
+    <div class="quadro quadro--mobile">
+      <section class="medida">
+        <div class="contentor">
+          <header class="cabeca">
+            <p class="sobretitulo">Por medida</p>
+            <h2>Personalizados à sua medida</h2>
+            <p>Especialistas em fazer clientes satisfeitos... Seja o próximo!</p>
+          </header>
+          <div class="cartoes">
+            <article class="cartao">
+              <div class="cartao__foto"><img src="../assets/medida/roupeiros-principal.jpg" alt=""></div>
+              <div class="miniaturas"><img src="../assets/medida/roupeiros-1.jpg" alt=""><img src="../assets/medida/roupeiros-2.jpg" alt=""><img src="../assets/medida/roupeiros-3.jpg" alt=""></div>
+              <div class="cartao__corpo"><h3>Roupeiros por medida</h3><p>Na Galerias Impacto realizamos roupeiros por medida, à sua medida. Também fazemos roupeiros e closets por medida com ou sem portas de correr.</p><a class="link">Conheça a nossa oferta! <b>→</b></a></div>
+            </article>
+            <article class="cartao">
+              <div class="cartao__foto"><img src="../assets/medida/cozinhas-principal.jpg" alt=""></div>
+              <div class="miniaturas"><img src="../assets/medida/cozinhas-1.jpg" alt=""><img src="../assets/medida/cozinhas-branca.jpg" alt=""><img src="../assets/medida/cozinhas-3.jpg" alt=""></div>
+              <div class="cartao__corpo"><h3>Cozinhas por medida</h3><p>Na Galerias Impacto realizamos cozinhas por medida, à sua medida.</p><a class="link">Ver cozinhas <b>→</b></a></div>
+            </article>
+          </div>
+          <div class="processo">
+            <h3>Como funciona</h3>
+            <ol class="passos">
+              <li><strong>Visita à loja</strong><span>Conhece os materiais e acabamentos em Corroios.</span></li>
+              <li><strong>Medição</strong><span>Vamos a sua casa medir o espaço.</span></li>
+              <li><strong>Projeto e orçamento</strong><span>Desenhamos a solução e apresentamos o orçamento gratuito.</span></li>
+              <li><strong>Montagem</strong><span>Os nossos técnicos montam tudo em sua casa.</span></li>
+            </ol>
+          </div>
+          <div class="fecho">
+            <p>Para orçamentos de roupeiros e/ou cozinhas, pedimos que chegue sempre com o mínimo de 1h de antecedência em relação aos horários de fecho!</p>
+            <span class="btn">Solicite o seu orçamento</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="t">Copy e origem</h2>
+    <table>
+      <tr><th>Elemento</th><th>Texto</th><th>Origem (galeriasimpacto.com)</th></tr>
+      <tr><td>Sobretítulo</td><td>Por medida</td><td><span class="tag A">A</span> etiqueta aprovada</td></tr>
+      <tr><td>Título</td><td>Personalizados à sua medida</td><td><span class="tag SP">S→P</span> de "Roupeiros Personalizados à sua Medida e Standardizados" (/roupeiros-por-medida)</td></tr>
+      <tr><td>Introdução</td><td>Especialistas em fazer clientes satisfeitos... Seja o próximo!</td><td><span class="tag S">S</span> /roupeiros-por-medida</td></tr>
+      <tr><td>Roupeiros</td><td>Na Galerias Impacto realizamos roupeiros por medida, à sua medida. Também fazemos roupeiros e closets por medida com ou sem portas de correr.</td><td><span class="tag S">S</span> /roupeiros-por-medida + homepage</td></tr>
+      <tr><td>Link roupeiros</td><td>Conheça a nossa oferta! → /roupeiros-por-medida</td><td><span class="tag S">S</span> homepage</td></tr>
+      <tr><td>Cozinhas</td><td>Na Galerias Impacto realizamos cozinhas por medida, à sua medida.</td><td><span class="tag SP">S→P</span> a página de cozinhas do site não tem texto; usei a frase dos roupeiros</td></tr>
+      <tr><td>Link cozinhas</td><td>Ver cozinhas → /cozinhas-por-medida</td><td><span class="tag P">P</span></td></tr>
+      <tr><td>Como funciona (4 passos)</td><td>Visita à loja · Medição · Projeto e orçamento · Montagem, com uma frase cada</td><td><span class="tag P">P</span> não existe no site. Estes são os 4 passos da spec, que o cliente ainda tem de confirmar (P-11). Alternativa: tirar este bloco até haver confirmação.</td></tr>
+      <tr><td>Fecho</td><td>Para orçamentos de roupeiros e/ou cozinhas, pedimos que chegue sempre com o mínimo de 1h de antecedência em relação aos horários de fecho!</td><td><span class="tag A">A</span> (rodapé, D-012)</td></tr>
+      <tr><td>Botão (laranja)</td><td>Solicite o seu orçamento → /orcamento</td><td><span class="tag S">S</span> /roupeiros-por-medida</td></tr>
+    </table>
+  </section>
+
+  <section class="notas">
+    <h2 class="t">Estrutura e notas</h2>
+    <ul>
+      <li><b>Fundo:</b> <code>fundo-alt</code>, para alternar com "Descobrir por divisão", que tem fundo branco.</li>
+      <li><b>Dois cartões</b> lado a lado (empilhados no mobile): uma foto principal 4:3 com uma barra laranja na base, 3 miniaturas e depois o texto e o link. As fotos são <b>projetos reais de clientes</b> da galeria do site; as do herói são encenadas. Recortadas, tratadas e sem marca de água (<code>design/assets/medida/</code>).</li>
+      <li><b>Como funciona:</b> 4 passos com os números em laranja. Fica pendente da confirmação do cliente (P-11).</li>
+      <li><b>Fecho em <code>noite</code></b> com o botão laranja "Solicite o seu orçamento". Nesta altura do scroll o herói já saiu do ecrã, por isso continua a haver um só botão laranja visível.</li>
+      <li><b>Acabamentos:</b> a spec previa amostras de acabamentos, mas o site não tem essa informação. Fica para quando o cliente a enviar (novo pendente).</li>
+    </ul>
+  </section>
+</div>
+</body>
+</html>

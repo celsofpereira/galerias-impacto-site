@@ -2,6 +2,7 @@
 // "Descobrir por divisão" — esboço 03 aprovado (D-015). 8 mosaicos 3:4 (4×2 / 2 colunas no mobile).
 import { Image } from 'astro:assets';
 import Icone from './Icone.astro';
+import CabecaSeccao from './CabecaSeccao.astro';
 import { categorias, porMedida, urlCategoria } from '../data/navegacao';
 import quartos from '../assets/categorias/quartos.jpg';
 import colchoes from '../assets/categorias/colchoes.jpg';
@@ -33,13 +34,11 @@ const mosaicos = [
 
 <section class="seccao" aria-labelledby="descobrir-titulo">
   <div class="contentor">
-    <header class="cabeca" data-entrada>
-      <h2 id="descobrir-titulo" class="cabeca__titulo">Descobrir por divisão</h2>
-      <p class="cabeca__texto">
-        Colocamos ao seu dispor vários artigos de mobiliário, nomeadamente mobiliário diverso, estofos, roupeiros por
-        medida, cozinhas, chão, ripados e colchoaria.
-      </p>
-    </header>
+    <CabecaSeccao
+      id="descobrir-titulo"
+      titulo="Descobrir por divisão"
+      texto="Colocamos ao seu dispor vários artigos de mobiliário, nomeadamente mobiliário diverso, estofos, roupeiros por medida, cozinhas, chão, ripados e colchoaria."
+    />
 
     <ul class="grelha">
       {mosaicos.map((m, i) => (
@@ -66,30 +65,6 @@ const mosaicos = [
 </section>
 
 <style>
-  .cabeca {
-    margin-bottom: var(--espaco-6);
-  }
-
-  .cabeca__titulo {
-    font: var(--titulo-2);
-  }
-
-  .cabeca__titulo::before {
-    content: '';
-    display: block;
-    width: 48px;
-    height: 3px;
-    margin-bottom: var(--espaco-4);
-    background: var(--laranja);
-  }
-
-  .cabeca__texto {
-    max-width: var(--coluna-texto);
-    margin-top: var(--espaco-3);
-    font: var(--corpo);
-    color: var(--tinta-suave);
-  }
-
   .grelha {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -185,18 +160,6 @@ const mosaicos = [
   }
 
   @media (min-width: 900px) {
-    .cabeca {
-      margin-bottom: var(--espaco-7);
-    }
-
-    .cabeca__titulo {
-      font: var(--titulo-1);
-    }
-
-    .cabeca__texto {
-      font: var(--corpo-lg);
-    }
-
     .grelha {
       grid-template-columns: repeat(4, 1fr);
       gap: var(--espaco-5);

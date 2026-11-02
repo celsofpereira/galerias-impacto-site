@@ -58,6 +58,7 @@ Notas que não bloqueiam a construção. Resolvem-se todas no fim, numa só rond
 |---|---|---|
 | P-29 | **Fotos pequenas nas categorias:** sofás (756px), colchões (900px), salas de jantar (1000px) | Ampliadas e tratadas (esboço 03b), mas originais maiores seriam melhores (ligado a P-06). Quartos já tem foto nova em alta resolução. |
 | P-30 | **Originais sem marca de água:** cozinha-05, cozinha-06, cozinha-18, ripados e sofás | Por agora a marca de água foi cortada da imagem (`design/assets/heroi/`, `design/assets/categorias/`). Com os originais, deixa de ser preciso cortar. |
+| P-33 | **Acabamentos dos roupeiros e cozinhas:** lista e amostras (cores, materiais, portas) | Previstos na spec para "Soluções por medida". O site atual não tem esta informação. Pedir ao cliente. |
 | P-32 | **Rótulo do 212 588 975:** "Assistente de direção" (site) ou "Geral" (spec antiga)? | Confirmar com o cliente. |
 
 ## Resolvidos

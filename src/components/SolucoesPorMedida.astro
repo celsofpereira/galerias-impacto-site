@@ -1,0 +1,281 @@
+---
+// Soluções por medida — esboço 05 aprovado (D-018). Fotos: projetos reais da galeria do site atual.
+import { Image } from 'astro:assets';
+import Icone from './Icone.astro';
+import CabecaSeccao from './CabecaSeccao.astro';
+import { orcamento } from '../data/navegacao';
+import { loja } from '../data/loja';
+import roupeirosPrincipal from '../assets/medida/roupeiros-principal.jpg';
+import roupeiros1 from '../assets/medida/roupeiros-1.jpg';
+import roupeiros2 from '../assets/medida/roupeiros-2.jpg';
+import roupeiros3 from '../assets/medida/roupeiros-3.jpg';
+import cozinhasPrincipal from '../assets/medida/cozinhas-principal.jpg';
+import cozinhas1 from '../assets/medida/cozinhas-1.jpg';
+import cozinhas2 from '../assets/medida/cozinhas-branca.jpg';
+import cozinhas3 from '../assets/medida/cozinhas-3.jpg';
+
+const solucoes = [
+  {
+    titulo: 'Roupeiros por medida',
+    texto:
+      'Na Galerias Impacto realizamos roupeiros por medida, à sua medida. Também fazemos roupeiros e closets por medida com ou sem portas de correr.',
+    link: 'Conheça a nossa oferta!',
+    href: '/roupeiros-por-medida',
+    principal: { src: roupeirosPrincipal, alt: 'Roupeiro por medida em madeira com nichos e gavetas' },
+    miniaturas: [roupeiros1, roupeiros2, roupeiros3],
+  },
+  {
+    titulo: 'Cozinhas por medida',
+    texto: 'Na Galerias Impacto realizamos cozinhas por medida, à sua medida.',
+    link: 'Ver cozinhas',
+    href: '/cozinhas-por-medida',
+    principal: { src: cozinhasPrincipal, alt: 'Cozinha por medida preta com parede de tijolo' },
+    miniaturas: [cozinhas1, cozinhas2, cozinhas3],
+  },
+];
+
+// Passos por confirmar com o cliente (P-11)
+const passos = [
+  { titulo: 'Visita à loja', texto: 'Conhece os materiais e acabamentos em Corroios.' },
+  { titulo: 'Medição', texto: 'Vamos a sua casa medir o espaço.' },
+  { titulo: 'Projeto e orçamento', texto: 'Desenhamos a solução e apresentamos o orçamento gratuito.' },
+  { titulo: 'Montagem', texto: 'Os nossos técnicos montam tudo em sua casa.' },
+];
+---
+
+<section class="seccao medida" aria-labelledby="medida-titulo">
+  <div class="contentor">
+    <CabecaSeccao
+      id="medida-titulo"
+      sobretitulo="Por medida"
+      titulo="Personalizados à sua medida"
+      texto="Especialistas em fazer clientes satisfeitos... Seja o próximo!"
+    />
+
+    <div class="cartoes">
+      {solucoes.map((s, i) => (
+        <article class="cartao" data-entrada style={`--atraso: ${i * 120}ms`}>
+          <a class="cartao__foto" href={s.href} tabindex="-1" aria-hidden="true">
+            <Image
+              src={s.principal.src}
+              alt=""
+              widths={[480, 720, 1044]}
+              sizes="(min-width: 900px) 570px, 100vw"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+          <div class="cartao__miniaturas">
+            {s.miniaturas.map((m) => (
+              <Image src={m} alt="" widths={[200, 360]} sizes="(min-width: 900px) 185px, 33vw" loading="lazy" decoding="async" />
+            ))}
+          </div>
+          <div class="cartao__corpo">
+            <h3 class="cartao__titulo">{s.titulo}</h3>
+            <p class="cartao__texto">{s.texto}</p>
+            <a class="cartao__link" href={s.href}>
+              {s.link}
+              <Icone nome="seta-direita" tamanho={20} />
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="processo" data-entrada>
+      <h3 class="processo__titulo">Como funciona</h3>
+      <ol class="passos">
+        {passos.map((p) => (
+          <li class="passo">
+            <strong class="passo__titulo">{p.titulo}</strong>
+            <span class="passo__texto">{p.texto}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="fecho" data-entrada>
+      <p>{loja.horario.notaOrcamentos}</p>
+      <a class="botao botao--lg botao--primario" href={orcamento.href}>Solicite o seu orçamento</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .medida {
+    background: var(--fundo-alt);
+  }
+
+  .cartoes {
+    display: grid;
+    gap: var(--espaco-5);
+  }
+
+  .cartao {
+    display: flex;
+    flex-direction: column;
+    background: var(--superficie);
+  }
+
+  .cartao__foto {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+  }
+
+  .cartao__foto::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    background: var(--laranja);
+  }
+
+  .cartao__foto :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--duracao-entrada) var(--easing);
+  }
+
+  .cartao:hover .cartao__foto :global(img) {
+    transform: scale(1.03);
+  }
+
+  .cartao__miniaturas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--espaco-2);
+    padding: var(--espaco-2) var(--espaco-2) 0;
+  }
+
+  .cartao__miniaturas :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  .cartao__corpo {
+    display: grid;
+    gap: var(--espaco-3);
+    padding: var(--espaco-5) var(--espaco-4) var(--espaco-6);
+  }
+
+  .cartao__titulo {
+    font: var(--titulo-3);
+  }
+
+  .cartao__texto {
+    font: var(--corpo);
+    color: var(--tinta-suave);
+  }
+
+  .cartao__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espaco-2);
+    min-height: var(--altura-botao);
+    font: var(--botao);
+    color: var(--indigo);
+    text-decoration: none;
+  }
+
+  .cartao__link :global(.icone) {
+    color: var(--laranja);
+    transition: transform var(--duracao-rapida) var(--easing);
+  }
+
+  .cartao__link:hover {
+    color: var(--laranja-texto);
+  }
+
+  .cartao__link:hover :global(.icone) {
+    transform: translateX(var(--espaco-1));
+  }
+
+  .processo {
+    margin-top: var(--espaco-8);
+  }
+
+  .processo__titulo {
+    margin-bottom: var(--espaco-5);
+    font: var(--titulo-3);
+  }
+
+  .passos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--espaco-5) var(--espaco-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: passo;
+  }
+
+  .passo {
+    display: grid;
+    align-content: start;
+    gap: var(--espaco-1);
+    padding-top: var(--espaco-4);
+    border-top: 2px solid var(--linha);
+  }
+
+  .passo::before {
+    counter-increment: passo;
+    content: '0' counter(passo);
+    margin-bottom: var(--espaco-1);
+    font: var(--titulo-2);
+    color: var(--laranja);
+  }
+
+  .passo__titulo {
+    font: var(--titulo-4);
+  }
+
+  .passo__texto {
+    font: var(--corpo-sm);
+    color: var(--tinta-suave);
+  }
+
+  .fecho {
+    display: grid;
+    gap: var(--espaco-4);
+    margin-top: var(--espaco-8);
+    padding: var(--espaco-5);
+    color: var(--sobre-noite);
+    background: var(--noite);
+  }
+
+  .fecho p {
+    max-width: 620px;
+    font: var(--corpo);
+  }
+
+  @media (min-width: 900px) {
+    .cartoes {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--espaco-6);
+    }
+
+    .cartao__corpo {
+      padding: var(--espaco-5) var(--espaco-5) var(--espaco-6);
+    }
+
+    .passos {
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--espaco-5);
+    }
+
+    .fecho {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--espaco-6);
+      padding: var(--espaco-6);
+    }
+  }
+</style>
