@@ -5,6 +5,17 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-022 · 2026-11-02 · Modelo da página de categoria (esboço 08)
+**Decisão:** aprovado o [esboço 08](design/esbocos/08-categoria.html) como modelo para todas as categorias:
+- Herói curto com foto de ambiente, migalhas, título e "N produtos".
+- Barra fixa com chips de subcategoria (com contagem) e "Ordenar por" (Relevância, Novidades, Nome A–Z). Cada subcategoria tem a sua página (`/[categoria]/[subcategoria]`); os chips filtram sem recarregar.
+- Grelha de 3 colunas (2 no mobile). Cartão com foto 4:3, etiqueta (ex.: "Novidade"), subcategoria, nome, "Adicionar ao orçamento" e "Ver produto". **Sem preço** até à decisão do P-03.
+- Bloco "Precisa de ajuda a escolher?" depois dos 6 primeiros produtos; fecho com "Tem dúvidas? Entre em contacto!", "Pedir orçamento" (laranja) e "Marcar visita".
+- Nomes dos produtos com as abreviaturas por extenso ("3 Lug c/ 2 poufs" → "3 lugares com 2 pufes").
+- Produtos em `src/data/produtos.ts` até o CMS estar ligado (P-24). Por agora, só Sofás (18 produtos do site atual). A subcategoria de cada produto foi atribuída pelo nome e pela foto e tem de ser confirmada pelo cliente.
+
+---
+
 ### D-021 · 2026-11-02 · Testemunhos: os 12 do site, em carrossel
 **Decisão:** a secção de testemunhos passa a ter os **12 testemunhos reais** do carrossel do site atual (enviados pelo Celso em capturas de ecrã; a leitura automática do site só tinha apanhado o primeiro). O texto é o do site, com a ortografia atualizada para o AO90 (projecto → projeto, efectuado → efetuado, espectaculares → espetaculares, excepcionais → excecionais), como já se tinha feito com "equipa". Carrossel sem passagem automática: setas simples, contador "01 / 12" e barra de progresso laranja ([esboço 07b](design/esbocos/07b-controlos-testemunhos.html), opção A, escolhida em vez dos 12 pontos com setas em caixa), deslizar no telemóvel e setas do teclado. Dados em `src/data/testemunhos.ts`.
 **Resolve:** P-09.

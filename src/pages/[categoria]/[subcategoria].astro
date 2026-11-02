@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import ListagemCategoria from '../../components/ListagemCategoria.astro';
+import { categorias } from '../../data/navegacao';
+import { produtosDaCategoria } from '../../data/produtos';
+
+// Uma página por subcategoria (SEO); os chips filtram sem recarregar.
+export function getStaticPaths() {
+  return categorias
+    .filter((c) => produtosDaCategoria(c.slug).length > 0)
+    .flatMap((c) =>
+      c.subcategorias
+        .filter((s) => !s.href)
+        .map((s) => ({ params: { categoria: c.slug, subcategoria: s.slug }, props: { categoria: c, sub: s } })),
+    );
+}
+
+const { categoria, sub } = Astro.props;
+---
+
+<Base
+  title={`${sub.rotulo} - ${categoria.rotulo} - Galerias Impacto - Seixal`}
+  description={`${sub.rotulo} na Galerias Impacto, em Corroios. Visite-nos em Corroios, garantimos a melhor qualidade-preço!`}
+>
+  <main>
+    <ListagemCategoria categoria={categoria} subAtiva={sub.slug} />
+  </main>
+</Base>

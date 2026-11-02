@@ -1,0 +1,422 @@
+---
+// Página de categoria — esboço 08 aprovado (D-022). Usada em /[categoria] e /[categoria]/[subcategoria].
+import { Image } from 'astro:assets';
+import CartaoProduto from './CartaoProduto.astro';
+import { type Categoria, urlCategoria, urlSubcategoria, orcamento, marcarVisita } from '../data/navegacao';
+import { produtosDaCategoria, fotosCategoria } from '../data/produtos';
+
+interface Props {
+  categoria: Categoria;
+  /** Slug da subcategoria pré-selecionada (página /categoria/subcategoria). */
+  subAtiva?: string;
+}
+
+const { categoria, subAtiva } = Astro.props;
+
+const fotos = import.meta.glob<{ default: ImageMetadata }>('../assets/produtos/*/*.jpg', { eager: true });
+const foto = (nome: string) => fotos[`../assets/produtos/${categoria.slug}/${nome}.jpg`].default;
+
+const produtos = produtosDaCategoria(categoria.slug);
+// Só as subcategorias do catálogo (ex.: "Roupeiros" em Quartos liga para fora e fica de fora)
+const subs = categoria.subcategorias
+  .filter((s) => !s.href)
+  .map((s) => ({ ...s, total: produtos.filter((p) => p.subcategoria === s.slug).length }));
+const rotuloSub = Object.fromEntries(subs.map((s) => [s.slug, s.rotulo]));
+const visiveis = subAtiva ? produtos.filter((p) => p.subcategoria === subAtiva) : produtos;
+const subAtual = subs.find((s) => s.slug === subAtiva);
+const fotosPagina = fotosCategoria[categoria.slug];
+const AJUDA_DEPOIS = 6;
+---
+
+<section class="heroi-cat">
+  <Image src={foto(fotosPagina.heroi)} alt="" widths={[640, 1024, 1440, 2000]} sizes="100vw" loading="eager" fetchpriority="high" />
+  <div class="contentor heroi-cat__in">
+    <nav class="migalhas" aria-label="Migalhas">
+      <a href="/">Início</a>
+      <span aria-hidden="true">›</span>
+      {subAtual ? <a href={urlCategoria(categoria)}>{categoria.rotulo}</a> : <span aria-current="page">{categoria.rotulo}</span>}
+      {subAtual && (
+        <>
+          <span aria-hidden="true">›</span>
+          <span aria-current="page">{subAtual.rotulo}</span>
+        </>
+      )}
+    </nav>
+    <h1 class="heroi-cat__titulo">{categoria.titulo ?? categoria.rotulo}</h1>
+    <p class="heroi-cat__contagem" aria-live="polite"><span data-total>{visiveis.length}</span> produtos</p>
+  </div>
+</section>
+
+<div class="barra" data-listagem-barra>
+  <div class="contentor barra__in">
+    <nav class="chips" aria-label="Subcategorias">
+      <a class="chip" href={urlCategoria(categoria)} data-chip="" aria-current={!subAtiva ? 'page' : undefined}>
+        Todos <small>{produtos.length}</small>
+      </a>
+      {subs.map((s) => (
+        <a class="chip" href={urlSubcategoria(categoria, s)} data-chip={s.slug} aria-current={s.slug === subAtiva ? 'page' : undefined}>
+          {s.rotulo} <small>{s.total}</small>
+        </a>
+      ))}
+    </nav>
+    <label class="ordenar">
+      Ordenar por
+      <select data-ordenar>
+        <option value="relevancia">Relevância</option>
+        <option value="novidades">Novidades</option>
+        <option value="nome">Nome (A–Z)</option>
+      </select>
+    </label>
+  </div>
+</div>
+
+<section class="lista" data-listagem>
+  <div class="contentor">
+    <div class="grelha" data-grelha data-sub-inicial={subAtiva ?? ''} data-ajuda-depois={AJUDA_DEPOIS}>
+      {produtos.map((p, i) => (
+        <CartaoProduto produto={p} foto={foto(p.foto)} subcategoria={rotuloSub[p.subcategoria]} ordem={i} />
+      ))}
+      <div class="ajuda" data-ajuda>
+        <Image src={foto(fotosPagina.ajuda)} alt="" widths={[640, 1024, 1440]} sizes="(min-width: 1200px) 1168px, 100vw" loading="lazy" decoding="async" />
+        <div class="ajuda__texto">
+          <h2 class="ajuda__titulo">Precisa de ajuda a escolher?</h2>
+          <p>Marque a sua visita com um dos nossos especialistas para um atendimento mais personalizado!</p>
+          <a class="botao botao--lg botao--contorno-claro" href={marcarVisita.href}>{marcarVisita.rotulo}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fecho-cat">
+  <div class="contentor fecho-cat__in">
+    <div>
+      <h2 class="fecho-cat__titulo">Tem dúvidas? Entre em contacto!</h2>
+      <p>Marque a sua visita com um dos nossos especialistas para um atendimento mais personalizado!</p>
+    </div>
+    <div class="fecho-cat__botoes">
+      <a class="botao botao--lg botao--primario" href={orcamento.href}>Pedir orçamento</a>
+      <a class="botao botao--lg botao--contorno-claro" href={marcarVisita.href}>{marcarVisita.rotulo}</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { ligarBotoesOrcamento } from '../scripts/orcamento';
+
+  const grelha = document.querySelector<HTMLElement>('[data-grelha]')!;
+  const ajudaDepois = Number(grelha.dataset.ajudaDepois);
+  const ajuda = grelha.querySelector<HTMLElement>('[data-ajuda]')!;
+  const total = document.querySelector<HTMLElement>('[data-total]')!;
+  const chips = [...document.querySelectorAll<HTMLAnchorElement>('[data-chip]')];
+  const ordenar = document.querySelector<HTMLSelectElement>('[data-ordenar]')!;
+  const cartoes = () => [...grelha.querySelectorAll<HTMLElement>('[data-produto]')];
+  let sub = grelha.dataset.subInicial ?? '';
+
+  const aplicar = () => {
+    // Ordenar
+    const criterio = ordenar.value;
+    const lista = cartoes().sort((a, b) => {
+      if (criterio === 'nome') return a.dataset.nome!.localeCompare(b.dataset.nome!, 'pt');
+      if (criterio === 'novidades' && a.dataset.novidade !== b.dataset.novidade) return a.dataset.novidade === '1' ? -1 : 1;
+      return Number(a.dataset.ordem) - Number(b.dataset.ordem);
+    });
+    lista.forEach((c) => grelha.append(c));
+    // Filtrar
+    const visiveis = lista.filter((c) => {
+      c.hidden = !!sub && c.dataset.sub !== sub;
+      return !c.hidden;
+    });
+    total.textContent = String(visiveis.length);
+    // Bloco de ajuda depois do 6.º visível (ou no fim)
+    const depois = visiveis[Math.min(ajudaDepois, visiveis.length) - 1];
+    depois ? depois.after(ajuda) : grelha.append(ajuda);
+  };
+
+  chips.forEach((chip) =>
+    chip.addEventListener('click', (e) => {
+      e.preventDefault();
+      sub = chip.dataset.chip!;
+      chips.forEach((c) => (c === chip ? c.setAttribute('aria-current', 'page') : c.removeAttribute('aria-current')));
+      history.pushState({ sub }, '', chip.href);
+      aplicar();
+    }),
+  );
+  window.addEventListener('popstate', () => location.reload());
+  ordenar.addEventListener('change', aplicar);
+
+  aplicar();
+  ligarBotoesOrcamento(grelha);
+</script>
+
+<style>
+  /* Herói curto */
+  .heroi-cat {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 260px;
+    color: var(--sobre-noite);
+    background: var(--noite);
+  }
+
+  .heroi-cat > :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .heroi-cat::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(90deg, var(--veu) 0%, var(--veu) 35%, transparent 75%);
+  }
+
+  .heroi-cat__in {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding-block: var(--espaco-8) var(--espaco-6);
+  }
+
+  .migalhas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-2);
+    margin-bottom: var(--espaco-3);
+    font: var(--corpo-sm);
+  }
+
+  .migalhas a {
+    color: inherit;
+  }
+
+  .heroi-cat__titulo {
+    font: var(--titulo-1);
+  }
+
+  .heroi-cat__contagem {
+    margin-top: var(--espaco-2);
+    font: var(--corpo);
+  }
+
+  /* Barra fixa */
+  .barra {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--fundo);
+    border-bottom: 1px solid var(--linha);
+  }
+
+  .barra__in {
+    display: grid;
+    gap: var(--espaco-3);
+    padding-block: var(--espaco-3);
+  }
+
+  /* Mobile: desliza na horizontal, com esbatimento à direita a indicar que há mais */
+  .chips {
+    display: flex;
+    gap: var(--espaco-2);
+    margin-right: calc(var(--espaco-4) * -1);
+    padding-right: var(--espaco-7);
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent);
+  }
+
+  .chip {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: var(--espaco-1);
+    min-height: var(--altura-botao);
+    padding-inline: var(--espaco-4);
+    font: var(--botao);
+    white-space: nowrap;
+    color: var(--indigo);
+    text-decoration: none;
+    background: var(--indigo-suave);
+    border-radius: var(--raio-pilula);
+    transition: background-color var(--duracao-rapida) var(--easing), color var(--duracao-rapida) var(--easing);
+  }
+
+  .chip small {
+    font-weight: 400;
+    opacity: 0.75;
+  }
+
+  .chip[aria-current='page'] {
+    color: var(--sobre-noite);
+    background: var(--noite);
+  }
+
+  .ordenar {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-2);
+    font: var(--corpo-sm);
+    color: var(--tinta-suave);
+    white-space: nowrap;
+  }
+
+  .ordenar select {
+    min-height: var(--altura-botao);
+    padding-inline: var(--espaco-3);
+    font: var(--botao);
+    color: var(--tinta);
+    background: var(--superficie);
+    border: 1px solid var(--linha);
+    border-radius: var(--raio-1);
+  }
+
+  /* Grelha */
+  .lista {
+    padding-block: var(--espaco-6) var(--espaco-8);
+  }
+
+  .grelha {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--espaco-3);
+  }
+
+  .ajuda {
+    position: relative;
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    min-height: 260px;
+    overflow: hidden;
+    color: var(--sobre-noite);
+    background: var(--noite);
+  }
+
+  .ajuda > :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ajuda::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(90deg, var(--noite) 0%, color-mix(in srgb, var(--noite) 80%, transparent) 50%, transparent 90%);
+  }
+
+  .ajuda__texto {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    justify-items: start;
+    gap: var(--espaco-3);
+    max-width: 520px;
+    padding: var(--espaco-5);
+  }
+
+  .ajuda__titulo {
+    font: var(--titulo-2);
+  }
+
+  /* Fecho */
+  .fecho-cat {
+    color: var(--sobre-noite);
+    background: var(--noite);
+  }
+
+  .fecho-cat__in {
+    display: grid;
+    gap: var(--espaco-5);
+    padding-block: var(--espaco-8);
+  }
+
+  .fecho-cat__titulo {
+    margin-bottom: var(--espaco-2);
+    font: var(--titulo-2);
+  }
+
+  .fecho-cat p {
+    opacity: 0.85;
+  }
+
+  .fecho-cat__botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-3);
+  }
+
+  @media (min-width: 900px) {
+    .heroi-cat {
+      min-height: 340px;
+    }
+
+    .heroi-cat__in {
+      padding-bottom: var(--espaco-7);
+    }
+
+    .heroi-cat__titulo {
+      font: var(--display);
+    }
+
+    .barra__in {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--espaco-3);
+    }
+
+    /* Desktop: os chips passam à linha seguinte, nada fica cortado */
+    .chips {
+      flex-wrap: wrap;
+      margin-right: 0;
+      padding-right: 0;
+      overflow: visible;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+
+    .chips {
+      gap: var(--espaco-1);
+    }
+
+    .chip {
+      min-height: 40px;
+      padding-inline: var(--espaco-3);
+      font-size: 13px;
+    }
+
+    .ordenar {
+      font-size: 13px;
+    }
+
+    .ordenar {
+      align-self: flex-start;
+    }
+
+    .grelha {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--espaco-5);
+    }
+
+    .ajuda__texto {
+      padding: var(--espaco-7);
+    }
+
+    .fecho-cat__in {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--espaco-6);
+    }
+  }
+</style>

@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import ListagemCategoria from '../../components/ListagemCategoria.astro';
+import { categorias } from '../../data/navegacao';
+import { produtosDaCategoria } from '../../data/produtos';
+
+// Só se geram as categorias que já têm produtos no catálogo (por agora, Sofás).
+export function getStaticPaths() {
+  return categorias
+    .filter((c) => produtosDaCategoria(c.slug).length > 0)
+    .map((c) => ({ params: { categoria: c.slug }, props: { categoria: c } }));
+}
+
+const { categoria } = Astro.props;
+---
+
+<Base
+  title={`${categoria.titulo ?? categoria.rotulo} - Galerias Impacto - Seixal`}
+  description={`${categoria.rotulo} na Galerias Impacto, em Corroios. Visite-nos em Corroios, garantimos a melhor qualidade-preço!`}
+>
+  <main>
+    <ListagemCategoria categoria={categoria} />
+  </main>
+</Base>

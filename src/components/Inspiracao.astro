@@ -178,7 +178,7 @@ const lado = (p: Peca) => [p.x > 65 ? 'esq' : p.x < 35 ? 'dir' : 'centro', p.y <
 </section>
 
 <script>
-  import { adicionarAoOrcamento } from '../scripts/orcamento';
+  import { ligarBotoesOrcamento } from '../scripts/orcamento';
 
   document.querySelectorAll<HTMLElement>('[data-inspiracao]').forEach((seccao) => {
     const separadores = [...seccao.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
@@ -232,15 +232,7 @@ const lado = (p: Peca) => [p.x > 65 ? 'esq' : p.x < 35 ? 'dir' : 'centro', p.y <
     });
 
     // Adicionar ao orçamento
-    seccao.querySelectorAll<HTMLButtonElement>('[data-orcamento]').forEach((b) =>
-      b.addEventListener('click', () => {
-        adicionarAoOrcamento(JSON.parse(b.dataset.orcamento!));
-        seccao.querySelectorAll<HTMLButtonElement>(`[data-orcamento='${b.dataset.orcamento}']`).forEach((igual) => {
-          igual.textContent = 'No seu orçamento ✓';
-          igual.disabled = true;
-        });
-      }),
-    );
+    ligarBotoesOrcamento(seccao);
   });
 </script>
 

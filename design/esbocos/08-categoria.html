@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esboço 08 — Página de categoria (Sofás)</title>
+<link rel="stylesheet" href="../../node_modules/@fontsource/poppins/400.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource/poppins/500.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource/poppins/600.css">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  body { margin: 0; font: var(--corpo); color: var(--tinta); background: var(--linha); }
+  .doc { max-width: 1300px; margin: 0 auto; padding: var(--espaco-6) var(--espaco-4); display: grid; gap: var(--espaco-6); }
+  .doc > header h1 { font: var(--titulo-2); margin: 0; }
+  .estado { font: var(--corpo-sm); color: var(--tinta-suave); margin: 6px 0 0; }
+  .rotulo { font: var(--legenda); color: var(--tinta-suave); margin: 0 0 var(--espaco-2); }
+  .quadro { background: var(--fundo); box-shadow: var(--sombra-2); overflow: hidden; }
+  .quadro--mobile { width: 390px; }
+  .contentor { max-width: var(--contentor); margin: 0 auto; padding: 0 var(--espaco-4); }
+  p { margin: 0; }
+  .cab-falso { background: var(--noite); color: var(--sobre-noite); font: var(--legenda); padding: 14px 24px; }
+
+  /* Herói curto */
+  .heroi { position: relative; height: 340px; color: var(--sobre-noite); display: flex; align-items: flex-end; }
+  .heroi img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .heroi::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, var(--veu) 0%, var(--veu) 35%, transparent 75%); }
+  .heroi .contentor { position: relative; z-index: 2; width: 100%; padding-bottom: var(--espaco-7); }
+  .migalhas { font: var(--corpo-sm); margin-bottom: var(--espaco-3); opacity: .9; }
+  .migalhas a { color: inherit; } .migalhas span { margin: 0 6px; }
+  .heroi h1 { font: var(--display); margin: 0; }
+  .heroi .contagem { font: var(--corpo); margin-top: var(--espaco-2); }
+
+  /* Barra de subcategorias e ordenação */
+  .barra { position: sticky; top: 0; z-index: 3; background: var(--fundo); border-bottom: 1px solid var(--linha); }
+  .barra .contentor { display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-4); padding-block: var(--espaco-4); }
+  .chips { display: flex; gap: var(--espaco-2); overflow-x: auto; scrollbar-width: none; }
+  .chip { flex: 0 0 auto; min-height: 40px; padding: 0 var(--espaco-4); font: var(--botao); color: var(--indigo); background: var(--indigo-suave); border: 1px solid transparent; border-radius: var(--raio-pilula); cursor: pointer; white-space: nowrap; }
+  .chip small { font-weight: 400; opacity: .75; margin-left: 4px; }
+  .chip[aria-pressed="true"] { background: var(--noite); color: var(--sobre-noite); }
+  .ordenar { display: flex; align-items: center; gap: var(--espaco-2); font: var(--corpo-sm); color: var(--tinta-suave); white-space: nowrap; }
+  .ordenar select { font: var(--botao); color: var(--tinta); min-height: 40px; padding: 0 var(--espaco-3); border: 1px solid var(--linha); border-radius: var(--raio-1); background: var(--superficie); }
+
+  /* Grelha de produtos */
+  .lista { padding: var(--espaco-7) 0 var(--espaco-9); }
+  .grelha { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--espaco-5); }
+  .produto { position: relative; display: flex; flex-direction: column; background: var(--superficie); border: 1px solid var(--linha); transition: box-shadow var(--duracao-rapida) var(--easing); }
+  .produto:hover { box-shadow: var(--sombra-1); }
+  .produto__foto { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #fff; }
+  .produto__foto img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--duracao-entrada) var(--easing); }
+  .produto:hover .produto__foto img { transform: scale(1.03); }
+  .produto__foto::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--laranja); transform: scaleX(0); transform-origin: left; transition: transform var(--duracao-entrada) var(--easing); }
+  .produto:hover .produto__foto::after { transform: scaleX(1); }
+  .etiqueta { position: absolute; z-index: 1; top: 12px; left: 12px; background: var(--laranja); color: var(--sobre-laranja); font: var(--sobretitulo); letter-spacing: .08em; text-transform: uppercase; padding: 4px 8px; }
+  .produto__corpo { padding: var(--espaco-4); display: grid; gap: 4px; flex: 1; }
+  .produto__sub { font: var(--legenda); color: var(--tinta-suave); }
+  .produto__nome { font: var(--titulo-4); }
+  .produto__acoes { display: flex; justify-content: space-between; align-items: center; gap: var(--espaco-3); padding: 0 var(--espaco-4) var(--espaco-4); }
+  .acao { font: var(--botao); font-size: 13px; color: var(--indigo); background: none; border: 0; padding: 0; min-height: 36px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .acao b { color: var(--laranja); }
+  .acao--orc { border: 1px solid var(--indigo); padding: 0 12px; }
+
+  /* Bloco de ajuda intercalado */
+  .ajuda { grid-column: 1 / -1; position: relative; min-height: 260px; display: flex; align-items: center; color: var(--sobre-noite); overflow: hidden; }
+  .ajuda img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ajuda::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, var(--noite) 0%, color-mix(in srgb, var(--noite) 80%, transparent) 45%, transparent 85%); }
+  .ajuda div { position: relative; z-index: 2; padding: var(--espaco-7); max-width: 520px; display: grid; gap: var(--espaco-3); }
+  .ajuda h2 { font: var(--titulo-2); margin: 0; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 var(--espaco-6); font: var(--botao); border: 1px solid currentColor; justify-self: start; }
+  .btn--claro { color: var(--sobre-noite); }
+  .btn--laranja { background: var(--laranja); border-color: var(--laranja); color: var(--sobre-laranja); }
+
+  /* Fecho */
+  .fecho { background: var(--noite); color: var(--sobre-noite); }
+  .fecho .contentor { display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-6); padding-block: var(--espaco-8); }
+  .fecho h2 { font: var(--titulo-2); margin: 0 0 var(--espaco-2); }
+  .fecho p { font: var(--corpo); opacity: .85; }
+  .fecho .botoes { display: flex; gap: var(--espaco-3); }
+
+  /* Mobile */
+  .quadro--mobile .heroi { height: 260px; }
+  .quadro--mobile .heroi h1 { font: var(--titulo-1); }
+  .quadro--mobile .barra .contentor { flex-direction: column; align-items: stretch; gap: var(--espaco-3); }
+  .quadro--mobile .grelha { grid-template-columns: 1fr 1fr; gap: var(--espaco-3); }
+  .quadro--mobile .produto__nome { font: 600 14px/1.35 var(--fonte); }
+  .quadro--mobile .produto__corpo { padding: var(--espaco-3); }
+  .quadro--mobile .produto__acoes { padding: 0 var(--espaco-3) var(--espaco-3); flex-direction: column; align-items: stretch; gap: 4px; }
+  .quadro--mobile .acao--orc { justify-content: center; }
+  .quadro--mobile .ajuda div { padding: var(--espaco-5); }
+  .quadro--mobile .fecho .contentor { display: grid; }
+  .quadro--mobile .fecho .botoes { flex-direction: column; }
+
+  .tag { display: inline-block; margin-left: 4px; padding: 0 5px; font: 600 10px/16px var(--fonte); border-radius: var(--raio-1); vertical-align: middle; letter-spacing: 0; text-transform: none; }
+  .S { background: var(--sucesso-suave); color: var(--sucesso); }
+  .A { background: var(--info-suave); color: var(--info); }
+  .P { background: var(--laranja-suave); color: var(--laranja-texto); }
+  .SP { background: var(--indigo-suave); color: var(--indigo); }
+  table { width: 100%; border-collapse: collapse; background: var(--superficie); font: var(--corpo-sm); }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--linha); vertical-align: top; }
+  th { background: var(--fundo-alt); font-weight: 600; }
+  .notas { background: var(--superficie); padding: var(--espaco-5); font: var(--corpo-sm); }
+  .notas h2 { font: var(--titulo-3); margin: 0 0 var(--espaco-3); }
+  .notas ul { margin: 0; padding-left: 20px; } .notas li + li { margin-top: var(--espaco-2); }
+</style>
+</head>
+<body>
+<div class="doc">
+  <header>
+    <h1>Esboço 08 — Página de categoria (exemplo: Sofás)</h1>
+    <p class="estado"><b>Aprovado</b> (D-022) · 2026-11-02 · Modelo para todas as categorias (/quartos, /colchoes, /salas-de-estar, …) · Interativo: os filtros de subcategoria e o "Adicionar ao orçamento" funcionam · Origem: <span class="tag S">S</span> site <span class="tag SP">S→P</span> site corrigido <span class="tag A">A</span> aprovado <span class="tag P">P</span> proposta</p>
+  </header>
+
+  <template id="modelo">
+    <div class="cab-falso">Cabeçalho (sempre em <code>noite</code> nas páginas interiores)</div>
+    <section class="heroi">
+      <img src="../assets/categoria-sofas/heroi-sofas.jpg" alt="">
+      <div class="contentor">
+        <nav class="migalhas"><a>Início</a><span>›</span>Sofás <span class="tag A">A</span></nav>
+        <h1>Sofás <span class="tag S">S</span></h1>
+        <p class="contagem"><span data-total>18</span> produtos <span class="tag P">P</span></p>
+      </div>
+    </section>
+    <div class="barra">
+      <div class="contentor">
+        <div class="chips" data-chips></div>
+        <label class="ordenar">Ordenar por <span class="tag P">P</span>
+          <select><option>Relevância</option><option>Novidades</option><option>Nome (A–Z)</option></select>
+        </label>
+      </div>
+    </div>
+    <section class="lista"><div class="contentor"><div class="grelha" data-grelha></div></div></section>
+    <section class="fecho">
+      <div class="contentor">
+        <div>
+          <h2>Tem dúvidas? Entre em contacto! <span class="tag A">A</span></h2>
+          <p>Marque a sua visita com um dos nossos especialistas para um atendimento mais personalizado! <span class="tag S">S</span></p>
+        </div>
+        <div class="botoes">
+          <span class="btn btn--laranja">Pedir orçamento <span class="tag A">A</span></span>
+          <span class="btn btn--claro">Marcar visita <span class="tag A">A</span></span>
+        </div>
+      </div>
+    </section>
+  </template>
+
+  <section><p class="rotulo">Desktop · 1200px</p><div class="quadro" data-bloco></div></section>
+  <section><p class="rotulo">Mobile · 390px</p><div class="quadro quadro--mobile" data-bloco></div></section>
+
+  <section>
+    <h2 style="font: var(--titulo-3); margin: 0 0 var(--espaco-3);">Copy e origem</h2>
+    <table>
+      <tr><th>Elemento</th><th>Texto</th><th>Origem</th></tr>
+      <tr><td>Migalhas e título</td><td>Início › Sofás · Sofás</td><td><span class="tag A">A</span> navegação · <span class="tag S">S</span> título da página atual</td></tr>
+      <tr><td>Contagem</td><td>18 produtos</td><td><span class="tag P">P</span> (automático)</td></tr>
+      <tr><td>Subcategorias</td><td>Todos · Sofás de 3 e 2 lugares · Sofás-cama · Chaiselongs e sofás de canto · Cadeirões, poltronas e pufes</td><td><span class="tag S">S</span> "Todos" · <span class="tag A">A</span> nomes aprovados (D-011)</td></tr>
+      <tr><td>Ordenar</td><td>Ordenar por: Relevância · Novidades · Nome (A–Z)</td><td><span class="tag P">P</span> (o site atual diz "Selecionar por")</td></tr>
+      <tr><td>Nomes dos produtos</td><td>Sofá Argo 3 lugares com 2 pufes, Cadeirão Trade, …</td><td><span class="tag SP">S→P</span> nomes da galeria com abreviaturas por extenso ("3 Lug c/ 2 poufs" → "3 lugares com 2 pufes", "Chaíse" → "chaise")</td></tr>
+      <tr><td>Etiqueta</td><td>Novidade</td><td><span class="tag S">S</span> (Sofá Karol tem a etiqueta no site)</td></tr>
+      <tr><td>Ações do cartão</td><td>Adicionar ao orçamento · Ver produto</td><td><span class="tag A">A</span> · <span class="tag P">P</span></td></tr>
+      <tr><td>Bloco de ajuda</td><td>"Precisa de ajuda a escolher?" + "Marque a sua visita com um dos nossos especialistas para um atendimento mais personalizado!" + Marcar visita</td><td><span class="tag P">P</span> título · <span class="tag S">S</span> texto · <span class="tag A">A</span> botão</td></tr>
+      <tr><td>Fecho</td><td>Tem dúvidas? Entre em contacto! · Marque a sua visita… · Pedir orçamento · Marcar visita</td><td><span class="tag A">A</span> · <span class="tag S">S</span></td></tr>
+    </table>
+  </section>
+
+  <section class="notas">
+    <h2>Estrutura e notas</h2>
+    <ul>
+      <li><b>Herói curto</b> (340px) com uma foto de ambiente da categoria, migalhas, título e número de produtos. O cabeçalho é sempre sólido (<code>noite</code>) nas páginas interiores.</li>
+      <li><b>Barra fixa</b> ao fazer scroll, com os <b>chips de subcategoria</b> (fundo <code>indigo-suave</code>, com a contagem) e a ordenação. Cada chip tem também a sua página (<code>/sofas/sofas-cama</code>) para SEO; o filtro é imediato, sem recarregar.</li>
+      <li><b>Grelha 3 colunas</b> no desktop e 2 no mobile (spec §5.2). <b>Cartão de produto:</b> foto 4:3, etiqueta "Novidade", subcategoria, nome, "Adicionar ao orçamento" e "Ver produto". Ao passar o rato: sombra, zoom de 3% e barra laranja na base. <b>Sem preço</b>, até o cliente decidir (P-03).</li>
+      <li><b>Bloco de ajuda</b> a toda a largura da grelha, depois dos 6 primeiros produtos, com o botão "Marcar visita".</li>
+      <li><b>Fecho</b> em <code>noite</code> com o botão laranja "Pedir orçamento" (o único laranja deste ecrã) e "Marcar visita".</li>
+      <li><b>Filtros extra</b> (lugares, revestimento, cor, "Em exposição"…) ficam para quando o catálogo tiver esses dados (P-04, P-27). A barra está pronta para os receber.</li>
+      <li><b>Subcategoria de cada produto:</b> o site atual não a indica. Atribuí-a pelo nome e pela foto; o cliente confirma ao carregar o catálogo.</li>
+      <li><b>Fotos:</b> 18 produtos da galeria atual, sem marca de água, com o tratamento aprovado (<code>design/assets/categoria-sofas/</code>). As fotos de produto ficam centradas em fundo branco; as de ambiente são recortadas em 4:3.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+const SUBS = ['Sofás de 3 e 2 lugares', 'Sofás-cama', 'Chaiselongs e sofás de canto', 'Cadeirões, poltronas e pufes'];
+const P = [
+  ['cadeirao-trade', 'Cadeirão Trade', 3], ['cadeirao-times', 'Cadeirão Times', 3], ['cadeirao-neptuno', 'Cadeirão Neptuno', 3],
+  ['cadeirao-home', 'Cadeirão Home', 3], ['cadeirao-vienna', 'Cadeirão Vienna', 3], ['sofa-zeller', 'Sofá Zeller', 2],
+  ['sofa-trevor', 'Sofá Trevor', 1], ['sofa-stuart', 'Sofá Stuart', 2], ['sofa-argo', 'Sofá Argo 3 lugares com 2 pufes', 0],
+  ['sofa-robson', 'Sofá Robson', 2], ['sofa-canto-marli', 'Sofá de canto Marli com terminal', 2], ['cadeirao-lion', 'Cadeirão Lion', 3],
+  ['sofa-luna', 'Sofá Luna 3+2 lugares + chaise com 2 pufes', 2], ['sofa-dennis', 'Sofá Dennis 3+2 + canto', 2],
+  ['sofa-sirio', 'Sofá Sírio 3+2+1 lugares + canto', 2], ['sofa-karol', 'Sofá Karol – canto modular XXL + chaise + 3+2 lugares + terminal', 2, 'Novidade'],
+  ['cadeirao-cupido', 'Cadeirão Cupido', 3], ['cadeirao-connor', 'Cadeirão Connor', 3],
+];
+const AJUDA = `<div class="ajuda"><img src="../assets/categoria-sofas/ambiente-karol.jpg" alt=""><div><h2>Precisa de ajuda a escolher? <span class="tag P">P</span></h2><p>Marque a sua visita com um dos nossos especialistas para um atendimento mais personalizado! <span class="tag S">S</span></p><span class="btn btn--claro">Marcar visita</span></div></div>`;
+
+document.querySelectorAll('[data-bloco]').forEach(bloco => {
+  bloco.append(document.getElementById('modelo').content.cloneNode(true));
+  const chips = bloco.querySelector('[data-chips]'), grelha = bloco.querySelector('[data-grelha]'), total = bloco.querySelector('[data-total]');
+  const orc = new Set();
+  const desenhar = (sub) => {
+    const lista = P.filter(p => sub === -1 || p[2] === sub);
+    total.textContent = lista.length;
+    grelha.innerHTML = lista.map((p, i) => (i === 6 ? AJUDA : '') + `
+      <article class="produto">
+        <div class="produto__foto">${p[3] ? `<span class="etiqueta">${p[3]}</span>` : ''}<img src="../assets/categoria-sofas/${p[0]}.jpg" alt=""></div>
+        <div class="produto__corpo"><span class="produto__sub">${SUBS[p[2]]}</span><span class="produto__nome">${p[1]}</span></div>
+        <div class="produto__acoes"><button class="acao acao--orc" data-id="${p[0]}">${orc.has(p[0]) ? 'No orçamento ✓' : 'Adicionar ao orçamento <b>+</b>'}</button><a class="acao">Ver produto <b>→</b></a></div>
+      </article>`).join('') + (lista.length <= 6 ? AJUDA : '');
+    grelha.querySelectorAll('[data-id]').forEach(b => b.onclick = () => { orc.add(b.dataset.id); b.innerHTML = 'No orçamento ✓'; });
+  };
+  [['Todos', -1], ...SUBS.map((s, i) => [s, i])].forEach(([nome, i]) => {
+    const n = i === -1 ? P.length : P.filter(p => p[2] === i).length;
+    const b = document.createElement('button');
+    b.className = 'chip'; b.innerHTML = `${nome}<small>${n}</small>`; b.setAttribute('aria-pressed', i === -1);
+    b.onclick = () => { chips.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b)); desenhar(i); };
+    chips.append(b);
+  });
+  desenhar(-1);
+});
+</script>
+</body>
+</html>

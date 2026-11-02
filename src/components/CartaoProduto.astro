@@ -1,0 +1,202 @@
+---
+// Cartão de produto — esboço 08 aprovado (D-022). Sem preço até à decisão do P-03.
+import { Image } from 'astro:assets';
+import Icone from './Icone.astro';
+import { type Produto, urlProduto } from '../data/produtos';
+
+interface Props {
+  produto: Produto;
+  foto: ImageMetadata;
+  subcategoria: string;
+  /** Posição original, para "Relevância". */
+  ordem: number;
+}
+
+const { produto, foto, subcategoria, ordem } = Astro.props;
+const href = urlProduto(produto);
+---
+
+<article
+  class="produto"
+  data-produto
+  data-sub={produto.subcategoria}
+  data-nome={produto.nome}
+  data-ordem={ordem}
+  data-novidade={produto.etiqueta === 'Novidade' ? '1' : '0'}
+>
+  <a class="produto__foto" href={href} tabindex="-1" aria-hidden="true">
+    {produto.etiqueta && <span class="produto__etiqueta">{produto.etiqueta}</span>}
+    <Image src={foto} alt="" widths={[300, 400, 600, 800]} sizes="(min-width: 900px) 370px, 50vw" loading="lazy" decoding="async" />
+  </a>
+  <div class="produto__corpo">
+    <span class="produto__sub">{subcategoria}</span>
+    <h3 class="produto__nome"><a href={href}>{produto.nome}</a></h3>
+  </div>
+  <div class="produto__acoes">
+    <button class="produto__orcamento" type="button" data-orcamento={JSON.stringify({ id: produto.slug, nome: produto.nome, href })}>
+      Adicionar ao orçamento <span aria-hidden="true">+</span>
+    </button>
+    <a class="produto__ver" href={href}>Ver produto <Icone nome="seta-direita" tamanho={16} /></a>
+  </div>
+</article>
+
+<style>
+  .produto {
+    display: flex;
+    flex-direction: column;
+    background: var(--superficie);
+    border: 1px solid var(--linha);
+    transition: box-shadow var(--duracao-rapida) var(--easing);
+  }
+
+  .produto[hidden] {
+    display: none;
+  }
+
+  .produto:hover {
+    box-shadow: var(--sombra-1);
+  }
+
+  .produto__foto {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #fff; /* fundo das fotos de produto */
+  }
+
+  .produto__foto :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--duracao-entrada) var(--easing);
+  }
+
+  .produto:hover .produto__foto :global(img) {
+    transform: scale(1.03);
+  }
+
+  .produto__foto::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: var(--laranja);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--duracao-entrada) var(--easing);
+  }
+
+  .produto:hover .produto__foto::after {
+    transform: scaleX(1);
+  }
+
+  .produto__etiqueta {
+    position: absolute;
+    z-index: 1;
+    top: var(--espaco-3);
+    left: var(--espaco-3);
+    padding: var(--espaco-1) var(--espaco-2);
+    font: var(--sobretitulo);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sobre-laranja);
+    background: var(--laranja);
+  }
+
+  .produto__corpo {
+    display: grid;
+    flex: 1;
+    align-content: start;
+    gap: var(--espaco-1);
+    padding: var(--espaco-3);
+  }
+
+  .produto__sub {
+    font: var(--legenda);
+    color: var(--tinta-suave);
+  }
+
+  .produto__nome {
+    font: 600 14px/1.35 var(--fonte);
+  }
+
+  .produto__nome a {
+    text-decoration: none;
+  }
+
+  .produto__nome a:hover {
+    color: var(--laranja-texto);
+  }
+
+  .produto__acoes {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-1);
+    padding: 0 var(--espaco-3) var(--espaco-3);
+  }
+
+  .produto__orcamento,
+  .produto__ver {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--espaco-1);
+    min-height: 40px;
+    font: var(--botao);
+    font-size: 13px;
+    color: var(--indigo);
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .produto__orcamento {
+    padding-inline: var(--espaco-3);
+    background: none;
+    border: 1px solid var(--indigo);
+  }
+
+  .produto__orcamento span,
+  .produto__ver :global(.icone) {
+    color: var(--laranja);
+  }
+
+  .produto__orcamento:hover {
+    color: var(--sobre-noite);
+    background: var(--indigo);
+  }
+
+  .produto__orcamento:disabled {
+    color: var(--sucesso);
+    border-color: var(--sucesso);
+    background: none;
+    cursor: default;
+  }
+
+  .produto__ver {
+    min-height: 36px;
+  }
+
+  .produto__ver:hover {
+    color: var(--laranja-texto);
+  }
+
+  @media (min-width: 900px) {
+    .produto__corpo {
+      padding: var(--espaco-4);
+    }
+
+    .produto__nome {
+      font: var(--titulo-4);
+    }
+
+    .produto__acoes {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 var(--espaco-4) var(--espaco-4);
+    }
+  }
+</style>

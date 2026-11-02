@@ -29,3 +29,25 @@ export function adicionarAoOrcamento(item: ItemOrcamento): boolean {
   document.dispatchEvent(new CustomEvent(EVENTO, { detail: itens.length }));
   return true;
 }
+
+/**
+ * Liga os botões [data-orcamento='{"id","nome","href"}'] dentro de `raiz`.
+ * Ao clicar, junta o item e marca todos os botões do mesmo item como "No seu orçamento ✓".
+ */
+export function ligarBotoesOrcamento(raiz: ParentNode = document) {
+  const jaNoOrcamento = new Set(lerOrcamento().map((i) => i.id));
+  const marcar = (b: HTMLButtonElement) => {
+    b.textContent = 'No seu orçamento ✓';
+    b.disabled = true;
+  };
+  raiz.querySelectorAll<HTMLButtonElement>('[data-orcamento]').forEach((b) => {
+    const item: ItemOrcamento = JSON.parse(b.dataset.orcamento!);
+    if (jaNoOrcamento.has(item.id)) marcar(b);
+    b.addEventListener('click', () => {
+      adicionarAoOrcamento(item);
+      raiz.querySelectorAll<HTMLButtonElement>('[data-orcamento]').forEach((outro) => {
+        if (JSON.parse(outro.dataset.orcamento!).id === item.id) marcar(outro);
+      });
+    });
+  });
+}

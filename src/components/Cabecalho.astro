@@ -660,8 +660,8 @@ const fotosMedida: Record<string, string | undefined> = {
 
   .lista-orcamento__contador {
     position: absolute;
-    top: var(--espaco-1);
-    left: 26px;
+    top: 2px;
+    left: 28px; /* canto superior direito do ícone (mobile: ícone centrado em 44px) */
     min-width: 18px;
     padding-inline: var(--espaco-1);
     font: var(--legenda);
@@ -789,6 +789,11 @@ const fotosMedida: Record<string, string | undefined> = {
 
     .lista-orcamento__rotulo {
       display: inline;
+      margin-left: var(--espaco-2); /* espaço para o contador, que fica sobre o ícone */
+    }
+
+    .lista-orcamento__contador {
+      left: 14px;
     }
 
     .logo img {
