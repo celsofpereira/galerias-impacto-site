@@ -5,6 +5,20 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-025 · 2026-11-02 · Página "Roupeiros por medida" e modelo das páginas por medida (esboço 11)
+**Decisão:** aprovado o [esboço 11](design/esbocos/11-roupeiros-por-medida.html) como modelo de Roupeiros, Cozinhas, e Portas e chão:
+- **Herói:** sobretítulo "Roupeiros personalizados à sua medida e standardizados" (maiúsculas corrigidas), título, texto do site, "Solicite o seu orçamento" (laranja) e "Ver projetos".
+- **Faixa** com a frase do site e os serviços grátis; **Como funciona** (D-018).
+- **Projetos realizados:** fotos reais da galeria do site, sem marca de água. Mostram-se 8, com "Ver mais projetos" e ecrã inteiro com setas.
+- **Bloco de texto do site** (nos roupeiros: "Closet à Medida — Closet aberto é uma boa opção?").
+- **Testemunhos** sobre a solução.
+- **"Solicite o seu orçamento"** com o telefone do departamento e um **formulário curto** (Netlify Forms `orcamento`, campo `origem` com o nome da solução).
+- Dados de cada solução em `src/data/medida.ts`.
+
+**Falta:** acabamentos (P-33).
+
+---
+
 ### D-024 · 2026-11-02 · Página de orçamento (esboço 10)
 **Decisão:** aprovado o [esboço 10](design/esbocos/10-orcamento.html):
 - `/orcamento`: título "Pedir orçamento" com a introdução de /transporte-montagem. A lista de orçamento ("O seu orçamento", "Remover", "Continuar a ver produtos") fica à esquerda e o formulário ("Os seus dados") à direita.

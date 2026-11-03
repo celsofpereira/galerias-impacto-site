@@ -15,8 +15,9 @@ O que falta decidir, receber ou fazer. Quando um ponto fica resolvido, regista-s
 | P-03 | **Preços:** mostrar nos produtos ou só "Pedir orçamento"? | Cliente | Afeta o `ProductCard`, a página de produto e os filtros. |
 | P-04 | **Catálogo:** quantos produtos e categorias? Há exportação ou ficheiro? | Cliente | Define o modelo de dados e o esforço de migração. |
 | P-05 | **Domínio:** quem gere o domínio e o DNS? | Cliente | O alojamento já está decidido (Netlify, D-010). O domínio é preciso para o lançamento. |
-| P-24 | **Contas:** Sanity, Netlify e Plausible | LT | De preferência em nome da LT ou do cliente, não de uma pessoa. A Sanity é precisa para o modelo de dados; a Netlify para as pré-visualizações. |
-| P-25 | **Quem atualiza o catálogo:** a loja ou a LT? | Cliente + LT | Define o nível de simplicidade do editor e se é preciso formação. |
+| P-24 | **Contas:** Sanity, Netlify e Plausible | LT | **Decidir em nome de quem fica a conta Sanity: LT ou Galerias Impacto** (não de uma pessoa). A Sanity é precisa para o backoffice (P-37); a Netlify para publicar o site e testar o formulário. |
+| P-37 | **Backoffice com login (Sanity Studio)** para o cliente gerir o site | LT | Confirmar o Sanity como backoffice (já previsto na D-010). Painel em `galeriasimpacto.com/admin`, login por email ou Google, vários utilizadores. O cliente gere **produtos e fotos, artigos do blog, projetos realizados, testemunhos, fotos do herói, promoções e dados da loja**; carrega em "Publicar" e o site atualiza-se em 1–2 min; as fotos são otimizadas automaticamente; mexe no conteúdo, não no design. **Do lado da LT:** criar a conta (P-24), definir os campos, migrar o conteúdo atual, ligar o site ao Sanity com reconstrução automática na Netlify, formação ou guia para o cliente. **Quando:** recomendado depois de todas as páginas estarem feitas, para os campos ficarem definidos de uma vez. |
+| P-38 | **Blog** (novo, pedido pelo Celso a 2026-11-03) | Celso + LT | Não está na navegação aprovada (D-011) nem na spec. Decidir onde fica no menu (dentro de "Inspiração" ou item "Blog" próprio), fazer o esboço da lista de artigos e da página de artigo, e acrescentar o tipo "Artigo" ao backoffice (P-37). |
 
 ## 🟠 Necessários antes do lançamento
 
@@ -69,6 +70,7 @@ Notas que não bloqueiam a construção. Resolvem-se todas no fim, numa só rond
 |---|---|---|
 | P-08 | Foto de cozinha | 2026-11-02: 15 fotos do site atual em `design/assets/site-atual/cozinhas/` (mais 15 de portas e chão) |
 | P-19 | Login/registo: remover? | D-012 (2026-11-02): removido |
+| P-25 | Quem atualiza o catálogo | 2026-11-03: o cliente, através do backoffice (P-37) |
 | P-09 | Mais testemunhos reais | D-021 (2026-11-02): os 12 testemunhos do carrossel do site atual |
 | P-17 | Filtros de categoria | D-011 (2026-11-02): filtros de navegacao.md §2 |
 | P-01 | Stack técnica: framework, CMS e alojamento | D-010 (2026-11-02): Astro + Sanity + Netlify |

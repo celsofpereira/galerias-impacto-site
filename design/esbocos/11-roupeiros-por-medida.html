@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esboço 11 — Roupeiros por medida</title>
+<link rel="stylesheet" href="../../node_modules/@fontsource/poppins/400.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource/poppins/500.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource/poppins/600.css">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  body { margin: 0; font: var(--corpo); color: var(--tinta); background: var(--linha); }
+  .doc { max-width: 1300px; margin: 0 auto; padding: var(--espaco-6) var(--espaco-4); display: grid; gap: var(--espaco-6); }
+  .doc > header h1 { font: var(--titulo-2); margin: 0; }
+  .estado { font: var(--corpo-sm); color: var(--tinta-suave); margin: 6px 0 0; }
+  .rotulo { font: var(--legenda); color: var(--tinta-suave); margin: 0 0 var(--espaco-2); }
+  .quadro { background: var(--fundo); box-shadow: var(--sombra-2); overflow: hidden; }
+  .quadro--mobile { width: 390px; }
+  .contentor { max-width: var(--contentor); margin: 0 auto; padding: 0 var(--espaco-4); }
+  p { margin: 0; }
+  .cab-falso { background: var(--noite); color: var(--sobre-noite); font: var(--legenda); padding: 14px 24px; }
+  .traco { width: 48px; height: 3px; background: var(--laranja); margin-bottom: var(--espaco-4); }
+  .sobre { font: var(--sobretitulo); letter-spacing: .08em; text-transform: uppercase; color: var(--laranja-texto); margin-bottom: var(--espaco-2); }
+  .h2 { font: var(--titulo-1); margin: 0 0 var(--espaco-6); }
+  .sec { padding: var(--espaco-9) 0; }
+  .alt { background: var(--fundo-alt); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 var(--espaco-6); font: var(--botao); border: 1px solid currentColor; }
+  .btn--laranja { background: var(--laranja); border-color: var(--laranja); color: var(--sobre-laranja); }
+  .btn--claro { color: var(--sobre-noite); }
+
+  /* 1. Herói */
+  .heroi { position: relative; min-height: 480px; display: flex; align-items: flex-end; color: var(--sobre-noite); }
+  .heroi img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .heroi::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, var(--veu) 0%, var(--veu) 40%, transparent 80%); }
+  .heroi .contentor { position: relative; z-index: 2; width: 100%; padding-bottom: var(--espaco-8); display: grid; gap: var(--espaco-3); }
+  .heroi .migalhas { font: var(--corpo-sm); opacity: .9; }
+  .heroi .sub { font: var(--sobretitulo); letter-spacing: .08em; text-transform: uppercase; display: flex; gap: 12px; align-items: center; }
+  .heroi .sub::before { content: ""; width: 32px; height: 2px; background: var(--laranja); }
+  .heroi h1 { font: var(--display); margin: 0; }
+  .heroi p.txt { font: var(--corpo-lg); max-width: 560px; }
+  .botoes { display: flex; flex-wrap: wrap; gap: var(--espaco-3); margin-top: var(--espaco-3); }
+
+  /* 2. Faixa */
+  .faixa { background: var(--fundo-alt); border-top: 3px solid var(--laranja); }
+  .faixa .contentor { padding-block: var(--espaco-6); display: flex; justify-content: space-between; align-items: center; gap: var(--espaco-5); }
+  .faixa p { font: var(--titulo-4); max-width: 720px; }
+  .faixa ul { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--espaco-5); font: var(--corpo-sm); font-weight: 500; white-space: nowrap; }
+  .faixa li::before { content: "✓"; color: var(--laranja); margin-right: 6px; font-weight: 700; }
+
+  /* 3. Como funciona */
+  .passos { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--espaco-5); list-style: none; margin: 0; padding: 0; counter-reset: p; }
+  .passos li { border-top: 2px solid var(--linha); padding-top: var(--espaco-4); display: grid; gap: 4px; }
+  .passos li::before { counter-increment: p; content: "0" counter(p); font: var(--titulo-2); color: var(--laranja); }
+  .passos strong { font: var(--titulo-4); } .passos span { font: var(--corpo-sm); color: var(--tinta-suave); }
+
+  /* 4. Projetos */
+  .projetos { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--espaco-3); }
+  .projetos img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; cursor: zoom-in; }
+  .ver-mais { margin-top: var(--espaco-5); text-align: center; }
+  .btn--contorno { color: var(--indigo); }
+
+  /* 5. Closet */
+  .closet { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-8); align-items: center; }
+  .closet img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+  .closet h3 { font: var(--titulo-2); margin: 0 0 var(--espaco-4); }
+  .closet p { color: var(--tinta-suave); } .closet p + p { margin-top: var(--espaco-3); }
+
+  /* 6. Testemunhos */
+  .tests { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--espaco-5); }
+  .test { background: var(--superficie); padding: var(--espaco-6) var(--espaco-5) var(--espaco-5); border-top: 3px solid var(--laranja); display: grid; gap: var(--espaco-4); align-content: space-between; }
+  .test p { font: 400 16px/1.6 var(--fonte); }
+  .autor { display: flex; gap: 12px; align-items: center; } .av { width: 40px; height: 40px; border-radius: 999px; background: var(--indigo); color: var(--sobre-noite); display: grid; place-items: center; font: 600 14px/1 var(--fonte); }
+  .autor strong { display: block; font: var(--titulo-4); font-size: 15px; } .autor small { color: var(--tinta-suave); font: var(--legenda); }
+
+  /* 7. Pedido */
+  .pedido { background: var(--noite); color: var(--sobre-noite); }
+  .pedido .contentor { display: grid; grid-template-columns: 1fr 1.2fr; gap: var(--espaco-8); padding-block: var(--espaco-9); }
+  .pedido h2 { font: var(--titulo-1); margin: 0 0 var(--espaco-4); }
+  .pedido .lado p { opacity: .85; } .pedido .lado p + p { margin-top: var(--espaco-3); }
+  .pedido .tel { font: var(--titulo-3); display: block; margin-top: var(--espaco-5); }
+  .pedido .tel small { display: block; font: var(--legenda); opacity: .75; }
+  form { background: var(--superficie); color: var(--tinta); padding: var(--espaco-6); display: grid; gap: var(--espaco-4); }
+  .c2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-4); }
+  label { display: block; font: var(--corpo-sm); font-weight: 500; }
+  label > input, label > textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 6px; min-height: var(--altura-botao); padding: 10px 12px; font: var(--corpo); border: 1px solid var(--linha-forte); border-radius: var(--raio-1); }
+  .opc { font-weight: 400; color: var(--tinta-suave); }
+  .consent { display: flex; gap: 10px; font-weight: 400; }
+  .consent input { width: 20px; height: 20px; margin: 0; accent-color: var(--laranja); }
+  form .btn { border: 0; }
+
+  /* Mobile */
+  .quadro--mobile .heroi { min-height: 520px; }
+  .quadro--mobile .heroi h1 { font: var(--titulo-1); }
+  .quadro--mobile .heroi::before { background: linear-gradient(0deg, var(--veu) 0%, var(--veu) 55%, transparent 90%); }
+  .quadro--mobile .botoes .btn { flex: 1; }
+  .quadro--mobile .faixa .contentor { display: grid; }
+  .quadro--mobile .faixa ul { flex-wrap: wrap; gap: var(--espaco-2) var(--espaco-4); }
+  .quadro--mobile .sec { padding: var(--espaco-8) 0; }
+  .quadro--mobile .h2, .quadro--mobile .pedido h2 { font: var(--titulo-2); }
+  .quadro--mobile .passos { grid-template-columns: 1fr 1fr; }
+  .quadro--mobile .projetos { grid-template-columns: 1fr 1fr; }
+  .quadro--mobile .closet, .quadro--mobile .pedido .contentor, .quadro--mobile .c2 { grid-template-columns: 1fr; gap: var(--espaco-5); }
+  .quadro--mobile .tests { display: flex; overflow-x: auto; }
+  .quadro--mobile .test { flex: 0 0 85%; }
+  .quadro--mobile form { padding: var(--espaco-5) var(--espaco-4); }
+
+  .tag { display: inline-block; margin-left: 4px; padding: 0 5px; font: 600 10px/16px var(--fonte); border-radius: var(--raio-1); vertical-align: middle; letter-spacing: 0; text-transform: none; }
+  .S { background: var(--sucesso-suave); color: var(--sucesso); }
+  .A { background: var(--info-suave); color: var(--info); }
+  .P { background: var(--laranja-suave); color: var(--laranja-texto); }
+  .SP { background: var(--indigo-suave); color: var(--indigo); }
+  table { width: 100%; border-collapse: collapse; background: var(--superficie); font: var(--corpo-sm); }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--linha); vertical-align: top; }
+  th { background: var(--fundo-alt); font-weight: 600; }
+  .notas { background: var(--superficie); padding: var(--espaco-5); font: var(--corpo-sm); }
+  .notas h2 { font: var(--titulo-3); margin: 0 0 var(--espaco-3); }
+  .notas ul { margin: 0; padding-left: 20px; } .notas li + li { margin-top: var(--espaco-2); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="doc">
+  <header>
+    <h1>Esboço 11 — Roupeiros por medida (/roupeiros-por-medida)</h1>
+    <p class="estado"><b>Aprovado</b> (D-025) · 2026-11-02 · Modelo das páginas "por medida" (Cozinhas e Portas e chão seguem o mesmo esquema) · Origem: <span class="tag S">S</span> site <span class="tag SP">S→P</span> site corrigido <span class="tag A">A</span> aprovado <span class="tag P">P</span> proposta</p>
+  </header>
+
+  <template id="modelo">
+    <div class="cab-falso">Cabeçalho (sólido)</div>
+
+    <section class="heroi">
+      <img src="../assets/roupeiros/heroi.jpg" alt="">
+      <div class="contentor">
+        <p class="migalhas">Início › Roupeiros por medida <span class="tag A">A</span></p>
+        <p class="sub">Roupeiros personalizados à sua medida e standardizados <span class="tag SP">S→P</span></p>
+        <h1>Roupeiros por medida <span class="tag S">S</span></h1>
+        <p class="txt">Na Galerias Impacto realizamos roupeiros por medida, à sua medida. Especialistas em fazer clientes satisfeitos... Seja o próximo! <span class="tag S">S</span></p>
+        <div class="botoes"><span class="btn btn--laranja">Solicite o seu orçamento <span class="tag S">S</span></span><span class="btn btn--claro">Ver projetos <span class="tag P">P</span></span></div>
+      </div>
+    </section>
+
+    <section class="faixa">
+      <div class="contentor">
+        <p>Também fazemos roupeiros e closets por medida com ou sem portas de correr. <span class="tag S">S</span></p>
+        <ul><li>Orçamentos grátis</li><li>Montagem grátis</li><li>Assistência grátis</li></ul>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="contentor">
+        <div class="traco"></div>
+        <h2 class="h2">Como funciona <span class="tag A">A</span></h2>
+        <ol class="passos">
+          <li><strong>Visita à loja</strong><span>Conhece os materiais e acabamentos em Corroios.</span></li>
+          <li><strong>Medição</strong><span>Vamos a sua casa medir o espaço.</span></li>
+          <li><strong>Projeto e orçamento</strong><span>Desenhamos a solução e apresentamos o orçamento gratuito.</span></li>
+          <li><strong>Montagem</strong><span>Os nossos técnicos montam tudo em sua casa.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec alt">
+      <div class="contentor">
+        <div class="traco"></div>
+        <p class="sobre">Projetos <span class="tag A">A</span></p>
+        <h2 class="h2">Projetos realizados <span class="tag P">P</span></h2>
+        <div class="projetos" data-projetos></div>
+        <div class="ver-mais"><span class="btn btn--contorno" data-mais>Ver mais projetos <span class="tag P">P</span></span></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="contentor closet">
+        <img src="../assets/roupeiros/closet.jpg" alt="">
+        <div>
+          <div class="traco"></div>
+          <p class="sobre">Closet à Medida <span class="tag S">S</span></p>
+          <h3>Closet aberto é uma boa opção? <span class="tag S">S</span></h3>
+          <p>Sem dúvida que sim. É versátil, prático e pode resultar num investimento menor.</p>
+          <p>O closet aberto, como o nome bem sugere, não tem portas e pode ser uma extensão da decoração do seu quarto, tornando o ambiente mais integrado. Pode conjugar materiais e cores que acompanhem o estilo do quarto, para criar um ambiente unificado.</p>
+          <p>É mais versátil, podendo ser adaptado a diferentes espaços, mesmo os mais pequenos. Torna-se muito mais prático na correria do dia a dia, pois permite uma rápida visualização de todos os itens. Como não tem portas, o investimento costuma ser menor.</p>
+          <p>O único desafio é mantê-lo sempre arrumado e organizado. <span class="tag SP">S→P</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec alt">
+      <div class="contentor">
+        <div class="traco"></div>
+        <p class="sobre">Testemunhos <span class="tag A">A</span></p>
+        <h2 class="h2">O que dizem os nossos clientes <span class="tag A">A</span></h2>
+        <div class="tests">
+          <div class="test"><p>Excelente trabalho. Acabamentos e materiais de ótima qualidade. Fiquei muito satisfeita com o meu roupeiro. Muito obrigada a toda a equipa, que para além de excelentes profissionais, são prestáveis e muito simpáticos.</p><div class="autor"><span class="av">CS</span><div><strong>Carla Sousa</strong><small>Roupeiro por medida</small></div></div></div>
+          <div class="test"><p>Serviço 5 estrelas, na hora da compra a funcionária ajudou bastante, com soluções muito eficazes, a montagem correu bem e mais tarde tive um pequeno problema de afinação, que foi resolvido rapidamente. Recomendo vivamente, roupeiros espetaculares.</p><div class="autor"><span class="av">SF</span><div><strong>Sandra Fortes</strong><small>Roupeiros por medida</small></div></div></div>
+          <div class="test"><p>Grandes profissionais. Os 2 roupeiros ficaram impecáveis. Boa qualidade sem nada de mal a apontar.</p><div class="autor"><span class="av">JL</span><div><strong>João Lopes</strong><small>Roupeiros por medida</small></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pedido">
+      <div class="contentor">
+        <div class="lado">
+          <div class="traco"></div>
+          <h2>Solicite o seu orçamento <span class="tag S">S</span></h2>
+          <p>Na Galerias Impacto fazemos diversos orçamentos gratuitos. <span class="tag S">S</span></p>
+          <p>Para orçamentos de roupeiros e/ou cozinhas, pedimos que chegue sempre com o mínimo de 1h de antecedência em relação aos horários de fecho! <span class="tag A">A</span></p>
+          <a class="tel">917 041 180<small>Roupeiros por medida · (Custo de chamada para rede móvel nacional) <span class="tag A">A</span></small></a>
+        </div>
+        <form onsubmit="return false">
+          <div class="c2"><label>Nome<input></label><label>Telefone<input></label></div>
+          <label>Email<input></label>
+          <label>Medidas aproximadas <span class="opc">(opcional)</span><input placeholder="Ex.: parede de 3,20 m × 2,60 m de altura"></label>
+          <label>Escreva a sua mensagem <span class="opc">(opcional)</span><textarea rows="3"></textarea></label>
+          <label class="consent"><input type="checkbox"> Li e concordo com a política de privacidade.</label>
+          <button class="btn btn--laranja">Enviar pedido de orçamento</button>
+          <p style="font: var(--legenda); color: var(--tinta-suave); text-align: center;">Campos e textos do formulário aprovados em D-024 <span class="tag A">A</span></p>
+        </form>
+      </div>
+    </section>
+  </template>
+
+  <section><p class="rotulo">Desktop · 1200px</p><div class="quadro" data-bloco></div></section>
+  <section><p class="rotulo">Mobile · 390px</p><div class="quadro quadro--mobile" data-bloco></div></section>
+
+  <section>
+    <h2 style="font: var(--titulo-3); margin: 0 0 var(--espaco-3);">Copy e origem</h2>
+    <table>
+      <tr><th>Elemento</th><th>Texto</th><th>Origem (/roupeiros-por-medida)</th></tr>
+      <tr><td>Sobretítulo do herói</td><td>Roupeiros personalizados à sua medida e standardizados</td><td><span class="tag SP">S→P</span> "Roupeiros Personalizados à sua Medida e Standardizados" (maiúsculas)</td></tr>
+      <tr><td>Título e texto</td><td>Roupeiros por medida · Na Galerias Impacto realizamos roupeiros por medida, à sua medida. Especialistas em fazer clientes satisfeitos... Seja o próximo!</td><td><span class="tag S">S</span></td></tr>
+      <tr><td>Botões do herói</td><td>Solicite o seu orçamento (laranja, desce ao formulário) · Ver projetos (desce à galeria)</td><td><span class="tag S">S</span> · <span class="tag P">P</span></td></tr>
+      <tr><td>Faixa</td><td>Também fazemos roupeiros e closets por medida com ou sem portas de correr. + Orçamentos grátis · Montagem grátis · Assistência grátis</td><td><span class="tag S">S</span> homepage · <span class="tag A">A</span> (D-015)</td></tr>
+      <tr><td>Como funciona</td><td>os 4 passos</td><td><span class="tag A">A</span> (D-018, por confirmar P-11)</td></tr>
+      <tr><td>Galeria</td><td>Projetos · Projetos realizados · Ver mais projetos</td><td><span class="tag A">A</span> menu · <span class="tag P">P</span></td></tr>
+      <tr><td>Closet</td><td>Closet à Medida · Closet aberto é uma boa opção? · 4 parágrafos</td><td><span class="tag SP">S→P</span> texto do site tal e qual, só dividido em parágrafos (no site falta o espaço depois de dois pontos finais: "menor.O closet", "unificado.É")</td></tr>
+      <tr><td>Testemunhos</td><td>Carla Sousa · Sandra Fortes · João Lopes</td><td><span class="tag A">A</span> os 3 testemunhos sobre roupeiros (D-021)</td></tr>
+      <tr><td>Pedido</td><td>Solicite o seu orçamento · Na Galerias Impacto fazemos diversos orçamentos gratuitos. · nota de 1h · 917 041 180</td><td><span class="tag S">S</span> /transporte-montagem · <span class="tag A">A</span></td></tr>
+      <tr><td>Formulário curto</td><td>Nome · Telefone · Email · Medidas (opcional) · Mensagem (opcional) · consentimento · Enviar pedido de orçamento</td><td><span class="tag A">A</span> (D-024)</td></tr>
+    </table>
+  </section>
+
+  <section class="notas">
+    <h2>Estrutura e notas</h2>
+    <ul>
+      <li><b>Herói</b> com o roupeiro branco aberto (do topo da página atual), em largura total.</li>
+      <li><b>Projetos realizados:</b> 17 fotos reais de clientes (galeria do site, sem marca de água; ficaram de fora 2 com zonas desfocadas). Mostram-se 8; "Ver mais projetos" abre o resto. Um clique abre a foto em ecrã inteiro, com setas. O site tem mais 9 páginas desta galeria; posso juntar mais fotos depois.</li>
+      <li><b>Formulário curto</b> no fecho: usa o mesmo formulário Netlify de /orcamento, com a origem "Roupeiros por medida" marcada automaticamente. Pede menos campos (sem localidade nem preferência de contacto) para ser rápido.</li>
+      <li><b>Acabamentos</b> (spec §5.4) ficam de fora até o cliente enviar a informação (P-33). A secção encaixa entre "Como funciona" e "Projetos".</li>
+      <li>Telefone do departamento certo: <b>917 041 180</b> (Roupeiros por medida). Nas Cozinhas e Portas e chão será o 913 887 539.</li>
+      <li><b>Modelo:</b> Cozinhas por medida e Portas e chão usam esta mesma página, com as suas fotos e textos.</li>
+    </ul>
+  </section>
+</div>
+<script>
+const P = ['197','196','194','193','192','191','190','189','188','186','185','184','183','182','180','179','178'];
+document.querySelectorAll('[data-bloco]').forEach(bloco => {
+  bloco.append(document.getElementById('modelo').content.cloneNode(true));
+  const g = bloco.querySelector('[data-projetos]');
+  g.innerHTML = P.map((p, i) => `<img src="../assets/roupeiros/projeto-${p}.jpg" alt="" ${i >= 8 ? 'hidden' : ''}>`).join('');
+  bloco.querySelector('[data-mais]').onclick = e => { g.querySelectorAll('[hidden]').forEach(x => x.hidden = false); e.currentTarget.parentElement.hidden = true; };
+});
+</script>
+</body>
+</html>

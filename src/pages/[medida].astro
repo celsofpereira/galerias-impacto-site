@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import LandingMedida from '../components/LandingMedida.astro';
+import { solucoes } from '../data/medida';
+
+// Páginas "por medida" (D-025): uma por solução em src/data/medida.ts
+export function getStaticPaths() {
+  return solucoes.map((s) => ({ params: { medida: s.slug }, props: { solucao: s } }));
+}
+
+const { solucao } = Astro.props;
+---
+
+<Base title={`${solucao.titulo} - Galerias Impacto - Seixal`} description={solucao.descricao}>
+  <main>
+    <LandingMedida solucao={solucao} />
+  </main>
+</Base>

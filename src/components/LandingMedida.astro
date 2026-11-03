@@ -1,0 +1,687 @@
+---
+// Página "por medida" — esboço 11 aprovado (D-025). Modelo de Roupeiros, Cozinhas, Portas e chão.
+import { Image, getImage } from 'astro:assets';
+import Icone from './Icone.astro';
+import CabecaSeccao from './CabecaSeccao.astro';
+import type { SolucaoMedida } from '../data/medida';
+import { loja } from '../data/loja';
+import { testemunhos } from '../data/testemunhos';
+
+interface Props {
+  solucao: SolucaoMedida;
+}
+
+const { solucao: s } = Astro.props;
+const ficheiros = import.meta.glob<{ default: ImageMetadata }>('../assets/*/*.jpg', { eager: true });
+const foto = (nome: string) => ficheiros[`../assets/${s.pasta}/${nome}.jpg`].default;
+const projetos = s.projetos.map(foto);
+const grandes = await Promise.all(projetos.map((p) => getImage({ src: p, width: Math.min(p.width, 1200), format: 'webp' })));
+const MOSTRAR = 8;
+const telefone = loja.telefones[s.telefone];
+const relevantes = testemunhos.filter((t) => t.contexto?.includes(s.testemunhos)).slice(0, 3);
+const iniciais = (nome: string) => nome.split(' ').map((p) => p[0]).slice(0, 2).join('');
+---
+
+<section class="heroi-m">
+  <Image src={foto('heroi')} alt="" widths={[640, 1024, 1440, 2000]} sizes="100vw" loading="eager" fetchpriority="high" />
+  <div class="contentor heroi-m__in">
+    <nav class="migalhas" aria-label="Migalhas">
+      <a href="/">Início</a> <span aria-hidden="true">›</span> <span aria-current="page">{s.titulo}</span>
+    </nav>
+    <p class="heroi-m__sobre">{s.sobretitulo}</p>
+    <h1 class="heroi-m__titulo">{s.titulo}</h1>
+    <p class="heroi-m__texto">{s.texto}</p>
+    <div class="heroi-m__botoes">
+      <a class="botao botao--lg botao--primario" href="#pedido">Solicite o seu orçamento</a>
+      <a class="botao botao--lg botao--contorno-claro" href="#projetos">Ver projetos</a>
+    </div>
+  </div>
+</section>
+
+<section class="faixa-m" aria-label="Serviços">
+  <div class="contentor faixa-m__in">
+    <p>{s.faixa}</p>
+    <ul>
+      <li><Icone nome="visto" tamanho={20} />Orçamentos grátis</li>
+      <li><Icone nome="visto" tamanho={20} />Montagem grátis</li>
+      <li><Icone nome="visto" tamanho={20} />Assistência grátis</li>
+    </ul>
+  </div>
+</section>
+
+<section class="seccao" aria-labelledby="como-titulo">
+  <div class="contentor">
+    <CabecaSeccao id="como-titulo" titulo="Como funciona" />
+    <ol class="passos" data-entrada>
+      <li><strong>Visita à loja</strong><span>Conhece os materiais e acabamentos em Corroios.</span></li>
+      <li><strong>Medição</strong><span>Vamos a sua casa medir o espaço.</span></li>
+      <li><strong>Projeto e orçamento</strong><span>Desenhamos a solução e apresentamos o orçamento gratuito.</span></li>
+      <li><strong>Montagem</strong><span>Os nossos técnicos montam tudo em sua casa.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="seccao fundo-alt" id="projetos" aria-labelledby="projetos-titulo" data-galeria-projetos>
+  <div class="contentor">
+    <CabecaSeccao id="projetos-titulo" sobretitulo="Projetos" titulo="Projetos realizados" />
+    <ul class="projetos">
+      {projetos.map((p, i) => (
+        <li hidden={i >= MOSTRAR}>
+          <button type="button" aria-label={`Ampliar projeto ${i + 1} de ${projetos.length}`} data-abrir={i}>
+            <Image src={p} alt="" widths={[300, 450, 600]} sizes="(min-width: 900px) 285px, 50vw" loading="lazy" />
+          </button>
+        </li>
+      ))}
+    </ul>
+    {projetos.length > MOSTRAR && (
+      <p class="ver-mais"><button class="botao botao--lg botao--contorno" type="button" data-mais>Ver mais projetos</button></p>
+    )}
+  </div>
+  <dialog class="ecra" data-dialogo>
+    <img alt="" data-grande data-fontes={JSON.stringify(grandes.map((g) => g.src))} />
+    <button class="ecra__seta ecra__seta--ant" type="button" aria-label="Projeto anterior" data-ant><Icone nome="chevron-esquerda" /></button>
+    <button class="ecra__seta ecra__seta--seg" type="button" aria-label="Projeto seguinte" data-seg><Icone nome="chevron-direita" /></button>
+    <form method="dialog"><button class="ecra__fechar" aria-label="Fechar"><Icone nome="fechar" /></button></form>
+  </dialog>
+</section>
+
+{s.bloco && (
+  <section class="seccao" aria-labelledby="bloco-titulo">
+    <div class="contentor bloco">
+      <Image src={foto(s.bloco.foto)} alt="" widths={[480, 700]} sizes="(min-width: 900px) 570px, 100vw" loading="lazy" />
+      <div data-entrada>
+        <CabecaSeccao id="bloco-titulo" sobretitulo={s.bloco.sobretitulo} titulo={s.bloco.titulo} />
+        {s.bloco.paragrafos.map((p) => <p class="bloco__p">{p}</p>)}
+      </div>
+    </div>
+  </section>
+)}
+
+{relevantes.length > 0 && (
+  <section class="seccao fundo-alt" aria-labelledby="test-titulo">
+    <div class="contentor">
+      <CabecaSeccao id="test-titulo" sobretitulo="Testemunhos" titulo="O que dizem os nossos clientes" />
+      <ul class="tests">
+        {relevantes.map((t) => (
+          <li class="test">
+            <blockquote><p>{t.texto}</p></blockquote>
+            <div class="test__autor">
+              <span class="test__av" aria-hidden="true">{iniciais(t.autor)}</span>
+              <span><strong>{t.autor}</strong><small>{t.contexto}</small></span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
+<section class="pedido" id="pedido" aria-labelledby="pedido-titulo">
+  <div class="contentor pedido__in">
+    <div>
+      <span class="pedido__traco" aria-hidden="true"></span>
+      <h2 class="pedido__titulo" id="pedido-titulo">Solicite o seu orçamento</h2>
+      <p>Na Galerias Impacto fazemos diversos orçamentos gratuitos.</p>
+      <p>{loja.horario.notaOrcamentos}</p>
+      <a class="pedido__tel" href={`tel:${telefone.tel}`}>
+        {telefone.numero}
+        <small>{s.titulo} · {telefone.aviso}</small>
+      </a>
+    </div>
+    <form class="form-curto" name="orcamento" method="POST" action="/orcamento/enviado" data-netlify="true" netlify-honeypot="campo-isco">
+      <input type="hidden" name="form-name" value="orcamento" />
+      <input type="hidden" name="origem" value={s.titulo} />
+      <p class="isco" aria-hidden="true"><label>Não preencher <input name="campo-isco" tabindex="-1" autocomplete="off" /></label></p>
+      <div class="form-curto__2">
+        <label>Nome<input name="nome" autocomplete="name" required /></label>
+        <label>Telefone<input name="telefone" type="tel" autocomplete="tel" required /></label>
+      </div>
+      <label>Email<input name="email" type="email" autocomplete="email" required /></label>
+      <label>Medidas aproximadas <span class="opcional">(opcional)</span><input name="medidas" placeholder="Ex.: parede de 3,20 m × 2,60 m de altura" /></label>
+      <label>Escreva a sua mensagem <span class="opcional">(opcional)</span><textarea name="mensagem" rows="3"></textarea></label>
+      <label class="form-curto__consent">
+        <input type="checkbox" name="consentimento" value="Sim" required />
+        <span>Li e concordo com a <a href="/privacidade">política de privacidade</a>.</span>
+      </label>
+      <button class="botao botao--lg botao--primario" type="submit">Enviar pedido de orçamento</button>
+    </form>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-galeria-projetos]').forEach((sec) => {
+    const itens = [...sec.querySelectorAll<HTMLLIElement>('.projetos li')];
+    sec.querySelector('[data-mais]')?.addEventListener('click', (e) => {
+      itens.forEach((li) => (li.hidden = false));
+      (e.currentTarget as HTMLElement).parentElement!.remove();
+      itens[8]?.querySelector('button')?.focus();
+    });
+
+    const dialogo = sec.querySelector<HTMLDialogElement>('[data-dialogo]')!;
+    const grande = dialogo.querySelector<HTMLImageElement>('[data-grande]')!;
+    const fontes: string[] = JSON.parse(grande.dataset.fontes!);
+    let atual = 0;
+    const mostrar = (i: number) => {
+      atual = (i + fontes.length) % fontes.length;
+      grande.src = fontes[atual];
+    };
+    sec.querySelectorAll<HTMLButtonElement>('[data-abrir]').forEach((b) =>
+      b.addEventListener('click', () => {
+        mostrar(Number(b.dataset.abrir));
+        dialogo.showModal();
+      }),
+    );
+    dialogo.querySelector('[data-ant]')!.addEventListener('click', () => mostrar(atual - 1));
+    dialogo.querySelector('[data-seg]')!.addEventListener('click', () => mostrar(atual + 1));
+    dialogo.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') mostrar(atual - 1);
+      if (e.key === 'ArrowRight') mostrar(atual + 1);
+    });
+    dialogo.addEventListener('click', (e) => {
+      if (e.target === dialogo) dialogo.close();
+    });
+  });
+</script>
+
+<style>
+  .fundo-alt {
+    background: var(--fundo-alt);
+  }
+
+  /* Herói */
+  .heroi-m {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 520px;
+    color: var(--sobre-noite);
+    background: var(--noite);
+  }
+
+  .heroi-m > :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .heroi-m::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(0deg, var(--veu) 0%, var(--veu) 55%, transparent 90%);
+  }
+
+  .heroi-m__in {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: var(--espaco-3);
+    width: 100%;
+    min-width: 0;
+    padding-block: var(--espaco-9) var(--espaco-7);
+  }
+
+  .migalhas {
+    font: var(--corpo-sm);
+  }
+
+  .migalhas a {
+    color: inherit;
+  }
+
+  .heroi-m__sobre {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-3);
+    font: var(--sobretitulo);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .heroi-m__sobre::before {
+    content: '';
+    flex: 0 0 32px;
+    height: 2px;
+    background: var(--laranja);
+  }
+
+  .heroi-m__titulo {
+    font: var(--titulo-1);
+  }
+
+  .heroi-m__texto {
+    max-width: 560px;
+    font: var(--corpo-lg);
+  }
+
+  .heroi-m__botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-3);
+    width: 100%;
+    margin-top: var(--espaco-3);
+  }
+
+  .heroi-m__botoes .botao {
+    flex: 1 1 auto;
+  }
+
+  /* Faixa */
+  .faixa-m {
+    background: var(--fundo-alt);
+    border-top: 3px solid var(--laranja);
+  }
+
+  .faixa-m__in {
+    display: grid;
+    gap: var(--espaco-4);
+    padding-block: var(--espaco-6);
+  }
+
+  .faixa-m p {
+    font: var(--titulo-4);
+  }
+
+  .faixa-m ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-2) var(--espaco-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font: var(--corpo-sm);
+    font-weight: 500;
+  }
+
+  .faixa-m li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espaco-1);
+  }
+
+  .faixa-m :global(.icone) {
+    color: var(--laranja);
+  }
+
+  /* Como funciona */
+  .passos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--espaco-5) var(--espaco-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: passo;
+  }
+
+  .passos li {
+    display: grid;
+    align-content: start;
+    gap: var(--espaco-1);
+    padding-top: var(--espaco-4);
+    border-top: 2px solid var(--linha);
+  }
+
+  .passos li::before {
+    counter-increment: passo;
+    content: '0' counter(passo);
+    font: var(--titulo-2);
+    color: var(--laranja);
+  }
+
+  .passos strong {
+    font: var(--titulo-4);
+  }
+
+  .passos span {
+    font: var(--corpo-sm);
+    color: var(--tinta-suave);
+  }
+
+  /* Projetos */
+  .projetos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--espaco-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .projetos li[hidden] {
+    display: none;
+  }
+
+  .projetos button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    overflow: hidden;
+    background: none;
+    border: 0;
+    cursor: zoom-in;
+  }
+
+  .projetos :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    transition: transform var(--duracao-entrada) var(--easing);
+  }
+
+  .projetos button:hover :global(img) {
+    transform: scale(1.03);
+  }
+
+  .ver-mais {
+    margin-top: var(--espaco-5);
+    text-align: center;
+  }
+
+  .ecra {
+    max-width: 95vw;
+    max-height: 95vh;
+    padding: 0;
+    overflow: visible;
+    background: #fff;
+    border: 0;
+  }
+
+  .ecra::backdrop {
+    background: var(--veu);
+  }
+
+  .ecra img {
+    display: block;
+    max-width: 95vw;
+    max-height: 95vh;
+    object-fit: contain;
+  }
+
+  .ecra__seta,
+  .ecra__fechar {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: var(--altura-botao);
+    height: var(--altura-botao);
+    color: var(--tinta);
+    background: var(--superficie);
+    border: 0;
+    box-shadow: var(--sombra-1);
+    cursor: pointer;
+  }
+
+  .ecra__seta {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .ecra__seta--ant {
+    left: var(--espaco-2);
+  }
+
+  .ecra__seta--seg {
+    right: var(--espaco-2);
+  }
+
+  .ecra__fechar {
+    top: var(--espaco-2);
+    right: var(--espaco-2);
+  }
+
+  /* Bloco de texto */
+  .bloco {
+    display: grid;
+    gap: var(--espaco-6);
+    align-items: center;
+  }
+
+  .bloco > :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .bloco__p {
+    color: var(--tinta-suave);
+  }
+
+  .bloco__p + .bloco__p {
+    margin-top: var(--espaco-3);
+  }
+
+  /* Testemunhos */
+  .tests {
+    display: flex;
+    gap: var(--espaco-3);
+    margin: 0;
+    padding: 0 0 var(--espaco-2);
+    overflow-x: auto;
+    list-style: none;
+    scroll-snap-type: x mandatory;
+  }
+
+  .test {
+    display: grid;
+    flex: 0 0 85%;
+    align-content: space-between;
+    gap: var(--espaco-4);
+    padding: var(--espaco-6) var(--espaco-5) var(--espaco-5);
+    background: var(--superficie);
+    border-top: 3px solid var(--laranja);
+    scroll-snap-align: start;
+  }
+
+  .test blockquote {
+    margin: 0;
+  }
+
+  .test__autor {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-3);
+  }
+
+  .test__av {
+    display: grid;
+    place-items: center;
+    flex: 0 0 40px;
+    height: 40px;
+    font: 600 14px/1 var(--fonte);
+    color: var(--sobre-noite);
+    background: var(--indigo);
+    border-radius: var(--raio-pilula);
+  }
+
+  .test__autor strong {
+    display: block;
+    font: var(--titulo-4);
+    font-size: 15px;
+  }
+
+  .test__autor small {
+    font: var(--legenda);
+    color: var(--tinta-suave);
+  }
+
+  /* Pedido */
+  .pedido {
+    color: var(--sobre-noite);
+    background: var(--noite);
+  }
+
+  .pedido__in {
+    display: grid;
+    gap: var(--espaco-6);
+    padding-block: var(--espaco-8);
+  }
+
+  .pedido__traco {
+    display: block;
+    width: 48px;
+    height: 3px;
+    margin-bottom: var(--espaco-4);
+    background: var(--laranja);
+  }
+
+  .pedido__titulo {
+    margin-bottom: var(--espaco-4);
+    font: var(--titulo-2);
+  }
+
+  .pedido p {
+    opacity: 0.85;
+  }
+
+  .pedido p + p {
+    margin-top: var(--espaco-3);
+  }
+
+  .pedido__tel {
+    display: block;
+    margin-top: var(--espaco-5);
+    font: var(--titulo-3);
+    text-decoration: none;
+  }
+
+  .pedido__tel small {
+    display: block;
+    font: var(--legenda);
+    opacity: 0.75;
+  }
+
+  .form-curto {
+    display: grid;
+    gap: var(--espaco-4);
+    padding: var(--espaco-5) var(--espaco-4);
+    color: var(--tinta);
+    background: var(--superficie);
+  }
+
+  .form-curto__2 {
+    display: grid;
+    gap: var(--espaco-4);
+  }
+
+  .form-curto label {
+    display: block;
+    font: var(--corpo-sm);
+    font-weight: 500;
+  }
+
+  .form-curto input:not([type='checkbox']),
+  .form-curto textarea {
+    display: block;
+    width: 100%;
+    min-height: var(--altura-botao);
+    margin-top: var(--espaco-2);
+    padding: var(--espaco-2) var(--espaco-3);
+    font: var(--corpo);
+    color: var(--tinta);
+    border: 1px solid var(--linha-forte);
+    border-radius: var(--raio-1);
+  }
+
+  .opcional {
+    font-weight: 400;
+    color: var(--tinta-suave);
+  }
+
+  .form-curto .form-curto__consent {
+    display: flex;
+    gap: var(--espaco-3);
+    font-weight: 400;
+  }
+
+  .form-curto__consent input {
+    flex: 0 0 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: var(--laranja);
+  }
+
+  .form-curto__consent a {
+    color: var(--indigo);
+  }
+
+  .isco {
+    position: absolute;
+    left: -9999px;
+  }
+
+  @media (min-width: 600px) {
+    .form-curto__2 {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .heroi-m {
+      min-height: 560px;
+    }
+
+    .heroi-m::before {
+      background: linear-gradient(90deg, var(--veu) 0%, var(--veu) 40%, transparent 80%);
+    }
+
+    .heroi-m__titulo {
+      font: var(--display);
+    }
+
+    .heroi-m__botoes .botao {
+      flex: 0 0 auto;
+    }
+
+    .faixa-m__in {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .faixa-m ul {
+      flex-wrap: nowrap;
+      white-space: nowrap;
+    }
+
+    .passos {
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--espaco-5);
+    }
+
+    .projetos {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .bloco {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--espaco-8);
+    }
+
+    .tests {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--espaco-5);
+      overflow: visible;
+    }
+
+    .pedido__in {
+      grid-template-columns: 1fr 1.2fr;
+      gap: var(--espaco-8);
+      padding-block: var(--espaco-9);
+    }
+
+    .pedido__titulo {
+      font: var(--titulo-1);
+    }
+
+    .form-curto {
+      padding: var(--espaco-6);
+    }
+  }
+</style>
