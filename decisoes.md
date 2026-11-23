@@ -5,6 +5,29 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-027 · 2026-11-23 · Alojamento na Vercel (substitui a Netlify da D-010)
+**Decisão:** o site fica alojado na **Vercel**, na equipa "Lt marketing digital", ligado ao repositório do GitHub (publica sozinho a cada `git push` no `main`). Substitui a parte de alojamento da D-010; Astro, Sanity e Plausible mantêm-se.
+- `netlify.toml` dá lugar a `vercel.json` (os mesmos 22 redirecionamentos 301).
+- Enquanto está em testes, o site leva `X-Robots-Tag: noindex, nofollow` para o Google não o indexar (retirar no lançamento, P-43).
+
+**Falta:** os formulários (a Netlify Forms não funciona na Vercel, P-42).
+
+---
+
+### D-026 · 2026-11-23 · Reunião com o cliente (Ana)
+**Decisão:**
+- **Sem preços no site:** mostra-se o produto, nunca o valor. Fica "Preço sob consulta" e "Pedir orçamento". Resolve o P-03.
+- **Retirar tudo o que é da loja Universo do sono** (nome, moradas, referências). A página de colchões passa a chamar-se só "Colchões" (substitui a nota da D-011 que mantinha "Universo do sono" como título). O 301 de `/universo-do-sono` para `/colchoes` mantém-se, porque só reencaminha o endereço antigo.
+- **Mantém-se a imagem de venda de móveis.**
+- **Destaque para as secções Roupeiros, Salas de jantar e Quartos.**
+- **Formulário mais à vista:** hoje está muito escondido.
+- **Produtos apresentados de forma mais apelativa.**
+- **Mais movimento e mais funcional para o público 50+**, que é a grande maioria dos clientes (letra e botões maiores, contraste, caminhos simples).
+
+**Falta:** esboço das alterações de destaque, formulário, produtos, movimento e 50+ (regra do esboço primeiro). Domínio, fotos e manuais: ver P-05, P-06, P-39 e P-40.
+
+---
+
 ### D-025 · 2026-11-02 · Página "Roupeiros por medida" e modelo das páginas por medida (esboço 11)
 **Decisão:** aprovado o [esboço 11](design/esbocos/11-roupeiros-por-medida.html) como modelo de Roupeiros, Cozinhas, e Portas e chão:
 - **Herói:** sobretítulo "Roupeiros personalizados à sua medida e standardizados" (maiúsculas corrigidas), título, texto do site, "Solicite o seu orçamento" (laranja) e "Ver projetos".

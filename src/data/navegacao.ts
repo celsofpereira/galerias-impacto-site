@@ -37,7 +37,7 @@ export const categorias: Categoria[] = [
   {
     rotulo: 'Colchões',
     slug: 'colchoes',
-    titulo: 'Universo do sono',
+    // "Universo do sono" é outra loja: retirado do site (D-026).
     subcategorias: [
       { rotulo: 'Colchões', slug: 'colchoes' },
       { rotulo: 'Bases e estrados', slug: 'bases-e-estrados' },

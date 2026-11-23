@@ -32,7 +32,7 @@ Conceito de trabalho (não altera o nome da marca): **"Impacto Living — Design
 
 A navegação completa está em **[navegacao.md](navegacao.md)** (aprovada a 2026-11-02, D-011): catálogo em três níveis (categoria → subcategoria → produto), mega-menu, menu mobile por níveis, rodapé, mapa de URLs e redirecionamentos 301. A lista de orçamento faz o papel do carrinho (`/orcamento`).
 
-**Preservar SEO:** redirecionamentos 301 de todos os URLs antigos (tabela em `navegacao.md` §7, aplicada em `netlify.toml`).
+**Preservar SEO:** redirecionamentos 301 de todos os URLs antigos (tabela em `navegacao.md` §7, aplicada em `vercel.json`).
 
 ## 5. Páginas
 

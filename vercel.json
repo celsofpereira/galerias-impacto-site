@@ -1,0 +1,129 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/quartos-camas",
+      "destination": "/quartos/camas",
+      "statusCode": 301
+    },
+    {
+      "source": "/quartos-mesas-cabeceira",
+      "destination": "/quartos/mesas-de-cabeceira",
+      "statusCode": 301
+    },
+    {
+      "source": "/quarto-comodas",
+      "destination": "/quartos/comodas",
+      "statusCode": 301
+    },
+    {
+      "source": "/universo-do-sono",
+      "destination": "/colchoes",
+      "statusCode": 301
+    },
+    {
+      "source": "/sala-de-estar",
+      "destination": "/salas-de-estar",
+      "statusCode": 301
+    },
+    {
+      "source": "/base-tv-sala-de-estar",
+      "destination": "/salas-de-estar/bases-de-tv",
+      "statusCode": 301
+    },
+    {
+      "source": "/mesas-de-centro-salas-de-estar",
+      "destination": "/salas-de-estar/mesas-de-centro",
+      "statusCode": 301
+    },
+    {
+      "source": "/estantes-salas-de-estar",
+      "destination": "/salas-de-estar/estantes",
+      "statusCode": 301
+    },
+    {
+      "source": "/aparadores-salas-de-jantar",
+      "destination": "/salas-de-jantar/aparadores",
+      "statusCode": 301
+    },
+    {
+      "source": "/mesas-de-refeicao-salas-de-jantar",
+      "destination": "/salas-de-jantar/mesas-de-refeicao",
+      "statusCode": 301
+    },
+    {
+      "source": "/salas-de-jantar-cadeiras",
+      "destination": "/salas-de-jantar/cadeiras",
+      "statusCode": 301
+    },
+    {
+      "source": "/vitrines-salas-de-jantar",
+      "destination": "/salas-de-jantar/vitrines",
+      "statusCode": 301
+    },
+    {
+      "source": "/sofas-3-2-lugares-sofas-cama",
+      "destination": "/sofas/sofas-3-e-2-lugares",
+      "statusCode": 301
+    },
+    {
+      "source": "/sofas-chaiselong-sofas-canto",
+      "destination": "/sofas/chaiselongs-e-sofas-de-canto",
+      "statusCode": 301
+    },
+    {
+      "source": "/cadeiroes-poltronas-poufs",
+      "destination": "/sofas/cadeiroes-poltronas-e-pufes",
+      "statusCode": 301
+    },
+    {
+      "source": "/pecas-de-mobiliario-diversas",
+      "destination": "/entrada-e-arrumacao",
+      "statusCode": 301
+    },
+    {
+      "source": "/sapateiras-e-consolas",
+      "destination": "/entrada-e-arrumacao/sapateiras",
+      "statusCode": 301
+    },
+    {
+      "source": "/camiseiros-e-espelhos",
+      "destination": "/entrada-e-arrumacao/camiseiros",
+      "statusCode": 301
+    },
+    {
+      "source": "/bengaleiros-e-cabides",
+      "destination": "/entrada-e-arrumacao/bengaleiros-e-cabides",
+      "statusCode": 301
+    },
+    {
+      "source": "/transporte-montagem",
+      "destination": "/servicos",
+      "statusCode": 301
+    },
+    {
+      "source": "/politica-privacidade",
+      "destination": "/privacidade",
+      "statusCode": 301
+    },
+    {
+      "source": "/pedir-orcamento",
+      "destination": "/orcamento",
+      "statusCode": 301
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ]
+}

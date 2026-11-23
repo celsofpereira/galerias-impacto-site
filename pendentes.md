@@ -5,18 +5,19 @@ O que falta decidir, receber ou fazer. Quando um ponto fica resolvido, regista-s
 **Responsável:** Cliente = Galerias Impacto · LT = LT Marketing Digital
 **Prioridade:** 🔴 bloqueia a construção · 🟠 necessário antes do lançamento · ⚪ pode esperar
 
-> Atualizado: 2026-11-02.
+> Atualizado: 2026-11-23 (reunião com a Ana, D-026).
 
 ## 🔴 Bloqueiam o início da construção
 
 | # | Pendente | Responsável | Notas |
 |---|---|---|---|
 | P-02 | **Aprovação da mockup da homepage** (v2) | Cliente | Registar a data e as alterações pedidas. |
-| P-03 | **Preços:** mostrar nos produtos ou só "Pedir orçamento"? | Cliente | Afeta o `ProductCard`, a página de produto e os filtros. |
 | P-04 | **Catálogo:** quantos produtos e categorias? Há exportação ou ficheiro? | Cliente | Define o modelo de dados e o esforço de migração. |
-| P-05 | **Domínio:** quem gere o domínio e o DNS? | Cliente | O alojamento já está decidido (Netlify, D-010). O domínio é preciso para o lançamento. |
-| P-24 | **Contas:** Sanity, Netlify e Plausible | LT | **Decidir em nome de quem fica a conta Sanity: LT ou Galerias Impacto** (não de uma pessoa). A Sanity é precisa para o backoffice (P-37); a Netlify para publicar o site e testar o formulário. |
+| P-05 | **Domínio:** está nas Páginas Amarelas | Cliente | A Ana dá ao Celso os dados das Páginas Amarelas para passar o domínio para as Galerias Impacto. Resolver a situação com as Páginas Amarelas. O alojamento já está decidido (Netlify, D-010). |
+| P-24 | **Contas:** Sanity e Plausible (Vercel: equipa da LT, D-027) | LT | **Decidir em nome de quem fica a conta Sanity: LT ou Galerias Impacto** (não de uma pessoa). A Sanity é precisa para o backoffice (P-37); o site está na Vercel, na equipa "Lt marketing digital". |
 | P-37 | **Backoffice com login (Sanity Studio)** para o cliente gerir o site | LT | Confirmar o Sanity como backoffice (já previsto na D-010). Painel em `galeriasimpacto.com/admin`, login por email ou Google, vários utilizadores. O cliente gere **produtos e fotos, artigos do blog, projetos realizados, testemunhos, fotos do herói, promoções e dados da loja**; carrega em "Publicar" e o site atualiza-se em 1–2 min; as fotos são otimizadas automaticamente; mexe no conteúdo, não no design. **Do lado da LT:** criar a conta (P-24), definir os campos, migrar o conteúdo atual, ligar o site ao Sanity com reconstrução automática na Netlify, formação ou guia para o cliente. **Quando:** recomendado depois de todas as páginas estarem feitas, para os campos ficarem definidos de uma vez. |
+| P-41 | **Esboço das alterações da reunião** (D-026) | LT | Formulário mais à vista, destaque para Roupeiros, Salas de jantar e Quartos, produtos mais apelativos, mais movimento, legibilidade para 50+. |
+| P-42 | **Formulários na Vercel** | LT | A Netlify Forms não funciona na Vercel: os formulários de orçamento ainda não enviam. Escolher a alternativa (função da Vercel que envia email, ou serviço como Formspree/Web3Forms) e o email de destino (P-14). |
 | P-38 | **Blog** (novo, pedido pelo Celso a 2026-11-03) | Celso + LT | Não está na navegação aprovada (D-011) nem na spec. Decidir onde fica no menu (dentro de "Inspiração" ou item "Blog" próprio), fazer o esboço da lista de artigos e da página de artigo, e acrescentar o tipo "Artigo" ao backoffice (P-37). |
 
 ## 🟠 Necessários antes do lançamento
@@ -24,16 +25,18 @@ O que falta decidir, receber ou fazer. Quando um ponto fica resolvido, regista-s
 ### Conteúdos (cliente)
 | # | Pendente | Notas |
 |---|---|---|
-| P-06 | **Fotografias em alta resolução** do catálogo | As atuais vêm do Wix. Avaliar se é preciso uma sessão fotográfica. |
+| P-06 | **Fotografias em alta resolução** do catálogo | A Ana vai enviar fotos para o site e criar uma Drive com todos os documentos e fotos pedidas. As atuais vêm do Wix. |
 | P-07 | **Fotos da loja, fachada e equipa** | Há uma fachada provisória em `design/assets/loja/fachada.webp`. |
 | P-10 | **Projetos realizados:** fotos, localidade e tipo | Para `/projetos` e para a homepage. As localidades estão como marcador. |
 | P-11 | **Confirmar os 4 passos do processo por medida** (visita → medição → projeto → montagem) | |
 | P-12 | **Logótipo vetorial oficial** (SVG, AI ou EPS) | Só há PNG de 500px. A versão negativa foi derivada. |
+| P-40 | **Manuais dos fornecedores** | A Ana vai enviar (para a Drive). Servem para dimensões, materiais e acabamentos (P-33, P-36). |
 | P-13 | **Redes sociais:** confirmar o endereço do Facebook | No site: instagram.com/galeriasimpacto. O Facebook aparece como `galeriasimpacto` ou `galeriasimpactoo`. |
 
 ### Funcionalidades e técnica
 | # | Pendente | Responsável | Notas |
 |---|---|---|---|
+| P-39 | **API para proposta de automatização** | Cliente + LT | Aguarda-se a API para preparar a proposta. |
 | P-14 | **Formulários:** para onde vão os pedidos (email, CRM)? Que anti-spam? | Cliente + LT | Email atual: galeriasimpacto1@gmail.com |
 | P-16 | **Páginas `/inspiracao` e `/projetos`:** entram na v1? | Cliente + LT | Dependem de P-10. |
 | P-26 | **Marcas:** com que marcas trabalha a loja (por exemplo, Molaflex)? | Cliente | Para o filtro "Marca" nos colchões (navegacao.md Q6). |
@@ -62,12 +65,14 @@ Notas que não bloqueiam a construção. Resolvem-se todas no fim, numa só rond
 | P-34 | **Morada e mapa:** link oficial da ficha do Google da loja e nome exato da rua | O GPS do site atual (38.642084, -9.158079) cai na Praceta Cidade do Lobito, a ~45 m. O "Como chegar" passou a usar a morada e o nome da loja. Nos mapas a rua é "Rua Cidade de Lourenço Marques" (com "de"), e o texto "sobre" do site também usa "de"; o rodapé do site não. Confirmar com o cliente qual usar e o link do Google Business. |
 | P-35 | **Cadeirão Trade e Cadeirão Home** têm fotos praticamente iguais no site atual | Confirmar se são dois produtos diferentes ou se é a mesma foto por engano, e pedir a foto certa. Confirmar também a subcategoria atribuída a cada produto (D-022). |
 | P-36 | **Dimensões e materiais dos produtos** | Previstos na spec §5.3. O site atual só tem uma lista de características em alguns produtos. A página de produto mostra-os quando existirem. |
+| P-43 | **Tirar o `noindex` no lançamento** | Retirar o cabeçalho `X-Robots-Tag` de `vercel.json` quando o domínio passar para o site novo. |
 | P-32 | **Rótulo do 212 588 975:** "Assistente de direção" (site) ou "Geral" (spec antiga)? | Confirmar com o cliente. |
 
 ## Resolvidos
 
 | # | Pendente | Decisão |
 |---|---|---|
+| P-03 | Preços nos produtos | D-026 (2026-11-23): sem preços, só o produto e "Pedir orçamento" |
 | P-08 | Foto de cozinha | 2026-11-02: 15 fotos do site atual em `design/assets/site-atual/cozinhas/` (mais 15 de portas e chão) |
 | P-19 | Login/registo: remover? | D-012 (2026-11-02): removido |
 | P-25 | Quem atualiza o catálogo | 2026-11-03: o cliente, através do backoffice (P-37) |

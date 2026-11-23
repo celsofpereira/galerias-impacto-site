@@ -28,7 +28,7 @@ Site para **Galerias Impacto** (projeto Compasso).
 Decisão D-010 em `decisoes.md`.
 - **Astro** (site estático) — páginas em `src/pages/`, layouts em `src/layouts/`, componentes em `src/components/`.
 - **Sanity** como CMS — por ligar (P-24). Variáveis em `.env` (modelo em `.env.example`).
-- **Netlify** — configuração em `netlify.toml`; formulários com Netlify Forms; 301 dos URLs antigos (lista em `memory.md`) também em `netlify.toml`.
+- **Vercel** (D-027, substitui a Netlify) — configuração em `vercel.json`: 301 dos URLs antigos (lista em `memory.md`) e `X-Robots-Tag: noindex` enquanto o site está em testes. Formulários: por definir (P-42); o código ainda tem os atributos da Netlify Forms.
 - **Plausible** — carregado no `Base.astro` só se `PUBLIC_PLAUSIBLE_DOMAIN` estiver definido.
 - **Estilos:** `src/styles/global.css` importa `design/tokens.css` (fonte única) e a Poppins via `@fontsource` (sem Google Fonts). CSS com âmbito nos componentes `.astro`; sem framework de CSS.
 - **Dados partilhados:** menus e rodapé vêm de `src/data/navegacao.ts` (espelho de `navegacao.md`); morada, horário e telefones vêm de `src/data/loja.ts` (espelho da spec §7.3). Nunca escrever estes dados à mão nos componentes.
