@@ -1,0 +1,170 @@
+<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esboço 21 — Pesquisa</title>
+<link rel="stylesheet" href="../../node_modules/@fontsource/poppins/400.css"><link rel="stylesheet" href="../../node_modules/@fontsource/poppins/500.css"><link rel="stylesheet" href="../../node_modules/@fontsource/poppins/600.css"><link rel="stylesheet" href="../tokens.css">
+<style>
+  body { margin: 0; font: var(--corpo); color: var(--tinta); background: var(--linha); }
+  .doc { max-width: 1300px; margin: 0 auto; padding: var(--espaco-6) var(--espaco-4); display: grid; gap: var(--espaco-7); }
+  .doc > * { min-width: 0; }
+  .doc > header h1 { font: var(--titulo-2); margin: 0; }
+  .estado { font: var(--corpo-sm); color: var(--tinta-suave); margin: 6px 0 0; }
+  .pagina-titulo { font: var(--titulo-1); margin: 0; padding-top: var(--espaco-5); border-top: 4px solid var(--noite); }
+  .bloco > h3 { font: var(--titulo-3); margin: 0 0 4px; }
+  .nota { font: var(--corpo-sm); color: var(--tinta-suave); margin: 0 0 var(--espaco-3); max-width: 960px; }
+  .quadro { background: var(--fundo); box-shadow: var(--sombra-2); overflow: hidden; }
+  .contentor { max-width: var(--contentor); margin: 0 auto; padding: 0 var(--espaco-5); }
+  p { margin: 0; }
+  .o { font: 600 10px/1 var(--fonte); padding: 2px 5px; border-radius: 3px; vertical-align: middle; margin-left: 4px; }
+  .o.s { background: var(--sucesso-suave); color: var(--sucesso); }
+  .o.a { background: var(--info-suave); color: var(--info); }
+  .o.p { background: var(--laranja-suave); color: var(--laranja-texto); }
+  .legenda-origens { display: flex; gap: var(--espaco-4); flex-wrap: wrap; }
+  .traco { width: 48px; height: 3px; background: var(--laranja); margin-bottom: var(--espaco-3); }
+  .sobre { font: var(--sobretitulo); letter-spacing: .08em; text-transform: uppercase; color: var(--laranja-texto); margin-bottom: var(--espaco-2); }
+  .h2 { font: var(--titulo-1); margin: 0 0 var(--espaco-6); }
+  .sec { padding: var(--espaco-8) 0; }
+  .alt { background: var(--fundo-alt); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 var(--espaco-6); font: var(--botao); border: 2px solid currentColor; color: var(--indigo); }
+  .btn--laranja { background: var(--laranja); border-color: var(--laranja); color: var(--sobre-laranja); }
+  .btn--claro { color: var(--sobre-noite); }
+
+  .heroi { position: relative; min-height: 500px; display: flex; align-items: flex-end; color: var(--sobre-noite); }
+  .heroi img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .heroi::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, var(--veu) 0%, var(--veu) 40%, transparent 80%); }
+  .heroi .contentor { position: relative; z-index: 2; width: 100%; padding-bottom: var(--espaco-8); display: grid; gap: var(--espaco-3); }
+  .heroi .sub { font: var(--sobretitulo); letter-spacing: .08em; text-transform: uppercase; display: flex; gap: 12px; align-items: center; }
+  .heroi .sub::before { content: ""; width: 32px; height: 2px; background: var(--laranja); }
+  .heroi h2 { font: var(--display); margin: 0; }
+  .heroi p.txt { font: var(--corpo-lg); max-width: 600px; }
+  .botoes { display: flex; flex-wrap: wrap; gap: var(--espaco-3); margin-top: var(--espaco-3); }
+
+  .faixa { background: var(--fundo-alt); }
+  .faixa .contentor { padding-block: var(--espaco-6); display: flex; justify-content: space-between; align-items: center; gap: var(--espaco-5); flex-wrap: wrap; }
+  .faixa p { font: var(--titulo-4); max-width: 640px; }
+  .faixa ul { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--espaco-5); font: var(--corpo-sm); font-weight: 500; }
+  .faixa li::before { content: "✓"; color: var(--laranja); margin-right: 6px; font-weight: 700; }
+
+  .passos { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--espaco-4); list-style: none; margin: 0; padding: 0; }
+  .passos li { border: 1px solid var(--linha); padding: var(--espaco-5) var(--espaco-4); display: grid; gap: 6px; }
+  .passos li:first-child { border-color: var(--laranja); box-shadow: var(--sombra-2); transform: translateY(-8px); border-bottom: 4px solid var(--laranja); }
+  .passos b { font: var(--titulo-2); color: var(--laranja); } .passos strong { font: var(--titulo-4); } .passos span { color: var(--tinta-suave); }
+
+  .projetos { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--espaco-3); }
+  .projetos img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
+  .ver-mais { margin-top: var(--espaco-5); text-align: center; }
+
+  .grupo + .grupo { margin-top: var(--espaco-7); }
+  .grupo h4 { font: var(--titulo-3); margin: 0 0 var(--espaco-4); display: flex; align-items: baseline; gap: 12px; }
+  .grupo h4 small { font: var(--corpo-sm); color: var(--tinta-suave); }
+  .cat { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--espaco-4); }
+  .cat figure { margin: 0; background: var(--superficie); border: 1px solid var(--linha); }
+  .cat img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+  .cat figcaption { padding: var(--espaco-3); font: 600 16px/1.35 var(--fonte); }
+  .filtros { display: flex; gap: var(--espaco-2); margin-bottom: var(--espaco-6); flex-wrap: wrap; }
+  .chip { font: 500 16px/1 var(--fonte); padding: 14px 20px; border-radius: 999px; background: var(--indigo-suave); color: var(--indigo); }
+  .chip--on { background: var(--noite); color: var(--sobre-noite); }
+
+  .pedido { background: var(--noite); color: var(--sobre-noite); }
+  .pedido .contentor { display: grid; grid-template-columns: 1fr 1.2fr; gap: var(--espaco-8); padding-block: var(--espaco-8); }
+  .pedido h3 { font: var(--titulo-1); margin: 0 0 var(--espaco-4); }
+  .pedido .lado p { opacity: .9; } .pedido .lado p + p { margin-top: var(--espaco-3); }
+  .pedido .tel { font: 600 28px/1.2 var(--fonte); display: block; margin-top: var(--espaco-5); }
+  .pedido .tel small { display: block; font: var(--legenda); opacity: .8; margin-top: 4px; }
+  .form { background: var(--fundo); color: var(--tinta); padding: var(--espaco-6); display: grid; gap: var(--espaco-3); }
+  .form span.campo { display: block; border: 2px solid var(--linha-forte); min-height: 52px; padding: 14px; color: var(--tinta-suave); }
+  .form label { font-weight: 600; }
+
+  .pergunta { background: var(--laranja-suave); border-left: 4px solid var(--laranja); padding: var(--espaco-3) var(--espaco-4); font: var(--corpo-sm); }
+  .omit { font: var(--corpo-sm); color: var(--tinta-suave); padding: var(--espaco-4); border: 2px dashed var(--linha-forte); }
+</style>
+<style>
+  .heroi-curto { background: var(--noite); color: var(--sobre-noite); }
+  .heroi-curto .contentor { padding-block: var(--espaco-8); display:grid; gap: var(--espaco-3); }
+  .heroi-curto h2 { font: var(--display); margin:0; }
+  .heroi-curto p { font: var(--corpo-lg); max-width: 680px; }
+  .tels { display:grid; grid-template-columns:repeat(4,1fr); gap: var(--espaco-4); }
+  .tel-card { border:1px solid var(--linha); padding: var(--espaco-5); display:grid; gap:8px; align-content:start; background: var(--superficie); }
+  .tel-card small { color: var(--tinta-suave); font: var(--legenda); }
+  .tel-card strong { font: 600 26px/1.2 var(--fonte); color: var(--indigo); }
+  .tel-card .dep { font-weight:600; }
+  .extra { display:flex; gap: var(--espaco-6); margin-top: var(--espaco-5); flex-wrap:wrap; font-weight:500; }
+  .duas { display:grid; grid-template-columns: 1fr 1.2fr; gap: var(--espaco-8); align-items:start; }
+  .numeros { display:grid; grid-template-columns:repeat(4,1fr); gap: var(--espaco-4); text-align:center; }
+  .numeros b { display:block; font: 600 48px/1.1 var(--fonte); color: var(--laranja-texto); }
+  .serv { display:grid; grid-template-columns:repeat(4,1fr); gap: var(--espaco-4); }
+  .serv div { border-top: 3px solid var(--laranja); padding-top: var(--espaco-3); }
+  .serv h4 { font: var(--titulo-4); margin:0 0 6px; }
+  .serv p { color: var(--tinta-suave); font: var(--corpo-sm); }
+  .ph { background: var(--fundo-alt); border: 2px dashed var(--linha-forte); padding: var(--espaco-5); text-align:center; color: var(--tinta-suave); }
+  .heroi { min-height: 420px; }
+<style>
+  .heroi-f { position:relative; min-height:440px; color: var(--sobre-noite); background: var(--noite); }
+  .heroi-f img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.45; }
+  .heroi-f .contentor { position:relative; padding-block: var(--espaco-9, 96px); display:grid; gap: var(--espaco-3); max-width: 760px; margin-left: max(var(--espaco-5), calc((100% - var(--contentor))/2)); }
+  .heroi-f h2 { font: var(--display); margin:0; }
+  .heroi-f p { font: var(--corpo-lg); }
+  .botoes { display:flex; gap: var(--espaco-3); flex-wrap:wrap; margin-top: var(--espaco-3); }
+  .bl { display:grid; grid-template-columns: 64px 1fr; gap: var(--espaco-5); padding-block: var(--espaco-6); border-top:1px solid var(--linha); }
+  .bl:first-of-type { border-top:0; }
+  .bl .ic { width:64px; height:64px; border:2px solid var(--laranja); display:grid; place-items:center; font-size:28px; }
+  .bl h4 { font: var(--titulo-3); margin:0 0 4px; }
+  .bl .sub { color: var(--laranja-texto); font-weight:600; margin-bottom: 8px; display:block; }
+  .bl .ancora { font: var(--legenda); color: var(--tinta-suave); }
+  .faixa { display:flex; gap: var(--espaco-6); flex-wrap:wrap; justify-content:center; padding: var(--espaco-5); background: var(--superficie); font-weight:500; }
+  .grupo-faq { margin-top: var(--espaco-6); }
+  .grupo-faq h4 { font: var(--titulo-3); margin: 0 0 var(--espaco-3); }
+  details { border-top:1px solid var(--linha); padding: var(--espaco-4) 0; }
+  details:last-child { border-bottom:1px solid var(--linha); }
+  summary { font: 600 19px/1.4 var(--fonte); cursor:pointer; }
+  details p { margin-top: var(--espaco-3); max-width: 760px; color: var(--tinta-suave); }
+  .chips { display:flex; gap: var(--espaco-2); flex-wrap:wrap; }
+  .chip { font: 500 16px/1 var(--fonte); padding: 14px 20px; border-radius: 999px; background: var(--indigo-suave); color: var(--indigo); }
+  .ajuda { background: var(--noite); color: var(--sobre-noite); padding: var(--espaco-7) var(--espaco-5); display:grid; gap: var(--espaco-3); }
+  .ajuda .h2 { color: inherit; }
+
+
+  .campo-g { display:flex; border:2px solid var(--noite); background:#fff; max-width:760px; }
+  .campo-g span { flex:1; padding:16px; font:var(--corpo-lg); }
+  .campo-g b { background:var(--noite); color:var(--sobre-noite); padding:16px 24px; }
+  .cards { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .card { border:1px solid var(--linha); padding:12px; display:grid; gap:6px; background:#fff; }
+  .card img { width:100%; aspect-ratio:1; object-fit:contain; }
+  .card small { color:var(--tinta-suave); }
+  .sug { position:relative; max-width:420px; background:#fff; box-shadow:var(--sombra-2); padding:12px; display:grid; gap:6px; }
+  .sug p { font:var(--legenda); color:var(--tinta-suave); text-transform:uppercase; letter-spacing:.06em; margin-top:6px; }
+  .sug div { display:flex; gap:10px; align-items:center; } .sug img { width:44px; height:44px; object-fit:contain; border:1px solid var(--linha); }
+</style></head><body><div class="doc">
+<header><h1>Esboço 21 — Pesquisa (/pesquisa)</h1>
+<p class="estado">Para aprovação · 2026-12-14 · A caixa "Procurar móveis…" <span class="o a">A</span> do cabeçalho já envia para <code>/pesquisa?q=</code> (D-008), mas a página não existe. No telemóvel o ícone da lupa abre a mesma página. Procura nos 400 produtos, nas categorias e subcategorias e nas páginas por medida. Ignora acentos e maiúsculas e aceita singular/plural ("cadeirões" encontra "cadeirão"); todas as palavras têm de aparecer ("sofá cama" não mostra todos os sofás).</p>
+<p class="estado legenda-origens" style="margin-top:12px"><span><span class="o s">S</span> texto do site atual</span><span><span class="o a">A</span> já aprovado</span><span><span class="o p">P</span> proposta nova, por aprovar</span></p></header>
+
+<section class="bloco"><h3>1. Topo: herói curto com o campo grande (já preenchido com o que se procurou)</h3>
+<div class="quadro heroi-curto"><div class="contentor">
+<span style="font:var(--corpo-sm)">Início › Pesquisa</span>
+<h2>Resultados para "cadeirão relax" <span class="o p">P</span></h2>
+<div class="campo-g"><span>cadeirão relax</span><b>Procurar <span class="o p">P</span></b></div>
+</div></div>
+<p class="nota" style="margin-top:8px">Sem nada escrito (quem chega pelo ícone no telemóvel): título "Pesquisa" <span class="o p">P</span>, campo com "Procurar móveis…" <span class="o a">A</span> já com o cursor lá dentro, e por baixo os atalhos para as 6 categorias.</p></section>
+
+<section class="bloco"><h3>2. Resultados: primeiro as categorias que batem certo, depois os produtos</h3>
+<div class="quadro"><div class="contentor sec">
+<p class="cont" style="font-weight:600;margin-bottom:10px">Categorias <span class="o p">P</span></p>
+<div class="chips" style="margin-bottom:24px"><span class="chip">Sofás › Cadeirões relax e elevatórios (25)</span><span class="chip">Sofás › Cadeirões, poltronas e pufes (11)</span></div>
+<p class="cont" style="font-weight:600;margin-bottom:10px">25 produtos <span class="o p">P</span></p>
+<div class="cards"><div class="card"><img src="../../src/assets/produtos/sofas/cadeirao-relax-bali.jpg" alt=""><small>Cadeirões relax e elevatórios</small><b>Cadeirão relax Bali</b><span>Preço sob consulta</span><span class="btn" style="min-height:44px">Adicionar ao orçamento +</span></div><div class="card"><img src="../../src/assets/produtos/sofas/cadeirao-relax-jupiter.jpg" alt=""><small>Cadeirões relax e elevatórios</small><b>Cadeirão relax Júpiter</b><span>Preço sob consulta</span><span class="btn" style="min-height:44px">Adicionar ao orçamento +</span></div><div class="card"><img src="../../src/assets/produtos/sofas/cadeirao-relax-lisboa.jpg" alt=""><small>Cadeirões relax e elevatórios</small><b>Cadeirão relax Lisboa</b><span>Preço sob consulta</span><span class="btn" style="min-height:44px">Adicionar ao orçamento +</span></div><div class="card"><img src="../../src/assets/produtos/sofas/cadeirao-relax-nordic.jpg" alt=""><small>Cadeirões relax e elevatórios</small><b>Cadeirão relax Nordic</b><span>Preço sob consulta</span><span class="btn" style="min-height:44px">Adicionar ao orçamento +</span></div></div>
+<p style="text-align:center;margin-top:20px"><span class="btn">Ver mais produtos <span class="o p">P</span></span></p>
+</div></div>
+<p class="nota" style="margin-top:8px">Os cartões são os mesmos das categorias (foto, subcategoria, nome, "Preço sob consulta", "Adicionar ao orçamento" e "Ver produto"). Mostram-se 24 de cada vez. Se a pesquisa for "roupeiro", "cozinha", "porta", "ripado" ou "closet", aparece também a página por medida em destaque, antes dos produtos.</p></section>
+
+<section class="bloco"><h3>3. Sem resultados</h3>
+<div class="quadro"><div class="contentor sec">
+<p class="h2" style="margin-bottom:12px">Não encontrámos resultados para "espreguiçadeira" <span class="o p">P</span></p>
+<p>Temos muito mais na loja do que no site. Fale connosco ou visite-nos em Corroios. <span class="o p">P</span></p>
+<div class="botoes" style="margin:16px 0 24px"><span class="btn btn--laranja">Marcar visita</span><span class="btn">WhatsApp</span><span class="btn">Ligar 917 041 180</span></div>
+<p class="cont" style="font-weight:600;margin-bottom:10px">Ou veja as categorias <span class="o p">P</span></p>
+<div class="chips"><span class="chip">Sofás</span><span class="chip">Quartos</span><span class="chip">Salas de jantar</span><span class="chip">Salas de estar</span><span class="chip">Entrada e arrumação</span><span class="chip">Colchões</span></div>
+</div></div></section>
+
+<section class="bloco"><h3>4. Sugestões ao escrever no cabeçalho (navegacao.md: "categorias primeiro, depois produtos")</h3>
+<div class="sug"><p>Categorias</p><div>Cadeirões relax e elevatórios</div><p>Produtos</p><div><img src="../../src/assets/produtos/sofas/cadeirao-relax-bali.jpg" alt="">Cadeirão relax Bali</div><div><img src="../../src/assets/produtos/sofas/cadeirao-relax-jupiter.jpg" alt="">Cadeirão relax Júpiter</div><div><img src="../../src/assets/produtos/sofas/cadeirao-relax-lisboa.jpg" alt="">Cadeirão relax Lisboa</div><p style="color:var(--indigo);text-transform:none;font-weight:600">Ver os 25 resultados →</p></div>
+<p class="nota" style="margin-top:8px">Uma lista por baixo da caixa com até 2 categorias e 5 produtos, setas do teclado e Enter. Carrega um índice pequeno (~30 KB) só quando se clica na caixa, para não pesar nas outras páginas.</p></section>
+</div></body></html>

@@ -130,7 +130,19 @@ const fotosMedida: Record<string, string | undefined> = {
       <form class="pesquisa" action="/pesquisa" method="get" role="search">
         <label class="sr-only" for="pesquisa-q">Procurar móveis</label>
         <Icone nome="pesquisa" tamanho={20} />
-        <input id="pesquisa-q" name="q" type="search" placeholder="Procurar móveis…" />
+        <input
+          id="pesquisa-q"
+          name="q"
+          type="search"
+          placeholder="Procurar móveis…"
+          autocomplete="off"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-controls="pesquisa-sugestoes"
+          data-pesquisa
+        />
+        <div class="sugestoes" id="pesquisa-sugestoes" role="listbox" aria-label="Sugestões" hidden data-sugestoes></div>
       </form>
       <a class="icone-botao so-mobile pesquisa-icone" href="/pesquisa" aria-label="Pesquisar"><Icone nome="pesquisa" /></a>
       <a class="icone-botao so-mobile" href={`tel:${geral.tel}`} aria-label={`Ligar ${geral.numero}`}><Icone nome="telefone" /></a>
@@ -210,6 +222,7 @@ const fotosMedida: Record<string, string | undefined> = {
 
 <script>
   import { EVENTO, lerOrcamento } from '../scripts/orcamento';
+  import { palavras, bate, bateAlguma } from '../data/pesquisa';
 
   const cabecalho = document.querySelector<HTMLElement>('[data-cabecalho]')!;
 
@@ -302,6 +315,80 @@ const fotosMedida: Record<string, string | undefined> = {
     }, { passive: true });
     addEventListener('resize', atualizar);
     atualizar();
+  }
+  // Sugestões da pesquisa (D-037): até 2 categorias e 5 produtos. O índice só é pedido ao clicar na caixa.
+  type Indice = {
+    c: { n: string; h: string; t?: number; k: string }[];
+    p: { n: string; h: string; s: string; f: string; k: string }[];
+  };
+  const caixa = document.querySelector<HTMLInputElement>('[data-pesquisa]');
+  const lista = document.querySelector<HTMLElement>('[data-sugestoes]');
+  if (caixa && lista) {
+    let indice: Promise<Indice> | undefined;
+    let ativa = -1;
+    const carregar = () => (indice ??= fetch('/pesquisa-indice.json').then((r) => r.json() as Promise<Indice>));
+    const opcoes = () => [...lista.querySelectorAll<HTMLAnchorElement>('[role="option"]')];
+    const fechar = () => {
+      lista.hidden = true;
+      caixa.setAttribute('aria-expanded', 'false');
+      caixa.removeAttribute('aria-activedescendant');
+      ativa = -1;
+    };
+    const marcar = (i: number) => {
+      const os = opcoes();
+      ativa = (i + os.length) % os.length;
+      os.forEach((o, j) => o.setAttribute('aria-selected', String(j === ativa)));
+      caixa.setAttribute('aria-activedescendant', os[ativa].id);
+    };
+    const esc = (t: string) => t.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+    const mostrar = async () => {
+      const q = caixa.value.trim();
+      const consulta = palavras(q);
+      if (!consulta.length) return fechar();
+      const { c, p } = await carregar();
+      if (caixa.value.trim() !== q) return; // entretanto mudou
+      const cats = c.filter((r) => (r.t === undefined ? bateAlguma(consulta, r.k) : bate(consulta, r.k))).slice(0, 2);
+      const todos = p.filter((r) => bate(consulta, r.k));
+      if (!cats.length && !todos.length) return fechar();
+      let n = 0;
+      const op = (href: string, html: string, classe = '') =>
+        `<a class="sugestao ${classe}" id="sugestao-${n++}" role="option" aria-selected="false" href="${esc(href)}">${html}</a>`;
+      lista.innerHTML =
+        (cats.length
+          ? `<p class="sugestoes__titulo">Categorias</p>` + cats.map((r) => op(r.h, esc(r.n))).join('')
+          : '') +
+        (todos.length
+          ? `<p class="sugestoes__titulo">Produtos</p>` +
+            todos
+              .slice(0, 5)
+              .map((r) => op(r.h, `<img src="${esc(r.f)}" alt="" width="48" height="36" /><span>${esc(r.n)}<small>${esc(r.s)}</small></span>`, 'sugestao--produto'))
+              .join('') +
+            op(`/pesquisa?q=${encodeURIComponent(q)}`, `Ver os ${todos.length} resultados →`, 'sugestao--todos')
+          : '');
+      lista.hidden = false;
+      caixa.setAttribute('aria-expanded', 'true');
+      ativa = -1;
+    };
+    caixa.addEventListener('focus', () => {
+      carregar();
+      if (caixa.value.trim()) mostrar();
+    });
+    caixa.addEventListener('input', mostrar);
+    caixa.addEventListener('keydown', (e) => {
+      if (lista.hidden) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        marcar(ativa + (e.key === 'ArrowDown' ? 1 : -1));
+      } else if (e.key === 'Enter' && ativa >= 0) {
+        e.preventDefault();
+        opcoes()[ativa].click();
+      } else if (e.key === 'Escape') {
+        fechar();
+      }
+    });
+    caixa.closest('form')!.addEventListener('focusout', (e) => {
+      if (!caixa.closest('form')!.contains(e.relatedTarget as Node)) fechar();
+    });
   }
 </script>
 
@@ -673,6 +760,76 @@ const fotosMedida: Record<string, string | undefined> = {
   .pesquisa:focus-within {
     outline: 2px solid var(--foco);
     outline-offset: 2px;
+  }
+
+  /* Sugestões da pesquisa (D-037) */
+  .pesquisa {
+    position: relative;
+  }
+
+  .sugestoes {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    z-index: 30;
+    width: 380px;
+    padding-block: var(--espaco-2);
+    color: var(--tinta);
+    background: var(--superficie);
+    border: 1px solid var(--linha);
+    box-shadow: var(--sombra-2);
+  }
+
+  .sugestoes[hidden] {
+    display: none;
+  }
+
+  .sugestoes :global(.sugestoes__titulo) {
+    padding: var(--espaco-2) var(--espaco-4) var(--espaco-1);
+    font: var(--sobretitulo);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--tinta-suave);
+  }
+
+  .sugestoes :global(.sugestao) {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-3);
+    min-height: 44px;
+    padding: var(--espaco-1) var(--espaco-4);
+    font: var(--corpo-sm);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .sugestoes :global(.sugestao:hover),
+  .sugestoes :global(.sugestao[aria-selected='true']) {
+    color: var(--laranja-texto);
+    background: var(--fundo-alt);
+  }
+
+  .sugestoes :global(.sugestao img) {
+    flex: none;
+    width: 48px;
+    height: 36px;
+    object-fit: cover;
+  }
+
+  .sugestoes :global(.sugestao span) {
+    display: grid;
+  }
+
+  .sugestoes :global(.sugestao small) {
+    font: var(--legenda);
+    color: var(--tinta-suave);
+  }
+
+  .sugestoes :global(.sugestao--todos) {
+    margin-top: var(--espaco-1);
+    font-weight: 600;
+    color: var(--indigo);
+    border-top: 1px solid var(--linha);
   }
 
   .icone-botao,

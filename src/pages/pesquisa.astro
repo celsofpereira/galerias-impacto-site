@@ -1,0 +1,360 @@
+---
+// Pesquisa — esboço 21 aprovado (D-037). Página estática: os cartões vêm todos no HTML
+// (escondidos) e o script mostra os que batem certo com ?q=. Comparação em src/data/pesquisa.ts.
+import Base from '../layouts/Base.astro';
+import CartaoProduto from '../components/CartaoProduto.astro';
+import Icone from '../components/Icone.astro';
+import { categorias, urlCategoria, marcarVisita } from '../data/navegacao';
+import { loja } from '../data/loja';
+import { resultadosCategorias, resultadosMedida, resultadosProdutos } from '../data/pesquisaIndice';
+
+const fotos = import.meta.glob<{ default: ImageMetadata }>('../assets/produtos/*/*.jpg', { eager: true });
+const foto = (categoria: string, nome: string) => fotos[`../assets/produtos/${categoria}/${nome}.jpg`].default;
+const telefone = loja.telefones[2];
+const POR_PAGINA = 24;
+---
+
+<Base
+  title="Pesquisa - Galerias Impacto - Seixal"
+  description="Procure sofás, quartos, salas, colchões e móveis por medida na Galerias Impacto, em Corroios."
+  noindex
+>
+  <main>
+    <section class="heroi-curto">
+      <div class="contentor heroi-curto__in">
+        <nav class="migalhas" aria-label="Migalhas">
+          <a href="/">Início</a> <span aria-hidden="true">›</span> <span aria-current="page">Pesquisa</span>
+        </nav>
+        <h1 class="heroi-curto__titulo" data-titulo>Pesquisa</h1>
+        <form class="campo" action="/pesquisa" method="get" role="search">
+          <label class="sr-only" for="pesquisa-pagina">Procurar móveis</label>
+          <input id="pesquisa-pagina" name="q" type="search" placeholder="Procurar móveis…" autocomplete="off" data-campo />
+          <button class="campo__botao" type="submit"><Icone nome="pesquisa" tamanho={20} /> Procurar</button>
+        </form>
+        <nav class="atalhos" aria-label="Categorias" data-atalhos>
+          {categorias.map((c) => <a class="atalho atalho--claro" href={urlCategoria(c)}>{c.rotulo}</a>)}
+        </nav>
+      </div>
+    </section>
+
+    <section class="seccao" data-resultados hidden>
+      <div class="contentor resultados">
+        <div class="bloco" data-bloco-categorias hidden>
+          <h2 class="bloco__titulo">Categorias</h2>
+          <div class="atalhos">
+            {resultadosMedida.map((r) => (
+              <a class="atalho atalho--medida" href={r.href} data-medida={r.chave} hidden>
+                {r.rotulo} <Icone nome="seta-direita" tamanho={18} />
+              </a>
+            ))}
+            {resultadosCategorias.map((r) => (
+              <a class="atalho" href={r.href} data-categoria={r.chave} hidden>
+                {r.rotulo} <small>({r.total})</small>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div class="bloco" data-bloco-produtos hidden>
+          <h2 class="bloco__titulo"><span data-total>0</span> <span data-total-rotulo>produtos</span></h2>
+          <div class="grelha" data-grelha>
+            {resultadosProdutos.map(({ produto: p, sub, chave }, i) => (
+              <div class="item" data-chave={chave} hidden>
+                <CartaoProduto
+                  produto={p}
+                  foto={foto(p.categoria, p.foto)}
+                  foto2={p.galeria?.[0] ? foto(p.categoria, p.galeria[0]) : undefined}
+                  subcategoria={sub}
+                  ordem={i}
+                />
+              </div>
+            ))}
+          </div>
+          <p class="mais" data-mais-caixa hidden>
+            <button class="botao botao--lg botao--contorno" type="button" data-mais data-por-pagina={POR_PAGINA}>Ver mais produtos</button>
+          </p>
+        </div>
+
+        <div class="vazio" data-vazio hidden>
+          <h2 class="vazio__titulo" data-vazio-titulo>Não encontrámos resultados</h2>
+          <p class="vazio__texto">Temos muito mais na loja do que no site. Fale connosco ou visite-nos em Corroios.</p>
+          <div class="vazio__botoes">
+            <a class="botao botao--lg botao--primario" href={marcarVisita.href}>{marcarVisita.rotulo}</a>
+            <a class="botao botao--lg botao--contorno" href={loja.whatsapp.href} target="_blank" rel="noopener">WhatsApp</a>
+            <a class="botao botao--lg botao--contorno" href={`tel:${telefone.tel}`}>Ligar {telefone.numero}</a>
+          </div>
+          <h3 class="vazio__sub">Ou veja as categorias</h3>
+          <nav class="atalhos" aria-label="Categorias">
+            {categorias.map((c) => <a class="atalho" href={urlCategoria(c)}>{c.rotulo}</a>)}
+          </nav>
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<script>
+  import { palavras, bate, bateAlguma } from '../data/pesquisa';
+  import { ligarBotoesOrcamento } from '../scripts/orcamento';
+
+  const q = (new URLSearchParams(location.search).get('q') ?? '').trim();
+  const consulta = palavras(q);
+  const campo = document.querySelector<HTMLInputElement>('[data-campo]')!;
+  const grelha = document.querySelector<HTMLElement>('[data-grelha]')!;
+  campo.value = q;
+
+  if (!consulta.length) {
+    campo.focus();
+  } else {
+    const titulo = document.querySelector<HTMLElement>('[data-titulo]')!;
+    titulo.textContent = `Resultados para "${q}"`;
+    document.title = `Resultados para "${q}" - Galerias Impacto`;
+    document.querySelector<HTMLElement>('[data-atalhos]')!.hidden = true;
+    document.querySelector<HTMLElement>('[data-resultados]')!.hidden = false;
+
+    // Páginas por medida (basta uma palavra) e categorias (todas as palavras)
+    const medida = [...document.querySelectorAll<HTMLElement>('[data-medida]')].filter((a) => bateAlguma(consulta, a.dataset.medida!));
+    const cats = [...document.querySelectorAll<HTMLElement>('[data-categoria]')].filter((a) => bate(consulta, a.dataset.categoria!)).slice(0, 6);
+    [...medida, ...cats].forEach((a) => (a.hidden = false));
+    document.querySelector<HTMLElement>('[data-bloco-categorias]')!.hidden = !medida.length && !cats.length;
+
+    // Produtos, 24 de cada vez
+    const itens = [...grelha.querySelectorAll<HTMLElement>('[data-chave]')].filter((el) => bate(consulta, el.dataset.chave!));
+    const mais = document.querySelector<HTMLButtonElement>('[data-mais]')!;
+    const maisCaixa = document.querySelector<HTMLElement>('[data-mais-caixa]')!;
+    const porPagina = Number(mais.dataset.porPagina);
+    let mostrados = 0;
+    const mostrar = () => {
+      itens.slice(mostrados, mostrados + porPagina).forEach((el) => (el.hidden = false));
+      mostrados = Math.min(itens.length, mostrados + porPagina);
+      maisCaixa.hidden = mostrados >= itens.length;
+    };
+    mais.addEventListener('click', () => {
+      const proximo = itens[mostrados];
+      mostrar();
+      proximo?.querySelector<HTMLAnchorElement>('.produto__nome a')?.focus();
+    });
+    if (itens.length) {
+      document.querySelector<HTMLElement>('[data-total]')!.textContent = String(itens.length);
+      document.querySelector<HTMLElement>('[data-total-rotulo]')!.textContent = itens.length === 1 ? 'produto' : 'produtos';
+      document.querySelector<HTMLElement>('[data-bloco-produtos]')!.hidden = false;
+      mostrar();
+    }
+
+    // Sem nada: nem produtos nem categorias
+    if (!itens.length && !medida.length && !cats.length) {
+      document.querySelector<HTMLElement>('[data-vazio-titulo]')!.textContent = `Não encontrámos resultados para "${q}"`;
+      document.querySelector<HTMLElement>('[data-vazio]')!.hidden = false;
+    }
+  }
+
+  ligarBotoesOrcamento(grelha);
+</script>
+
+<style>
+  .heroi-curto {
+    color: var(--sobre-noite);
+    background: var(--noite);
+  }
+
+  .heroi-curto__in {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--espaco-4);
+    padding-block: var(--espaco-7);
+  }
+
+  .migalhas {
+    font: var(--corpo-sm);
+  }
+
+  .migalhas a {
+    color: inherit;
+  }
+
+  .heroi-curto__titulo {
+    font: var(--titulo-1);
+    overflow-wrap: anywhere;
+  }
+
+  .campo {
+    display: flex;
+    max-width: 760px;
+    background: var(--superficie);
+  }
+
+  .campo:focus-within {
+    outline: 2px solid var(--foco);
+    outline-offset: 2px;
+  }
+
+  .campo input {
+    flex: 1;
+    min-width: 0;
+    min-height: 60px;
+    padding-inline: var(--espaco-4);
+    font: var(--corpo-lg);
+    color: var(--tinta);
+    background: none;
+    border: 0;
+    outline: none;
+  }
+
+  .campo__botao {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espaco-2);
+    margin: 4px;
+    padding-inline: var(--espaco-5);
+    font: var(--botao);
+    color: var(--sobre-noite);
+    background: var(--indigo);
+    border: 0;
+    cursor: pointer;
+  }
+
+  .campo__botao:hover {
+    background: var(--noite);
+  }
+
+  .atalhos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-2);
+  }
+
+  .atalhos[hidden],
+  .atalho[hidden] {
+    display: none;
+  }
+
+  .atalho {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espaco-2);
+    min-height: 48px;
+    padding: 0 var(--espaco-5);
+    border-radius: 999px;
+    font-weight: 500;
+    color: var(--indigo);
+    text-decoration: none;
+    background: var(--indigo-suave);
+  }
+
+  .atalho small {
+    font-size: 0.9em;
+    opacity: 0.8;
+  }
+
+  .atalho:hover {
+    color: var(--sobre-noite);
+    background: var(--noite);
+  }
+
+  .atalho--claro {
+    color: var(--sobre-noite);
+    background: none;
+    border: 2px solid currentColor;
+  }
+
+  .atalho--claro:hover {
+    color: var(--noite);
+    background: var(--sobre-noite);
+    border-color: var(--sobre-noite);
+  }
+
+  .atalho--medida {
+    color: var(--sobre-noite);
+    background: var(--indigo);
+  }
+
+  .seccao {
+    padding-block: var(--espaco-7) var(--espaco-8);
+  }
+
+  .seccao[hidden],
+  .bloco[hidden],
+  .vazio[hidden],
+  .item[hidden],
+  .mais[hidden] {
+    display: none;
+  }
+
+  .resultados {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--espaco-7);
+  }
+
+  .bloco__titulo {
+    margin-bottom: var(--espaco-4);
+    font: var(--titulo-2);
+  }
+
+  /* Cartões como nas categorias: 1 coluna no telemóvel, 2 no tablet, 3 no computador */
+  .grelha {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espaco-4);
+  }
+
+  .item {
+    display: grid;
+  }
+
+  .mais {
+    margin-top: var(--espaco-6);
+    text-align: center;
+  }
+
+  .vazio {
+    display: grid;
+    gap: var(--espaco-4);
+    justify-items: start;
+  }
+
+  .vazio__titulo {
+    font: var(--titulo-2);
+    overflow-wrap: anywhere;
+  }
+
+  .vazio__texto {
+    max-width: var(--coluna-texto);
+    font: var(--corpo-lg);
+  }
+
+  .vazio__botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-3);
+    margin-bottom: var(--espaco-5);
+  }
+
+  .vazio__sub {
+    font: var(--titulo-3);
+  }
+
+  @media (max-width: 559px) {
+    .vazio__botoes,
+    .vazio__botoes .botao {
+      width: 100%;
+    }
+
+    .campo__botao {
+      padding-inline: var(--espaco-4);
+    }
+  }
+
+  @media (min-width: 560px) {
+    .grelha {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 900px) {
+    .grelha {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--espaco-5);
+    }
+  }
+</style>

@@ -6,5 +6,6 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://www.galeriasimpacto.com',
   trailingSlash: 'never',
-  integrations: [sitemap()],
+  // A página de pesquisa não entra no sitemap (é noindex)
+  integrations: [sitemap({ filter: (pagina) => !pagina.includes('/pesquisa') })],
 });

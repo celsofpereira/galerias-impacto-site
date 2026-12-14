@@ -5,6 +5,29 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-037 · 2026-12-14 · Página de pesquisa e sugestões no cabeçalho (esboço 21)
+**Decisão:** aprovado o [esboço 21](design/esbocos/21-pesquisa.html). A caixa "Procurar móveis…" do cabeçalho e o ícone da lupa no telemóvel abrem `/pesquisa?q=`.
+- **Onde procura:** nos 400 produtos (nome, subcategoria e categoria), nas categorias e subcategorias do catálogo e nas 3 páginas por medida.
+- **Como compara:**
+  - ignora acentos e maiúsculas;
+  - aceita singular e plural ("cadeirões" encontra "cadeirão");
+  - todas as palavras têm de aparecer, e basta o início de cada uma.
+  - As páginas por medida aparecem em destaque com uma só palavra (roupeiro, closet, cozinha, porta, ripado, chão).
+- **Página:**
+  - Herói curto com o campo grande e o botão "Procurar".
+  - Depois as categorias que batem certo, com o número de produtos, e "N produtos" com os mesmos cartões das categorias, 24 de cada vez, com "Ver mais produtos".
+  - Sem nada escrito: título "Pesquisa", cursor no campo e atalhos para as 6 categorias.
+  - Sem resultados: "Não encontrámos resultados para "…"", o texto sobre a loja, Marcar visita, WhatsApp e Ligar 917 041 180, e "Ou veja as categorias".
+- **Textos novos aprovados:** títulos e contagens, o bloco sem resultados e "Ou veja as categorias".
+- **Sugestões no cabeçalho:** até 2 categorias e 5 produtos com foto, e "Ver os N resultados →". Funcionam com as setas do teclado, Enter e Escape. O índice (`/pesquisa-indice.json`, 14 KB comprimido) só é pedido quando se clica na caixa.
+- **Técnica:**
+  - Site estático: a página traz todos os cartões escondidos (57 KB comprimida) e um script mostra os que batem certo.
+  - Comparação partilhada em `src/data/pesquisa.ts`; dados em `src/data/pesquisaIndice.ts`.
+  - A página é `noindex` e fica fora do sitemap.
+- Completa a parte da pesquisa prevista no mockup da homepage (D-008) e em `navegacao.md`.
+
+---
+
 ### D-036 · 2026-12-14 · Produtos Moher em Sofás (esboço 20)
 **Decisão:** aprovado o [esboço 20](design/esbocos/20-produtos-moher.html). Entram 35 produtos novos do fornecedor Moher, a partir da pasta `Fotos/Moher`. Sofás passa de 18 para 53 produtos; o site fica com 400.
 - **Subcategoria nova "Cadeirões relax e elevatórios"** em Sofás (`/sofas/cadeiroes-relax-e-elevatorios`), com 25 cadeirões: Alma, Bali, Baltic, Bilbao, Boston, Capri, Cielo, Córdoba, Diana, Goya, Hércules, Iris (junta o "Iris claro"), Júpiter, Lara, Leonardo, Lisboa, Lúxor, Mónaco, Neo, New Grecia, Nordic, Picasso, Toledo XL, Venecia e Vénus.
