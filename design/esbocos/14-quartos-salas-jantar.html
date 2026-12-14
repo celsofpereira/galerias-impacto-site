@@ -1,0 +1,292 @@
+<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esboço 14 — Quartos e Salas de jantar</title>
+<link rel="stylesheet" href="../../node_modules/@fontsource/poppins/400.css"><link rel="stylesheet" href="../../node_modules/@fontsource/poppins/500.css"><link rel="stylesheet" href="../../node_modules/@fontsource/poppins/600.css"><link rel="stylesheet" href="../tokens.css">
+<style>
+  body { margin: 0; font: var(--corpo); color: var(--tinta); background: var(--linha); }
+  .doc { max-width: 1300px; margin: 0 auto; padding: var(--espaco-6) var(--espaco-4); display: grid; gap: var(--espaco-7); }
+  .doc > * { min-width: 0; }
+  .doc > header h1 { font: var(--titulo-2); margin: 0; }
+  .estado { font: var(--corpo-sm); color: var(--tinta-suave); margin: 6px 0 0; }
+  .pagina-titulo { font: var(--titulo-1); margin: 0; padding-top: var(--espaco-5); border-top: 4px solid var(--noite); }
+  .bloco > h3 { font: var(--titulo-3); margin: 0 0 4px; }
+  .nota { font: var(--corpo-sm); color: var(--tinta-suave); margin: 0 0 var(--espaco-3); max-width: 960px; }
+  .quadro { background: var(--fundo); box-shadow: var(--sombra-2); overflow: hidden; }
+  .contentor { max-width: var(--contentor); margin: 0 auto; padding: 0 var(--espaco-5); }
+  p { margin: 0; }
+  .o { font: 600 10px/1 var(--fonte); padding: 2px 5px; border-radius: 3px; vertical-align: middle; margin-left: 4px; }
+  .o.s { background: var(--sucesso-suave); color: var(--sucesso); }
+  .o.a { background: var(--info-suave); color: var(--info); }
+  .o.p { background: var(--laranja-suave); color: var(--laranja-texto); }
+  .legenda-origens { display: flex; gap: var(--espaco-4); flex-wrap: wrap; }
+  .traco { width: 48px; height: 3px; background: var(--laranja); margin-bottom: var(--espaco-3); }
+  .sobre { font: var(--sobretitulo); letter-spacing: .08em; text-transform: uppercase; color: var(--laranja-texto); margin-bottom: var(--espaco-2); }
+  .h2 { font: var(--titulo-1); margin: 0 0 var(--espaco-6); }
+  .sec { padding: var(--espaco-8) 0; }
+  .alt { background: var(--fundo-alt); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 var(--espaco-6); font: var(--botao); border: 2px solid currentColor; color: var(--indigo); }
+  .btn--laranja { background: var(--laranja); border-color: var(--laranja); color: var(--sobre-laranja); }
+  .btn--claro { color: var(--sobre-noite); }
+
+  .heroi { position: relative; min-height: 500px; display: flex; align-items: flex-end; color: var(--sobre-noite); }
+  .heroi img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .heroi::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, var(--veu) 0%, var(--veu) 40%, transparent 80%); }
+  .heroi .contentor { position: relative; z-index: 2; width: 100%; padding-bottom: var(--espaco-8); display: grid; gap: var(--espaco-3); }
+  .heroi .sub { font: var(--sobretitulo); letter-spacing: .08em; text-transform: uppercase; display: flex; gap: 12px; align-items: center; }
+  .heroi .sub::before { content: ""; width: 32px; height: 2px; background: var(--laranja); }
+  .heroi h2 { font: var(--display); margin: 0; }
+  .heroi p.txt { font: var(--corpo-lg); max-width: 600px; }
+  .botoes { display: flex; flex-wrap: wrap; gap: var(--espaco-3); margin-top: var(--espaco-3); }
+
+  .faixa { background: var(--fundo-alt); }
+  .faixa .contentor { padding-block: var(--espaco-6); display: flex; justify-content: space-between; align-items: center; gap: var(--espaco-5); flex-wrap: wrap; }
+  .faixa p { font: var(--titulo-4); max-width: 640px; }
+  .faixa ul { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--espaco-5); font: var(--corpo-sm); font-weight: 500; }
+  .faixa li::before { content: "✓"; color: var(--laranja); margin-right: 6px; font-weight: 700; }
+
+  .passos { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--espaco-4); list-style: none; margin: 0; padding: 0; }
+  .passos li { border: 1px solid var(--linha); padding: var(--espaco-5) var(--espaco-4); display: grid; gap: 6px; }
+  .passos li:first-child { border-color: var(--laranja); box-shadow: var(--sombra-2); transform: translateY(-8px); border-bottom: 4px solid var(--laranja); }
+  .passos b { font: var(--titulo-2); color: var(--laranja); } .passos strong { font: var(--titulo-4); } .passos span { color: var(--tinta-suave); }
+
+  .projetos { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--espaco-3); }
+  .projetos img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
+  .ver-mais { margin-top: var(--espaco-5); text-align: center; }
+
+  .grupo + .grupo { margin-top: var(--espaco-7); }
+  .grupo h4 { font: var(--titulo-3); margin: 0 0 var(--espaco-4); display: flex; align-items: baseline; gap: 12px; }
+  .grupo h4 small { font: var(--corpo-sm); color: var(--tinta-suave); }
+  .cat { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--espaco-4); }
+  .cat figure { margin: 0; background: var(--superficie); border: 1px solid var(--linha); }
+  .cat img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+  .cat figcaption { padding: var(--espaco-3); font: 600 16px/1.35 var(--fonte); }
+  .filtros { display: flex; gap: var(--espaco-2); margin-bottom: var(--espaco-6); flex-wrap: wrap; }
+  .chip { font: 500 16px/1 var(--fonte); padding: 14px 20px; border-radius: 999px; background: var(--indigo-suave); color: var(--indigo); }
+  .chip--on { background: var(--noite); color: var(--sobre-noite); }
+
+  .pedido { background: var(--noite); color: var(--sobre-noite); }
+  .pedido .contentor { display: grid; grid-template-columns: 1fr 1.2fr; gap: var(--espaco-8); padding-block: var(--espaco-8); }
+  .pedido h3 { font: var(--titulo-1); margin: 0 0 var(--espaco-4); }
+  .pedido .lado p { opacity: .9; } .pedido .lado p + p { margin-top: var(--espaco-3); }
+  .pedido .tel { font: 600 28px/1.2 var(--fonte); display: block; margin-top: var(--espaco-5); }
+  .pedido .tel small { display: block; font: var(--legenda); opacity: .8; margin-top: 4px; }
+  .form { background: var(--fundo); color: var(--tinta); padding: var(--espaco-6); display: grid; gap: var(--espaco-3); }
+  .form span.campo { display: block; border: 2px solid var(--linha-forte); min-height: 52px; padding: 14px; color: var(--tinta-suave); }
+  .form label { font-weight: 600; }
+
+  .pergunta { background: var(--laranja-suave); border-left: 4px solid var(--laranja); padding: var(--espaco-3) var(--espaco-4); font: var(--corpo-sm); }
+  .omit { font: var(--corpo-sm); color: var(--tinta-suave); padding: var(--espaco-4); border: 2px dashed var(--linha-forte); }
+</style>
+<style>
+  .mini { display:grid; grid-template-columns:repeat(8,1fr); gap:10px; }
+  .mini figure { margin:0; background:var(--superficie); border:1px solid var(--linha); }
+  .mini img { width:100%; aspect-ratio:1; object-fit:cover; display:block; }
+  .mini figcaption { padding:6px 8px; font:500 13px/1.3 var(--fonte); }
+  .mini figcaption i { display:block; font-style:normal; color:var(--laranja-texto); font-size:11px; }
+  .heroi { min-height:300px; }
+  table.t { border-collapse:collapse; font:var(--corpo-sm); width:100%; background:var(--fundo); }
+  .t td,.t th { border:1px solid var(--linha); padding:8px 10px; text-align:left; vertical-align:top; }
+</style></head><body><div class="doc">
+<header><h1>Esboço 14 — Quartos e Salas de jantar</h1>
+<p class="estado">Para aprovação · 2026-12-14 · São as duas categorias em que a cliente pediu foco (D-026). Usam o mesmo modelo da página dos Sofás (D-022), já com a leitura 50+ (D-028). Os produtos são todos do site atual, incluindo as páginas 2 e 3. O site tem 79 em Quartos e 77 em Salas de jantar. Depois de fundir os repetidos e tirar as fotos de trabalhos da loja, ficam 72 e 69.</p>
+<p class="estado legenda-origens" style="margin-top:12px"><span><span class="o s">S</span> texto do site atual</span><span><span class="o a">A</span> já aprovado</span><span><span class="o p">P</span> proposta nova, por aprovar</span></p></header>
+
+<section class="bloco"><h3>O que muda em relação ao site atual</h3>
+<table class="t">
+<tr><th>Situação no site</th><th>Proposta</th></tr>
+<tr><td>Os conjuntos ("Quarto de Casal Veneza", "Sala de Jantar Odessa"…) aparecem em várias subcategorias ao mesmo tempo. Por exemplo, 40 quartos estão em Camas, em Mesas de cabeceira e em Cómodas. Outros 31 conjuntos não estão em nenhuma.</td><td>Criar uma subcategoria nova: <b>Quartos completos</b> (62) e <b>Salas de jantar completas</b> (23) <span class="o p">P</span>. Cada produto fica numa só subcategoria, e as peças soltas ficam nas outras.</td></tr>
+<tr><td>Há 11 produtos com o código do fornecedor como nome (R_580688R_E…): 8 aparadores e 3 vitrines.</td><td>Ficam como "Aparador" ou "Vitrine", com a referência por baixo, até a Ana dar os nomes <span class="o p">P</span>.</td></tr>
+<tr><td>Há 8 fotos de trabalhos da loja no catálogo (6 aparadores e 2 cómodas) ("1 - Galerias Impacto - Aparador/Base de TV", "2 - Galerias Impacto - Cómoda"…).</td><td>Saem do catálogo e passam para a página Projetos <span class="o p">P</span>. Não são modelos que se possam escolher.</td></tr>
+<tr><td>Há produtos repetidos: Paris, Dubai, Génova II, Veneza e Kelly nos quartos; Viena e Toronto nas salas de jantar.</td><td>Ficam juntos num só produto, com as fotos todas na galeria.</td></tr>
+<tr><td>Há nomes em maiúsculas ou com erros ("MADRID SALA JANTAR nogueira", "QuartoCasal", "Movél", "Extensivel").</td><td>Ficam com a mesma forma dos outros ("Sala de Jantar Madrid Nogueira") e com acentos, como se fez nos sofás (D-022).</td></tr>
+<tr><td>Existem "Cama de Casal Magestic" e "Cama Majestic", com fotos diferentes.</td><td>Ficam os dois, com o nome do site. Fica a pergunta para a Ana (Ajustes finais).</td></tr>
+</table></section>
+
+<h2 class="pagina-titulo">A · /quartos</h2>
+<section class="bloco"><h3>1. Herói, chips e grelha (modelo dos Sofás, D-022 e D-028)</h3>
+<div class="quadro heroi"><img src="../../src/assets/inspiracao/quarto-toronto.jpg" alt=""><div class="contentor">
+<span style="font:var(--corpo-sm)">Início › Quartos</span><h2>Quartos <span class="o s">S</span></h2><p class="txt">72 produtos</p></div></div>
+<div class="quadro"><div class="contentor sec" style="padding-block:24px"><div class="filtros" style="margin:0"><span class="chip chip--on">Todos 72</span><span class="chip">Quartos completos 62</span><span class="chip">Camas 7</span><span class="chip">Mesas de cabeceira 1</span><span class="chip">Cómodas 2</span></div></div></div>
+<p class="nota" style="margin-top:8px">"Roupeiros" continua no menu, mas liga para a página Roupeiros por medida. Herói com a foto do Quarto Toronto (fotografado pela loja). A secção "Precisa de ajuda a escolher?" usa a foto da Cama Toronto.</p></section>
+<section class="bloco"><h3>2. Produtos (72), por subcategoria</h3>
+<p class="nota">Na página aparecem como os cartões dos sofás: 3 por linha, com a segunda foto ao passar o rato, "Preço sob consulta" e "Adicionar ao orçamento". Aqui estão em miniatura só para rever. A laranja ficam os nomes que mudam e os duplicados.</p>
+<div class="grupo"><h4>Quartos completos <span class="o p">P</span> <small>62 produtos</small></h4><div class="mini">
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_ee0df0e86012416d86aa2b5ea4b1e6ec~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto Venus</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_23a7ace6b2044d67b4bda9ff654b08ce~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto de Casal Viena Faia</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_ee5b36413eff4fe68c886ab4a65a8cc4~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto de Casal Viena Cinza Branco</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_d9a09b7d48534aedbaec9d9c595f3b81~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto de Casal Madrid - Nogal/Branco</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_5f0de30332db438a9c7bcde6b732568e~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto Casal Florença Branco<i>no site: Florença Quarto Casal Branco</i></figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_409c5caf0e60434091a7de91f000e064~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto de Casal Premium 02 - Cama 02</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_7afb35bbdc0c42a8b1de2f8f03bd9870~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto de Casal Premium 01 - Cama 01</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_7b885ad4d71446c8b2fff5b6efaed065~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto de Casal Osiris 1 Cama 2</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_1d62fcdaedd249b18dc97731128e53f0~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto de casal Osiris 1 - Cama 3</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_4879e3d87bad4ac2afa9a711a9ed9ad7~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto de Casal Faro 2</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_b2dc1f9e4954442ba93b471cec4153d1~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto de Casal Avantgard AV01LM</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_d3dfaf327dda4bf08faf38bffb3b92c5~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto Casal Skyline 3</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_2c78bc54a1f1485fbdae6c6c868f29f6~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto Casal Paris<i>2 fotos (duplicado fundido)</i></figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_25afed624dee45cfb468597c23b56489~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto casal KIKO 01 c/ gavetões</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_9edb03ec61a14bafa4085146f1e5a923~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto casal Kelly Cama 01 com Camiseiros</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_494c0d6b43cd4f14b323e8a204af3735~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto Casal Dubai<i>2 fotos (duplicado fundido)</i></figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_bb62b133b3dd4635894ef532fccba889~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Casal Fly 01 Cama Estofada</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_95c0a84dcd13476c9524e17d4d2aab4e~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto Casal Chiado</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_a0ab4cfe906d426fa63932f9a0073484~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto casal Genova II<i>2 fotos (duplicado fundido)</i></figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_159a3c996aea42cf869fb01a631137d7~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto de Casal Duarte</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_ad01e6c0435142fab4a73d37d21a2528~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto de Casal Toronto</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_0e2e22dee0b3435d886be5238d6a0adb~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto Casal Milão</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_98089cbafa0844a285a58e0486458a17~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto Casal Boston</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_a2de982cc85e4fd9900b0f097f67d733~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto Casal Noruega</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_3bde54a0a25a4d7c886a0533a9b76664~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto Casal Kiko 01 S GV<i>no site: QuartoCasal Kiko 01 S GV</i></figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_115d9c86e14a4db8bb0b57a6eb9f24d6~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto de Casal Veneza<i>2 fotos (duplicado fundido)</i></figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_f870b5d39edf4e6392d119cd5115fb1c~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto de Casal Rubi</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_57b829936ff742148e1fd49231c002b9~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto de Casal Premium 02.1 - Cama 03</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_59510ec70fba4807be398d45659ea60c~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto de casal Osiris 5</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_24f0da3523b6498a91539294f3639af9~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto de Casal Omera</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_a3ff4119961442169cd4abfafce187a5~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto de Casal Martina 02</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_054bb96bb0314fff9e323853b30b5a72~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto de Casal Monaco</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_5413db5b63614f878cf05980f8b998fa~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto de Casal Life 02</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_0bb3ad155b89450083fce9826b45367a~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto casal Viana</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_3bebb3b1125c49798b3cc70e6fe46def~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto Casal Viena</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_54bbdf4d789e4886b70d018fb6b3e01c~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto Casal Abu Dhabi</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_ae2119e9d3f042b287ef15b15fb04a8f~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto Nobre</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_349b73ae20184f6483bd977d2e99e8dc~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto R. N. Faixa Vertical</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_8ff2752911c3449aaa5954b5d0ae956d~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto Casal Verona</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_df2b384541704ba68c1ee6bee8746c45~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto Casal 2031 -R.3717</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_c6c6a8f997194a69903276429d65ff1f~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto Swatch</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_a4ecc29bc4ee464baa455aac331cefef~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto Guess com Estofo</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_9b957e3642d64c3e9d2ad30b911dfded~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto Invicto</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_a1163d006f4b41ab88fd92aa9eb57d0b~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto Invicto II</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_fccecdfe9d9f4010aa6ae3575f529484~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto Saturno</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_976b47f2da594a67b45d782560f65b27~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto Toronto</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_009bed11ca9d4e92a8da8f9cae292f8e~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto de Casal Premium 01 - Cama 02 c Leds</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_ec500a0eaa6449efbbf8a412d72b6740~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto de Casal KIKO 02 S GV</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_33c478b4da104c82ba62fd0c5a96e05c~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto de Casal Madrid Branco Stone</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_5693c977104c4ba9a253c24516ddb734~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto de Casal Fly Cama 02 Branco</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_0f0a1ef553724ed7814ccd7ac2172692~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto de Casal Faro 1</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_9f4c99c8d5424f4c854a1a85ac890476~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto Casal Lure 02 pé em X</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_8ee05cd0b8d1463fa97a5df9ee1d4000~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto de Casal Boleado</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_96197a1948534c8dbfff8ad9b6af5ac9~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto de Casal Avantgarde AV01ST</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_e5e85bbf2370487cb745d9c18e2c34d7~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto de Casal Avantgard AV01SM</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_d5e2370172e3487da765096f16d86cde~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto Casal Stratum 2 decapé</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_58a48bbb679f40f9a56ac769d3029bf2~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto de Casal Avantgarde AV01LT</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_9c5832458d9d4fd1aa9ea1d26a9de476~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto Casal Prisma</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_d113acb00eb54c5cadcbe68f5bce2a9f~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto casal Safira pé x cama Fly 01</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_be20c5594ab14cdc97b367fa3b01ccf3~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto Casal Safira pé X cama 4</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_d980d368afbc4246a983917118a6c9c0~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto Casal Onda</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_3797c0cbd607448f8640959747e68bbf~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Quarto Casal KIKO 02 c/ gavetões</figcaption></figure>
+</div></div>
+<div class="grupo"><h4>Camas <span class="o s">S</span> <small>7 produtos</small></h4><div class="mini">
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_9fe466cfdb184f43b149092ff6c9e6f7~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Cama Taylor</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_b4349c5a835244fa90ed7db2c2f44344~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Cama de Casal Magestic</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_71146e4357f04fa09c68c1bff74bc107~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Cama Toronto</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_1827ab9da219439290b00090807416cd~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Cama Sophie</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_d476e8c310ea4f87bbeaf9d86ffb36bb~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Cama Melissa</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_de32f28966514c028e64238b97354b0f~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Cama Majestic</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_b945581e236b42ab932e6db6babb75f2~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Cabeceira estofada Myra</figcaption></figure>
+</div></div>
+<div class="grupo"><h4>Mesas de cabeceira <span class="o s">S</span> <small>1 produtos</small></h4><div class="mini">
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_86e9164568324ac599fc2de38dacf3be~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Mesa de Cabeceira Toronto</figcaption></figure>
+</div></div>
+<div class="grupo"><h4>Cómodas <span class="o s">S</span> <small>2 produtos</small></h4><div class="mini">
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_e8fa23be35f5432bbe6f6e6b0bf1fb25~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Cómoda Toronto</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_b0fe81e8e83f4ca088b6c788bc6be02b~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Cómoda e Moldura Veneza</figcaption></figure>
+</div></div></section>
+
+<h2 class="pagina-titulo">B · /salas-de-jantar</h2>
+<section class="bloco"><h3>1. Herói, chips e grelha (modelo dos Sofás, D-022 e D-028)</h3>
+<div class="quadro heroi"><img src="../../src/assets/inspiracao/sala-jantar-toronto.jpg" alt=""><div class="contentor">
+<span style="font:var(--corpo-sm)">Início › Salas de jantar</span><h2>Salas de jantar <span class="o s">S</span></h2><p class="txt">69 produtos</p></div></div>
+<div class="quadro"><div class="contentor sec" style="padding-block:24px"><div class="filtros" style="margin:0"><span class="chip chip--on">Todos 69</span><span class="chip">Salas de jantar completas 23</span><span class="chip">Aparadores 18</span><span class="chip">Mesas de refeição 4</span><span class="chip">Cadeiras 17</span><span class="chip">Vitrines 7</span></div></div></div>
+<p class="nota" style="margin-top:8px">Herói com a foto da Sala de jantar Toronto (fotografada pela loja). A secção "Precisa de ajuda a escolher?" usa a foto do Aparador Toronto.</p></section>
+<section class="bloco"><h3>2. Produtos (69), por subcategoria</h3>
+<p class="nota">Na página aparecem como os cartões dos sofás: 3 por linha, com a segunda foto ao passar o rato, "Preço sob consulta" e "Adicionar ao orçamento". Aqui estão em miniatura só para rever. A laranja ficam os nomes que mudam e os duplicados.</p>
+<div class="grupo"><h4>Salas de jantar completas <span class="o p">P</span> <small>23 produtos</small></h4><div class="mini">
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_a5f8de49958a4e84a4f60cab1ebb4b7e~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Sala de Jantar Faro 2</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_ba4f50595b004d91b45bfd873623aa16~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Sala de Jantar Odessa</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_ad1385916e564b9d80af431ec82c7f49~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Sala de Jantar Pé de Metal</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_e8cecfa213ee4536a5264b2abc01682a~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Sala de Jantar Milão Pé Madeira</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_44eaca58337443e3a1ccd5b2d91f333e~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Sala de Jantar Toronto<i>2 fotos (duplicado fundido)</i></figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_759e78f017ca4622a8af788983f7e159~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Sala de Jantar Oceano</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_a68d0d3d72e24fd8b02ab94045db7765~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Sala de Jantar Invicto</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_9678a3a4737942369be6bd4d9eb2d362~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Sala de Jantar 94</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_f897f06048a54f22a3522aeee00a0243~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Sala de Jantar Boleada</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_4e2aceb8a5b54857ad30a48197dad16b~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Sala de Jantar Mango</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_c68a8ac5187847b4aa43d5f6cafc534d~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Sala de Jantar</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_efe09ee4aff04a6ab986acaccd254213~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Sala de Jantar 88</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_9a122e792de946afad9fbd6d58e63931~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Sala de Jantar Elipse (Jupiter)</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_7ad0121362594f1abaa5ca309ee675d3~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Sala de Jantar Elipse (Urano)</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_4af2fbfa94304e3e93d760ec80e58f7e~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Sala de Jantar Viena Cinza Branco<i>no site: VIENA SALA JANTAR CINZA BRANCO · 2 fotos (duplicado fundido)</i></figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_41b2dbe706d44d6e8fd0090fe682d49a~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Sala de Jantar Madrid Nogueira<i>no site: MADRID SALA JANTAR nogueira</i></figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_d510c9942dec4ed99150f4b531d5757c~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Sala de Jantar Madrid Carvalho<i>no site: MADRID SALA JANTAR carvalho</i></figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_a134cace514e459e9f951803ef9eadfe~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Sala de Jantar Florença Branco<i>no site: FLORENCA sala jantar branco</i></figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_277edb8754724f2e93c63dc942b6d093~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Sala de jantar Avantgard AV104 D</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_5013278a98f34c94830a48ca9b3e99ca~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Sala de Jantar Prisma<i>no site: Sala Jantar Prisma</i></figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_34cf0a058e204fb29cdbb6e07981fa7f~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Sala de Jantar Omera<i>no site: Sala Jantar OMERA</i></figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_3ab74be6e4984937b788af9c56fbe392~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Sala de Jantar Viana</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_66b4250308514d4db21d352e587cbbe6~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Sala de Jantar Jordânia</figcaption></figure>
+</div></div>
+<div class="grupo"><h4>Aparadores <span class="o s">S</span> <small>18 produtos</small></h4><div class="mini">
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_0687945616884eedb3fa6d787376f49e~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Aparador (ref. R_580688R_E)<i>no site: R_580688R_E</i></figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_2b9ad45241724452817636d7afa191be~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Aparador (ref. R_571385_E)<i>no site: R_571385_E</i></figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_7d3915b98f3047999231a1dedd66ffe4~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Aparador (ref. R_570927M_E)<i>no site: R_570927M_E</i></figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_b8eab548da014025aa0b02bccb78ca51~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Aparador (ref. R_541884M_V2_E)<i>no site: R_541884M_V2_E</i></figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_318b051cf3224915b8e06e6971c4255c~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Aparador (ref. R_541824M_E)<i>no site: R_541824M_E</i></figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_4e42fc72f9114807a6ed3729fb300bb2~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Aparador (ref. R_541814R_E)<i>no site: R_541814R_E</i></figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_52d8633a81d647d5b2e36de024f574e7~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Aparador (ref. R_541810Z_E)<i>no site: R_541810Z_E</i></figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_d6d9abeb961e4477aa363150303108fa~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Aparador (ref. R_541383M_E)<i>no site: R_541383M_E</i></figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_a93c3edd7e7749b2ab069bfad396eb9a~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Aparador Melbourne</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_10494bfeb8ff47a4a32fb2d03fc0625d~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Sala de Jantar Aparador Leds</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_696990902fc4479290cf431675ede494~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Aparador Odessa</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_49efa4ede7a642a4aebdd1113682776d~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Aparador Brise</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_56e8204a6fcc40bbac2c04af6d154cf4~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Aparador Toronto</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_6fd93daaac914b5e98aa1ca2da6ef26a~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Aparador 102</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_3e094c6706234540bfb56010e283021e~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Aparador 101</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_425f6e169db64de3a8d424b3d8e3ea84~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Aparador 100</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_f167a191c7d24e69927aad0243096c07~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Aparador Led 4 portas</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_c8e846cce7f54aa89b4fd9eef71285ed~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Aparador Elipse Star</figcaption></figure>
+</div></div>
+<div class="grupo"><h4>Mesas de refeição <span class="o s">S</span> <small>4 produtos</small></h4><div class="mini">
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_aa9a46d915da43f7ab7d563fb3b8caf0~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Mesa Extensível Toronto<i>no site: Mesa Extensivel Toronto</i></figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_66e84f47b2cc4c7285a70fb516cd5ba3~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Mesa de Refeição 89</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_3dc5227f104a43caa191af8e50a96ea4~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Mesa de Jantar - R_541891R_E</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_bc349bfd09a442dd8692a95532dfd2ae~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Mesa Chiado Aberta Branco<i>no site: Chiado mesa aberta branco</i></figcaption></figure>
+</div></div>
+<div class="grupo"><h4>Cadeiras <span class="o s">S</span> <small>17 produtos</small></h4><div class="mini">
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_36c4cc307c9f4a548b4aebdf95d7b648~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Cadeira Vintage</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_ad07f026f4bd46109a596676d580b068~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Cadeira Bona</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_c5a7f967f45b4a95a3df125f8619ab2b~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Cadeira Ancora</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_97937ac4a5ae487f9c0e282e8f0f15c8~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Cadeira Pérola</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_d5e234985aa84d38905657a36b3f2615~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Cadeira Paris</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_72feeda9ea054c24acd42ad2e325f364~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Cadeira Rio</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_013e7dd7dd3540aba0807d1f3a8dd30b~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Cadeira Roma</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_4eb6a6cdcaa64bdb9e99526ea56f51a6~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Cadeira Florença</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_1208eb77e3e347699940e7c7b60d8d56~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Cadeira Moon</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_c9679c7faa6a45529fda2dd34eedf176~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Cadeira Elena</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_b84ae2cb76c2468da62fd05b44f34fe4~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Cadeira Madrid</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_b7a37b0c176a44e6925b8df101dfc4e7~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Cadeira Serpa</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_dc522c1562d24be888c4b9452e360f7f~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Cadeira Utopia</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_ac9407c788f74e0e83cdc66ed693d374~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Cadeira Saturno</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_a514df8ecd7d41f198322b94b91f8d5a~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Cadeira Sagres</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_7f968b6ad8e6471a942b7fa08bbe9552~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Cadeira Stella</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_9b7d2a755d2b448c91a9b5b8611d99ae~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Cadeirão Milão</figcaption></figure>
+</div></div>
+<div class="grupo"><h4>Vitrines <span class="o s">S</span> <small>7 produtos</small></h4><div class="mini">
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_04380e965a8b41da971ff86125ea0ca2~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Móvel Bar Toronto<i>no site: Movél Bar Toronto</i></figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_87851050abf846599ef92e122c583e1f~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Vitrine Toronto</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_b463a986c94143f887bb0f6bc0f9371d~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Licoreiro Elipse</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_2ec28744b1154a849491b299c8cdbff8~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Vitrine Oval Elipse</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_89e70070fa25481ea4f884d0811bd5ed~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Vitrine (ref. R_570996_E)<i>no site: R_570996_E</i></figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_6333adc353a5493d88009a92c2a05caa~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Vitrine (ref. R_570692R_E)<i>no site: R_570692R_E</i></figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_0ef23841afeb45f9bf1335a4a0f8f3a4~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Vitrine (ref. R_570690M_V2_E)<i>no site: R_570690M_V2_E</i></figcaption></figure>
+</div></div>
+<div class="grupo"><h4>Vão para Projetos <span class="o p">P</span> <small>8 produtos</small></h4><div class="mini">
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_274605b4276e4def8d837ed8a928a7f5~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>2 - Galerias Impacto - Cómoda</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_e03380c1d6974e16b57df7285075ad9f~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>1 - Galerias Impacto - Cómoda</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_760a5c36f8384f3188f383fb48ef7171~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>6 - Galerias Impacto - Aparador por Medida</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_385eec6f111443ce9b22785c4fb1c95b~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>5 - Galerias Impacto - Aparador</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_8c07bbada4c14946868ddc891f4756b9~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>4 - Galerias Impacto - Aparador</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_f3b49e5330f246aeaafab071bf121ae3~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>3 - Galerias Impacto - Aparador</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_2d338c10447348119db7c1da66e3831b~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>2 - Galerias Impacto - Aparador</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_21ffebef72084bd49f45d17b45e29ad7~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>1 - Galerias Impacto - Aparador/Base de TV</figcaption></figure>
+</div></div></section>
+
+<section class="bloco"><h3>Fotos</h3><p class="omit">As fotos são as do site. As dos fornecedores (a98268_…) não têm marca de água. As fotografadas pela loja (Toronto, Odessa, Duarte…) têm, e é cortada como nas cozinhas. Todas levam o tratamento habitual e nunca são ampliadas. Algumas fotos de fornecedor são pequenas; ficam assinaladas para a Ana mandar as originais (P-06).</p></section>
+</div></body></html>

@@ -5,6 +5,19 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-030 · 2026-12-14 · Categorias Quartos e Salas de jantar (esboço 14)
+**Decisão:** aprovado o [esboço 14](design/esbocos/14-quartos-salas-jantar.html). As duas categorias usam o modelo dos Sofás (D-022, D-028), com os produtos do site atual (incluindo as páginas 2 e 3) em `src/data/produtos.ts`:
+- **Quartos: 71 produtos.** Quartos completos 62 · Camas 6 · Mesas de cabeceira 1 · Cómodas 2.
+- **Salas de jantar: 69 produtos.** Salas de jantar completas 23 · Aparadores 18 · Mesas de refeição 4 · Cadeiras 17 · Vitrines 7.
+- **Subcategorias novas, "Quartos completos" e "Salas de jantar completas":** cada produto fica numa só subcategoria. No site atual, os conjuntos apareciam em várias ao mesmo tempo. Os conjuntos aparecem primeiro.
+- Os 11 produtos que só têm o código do fornecedor ficam como "Aparador (ref. R_…)" ou "Vitrine (ref. R_…)", no fim da lista, até a Ana dar os nomes.
+- As 8 fotos de trabalhos da loja ("N - Galerias Impacto - Aparador/Cómoda") saem do catálogo e vão para a página Projetos (guardadas em `design/assets/site-atual/projetos-loja/`).
+- Os produtos repetidos ficam juntos num só produto, com as fotos na galeria: Paris, Dubai, Génova II, Veneza e Kelly nos quartos; Viena e Toronto nas salas de jantar. "Cama de Casal Magestic" era a mesma foto da "Cama Majestic" e fica só esta. Os nomes em maiúsculas ou com erros foram acertados ("Sala de Jantar Madrid Nogueira", "Móvel Bar Toronto", "Mesa Extensível Toronto").
+- **Fotos:** a marca de água foi procurada nos 4 cantos e cortada (corte à mão em 9 fotos de catálogo; na do Quarto Invicto, o logótipo dentro da foto foi desfocado). Muitas fotos de fornecedor são digitalizações de catálogo pequenas, com texto e referências.
+- Heróis com as fotos Toronto da loja; o bloco "Precisa de ajuda a escolher?" usa a Cama Toronto e o Aparador Toronto.
+
+---
+
 ### D-029 · 2026-12-14 · Cozinhas por medida e Portas e chão (esboço 13)
 **Decisão:** aprovado o [esboço 13](design/esbocos/13-cozinhas-portas.html). As duas páginas usam o modelo das páginas por medida (D-025, D-028); os dados estão em `src/data/medida.ts`.
 - **/cozinhas-por-medida:** herói com a cozinha-03; sobretítulo "Cozinhas personalizadas à sua medida" (texto novo aprovado); faixa "Visite-nos em Corroios, no Seixal, garantimos a melhor qualidade preço!" (do site); os 4 passos animados; 19 projetos, primeiro os reais (19 → 7) e as 6 fotos de estúdio no fim, com 8 visíveis e "Ver mais projetos". Não há bloco de texto nem testemunhos, porque o site não os tem; as secções aparecem quando houver conteúdo.

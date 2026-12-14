@@ -28,6 +28,7 @@ export const categorias: Categoria[] = [
     rotulo: 'Quartos',
     slug: 'quartos',
     subcategorias: [
+      { rotulo: 'Quartos completos', slug: 'quartos-completos' }, // D-030
       { rotulo: 'Camas', slug: 'camas' },
       { rotulo: 'Mesas de cabeceira', slug: 'mesas-de-cabeceira' },
       { rotulo: 'Cómodas', slug: 'comodas' },
@@ -57,6 +58,7 @@ export const categorias: Categoria[] = [
     rotulo: 'Salas de jantar',
     slug: 'salas-de-jantar',
     subcategorias: [
+      { rotulo: 'Salas de jantar completas', slug: 'salas-de-jantar-completas' }, // D-030
       { rotulo: 'Aparadores', slug: 'aparadores' },
       { rotulo: 'Mesas de refeição', slug: 'mesas-de-refeicao' },
       { rotulo: 'Cadeiras', slug: 'cadeiras' },

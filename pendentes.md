@@ -24,7 +24,7 @@ O que falta decidir, receber ou fazer. Quando um ponto fica resolvido, regista-s
 ### Conteúdos (cliente)
 | # | Pendente | Notas |
 |---|---|---|
-| P-06 | **Fotografias em alta resolução** do catálogo | A Ana vai enviar fotos para o site e criar uma Drive com todos os documentos e fotos pedidas. As atuais vêm do Wix. |
+| P-06 | **Fotografias em alta resolução** do catálogo | A Ana vai enviar fotos para o site e criar uma Drive com todos os documentos e fotos pedidas. As atuais vêm do Wix. Prioridade (D-030): os quartos e as salas de jantar com foto de catálogo digitalizada (Invicto, Invicto II, Swatch, Guess, Nobre, R. N. Faixa Vertical, Jordânia, Oceano, Mango, Boleada, "Sala de Jantar"…). |
 | P-07 | **Fotos da loja, fachada e equipa** | Há uma fachada provisória em `design/assets/loja/fachada.webp`. |
 | P-10 | **Projetos realizados:** fotos, localidade e tipo | Para `/projetos` e para a homepage. As localidades estão como marcador. |
 | P-11 | **Confirmar os 4 passos do processo por medida** (visita → medição → projeto → montagem) | |
@@ -58,6 +58,7 @@ Notas que não bloqueiam a construção. Resolvem-se todas no fim, numa só rond
 
 | # | Ajuste | Notas |
 |---|---|---|
+| P-44 | **Nomes dos 11 produtos com código do fornecedor** (Aparador ref. R_580688R_E… e 3 vitrines) e confirmação das subcategorias de Quartos e Salas de jantar | Ficaram como "Aparador (ref. …)" e "Vitrine (ref. …)" (D-030). A Ana dá os nomes e confirma também "Quarto Toronto" vs "Quarto de Casal Toronto". |
 | P-29 | **Fotos pequenas nas categorias:** sofás (756px), colchões (900px), salas de jantar (1000px) | Ampliadas e tratadas (esboço 03b), mas originais maiores seriam melhores (ligado a P-06). Quartos já tem foto nova em alta resolução. |
 | P-30 | **Originais sem marca de água:** cozinha-05, cozinha-06, cozinha-18, ripados e sofás | Por agora a marca de água foi cortada da imagem (`design/assets/heroi/`, `design/assets/categorias/`; nas páginas de Cozinhas e Portas e chão foram cortados os 18% de baixo das 53 fotos, D-029). Com os originais, deixa de ser preciso cortar. |
 | P-33 | **Acabamentos dos roupeiros e cozinhas:** lista e amostras (cores, materiais, portas) | Previstos na spec para "Soluções por medida". O site atual não tem esta informação. Pedir ao cliente. Também faltam textos próprios e testemunhos de cozinhas e de portas e chão (D-029). |

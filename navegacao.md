@@ -24,10 +24,10 @@ O catálogo tem **três níveis**: categoria → subcategoria → produto. Qualq
 
 | Categoria | URL | Subcategorias (URL `/categoria/subcategoria`) |
 |---|---|---|
-| **Quartos** | `/quartos` | Camas · Mesas de cabeceira · Cómodas · Roupeiros → liga a *Roupeiros por medida* |
+| **Quartos** | `/quartos` | Quartos completos (D-030) · Camas · Mesas de cabeceira · Cómodas · Roupeiros → liga a *Roupeiros por medida* |
 | **Colchões** ❓ (Q3) | `/colchoes` | Colchões · Bases e estrados · Almofadas e têxteis ❓ |
 | **Salas de estar** | `/salas-de-estar` | Bases de TV · Mesas de centro · Estantes |
-| **Salas de jantar** | `/salas-de-jantar` | Aparadores · Mesas de refeição · Cadeiras · Vitrines |
+| **Salas de jantar** | `/salas-de-jantar` | Salas de jantar completas (D-030) · Aparadores · Mesas de refeição · Cadeiras · Vitrines |
 | **Sofás** | `/sofas` | Sofás de 3 e 2 lugares · Sofás-cama · Chaiselongs e sofás de canto · Cadeirões, poltronas e pufes |
 | **Entrada e arrumação** ❓ (Q4) | `/entrada-e-arrumacao` | Sapateiras · Consolas · Camiseiros · Espelhos · Bengaleiros e cabides |
 
