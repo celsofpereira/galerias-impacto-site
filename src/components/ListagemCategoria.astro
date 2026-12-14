@@ -2,7 +2,7 @@
 // Página de categoria — esboço 08 aprovado (D-022). Usada em /[categoria] e /[categoria]/[subcategoria].
 import { Image } from 'astro:assets';
 import CartaoProduto from './CartaoProduto.astro';
-import { type Categoria, urlCategoria, urlSubcategoria, orcamento, marcarVisita } from '../data/navegacao';
+import { type Categoria, urlCategoria, urlSubcategoria, marcarVisita } from '../data/navegacao';
 import { produtosDaCategoria, fotosCategoria } from '../data/produtos';
 
 interface Props {
@@ -27,6 +27,7 @@ const subAtual = subs.find((s) => s.slug === subAtiva);
 const fotosPagina = fotosCategoria[categoria.slug];
 const AJUDA_DEPOIS = 6;
 import BarraOrcamento from './BarraOrcamento.astro';
+import FechoContacto from './FechoContacto.astro';
 import { telefoneDaCategoria } from '../data/loja';
 ---
 
@@ -90,19 +91,7 @@ import { telefoneDaCategoria } from '../data/loja';
   </div>
 </section>
 
-<section class="fecho-cat">
-  <div class="contentor fecho-cat__in">
-    <div>
-      <h2 class="fecho-cat__titulo">Tem dúvidas? Entre em contacto!</h2>
-      <p>Marque a sua visita com um dos nossos especialistas para um atendimento mais personalizado!</p>
-    </div>
-    <div class="fecho-cat__botoes">
-      <a class="botao botao--lg botao--primario" href={orcamento.href}>Pedir orçamento</a>
-      <a class="botao botao--lg botao--contorno-claro" href={marcarVisita.href}>{marcarVisita.rotulo}</a>
-    </div>
-  </div>
-</section>
-
+<FechoContacto />
 
 <BarraOrcamento telefone={telefoneDaCategoria(categoria.slug)} />
 <script>
@@ -340,31 +329,6 @@ import { telefoneDaCategoria } from '../data/loja';
   }
 
   /* Fecho */
-  .fecho-cat {
-    color: var(--sobre-noite);
-    background: var(--noite);
-  }
-
-  .fecho-cat__in {
-    display: grid;
-    gap: var(--espaco-5);
-    padding-block: var(--espaco-8);
-  }
-
-  .fecho-cat__titulo {
-    margin-bottom: var(--espaco-2);
-    font: var(--titulo-2);
-  }
-
-  .fecho-cat p {
-    opacity: 0.85;
-  }
-
-  .fecho-cat__botoes {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--espaco-3);
-  }
 
   @media (min-width: 900px) {
     .heroi-cat {
@@ -423,11 +387,5 @@ import { telefoneDaCategoria } from '../data/loja';
       padding: var(--espaco-7);
     }
 
-    .fecho-cat__in {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--espaco-6);
-    }
   }
 </style>

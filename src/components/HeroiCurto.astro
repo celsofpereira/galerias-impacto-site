@@ -1,0 +1,68 @@
+---
+// Herói curto azul-noite das páginas interiores: migalhas, título, texto opcional e extras no slot
+// (campo de pesquisa, atalhos, data). Usado em Contactos, Projetos, FAQ, Pesquisa, Inspiração e legais.
+interface Props {
+  titulo: string;
+  /** Texto da migalha, quando difere do título. */
+  migalha?: string;
+  texto?: string;
+  /** Versão maior no computador (Contactos). */
+  grande?: boolean;
+}
+
+const { titulo, migalha = titulo, texto, grande = false } = Astro.props;
+---
+
+<section class:list={['heroi-curto', { 'heroi-curto--grande': grande }]}>
+  <div class="contentor heroi-curto__in">
+    <nav class="migalhas" aria-label="Migalhas">
+      <a href="/">Início</a> <span aria-hidden="true">›</span> <span aria-current="page">{migalha}</span>
+    </nav>
+    <h1 class="heroi-curto__titulo" data-titulo>{titulo}</h1>
+    {texto && <p class="heroi-curto__texto">{texto}</p>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .heroi-curto {
+    color: var(--sobre-noite);
+    background: var(--noite);
+  }
+
+  .heroi-curto__in {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--espaco-3);
+    padding-block: var(--espaco-7);
+  }
+
+  .migalhas {
+    font: var(--corpo-sm);
+  }
+
+  .migalhas a {
+    color: inherit;
+  }
+
+  .heroi-curto__titulo {
+    font: var(--titulo-1);
+    overflow-wrap: anywhere;
+  }
+
+  .heroi-curto__texto {
+    max-width: var(--coluna-texto);
+    font: var(--corpo-lg);
+    opacity: 0.9;
+  }
+
+  @media (min-width: 900px) {
+    .heroi-curto--grande .heroi-curto__in {
+      padding-block: var(--espaco-8);
+    }
+
+    .heroi-curto--grande .heroi-curto__titulo {
+      font: var(--display);
+    }
+  }
+</style>

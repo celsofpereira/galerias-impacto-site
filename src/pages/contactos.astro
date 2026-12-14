@@ -2,6 +2,7 @@
 // Contactos — esboço 16 aprovado (D-032). Textos do site atual; campos do formulário aprovados.
 // Envio do formulário: P-42 (ainda com os atributos da Netlify Forms, como os outros).
 import Base from '../layouts/Base.astro';
+import HeroiCurto from '../components/HeroiCurto.astro';
 import VisiteNos from '../components/VisiteNos.astro';
 import { loja } from '../data/loja';
 
@@ -13,17 +14,7 @@ const assuntos = ['Marcar visita', 'Pedir orçamento', 'Outra questão'];
   description="Contacte a Galerias Impacto, em Corroios, Seixal: telefones por departamento, email, morada e horário. Marque a sua visita com um dos nossos especialistas."
 >
   <main>
-    <section class="heroi-curto">
-      <div class="contentor heroi-curto__in">
-        <nav class="migalhas" aria-label="Migalhas">
-          <a href="/">Início</a> <span aria-hidden="true">›</span> <span aria-current="page">Contactos</span>
-        </nav>
-        <h1 class="heroi-curto__titulo">Contactos</h1>
-        <p class="heroi-curto__texto">
-          Contacte-nos para esclarecer as suas dúvidas. Responderemos às suas mensagens com a maior brevidade possível.
-        </p>
-      </div>
-    </section>
+    <HeroiCurto titulo="Contactos" texto="Contacte-nos para esclarecer as suas dúvidas. Responderemos às suas mensagens com a maior brevidade possível." grande />
 
     <section class="seccao" aria-labelledby="telefones-titulo">
       <div class="contentor">
@@ -101,34 +92,6 @@ const assuntos = ['Marcar visita', 'Pedir orçamento', 'Outra questão'];
 </script>
 
 <style>
-  .heroi-curto {
-    color: var(--sobre-noite);
-    background: var(--noite);
-  }
-
-  .heroi-curto__in {
-    display: grid;
-    gap: var(--espaco-3);
-    padding-block: var(--espaco-7);
-  }
-
-  .migalhas {
-    font: var(--corpo-sm);
-  }
-
-  .migalhas a {
-    color: inherit;
-  }
-
-  .heroi-curto__titulo {
-    font: var(--titulo-1);
-  }
-
-  .heroi-curto__texto {
-    max-width: 680px;
-    font: var(--corpo-lg);
-    opacity: 0.9;
-  }
 
   .fundo-alt {
     background: var(--fundo-alt);
@@ -293,13 +256,6 @@ const assuntos = ['Marcar visita', 'Pedir orçamento', 'Outra questão'];
   }
 
   @media (min-width: 900px) {
-    .heroi-curto__in {
-      padding-block: var(--espaco-8);
-    }
-
-    .heroi-curto__titulo {
-      font: var(--display);
-    }
 
     .cabeca__titulo,
     .contacto__titulo {

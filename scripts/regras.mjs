@@ -1,0 +1,43 @@
+// Regras mecânicas do manual de marca e dos dados (corre com `npm run check`).
+// Exceção a uma linha: comentário /* permitido: motivo */ na mesma linha.
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+
+const ficheiros = (dir) =>
+  readdirSync(dir).flatMap((n) => {
+    const p = join(dir, n);
+    return statSync(p).isDirectory() ? ficheiros(p) : /\.(astro|css|ts)$/.test(n) ? [p] : [];
+  });
+
+const regras = [
+  {
+    nome: 'Cor fora dos tokens (usar var(--…) de design/tokens.css)',
+    teste: (l) => /(?<![&\w])#[0-9a-fA-F]{3,8}\b/.test(l) && /:\s*[^;]*#[0-9a-fA-F]/.test(l) && !/mask-image/.test(l),
+  },
+  {
+    nome: 'Canto fora dos tokens (usar var(--raio-…))',
+    teste: (l) => /border-radius\s*:/.test(l) && !/border-radius\s*:\s*(var\(--raio-[\w-]+\)|inherit|0)\s*;/.test(l),
+  },
+  {
+    nome: 'Dados da loja escritos à mão (importar de src/data/loja.ts)',
+    teste: (l, f) =>
+      !f.endsWith(join('data', 'loja.ts')) &&
+      /212 588 975|929 143 784|917 041 180|913 887 539|912 470 416|galeriasimpacto1@|Lourenço Marques/.test(l),
+  },
+];
+
+const erros = [];
+for (const f of ficheiros('src')) {
+  readFileSync(f, 'utf8')
+    .split('\n')
+    .forEach((l, i) => {
+      if (l.includes('/* permitido')) return;
+      for (const r of regras) if (r.teste(l, f)) erros.push(`${f}:${i + 1}  ${r.nome}\n    ${l.trim()}`);
+    });
+}
+
+if (erros.length) {
+  console.error(`Regras do projeto: ${erros.length} problema(s)\n\n${erros.join('\n')}`);
+  process.exit(1);
+}
+console.log('Regras do projeto: OK');

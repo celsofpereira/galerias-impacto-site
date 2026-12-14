@@ -1,6 +1,7 @@
 ---
 // Perguntas frequentes — esboço 17 aprovado (D-033). Perguntas em src/data/perguntas.ts.
 import Base from '../layouts/Base.astro';
+import HeroiCurto from '../components/HeroiCurto.astro';
 import VisiteNos from '../components/VisiteNos.astro';
 import { grupos } from '../data/perguntas';
 import { loja } from '../data/loja';
@@ -24,15 +25,7 @@ const schema = {
 >
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   <main>
-    <section class="heroi-curto">
-      <div class="contentor heroi-curto__in">
-        <nav class="migalhas" aria-label="Migalhas">
-          <a href="/">Início</a> <span aria-hidden="true">›</span> <span aria-current="page">Perguntas frequentes</span>
-        </nav>
-        <h1 class="heroi-curto__titulo">Perguntas frequentes</h1>
-        <p class="heroi-curto__texto">As respostas às dúvidas mais comuns sobre entregas, orçamentos e visitas à loja.</p>
-      </div>
-    </section>
+    <HeroiCurto titulo="Perguntas frequentes" texto="As respostas às dúvidas mais comuns sobre entregas, orçamentos e visitas à loja." />
 
     <section class="seccao">
       <div class="contentor faq">
@@ -79,34 +72,6 @@ const schema = {
 </Base>
 
 <style>
-  .heroi-curto {
-    color: var(--sobre-noite);
-    background: var(--noite);
-  }
-
-  .heroi-curto__in {
-    display: grid;
-    gap: var(--espaco-3);
-    padding-block: var(--espaco-7);
-  }
-
-  .migalhas {
-    font: var(--corpo-sm);
-  }
-
-  .migalhas a {
-    color: inherit;
-  }
-
-  .heroi-curto__titulo {
-    font: var(--titulo-1);
-  }
-
-  .heroi-curto__texto {
-    max-width: 680px;
-    font: var(--corpo-lg);
-    opacity: 0.9;
-  }
 
   .faq {
     display: grid;
@@ -128,7 +93,7 @@ const schema = {
     align-items: center;
     min-height: 48px;
     padding: 0 var(--espaco-5);
-    border-radius: 999px;
+    border-radius: var(--raio-pilula);
     font-weight: 500;
     color: var(--indigo);
     text-decoration: none;

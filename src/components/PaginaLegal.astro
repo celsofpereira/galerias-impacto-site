@@ -1,6 +1,7 @@
 ---
 // Página legal — esboço 22 aprovado (D-038). Textos em src/data/legal.ts.
 import Base from '../layouts/Base.astro';
+import HeroiCurto from './HeroiCurto.astro';
 import { type PaginaLegal, paginasLegais } from '../data/legal';
 
 interface Props {
@@ -13,15 +14,9 @@ const outras = paginasLegais.filter((p) => p.href !== pagina.href);
 
 <Base title={`${pagina.titulo} - Galerias Impacto - Seixal`} description={pagina.descricao}>
   <main>
-    <section class="heroi-curto">
-      <div class="contentor heroi-curto__in">
-        <nav class="migalhas" aria-label="Migalhas">
-          <a href="/">Início</a> <span aria-hidden="true">›</span> <span aria-current="page">{pagina.titulo}</span>
-        </nav>
-        <h1 class="heroi-curto__titulo">{pagina.titulo}</h1>
-        <p class="heroi-curto__data">Última atualização: {pagina.atualizacao}</p>
-      </div>
-    </section>
+    <HeroiCurto titulo={pagina.titulo}>
+      <p class="data">Última atualização: {pagina.atualizacao}</p>
+    </HeroiCurto>
 
     <div class="contentor legal">
       <nav class="indice" aria-label="Nesta página">
@@ -59,33 +54,11 @@ const outras = paginasLegais.filter((p) => p.href !== pagina.href);
 </Base>
 
 <style>
-  .heroi-curto {
-    color: var(--sobre-noite);
-    background: var(--noite);
-  }
-
-  .heroi-curto__in {
-    display: grid;
-    gap: var(--espaco-3);
-    padding-block: var(--espaco-7);
-  }
-
-  .migalhas,
-  .heroi-curto__data {
+  .data {
     font: var(--corpo-sm);
-  }
-
-  .migalhas a {
-    color: inherit;
-  }
-
-  .heroi-curto__data {
     opacity: 0.9;
   }
 
-  .heroi-curto__titulo {
-    font: var(--titulo-1);
-  }
 
   .legal {
     display: grid;

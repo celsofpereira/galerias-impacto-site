@@ -1,0 +1,55 @@
+---
+// Fecho azul-noite "Tem dúvidas? Entre em contacto!" (textos do site), com Pedir orçamento e Marcar visita.
+// Usado nas páginas de categoria e na Inspiração.
+import { orcamento, marcarVisita } from '../data/navegacao';
+---
+
+<section class="fecho">
+  <div class="contentor fecho__in">
+    <div>
+      <h2 class="fecho__titulo">Tem dúvidas? Entre em contacto!</h2>
+      <p>Marque a sua visita com um dos nossos especialistas para um atendimento mais personalizado!</p>
+    </div>
+    <div class="fecho__botoes">
+      <a class="botao botao--lg botao--primario" href={orcamento.href}>Pedir orçamento</a>
+      <a class="botao botao--lg botao--contorno-claro" href={marcarVisita.href}>{marcarVisita.rotulo}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .fecho {
+    color: var(--sobre-noite);
+    background: var(--noite);
+  }
+
+  .fecho__in {
+    display: grid;
+    gap: var(--espaco-5);
+    padding-block: var(--espaco-8);
+  }
+
+  .fecho__titulo {
+    margin-bottom: var(--espaco-2);
+    font: var(--titulo-2);
+  }
+
+  .fecho p {
+    opacity: 0.85;
+  }
+
+  .fecho__botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-3);
+  }
+
+  @media (min-width: 900px) {
+    .fecho__in {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--espaco-6);
+    }
+  }
+</style>

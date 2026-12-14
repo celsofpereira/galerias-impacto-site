@@ -1,5 +1,7 @@
 # CLAUDE.md
 
+**Responde sempre em português de Portugal (AO90), incluindo os resumos finais e as mensagens entre ferramentas.**
+
 Instruções para o Claude Code neste projeto.
 
 ## Projeto
@@ -13,16 +15,16 @@ Site para **Galerias Impacto** (projeto Compasso).
 - [pendentes.md](pendentes.md) — o que falta decidir/receber (P-XX), por prioridade e responsável.
 - [memory.md](memory.md) — contexto e notas de trabalho (site atual, URLs antigos para 301).
 - [design/](design/) — materiais de design (manual de marca, moodboard, mockups, assets).
+- [CODING_STANDARDS.md](CODING_STANDARDS.md) — normas de juízo para rever um diff.
 
 ## Regras de trabalho
 - Ler `spec.md` antes de implementar qualquer funcionalidade; ver `pendentes.md` para saber o que ainda não está decidido.
 - Seguir o manual de marca (`design/brand/manual-de-marca.txt` para consulta rápida) e usar sempre os tokens de `design/tokens.css` — nunca hex soltos.
 - Nunca texto branco sobre laranja; um só botão laranja por ecrã; cantos retos por omissão.
-- **Copy:** usar sempre os textos do site atual (galeriasimpacto.com). Texto novo só quando o Celso aprovou essa proposta. Todo o texto que não vem do site é assinalado como proposta.
-- **Esboço primeiro:** antes de construir qualquer componente ou página, apresentar um esboço (estrutura e copy, com a origem de cada texto) e esperar aprovação. O esboço é um ficheiro HTML local em `design/esbocos/NN-nome.html`, o formato que gasta menos tokens.
+- **Copy:** usar sempre os textos do site atual (galeriasimpacto.com), copiados em [design/site-atual/](design/site-atual/) (um `.md` por página). Texto novo só quando o Celso aprovou essa proposta. Todo o texto que não vem do site é assinalado como proposta.
+- **Esboço primeiro:** antes de construir qualquer componente ou página, apresentar um esboço (estrutura e copy, com a origem de cada texto) e esperar aprovação. O esboço é um ficheiro HTML local em `design/esbocos/NN-nome.html`, o formato que gasta menos tokens, com `<link rel="stylesheet" href="esboco.css">` (fontes, tokens e peças comuns) e só os estilos próprios no ficheiro. Factos que o esboço afirma (há página de produto, secção da spec, contagens) confirmam-se em `src/data/` ou no documento antes de os escrever.
 - Textos em PT-PT (AO90), tom de voz do manual; dados da loja exatamente como na secção 7.3 da spec.
 - Decisões novas → `decisoes.md` (nova entrada no topo; nunca apagar, substituir com nova entrada). Pendentes resolvidos → mover para "Resolvidos" em `pendentes.md` com a referência da decisão. Contexto e notas → `memory.md`.
-- Comunicar em português (PT-PT).
 
 ## Stack
 Decisão D-010 em `decisoes.md`.
@@ -35,7 +37,6 @@ Decisão D-010 em `decisoes.md`.
 - JavaScript só onde é preciso (ilhas Astro); respeitar `prefers-reduced-motion`.
 
 ## Comandos
-- `npm run dev` — servidor local (http://localhost:4321)
-- `npm run build` — gera o site em `dist/`
-- `npm run preview` — serve o build localmente
-- `npm run check` — verificação de tipos e de ficheiros `.astro`
+`package.json` tem a lista. O que não se vê lá:
+- `npm run build` corre primeiro o `check` (tipos + `scripts/regras.mjs`: cores e cantos fora dos tokens, dados da loja escritos à mão). A Vercel usa o mesmo comando, por isso um erro bloqueia a publicação. Exceção numa linha: `/* permitido: motivo */`.
+- `npm run verificar -- inspiracao "pesquisa?q=relax"`: teste de transbordo a 390px e capturas (computador e telemóvel) de cada rota. Precisa do build e do `npm run preview` (porta 4400). As cópias de teste ficam em `dist/x-verificar/` e o build seguinte apaga-as.

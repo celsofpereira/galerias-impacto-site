@@ -113,7 +113,7 @@ export const produtos: Produto[] = [
   sofa('cadeirao-relax-new-grecia', 'Cadeirão relax New Grecia', RELAX, { galeria: ['cadeirao-relax-new-grecia-2', 'cadeirao-relax-new-grecia-3', 'cadeirao-relax-new-grecia-4', 'cadeirao-relax-new-grecia-5'] }),
   sofa('cadeirao-relax-nordic', 'Cadeirão relax Nordic', RELAX, { galeria: ['cadeirao-relax-nordic-2', 'cadeirao-relax-nordic-3', 'cadeirao-relax-nordic-4', 'cadeirao-relax-nordic-5', 'cadeirao-relax-nordic-6', 'cadeirao-relax-nordic-7', 'cadeirao-relax-nordic-8'] }),
   sofa('cadeirao-relax-picasso', 'Cadeirão relax Picasso', RELAX, { galeria: ['cadeirao-relax-picasso-2', 'cadeirao-relax-picasso-3', 'cadeirao-relax-picasso-4', 'cadeirao-relax-picasso-5'] }),
-  sofa('cadeirao-relax-toledo-xl', 'Cadeirão relax Toledo XL', RELAX, { galeria: ['cadeirao-relax-toledo-xl-2'] }),
+  sofa('cadeirao-relax-toledo-xl', 'Cadeirão relax Toledo XL', RELAX, { galeria: ['cadeirao-relax-toledo-xl-2', 'cadeirao-relax-toledo-xl-3', 'cadeirao-relax-toledo-xl-4'] }),
   sofa('cadeirao-relax-venecia', 'Cadeirão relax Venecia', RELAX, { galeria: ['cadeirao-relax-venecia-2', 'cadeirao-relax-venecia-3', 'cadeirao-relax-venecia-4', 'cadeirao-relax-venecia-5', 'cadeirao-relax-venecia-6', 'cadeirao-relax-venecia-7'] }),
   sofa('cadeirao-relax-venus', 'Cadeirão relax Vénus', RELAX, { galeria: ['cadeirao-relax-venus-2', 'cadeirao-relax-venus-3', 'cadeirao-relax-venus-4', 'cadeirao-relax-venus-5', 'cadeirao-relax-venus-6', 'cadeirao-relax-venus-7'] }),
   sofa('cadeirao-dakota', 'Cadeirão Dakota', CADEIROES, { galeria: ['cadeirao-dakota-2', 'cadeirao-dakota-3'] }),

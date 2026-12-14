@@ -2,11 +2,12 @@
 // Inspiração — esboço 23 aprovado (D-039). Os ambientes vêm de src/data/ambientes.ts.
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import HeroiCurto from '../components/HeroiCurto.astro';
 import Inspiracao from '../components/Inspiracao.astro';
 import Icone from '../components/Icone.astro';
 import { ambientes } from '../data/ambientes';
 import { projetos } from '../data/projetos';
-import { orcamento, marcarVisita } from '../data/navegacao';
+import FechoContacto from '../components/FechoContacto.astro';
 
 const ficheiros = import.meta.glob<{ default: ImageMetadata }>('../assets/projetos/*.jpg', { eager: true });
 const faixa = projetos.slice(0, 6).map((p) => ficheiros[`../assets/projetos/${p.foto}.jpg`].default);
@@ -17,18 +18,11 @@ const faixa = projetos.slice(0, 6).map((p) => ficheiros[`../assets/projetos/${p.
   description="Ambientes completos com roupeiros por medida, salas de jantar, quartos e salas de estar. Veja as peças de cada ambiente e peça o seu orçamento."
 >
   <main>
-    <section class="heroi-curto">
-      <div class="contentor heroi-curto__in">
-        <nav class="migalhas" aria-label="Migalhas">
-          <a href="/">Início</a> <span aria-hidden="true">›</span> <span aria-current="page">Inspiração</span>
-        </nav>
-        <h1 class="heroi-curto__titulo">Inspiração</h1>
-        <p class="heroi-curto__texto">Temos os móveis certos para o seu lar.</p>
-        <nav class="atalhos" aria-label="Ambientes">
-          {ambientes.map((a) => <a class="atalho" href={`#${a.id}`}>{a.nome}</a>)}
-        </nav>
-      </div>
-    </section>
+    <HeroiCurto titulo="Inspiração" texto="Temos os móveis certos para o seu lar.">
+      <nav class="atalhos" aria-label="Ambientes">
+        {ambientes.map((a) => <a class="atalho" href={`#${a.id}`}>{a.nome}</a>)}
+      </nav>
+    </HeroiCurto>
 
     <Inspiracao pagina />
 
@@ -46,51 +40,11 @@ const faixa = projetos.slice(0, 6).map((p) => ficheiros[`../assets/projetos/${p.
       </div>
     </section>
 
-    <section class="fecho-cat">
-      <div class="contentor fecho-cat__in">
-        <div>
-          <h2 class="fecho-cat__titulo">Tem dúvidas? Entre em contacto!</h2>
-          <p>Marque a sua visita com um dos nossos especialistas para um atendimento mais personalizado!</p>
-        </div>
-        <div class="fecho-cat__botoes">
-          <a class="botao botao--lg botao--primario" href={orcamento.href}>Pedir orçamento</a>
-          <a class="botao botao--lg botao--contorno-claro" href={marcarVisita.href}>{marcarVisita.rotulo}</a>
-        </div>
-      </div>
-    </section>
+    <FechoContacto />
   </main>
 </Base>
 
 <style>
-  .heroi-curto {
-    color: var(--sobre-noite);
-    background: var(--noite);
-  }
-
-  .heroi-curto__in {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--espaco-3);
-    padding-block: var(--espaco-7);
-  }
-
-  .migalhas {
-    font: var(--corpo-sm);
-  }
-
-  .migalhas a {
-    color: inherit;
-  }
-
-  .heroi-curto__titulo {
-    font: var(--titulo-1);
-  }
-
-  .heroi-curto__texto {
-    max-width: 680px;
-    font: var(--corpo-lg);
-    opacity: 0.9;
-  }
 
   .atalhos {
     display: flex;
@@ -108,7 +62,7 @@ const faixa = projetos.slice(0, 6).map((p) => ficheiros[`../assets/projetos/${p.
     color: var(--sobre-noite);
     text-decoration: none;
     border: 2px solid currentColor;
-    border-radius: 999px;
+    border-radius: var(--raio-pilula);
   }
 
   .atalho:hover {
@@ -166,42 +120,9 @@ const faixa = projetos.slice(0, 6).map((p) => ficheiros[`../assets/projetos/${p.
     object-fit: cover;
   }
 
-  .fecho-cat {
-    color: var(--sobre-noite);
-    background: var(--noite);
-  }
-
-  .fecho-cat__in {
-    display: grid;
-    gap: var(--espaco-5);
-    padding-block: var(--espaco-8);
-  }
-
-  .fecho-cat__titulo {
-    margin-bottom: var(--espaco-2);
-    font: var(--titulo-2);
-  }
-
-  .fecho-cat p {
-    opacity: 0.85;
-  }
-
-  .fecho-cat__botoes {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--espaco-3);
-  }
-
   @media (min-width: 900px) {
     .projetos__faixa {
       grid-template-columns: repeat(6, 1fr);
-    }
-
-    .fecho-cat__in {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--espaco-6);
     }
   }
 </style>

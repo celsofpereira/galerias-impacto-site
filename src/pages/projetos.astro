@@ -2,6 +2,7 @@
 // Projetos — esboço 18 aprovado (D-034). Galeria das montagens da loja com filtros e ecrã inteiro.
 import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import HeroiCurto from '../components/HeroiCurto.astro';
 import Icone from '../components/Icone.astro';
 import Testemunhos from '../components/Testemunhos.astro';
 import VisiteNos from '../components/VisiteNos.astro';
@@ -32,17 +33,7 @@ const passos = [
   description="Roupeiros, cozinhas, portas e móveis por medida feitos e montados pela Galerias Impacto, em Corroios, Seixal. Veja alguns dos nossos trabalhos."
 >
   <main>
-    <section class="heroi-curto">
-      <div class="contentor heroi-curto__in">
-        <nav class="migalhas" aria-label="Migalhas">
-          <a href="/">Início</a> <span aria-hidden="true">›</span> <span aria-current="page">Projetos</span>
-        </nav>
-        <h1 class="heroi-curto__titulo">Projetos</h1>
-        <p class="heroi-curto__texto">
-          Alguns dos trabalhos que fizemos para os nossos clientes: roupeiros, cozinhas, portas e móveis por medida, montados pela nossa equipa.
-        </p>
-      </div>
-    </section>
+    <HeroiCurto titulo="Projetos" texto="Alguns dos trabalhos que fizemos para os nossos clientes: roupeiros, cozinhas, portas e móveis por medida, montados pela nossa equipa." />
 
     <section class="seccao" aria-label="Galeria de projetos" data-projetos>
       <div class="contentor">
@@ -169,34 +160,6 @@ const passos = [
 </script>
 
 <style>
-  .heroi-curto {
-    color: var(--sobre-noite);
-    background: var(--noite);
-  }
-
-  .heroi-curto__in {
-    display: grid;
-    gap: var(--espaco-3);
-    padding-block: var(--espaco-7);
-  }
-
-  .migalhas {
-    font: var(--corpo-sm);
-  }
-
-  .migalhas a {
-    color: inherit;
-  }
-
-  .heroi-curto__titulo {
-    font: var(--titulo-1);
-  }
-
-  .heroi-curto__texto {
-    max-width: 680px;
-    font: var(--corpo-lg);
-    opacity: 0.9;
-  }
 
   .fundo-alt {
     background: var(--fundo-alt);

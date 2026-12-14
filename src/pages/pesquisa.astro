@@ -2,6 +2,7 @@
 // Pesquisa — esboço 21 aprovado (D-037). Página estática: os cartões vêm todos no HTML
 // (escondidos) e o script mostra os que batem certo com ?q=. Comparação em src/data/pesquisa.ts.
 import Base from '../layouts/Base.astro';
+import HeroiCurto from '../components/HeroiCurto.astro';
 import CartaoProduto from '../components/CartaoProduto.astro';
 import Icone from '../components/Icone.astro';
 import { categorias, urlCategoria, marcarVisita } from '../data/navegacao';
@@ -20,22 +21,16 @@ const POR_PAGINA = 24;
   noindex
 >
   <main>
-    <section class="heroi-curto">
-      <div class="contentor heroi-curto__in">
-        <nav class="migalhas" aria-label="Migalhas">
-          <a href="/">Início</a> <span aria-hidden="true">›</span> <span aria-current="page">Pesquisa</span>
-        </nav>
-        <h1 class="heroi-curto__titulo" data-titulo>Pesquisa</h1>
-        <form class="campo" action="/pesquisa" method="get" role="search">
-          <label class="sr-only" for="pesquisa-pagina">Procurar móveis</label>
-          <input id="pesquisa-pagina" name="q" type="search" placeholder="Procurar móveis…" autocomplete="off" data-campo />
-          <button class="campo__botao" type="submit"><Icone nome="pesquisa" tamanho={20} /> Procurar</button>
-        </form>
-        <nav class="atalhos" aria-label="Categorias" data-atalhos>
-          {categorias.map((c) => <a class="atalho atalho--claro" href={urlCategoria(c)}>{c.rotulo}</a>)}
-        </nav>
-      </div>
-    </section>
+    <HeroiCurto titulo="Pesquisa">
+      <form class="campo" action="/pesquisa" method="get" role="search">
+        <label class="sr-only" for="pesquisa-pagina">Procurar móveis</label>
+        <input id="pesquisa-pagina" name="q" type="search" placeholder="Procurar móveis…" autocomplete="off" data-campo />
+        <button class="campo__botao" type="submit"><Icone nome="pesquisa" tamanho={20} /> Procurar</button>
+      </form>
+      <nav class="atalhos" aria-label="Categorias" data-atalhos>
+        {categorias.map((c) => <a class="atalho atalho--claro" href={urlCategoria(c)}>{c.rotulo}</a>)}
+      </nav>
+    </HeroiCurto>
 
     <section class="seccao" data-resultados hidden>
       <div class="contentor resultados">
@@ -152,30 +147,6 @@ const POR_PAGINA = 24;
 </script>
 
 <style>
-  .heroi-curto {
-    color: var(--sobre-noite);
-    background: var(--noite);
-  }
-
-  .heroi-curto__in {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--espaco-4);
-    padding-block: var(--espaco-7);
-  }
-
-  .migalhas {
-    font: var(--corpo-sm);
-  }
-
-  .migalhas a {
-    color: inherit;
-  }
-
-  .heroi-curto__titulo {
-    font: var(--titulo-1);
-    overflow-wrap: anywhere;
-  }
 
   .campo {
     display: flex;
@@ -234,7 +205,7 @@ const POR_PAGINA = 24;
     gap: var(--espaco-2);
     min-height: 48px;
     padding: 0 var(--espaco-5);
-    border-radius: 999px;
+    border-radius: var(--raio-pilula);
     font-weight: 500;
     color: var(--indigo);
     text-decoration: none;

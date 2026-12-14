@@ -1,0 +1,40 @@
+/* Base comum dos esboços (design/esbocos/NN-nome.html). Uso: <link rel="stylesheet" href="esboco.css">
+   Traz a Poppins, os tokens e as peças de sempre: .doc, legenda de origens (.o.s/.o.a/.o.p),
+   .bloco/.nota/.quadro, .contentor, botões (.btn), .heroi-curto, .pergunta e .ph (marcador de foto).
+   Estilos próprios de cada esboço ficam num <style> no próprio ficheiro. */
+@import "../../node_modules/@fontsource/poppins/400.css";
+@import "../../node_modules/@fontsource/poppins/500.css";
+@import "../../node_modules/@fontsource/poppins/600.css";
+@import "../tokens.css";
+
+body { margin: 0; font: var(--corpo); color: var(--tinta); background: var(--linha); }
+.doc { max-width: 1300px; margin: 0 auto; padding: var(--espaco-6) var(--espaco-4); display: grid; gap: var(--espaco-7); }
+.doc > * { min-width: 0; }
+.doc > header h1 { font: var(--titulo-2); margin: 0; }
+.estado { font: var(--corpo-sm); color: var(--tinta-suave); margin: 6px 0 0; }
+.pagina-titulo { font: var(--titulo-1); margin: 0; padding-top: var(--espaco-5); border-top: 4px solid var(--noite); }
+.bloco > h3 { font: var(--titulo-3); margin: 0 0 4px; }
+.nota { font: var(--corpo-sm); color: var(--tinta-suave); margin: 0 0 var(--espaco-3); max-width: 960px; }
+.quadro { background: var(--fundo); box-shadow: var(--sombra-2); overflow: hidden; }
+.contentor { max-width: var(--contentor); margin: 0 auto; padding: 0 var(--espaco-5); }
+p { margin: 0; }
+.o { font: 600 10px/1 var(--fonte); padding: 2px 5px; border-radius: 3px; vertical-align: middle; margin-left: 4px; }
+.o.s { background: var(--sucesso-suave); color: var(--sucesso); }
+.o.a { background: var(--info-suave); color: var(--info); }
+.o.p { background: var(--laranja-suave); color: var(--laranja-texto); }
+.legenda-origens { display: flex; gap: var(--espaco-4); flex-wrap: wrap; }
+.traco { width: 48px; height: 3px; background: var(--laranja); margin-bottom: var(--espaco-3); }
+.sobre { font: var(--sobretitulo); letter-spacing: .08em; text-transform: uppercase; color: var(--laranja-texto); margin-bottom: var(--espaco-2); }
+.h2 { font: var(--titulo-1); margin: 0 0 var(--espaco-6); }
+.sec { padding: var(--espaco-8) 0; }
+.alt { background: var(--fundo-alt); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 var(--espaco-6); font: var(--botao); border: 2px solid currentColor; color: var(--indigo); }
+.btn--laranja { background: var(--laranja); border-color: var(--laranja); color: var(--sobre-laranja); }
+.btn--claro { color: var(--sobre-noite); }
+.botoes { display: flex; flex-wrap: wrap; gap: var(--espaco-3); margin-top: var(--espaco-3); }
+.chip { font: 500 16px/1 var(--fonte); padding: 14px 20px; border-radius: 999px; background: var(--indigo-suave); color: var(--indigo); }
+.heroi-curto { background: var(--noite); color: var(--sobre-noite); }
+.heroi-curto .contentor { padding-block: var(--espaco-7); display: grid; gap: var(--espaco-3); }
+.heroi-curto h2 { font: var(--titulo-1); margin: 0; }
+.pergunta { border-left: 4px solid var(--info); background: var(--info-suave); padding: var(--espaco-3) var(--espaco-4); font: var(--corpo-sm); margin: 0 0 var(--espaco-3); }
+.ph { background: var(--fundo-alt); border: 2px dashed var(--linha-forte); padding: var(--espaco-5); text-align: center; color: var(--tinta-suave); }
