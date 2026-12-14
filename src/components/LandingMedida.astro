@@ -13,7 +13,8 @@ interface Props {
 
 const { solucao: s } = Astro.props;
 const ficheiros = import.meta.glob<{ default: ImageMetadata }>('../assets/*/*.jpg', { eager: true });
-const foto = (nome: string) => ficheiros[`../assets/${s.pasta}/${nome}.jpg`].default;
+// "projetos/projeto-NN" usa as fotos partilhadas com /projetos (D-035); o resto vem da pasta da página.
+const foto = (nome: string) => ficheiros[nome.includes('/') ? `../assets/${nome}.jpg` : `../assets/${s.pasta}/${nome}.jpg`].default;
 const projetos = s.projetos.map(foto);
 const grandes = await Promise.all(projetos.map((p) => getImage({ src: p, width: Math.min(p.width, 1200), format: 'webp' })));
 const MOSTRAR = 8;
@@ -167,7 +168,7 @@ import BarraOrcamento from './BarraOrcamento.astro';
 {s.bloco && (
   <section class="seccao" aria-labelledby="bloco-titulo">
     <div class="contentor bloco">
-      <Image src={foto(s.bloco.foto)} alt="" widths={[480, 700]} sizes="(min-width: 900px) 570px, 100vw" loading="lazy" />
+      <Image src={foto(s.bloco.foto)} alt="" widths={[480, 700, 1140]} sizes="(min-width: 900px) 570px, 100vw" loading="lazy" />
       <div data-entrada>
         <CabecaSeccao id="bloco-titulo" sobretitulo={s.bloco.sobretitulo} titulo={s.bloco.titulo} />
         {s.bloco.paragrafos.map((p) => <p class="bloco__p">{p}</p>)}

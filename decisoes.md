@@ -5,6 +5,21 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-035 · 2026-12-14 · Páginas por medida com as fotos novas (esboço 19)
+**Decisão:** aprovado o [esboço 19](design/esbocos/19-por-medida-fotos.html). Só mudam fotos; textos e estrutura ficam como na D-025 e na D-029.
+- **Roupeiros por medida:**
+  - Herói: render Movimar de roupeiro de correr em madeira e bordeaux (ROU23, 2000px). Substitui a foto de 1920×823.
+  - Bloco "Closet à Medida": closet aberto verde-salva Movimar (ROU12, 1600px). Substitui a foto de 544×408.
+  - Projetos realizados: as 39 montagens novas primeiro e depois 14 fotos do site, 53 no total. Saem 3 fotos do site que se repetem em /projetos ou não são roupeiros (185, 190, 191).
+- **Cozinhas por medida:** as 11 cozinhas novas à frente das 19 que já lá estavam (30). O herói fica igual: já era uma foto Movimar.
+- **Portas e chão:** a secção "Projetos realizados" passa a aparecer depois do catálogo, com as 10 montagens de portas e ripados.
+- **Regras:**
+  - As fotos Movimar (do fornecedor) só se usam em heróis e blocos, nunca nas galerias de "Projetos realizados", que mostram só trabalho da loja.
+  - A utilização das fotos do fornecedor depende da P-47.
+- **Ficheiros:** as galerias usam os ficheiros de `src/assets/projetos/` (`projetos/projeto-NN` em `medida.ts`), sem duplicar fotos. A ordem é a de /projetos.
+
+---
+
 ### D-034 · 2026-12-14 · Página Projetos (esboço 18)
 **Decisão:** aprovado o [esboço 18](design/esbocos/18-projetos.html). A página /projetos entra na v1 (P-16, parte de /projetos).
 - **Fotos:**

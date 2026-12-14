@@ -2,7 +2,12 @@
  * Páginas "por medida" — esboço 11 aprovado (D-025). Copy do site atual.
  * As fotos estão em src/assets/<pasta>/ (heroi.jpg, bloco e projeto-*.jpg).
  * Cozinhas e Portas e chão: esboço 13 aprovado (D-029).
+ * Fotos novas (esboço 19, D-035): as montagens da loja vêm de src/assets/projetos/, partilhadas com /projetos.
  */
+import { projetos as montagens, type Categoria } from './projetos';
+
+/** Montagens da loja de uma categoria, pela ordem de /projetos. */
+const novas = (c: Categoria) => montagens.filter((m) => m.categoria === c).map((m) => `projetos/${m.foto}`);
 
 export interface ItemCatalogo {
   /** Nome do modelo (legenda do site, sem o "NN - Galerias Impacto -"). */
@@ -52,9 +57,11 @@ export const solucoes: SolucaoMedida[] = [
     },
     testemunhos: 'Roupeiro',
     telefone: 2,
-    projetos: ['197', '196', '194', '193', '192', '191', '190', '189', '188', '186', '185', '184', '183', '182', '180', '179', '178'].map(
-      (n) => `projeto-${n}`,
-    ),
+    // Montagens novas primeiro; do site saem 185, 190 e 191 (repetidas em /projetos ou não são roupeiros).
+    projetos: [
+      ...novas('roupeiros'),
+      ...['197', '196', '194', '193', '192', '189', '188', '186', '184', '183', '182', '180', '179', '178'].map((n) => `projeto-${n}`),
+    ],
     descricao:
       'Roupeiros e closets por medida em Corroios, Seixal. Na Galerias Impacto realizamos roupeiros por medida, à sua medida. Orçamento gratuito.',
   },
@@ -68,9 +75,10 @@ export const solucoes: SolucaoMedida[] = [
     testemunhos: 'Cozinha',
     telefone: 3,
     // Ordem da galeria do site (19 → 1), com as 6 fotos de estúdio (01 a 06) no fim.
-    projetos: ['19', '18', '17', '16', '15', '14', '13', '12', '11', '10', '09', '08', '07', '01', '02', '03', '04', '05', '06'].map(
-      (n) => `projeto-${n}`,
-    ),
+    projetos: [
+      ...novas('cozinhas'),
+      ...['19', '18', '17', '16', '15', '14', '13', '12', '11', '10', '09', '08', '07', '01', '02', '03', '04', '05', '06'].map((n) => `projeto-${n}`),
+    ],
     descricao:
       'Cozinhas por medida em Corroios, Seixal. Na Galerias Impacto realizamos cozinhas por medida, à sua medida. Orçamento gratuito.',
   },
@@ -83,7 +91,7 @@ export const solucoes: SolucaoMedida[] = [
     faixa: 'Visite-nos em Corroios, no Seixal, garantimos a melhor qualidade preço!',
     testemunhos: 'Porta',
     telefone: 3,
-    projetos: [],
+    projetos: novas('portas'),
     catalogo: {
       sobretitulo: 'Portas e chão',
       titulo: 'Os nossos produtos', // proposta aprovada (esboço 13), tal como os nomes dos grupos
