@@ -74,6 +74,7 @@ export const categorias: Categoria[] = [
       { rotulo: 'Sofás-cama', slug: 'sofas-cama' },
       { rotulo: 'Chaiselongs e sofás de canto', slug: 'chaiselongs-e-sofas-de-canto' },
       { rotulo: 'Cadeirões, poltronas e pufes', slug: 'cadeiroes-poltronas-e-pufes' },
+      { rotulo: 'Cadeirões relax e elevatórios', slug: 'cadeiroes-relax-e-elevatorios' }, // D-036
     ],
   },
   {

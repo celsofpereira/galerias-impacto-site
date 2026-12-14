@@ -28,7 +28,7 @@ O catálogo tem **três níveis**: categoria → subcategoria → produto. Qualq
 | **Colchões** ❓ (Q3) | `/colchoes` | Colchões · Bases e estrados · Almofadas, protetores e toppers (D-031) |
 | **Salas de estar** | `/salas-de-estar` | Salas de estar completas (D-031) · Bases de TV · Mesas de centro · Estantes |
 | **Salas de jantar** | `/salas-de-jantar` | Salas de jantar completas (D-030) · Aparadores · Mesas de refeição · Cadeiras · Vitrines |
-| **Sofás** | `/sofas` | Sofás de 3 e 2 lugares · Sofás-cama · Chaiselongs e sofás de canto · Cadeirões, poltronas e pufes |
+| **Sofás** | `/sofas` | Sofás de 3 e 2 lugares · Sofás-cama · Chaiselongs e sofás de canto · Cadeirões, poltronas e pufes · Cadeirões relax e elevatórios (D-036) |
 | **Entrada e arrumação** ❓ (Q4) | `/entrada-e-arrumacao` | Consolas · Sapateiras · Móveis de entrada (D-031) · Bengaleiros e cabides. Camiseiros e Espelhos só quando houver produtos. |
 
 **Por medida** (são landing pages com processo e formulário, não listagens de produtos):
@@ -97,7 +97,7 @@ Inspiração              Sofás de 3 e 2 lugares
 Projetos                Sofás-cama
 A loja             ›    Chaiselongs e sofás de canto
 ─────────────────       Cadeirões, poltronas e pufes
-212 588 975
+212 588 975             Cadeirões relax e elevatórios
 [Marcar visita]
 [WhatsApp]
 ```

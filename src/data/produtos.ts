@@ -55,6 +55,7 @@ const colchao = daCategoria('colchoes');
 
 const CADEIROES = 'cadeiroes-poltronas-e-pufes';
 const CANTO = 'chaiselongs-e-sofas-de-canto';
+const RELAX = 'cadeiroes-relax-e-elevatorios';
 
 export const produtos: Produto[] = [
   sofa('cadeirao-trade', 'Cadeirão Trade', CADEIROES),
@@ -87,6 +88,44 @@ export const produtos: Produto[] = [
   }),
   sofa('cadeirao-cupido', 'Cadeirão Cupido', CADEIROES),
   sofa('cadeirao-connor', 'Cadeirão Connor', CADEIROES),
+
+  // Fornecedor Moher (esboço 20, D-036): nomes do modelo com o tipo à frente; sem características
+  // até o cliente as enviar. Fotos do fornecedor (P-47). A 1.ª foto é a do cartão; as outras vão para a galeria.
+  sofa('cadeirao-relax-alma', 'Cadeirão relax Alma', RELAX),
+  sofa('cadeirao-relax-bali', 'Cadeirão relax Bali', RELAX, { galeria: ['cadeirao-relax-bali-2', 'cadeirao-relax-bali-3', 'cadeirao-relax-bali-4', 'cadeirao-relax-bali-5', 'cadeirao-relax-bali-6', 'cadeirao-relax-bali-7', 'cadeirao-relax-bali-8'] }),
+  sofa('cadeirao-relax-baltic', 'Cadeirão relax Baltic', RELAX),
+  sofa('cadeirao-relax-bilbao', 'Cadeirão relax Bilbao', RELAX, { galeria: ['cadeirao-relax-bilbao-2', 'cadeirao-relax-bilbao-3'] }),
+  sofa('cadeirao-relax-boston', 'Cadeirão relax Boston', RELAX, { galeria: ['cadeirao-relax-boston-2', 'cadeirao-relax-boston-3', 'cadeirao-relax-boston-4', 'cadeirao-relax-boston-5', 'cadeirao-relax-boston-6', 'cadeirao-relax-boston-7', 'cadeirao-relax-boston-8'] }),
+  sofa('cadeirao-relax-capri', 'Cadeirão relax Capri', RELAX, { galeria: ['cadeirao-relax-capri-2'] }),
+  sofa('cadeirao-relax-cielo', 'Cadeirão relax Cielo', RELAX),
+  sofa('cadeirao-relax-cordoba', 'Cadeirão relax Córdoba', RELAX, { galeria: ['cadeirao-relax-cordoba-2', 'cadeirao-relax-cordoba-3', 'cadeirao-relax-cordoba-4', 'cadeirao-relax-cordoba-5', 'cadeirao-relax-cordoba-6', 'cadeirao-relax-cordoba-7'] }),
+  sofa('cadeirao-relax-diana', 'Cadeirão relax Diana', RELAX),
+  sofa('cadeirao-relax-goya', 'Cadeirão relax Goya', RELAX, { galeria: ['cadeirao-relax-goya-2', 'cadeirao-relax-goya-3', 'cadeirao-relax-goya-4', 'cadeirao-relax-goya-5', 'cadeirao-relax-goya-6', 'cadeirao-relax-goya-7'] }),
+  sofa('cadeirao-relax-hercules', 'Cadeirão relax Hércules', RELAX, { galeria: ['cadeirao-relax-hercules-2', 'cadeirao-relax-hercules-3', 'cadeirao-relax-hercules-4', 'cadeirao-relax-hercules-5', 'cadeirao-relax-hercules-6', 'cadeirao-relax-hercules-7', 'cadeirao-relax-hercules-8'] }),
+  sofa('cadeirao-relax-iris', 'Cadeirão relax Iris', RELAX, { galeria: ['cadeirao-relax-iris-2', 'cadeirao-relax-iris-3', 'cadeirao-relax-iris-4', 'cadeirao-relax-iris-5', 'cadeirao-relax-iris-6', 'cadeirao-relax-iris-7', 'cadeirao-relax-iris-8'] }),
+  sofa('cadeirao-relax-jupiter', 'Cadeirão relax Júpiter', RELAX, { galeria: ['cadeirao-relax-jupiter-2', 'cadeirao-relax-jupiter-3', 'cadeirao-relax-jupiter-4', 'cadeirao-relax-jupiter-5', 'cadeirao-relax-jupiter-6', 'cadeirao-relax-jupiter-7', 'cadeirao-relax-jupiter-8'] }),
+  sofa('cadeirao-relax-lara', 'Cadeirão relax Lara', RELAX, { galeria: ['cadeirao-relax-lara-2', 'cadeirao-relax-lara-3', 'cadeirao-relax-lara-4', 'cadeirao-relax-lara-5'] }),
+  sofa('cadeirao-relax-leonardo', 'Cadeirão relax Leonardo', RELAX, { galeria: ['cadeirao-relax-leonardo-2', 'cadeirao-relax-leonardo-3', 'cadeirao-relax-leonardo-4'] }),
+  sofa('cadeirao-relax-lisboa', 'Cadeirão relax Lisboa', RELAX, { galeria: ['cadeirao-relax-lisboa-2', 'cadeirao-relax-lisboa-3', 'cadeirao-relax-lisboa-4', 'cadeirao-relax-lisboa-5', 'cadeirao-relax-lisboa-6', 'cadeirao-relax-lisboa-7'] }),
+  sofa('cadeirao-relax-luxor', 'Cadeirão relax Lúxor', RELAX, { galeria: ['cadeirao-relax-luxor-2', 'cadeirao-relax-luxor-3', 'cadeirao-relax-luxor-4', 'cadeirao-relax-luxor-5', 'cadeirao-relax-luxor-6'] }),
+  sofa('cadeirao-relax-monaco', 'Cadeirão relax Mónaco', RELAX, { galeria: ['cadeirao-relax-monaco-2'] }),
+  sofa('cadeirao-relax-neo', 'Cadeirão relax Neo', RELAX, { galeria: ['cadeirao-relax-neo-2', 'cadeirao-relax-neo-3', 'cadeirao-relax-neo-4', 'cadeirao-relax-neo-5', 'cadeirao-relax-neo-6', 'cadeirao-relax-neo-7', 'cadeirao-relax-neo-8'] }),
+  sofa('cadeirao-relax-new-grecia', 'Cadeirão relax New Grecia', RELAX, { galeria: ['cadeirao-relax-new-grecia-2', 'cadeirao-relax-new-grecia-3', 'cadeirao-relax-new-grecia-4', 'cadeirao-relax-new-grecia-5'] }),
+  sofa('cadeirao-relax-nordic', 'Cadeirão relax Nordic', RELAX, { galeria: ['cadeirao-relax-nordic-2', 'cadeirao-relax-nordic-3', 'cadeirao-relax-nordic-4', 'cadeirao-relax-nordic-5', 'cadeirao-relax-nordic-6', 'cadeirao-relax-nordic-7', 'cadeirao-relax-nordic-8'] }),
+  sofa('cadeirao-relax-picasso', 'Cadeirão relax Picasso', RELAX, { galeria: ['cadeirao-relax-picasso-2', 'cadeirao-relax-picasso-3', 'cadeirao-relax-picasso-4', 'cadeirao-relax-picasso-5'] }),
+  sofa('cadeirao-relax-toledo-xl', 'Cadeirão relax Toledo XL', RELAX, { galeria: ['cadeirao-relax-toledo-xl-2'] }),
+  sofa('cadeirao-relax-venecia', 'Cadeirão relax Venecia', RELAX, { galeria: ['cadeirao-relax-venecia-2', 'cadeirao-relax-venecia-3', 'cadeirao-relax-venecia-4', 'cadeirao-relax-venecia-5', 'cadeirao-relax-venecia-6', 'cadeirao-relax-venecia-7'] }),
+  sofa('cadeirao-relax-venus', 'Cadeirão relax Vénus', RELAX, { galeria: ['cadeirao-relax-venus-2', 'cadeirao-relax-venus-3', 'cadeirao-relax-venus-4', 'cadeirao-relax-venus-5', 'cadeirao-relax-venus-6', 'cadeirao-relax-venus-7'] }),
+  sofa('cadeirao-dakota', 'Cadeirão Dakota', CADEIROES, { galeria: ['cadeirao-dakota-2', 'cadeirao-dakota-3'] }),
+  sofa('cadeirao-montana', 'Cadeirão Montana', CADEIROES, { galeria: ['cadeirao-montana-2', 'cadeirao-montana-3', 'cadeirao-montana-4'] }),
+  sofa('sofa-aura', 'Sofá Aura', 'sofas-3-e-2-lugares', { galeria: ['sofa-aura-2', 'sofa-aura-3', 'sofa-aura-4'] }),
+  sofa('sofa-pure', 'Sofá Pure', 'sofas-3-e-2-lugares'),
+  sofa('sofa-vita', 'Sofá Vita', 'sofas-3-e-2-lugares', { galeria: ['sofa-vita-2', 'sofa-vita-3', 'sofa-vita-4'] }),
+  sofa('sofa-zen', 'Sofá Zen', 'sofas-3-e-2-lugares'),
+  sofa('sofa-toledo', 'Sofá Toledo', 'sofas-3-e-2-lugares'),
+  sofa('sofa-cama-fantasy', 'Sofá-cama Fantasy', 'sofas-cama', { galeria: ['sofa-cama-fantasy-2', 'sofa-cama-fantasy-3', 'sofa-cama-fantasy-4'] }),
+  sofa('sofa-cama-fenix', 'Sofá-cama Fénix', 'sofas-cama', { galeria: ['sofa-cama-fenix-2', 'sofa-cama-fenix-3', 'sofa-cama-fenix-4', 'sofa-cama-fenix-5', 'sofa-cama-fenix-6'] }),
+  sofa('pufes-e-mesa-de-apoio', 'Pufes e mesa de apoio', CADEIROES, { galeria: ['pufes-e-mesa-de-apoio-2', 'pufes-e-mesa-de-apoio-3', 'pufes-e-mesa-de-apoio-4'] }),
 
   // Quartos e Salas de jantar (esboço 14, D-030): conjuntos primeiro, depois as peças pela ordem do site,
   // sem repetidos; os que só têm referência do fornecedor ficam no fim.

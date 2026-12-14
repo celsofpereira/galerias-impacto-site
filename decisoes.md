@@ -5,6 +5,24 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-036 · 2026-12-14 · Produtos Moher em Sofás (esboço 20)
+**Decisão:** aprovado o [esboço 20](design/esbocos/20-produtos-moher.html). Entram 35 produtos novos do fornecedor Moher, a partir da pasta `Fotos/Moher`. Sofás passa de 18 para 53 produtos; o site fica com 400.
+- **Subcategoria nova "Cadeirões relax e elevatórios"** em Sofás (`/sofas/cadeiroes-relax-e-elevatorios`), com 25 cadeirões: Alma, Bali, Baltic, Bilbao, Boston, Capri, Cielo, Córdoba, Diana, Goya, Hércules, Iris (junta o "Iris claro"), Júpiter, Lara, Leonardo, Lisboa, Lúxor, Mónaco, Neo, New Grecia, Nordic, Picasso, Toledo XL, Venecia e Vénus.
+- **Nas subcategorias que já existem:**
+  - Cadeirões, poltronas e pufes: Cadeirão Dakota, Cadeirão Montana e "Pufes e mesa de apoio".
+  - Sofás de 3 e 2 lugares: Sofá Aura, Pure, Vita, Zen e Toledo.
+  - Sofás-cama: Sofá-cama Fantasy e Fénix.
+- **Nomes:** o modelo vem dos ficheiros do fornecedor, com acentos em português, e o tipo vai à frente, como nos produtos atuais. Proposta aprovada.
+- **Sem etiqueta "Novidade"** e **sem características**: não há texto do fornecedor e não se inventam especificações (P-48).
+- A marca Moher não aparece no site.
+- **Fotos:**
+  - A primeira é a do cartão; até 7 mais vão para a galeria do produto (161 fotos no total).
+  - Fundo transparente passa a branco, máx. 1600px, tratamento habitual.
+  - Ficaram de fora: ficheiros marcados "No válido" pelo fornecedor, desenhos com medidas, fotos no armazém, a etiqueta de envio e repetidos (jpeg/tiff).
+  - Dependem da P-47.
+
+---
+
 ### D-035 · 2026-12-14 · Páginas por medida com as fotos novas (esboço 19)
 **Decisão:** aprovado o [esboço 19](design/esbocos/19-por-medida-fotos.html). Só mudam fotos; textos e estrutura ficam como na D-025 e na D-029.
 - **Roupeiros por medida:**

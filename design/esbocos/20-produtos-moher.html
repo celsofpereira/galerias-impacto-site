@@ -1,0 +1,181 @@
+<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esboço 20 — Produtos Moher</title>
+<link rel="stylesheet" href="../../node_modules/@fontsource/poppins/400.css"><link rel="stylesheet" href="../../node_modules/@fontsource/poppins/500.css"><link rel="stylesheet" href="../../node_modules/@fontsource/poppins/600.css"><link rel="stylesheet" href="../tokens.css">
+<style>
+  body { margin: 0; font: var(--corpo); color: var(--tinta); background: var(--linha); }
+  .doc { max-width: 1300px; margin: 0 auto; padding: var(--espaco-6) var(--espaco-4); display: grid; gap: var(--espaco-7); }
+  .doc > * { min-width: 0; }
+  .doc > header h1 { font: var(--titulo-2); margin: 0; }
+  .estado { font: var(--corpo-sm); color: var(--tinta-suave); margin: 6px 0 0; }
+  .pagina-titulo { font: var(--titulo-1); margin: 0; padding-top: var(--espaco-5); border-top: 4px solid var(--noite); }
+  .bloco > h3 { font: var(--titulo-3); margin: 0 0 4px; }
+  .nota { font: var(--corpo-sm); color: var(--tinta-suave); margin: 0 0 var(--espaco-3); max-width: 960px; }
+  .quadro { background: var(--fundo); box-shadow: var(--sombra-2); overflow: hidden; }
+  .contentor { max-width: var(--contentor); margin: 0 auto; padding: 0 var(--espaco-5); }
+  p { margin: 0; }
+  .o { font: 600 10px/1 var(--fonte); padding: 2px 5px; border-radius: 3px; vertical-align: middle; margin-left: 4px; }
+  .o.s { background: var(--sucesso-suave); color: var(--sucesso); }
+  .o.a { background: var(--info-suave); color: var(--info); }
+  .o.p { background: var(--laranja-suave); color: var(--laranja-texto); }
+  .legenda-origens { display: flex; gap: var(--espaco-4); flex-wrap: wrap; }
+  .traco { width: 48px; height: 3px; background: var(--laranja); margin-bottom: var(--espaco-3); }
+  .sobre { font: var(--sobretitulo); letter-spacing: .08em; text-transform: uppercase; color: var(--laranja-texto); margin-bottom: var(--espaco-2); }
+  .h2 { font: var(--titulo-1); margin: 0 0 var(--espaco-6); }
+  .sec { padding: var(--espaco-8) 0; }
+  .alt { background: var(--fundo-alt); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 var(--espaco-6); font: var(--botao); border: 2px solid currentColor; color: var(--indigo); }
+  .btn--laranja { background: var(--laranja); border-color: var(--laranja); color: var(--sobre-laranja); }
+  .btn--claro { color: var(--sobre-noite); }
+
+  .heroi { position: relative; min-height: 500px; display: flex; align-items: flex-end; color: var(--sobre-noite); }
+  .heroi img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .heroi::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, var(--veu) 0%, var(--veu) 40%, transparent 80%); }
+  .heroi .contentor { position: relative; z-index: 2; width: 100%; padding-bottom: var(--espaco-8); display: grid; gap: var(--espaco-3); }
+  .heroi .sub { font: var(--sobretitulo); letter-spacing: .08em; text-transform: uppercase; display: flex; gap: 12px; align-items: center; }
+  .heroi .sub::before { content: ""; width: 32px; height: 2px; background: var(--laranja); }
+  .heroi h2 { font: var(--display); margin: 0; }
+  .heroi p.txt { font: var(--corpo-lg); max-width: 600px; }
+  .botoes { display: flex; flex-wrap: wrap; gap: var(--espaco-3); margin-top: var(--espaco-3); }
+
+  .faixa { background: var(--fundo-alt); }
+  .faixa .contentor { padding-block: var(--espaco-6); display: flex; justify-content: space-between; align-items: center; gap: var(--espaco-5); flex-wrap: wrap; }
+  .faixa p { font: var(--titulo-4); max-width: 640px; }
+  .faixa ul { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--espaco-5); font: var(--corpo-sm); font-weight: 500; }
+  .faixa li::before { content: "✓"; color: var(--laranja); margin-right: 6px; font-weight: 700; }
+
+  .passos { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--espaco-4); list-style: none; margin: 0; padding: 0; }
+  .passos li { border: 1px solid var(--linha); padding: var(--espaco-5) var(--espaco-4); display: grid; gap: 6px; }
+  .passos li:first-child { border-color: var(--laranja); box-shadow: var(--sombra-2); transform: translateY(-8px); border-bottom: 4px solid var(--laranja); }
+  .passos b { font: var(--titulo-2); color: var(--laranja); } .passos strong { font: var(--titulo-4); } .passos span { color: var(--tinta-suave); }
+
+  .projetos { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--espaco-3); }
+  .projetos img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
+  .ver-mais { margin-top: var(--espaco-5); text-align: center; }
+
+  .grupo + .grupo { margin-top: var(--espaco-7); }
+  .grupo h4 { font: var(--titulo-3); margin: 0 0 var(--espaco-4); display: flex; align-items: baseline; gap: 12px; }
+  .grupo h4 small { font: var(--corpo-sm); color: var(--tinta-suave); }
+  .cat { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--espaco-4); }
+  .cat figure { margin: 0; background: var(--superficie); border: 1px solid var(--linha); }
+  .cat img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+  .cat figcaption { padding: var(--espaco-3); font: 600 16px/1.35 var(--fonte); }
+  .filtros { display: flex; gap: var(--espaco-2); margin-bottom: var(--espaco-6); flex-wrap: wrap; }
+  .chip { font: 500 16px/1 var(--fonte); padding: 14px 20px; border-radius: 999px; background: var(--indigo-suave); color: var(--indigo); }
+  .chip--on { background: var(--noite); color: var(--sobre-noite); }
+
+  .pedido { background: var(--noite); color: var(--sobre-noite); }
+  .pedido .contentor { display: grid; grid-template-columns: 1fr 1.2fr; gap: var(--espaco-8); padding-block: var(--espaco-8); }
+  .pedido h3 { font: var(--titulo-1); margin: 0 0 var(--espaco-4); }
+  .pedido .lado p { opacity: .9; } .pedido .lado p + p { margin-top: var(--espaco-3); }
+  .pedido .tel { font: 600 28px/1.2 var(--fonte); display: block; margin-top: var(--espaco-5); }
+  .pedido .tel small { display: block; font: var(--legenda); opacity: .8; margin-top: 4px; }
+  .form { background: var(--fundo); color: var(--tinta); padding: var(--espaco-6); display: grid; gap: var(--espaco-3); }
+  .form span.campo { display: block; border: 2px solid var(--linha-forte); min-height: 52px; padding: 14px; color: var(--tinta-suave); }
+  .form label { font-weight: 600; }
+
+  .pergunta { background: var(--laranja-suave); border-left: 4px solid var(--laranja); padding: var(--espaco-3) var(--espaco-4); font: var(--corpo-sm); }
+  .omit { font: var(--corpo-sm); color: var(--tinta-suave); padding: var(--espaco-4); border: 2px dashed var(--linha-forte); }
+</style>
+<style>
+  .heroi-curto { background: var(--noite); color: var(--sobre-noite); }
+  .heroi-curto .contentor { padding-block: var(--espaco-8); display:grid; gap: var(--espaco-3); }
+  .heroi-curto h2 { font: var(--display); margin:0; }
+  .heroi-curto p { font: var(--corpo-lg); max-width: 680px; }
+  .tels { display:grid; grid-template-columns:repeat(4,1fr); gap: var(--espaco-4); }
+  .tel-card { border:1px solid var(--linha); padding: var(--espaco-5); display:grid; gap:8px; align-content:start; background: var(--superficie); }
+  .tel-card small { color: var(--tinta-suave); font: var(--legenda); }
+  .tel-card strong { font: 600 26px/1.2 var(--fonte); color: var(--indigo); }
+  .tel-card .dep { font-weight:600; }
+  .extra { display:flex; gap: var(--espaco-6); margin-top: var(--espaco-5); flex-wrap:wrap; font-weight:500; }
+  .duas { display:grid; grid-template-columns: 1fr 1.2fr; gap: var(--espaco-8); align-items:start; }
+  .numeros { display:grid; grid-template-columns:repeat(4,1fr); gap: var(--espaco-4); text-align:center; }
+  .numeros b { display:block; font: 600 48px/1.1 var(--fonte); color: var(--laranja-texto); }
+  .serv { display:grid; grid-template-columns:repeat(4,1fr); gap: var(--espaco-4); }
+  .serv div { border-top: 3px solid var(--laranja); padding-top: var(--espaco-3); }
+  .serv h4 { font: var(--titulo-4); margin:0 0 6px; }
+  .serv p { color: var(--tinta-suave); font: var(--corpo-sm); }
+  .ph { background: var(--fundo-alt); border: 2px dashed var(--linha-forte); padding: var(--espaco-5); text-align:center; color: var(--tinta-suave); }
+  .heroi { min-height: 420px; }
+<style>
+  .heroi-f { position:relative; min-height:440px; color: var(--sobre-noite); background: var(--noite); }
+  .heroi-f img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.45; }
+  .heroi-f .contentor { position:relative; padding-block: var(--espaco-9, 96px); display:grid; gap: var(--espaco-3); max-width: 760px; margin-left: max(var(--espaco-5), calc((100% - var(--contentor))/2)); }
+  .heroi-f h2 { font: var(--display); margin:0; }
+  .heroi-f p { font: var(--corpo-lg); }
+  .botoes { display:flex; gap: var(--espaco-3); flex-wrap:wrap; margin-top: var(--espaco-3); }
+  .bl { display:grid; grid-template-columns: 64px 1fr; gap: var(--espaco-5); padding-block: var(--espaco-6); border-top:1px solid var(--linha); }
+  .bl:first-of-type { border-top:0; }
+  .bl .ic { width:64px; height:64px; border:2px solid var(--laranja); display:grid; place-items:center; font-size:28px; }
+  .bl h4 { font: var(--titulo-3); margin:0 0 4px; }
+  .bl .sub { color: var(--laranja-texto); font-weight:600; margin-bottom: 8px; display:block; }
+  .bl .ancora { font: var(--legenda); color: var(--tinta-suave); }
+  .faixa { display:flex; gap: var(--espaco-6); flex-wrap:wrap; justify-content:center; padding: var(--espaco-5); background: var(--superficie); font-weight:500; }
+  .grupo-faq { margin-top: var(--espaco-6); }
+  .grupo-faq h4 { font: var(--titulo-3); margin: 0 0 var(--espaco-3); }
+  details { border-top:1px solid var(--linha); padding: var(--espaco-4) 0; }
+  details:last-child { border-bottom:1px solid var(--linha); }
+  summary { font: 600 19px/1.4 var(--fonte); cursor:pointer; }
+  details p { margin-top: var(--espaco-3); max-width: 760px; color: var(--tinta-suave); }
+  .chips { display:flex; gap: var(--espaco-2); flex-wrap:wrap; }
+  .chip { font: 500 16px/1 var(--fonte); padding: 14px 20px; border-radius: 999px; background: var(--indigo-suave); color: var(--indigo); }
+  .ajuda { background: var(--noite); color: var(--sobre-noite); padding: var(--espaco-7) var(--espaco-5); display:grid; gap: var(--espaco-3); }
+  .ajuda .h2 { color: inherit; }
+
+
+  .mod { display:grid; grid-template-columns:200px 1fr; gap:12px; padding:10px 0; border-top:1px solid var(--linha); align-items:center; }
+  .mod b { font-size:16px; } .mod small { display:block; color:var(--tinta-suave); }
+  .fts { display:flex; gap:6px; flex-wrap:wrap; } .fts img { width:86px; height:86px; object-fit:contain; background:#fff; border:1px solid var(--linha); }
+  .fts img:first-child { outline:3px solid var(--laranja); }
+</style></head><body><div class="doc">
+<header><h1>Esboço 20 — Produtos Moher (cadeirões relax e elevatórios, sofás e sofás-cama)</h1>
+<p class="estado">Para aprovação · 2026-12-14 · 35 produtos novos a partir da pasta <code>Fotos/Moher</code> (catálogo do fornecedor). Os nomes vêm dos ficheiros do fornecedor (modelo), com acentos em português; o tipo ("Cadeirão relax", "Sofá-cama"…) é proposta <span class="o p">P</span>, no mesmo formato dos produtos atuais ("Cadeirão Trade", "Sofá Luna"). <b>Sem características:</b> não temos texto do fornecedor e não vou inventar (motores, medidas, tecidos) — ficam para quando o cliente as enviar. Depende da P-47 (licença das fotos do fornecedor). A marca Moher não aparece no site, como nos outros produtos.</p>
+<p class="estado">Contorno laranja = foto principal do cartão; as restantes vão para a galeria da página do produto (até 8). Ficaram de fora: ficheiros que o próprio fornecedor marcou "No válido", desenhos com medidas, fotos no armazém e a etiqueta de envio, e repetidas (jpeg/tiff).</p>
+<p class="estado legenda-origens" style="margin-top:12px"><span><span class="o a">A</span> já aprovado</span><span><span class="o p">P</span> proposta nova, por aprovar</span></p></header>
+<section class="bloco"><h3>Cadeirões relax e elevatórios · 25</h3><p class="nota"><b>Subcategoria nova</b> em Sofás <span class="o p">P</span></p><div class="quadro"><div class="contentor" style="padding-block:12px">
+<div class="mod"><div><b>Cadeirão relax Alma</b> <span class="o p">P</span><small>1 fotos</small></div><div class="fts"><img src="20-moher/alma-0.jpg" alt=""></div></div>
+<div class="mod"><div><b>Cadeirão relax Bali</b> <span class="o p">P</span><small>15 fotos</small></div><div class="fts"><img src="20-moher/bali-0.jpg" alt=""><img src="20-moher/bali-1.jpg" alt=""><img src="20-moher/bali-2.jpg" alt=""><img src="20-moher/bali-3.jpg" alt=""><img src="20-moher/bali-4.jpg" alt=""><img src="20-moher/bali-5.jpg" alt=""><img src="20-moher/bali-6.jpg" alt=""><img src="20-moher/bali-7.jpg" alt=""></div></div>
+<div class="mod"><div><b>Cadeirão relax Baltic</b> <span class="o p">P</span><small>1 fotos</small></div><div class="fts"><img src="20-moher/baltic-0.jpg" alt=""></div></div>
+<div class="mod"><div><b>Cadeirão relax Bilbao</b> <span class="o p">P</span><small>3 fotos</small></div><div class="fts"><img src="20-moher/bilbao-0.jpg" alt=""><img src="20-moher/bilbao-1.jpg" alt=""><img src="20-moher/bilbao-2.jpg" alt=""></div></div>
+<div class="mod"><div><b>Cadeirão relax Boston</b> <span class="o p">P</span><small>8 fotos</small></div><div class="fts"><img src="20-moher/boston-0.jpg" alt=""><img src="20-moher/boston-1.jpg" alt=""><img src="20-moher/boston-2.jpg" alt=""><img src="20-moher/boston-3.jpg" alt=""><img src="20-moher/boston-4.jpg" alt=""><img src="20-moher/boston-5.jpg" alt=""><img src="20-moher/boston-6.jpg" alt=""><img src="20-moher/boston-7.jpg" alt=""></div></div>
+<div class="mod"><div><b>Cadeirão relax Capri</b> <span class="o p">P</span><small>2 fotos</small></div><div class="fts"><img src="20-moher/capri-0.jpg" alt=""><img src="20-moher/capri-1.jpg" alt=""></div></div>
+<div class="mod"><div><b>Cadeirão relax Cielo</b> <span class="o p">P</span><small>1 fotos</small></div><div class="fts"><img src="20-moher/cielo-0.jpg" alt=""></div></div>
+<div class="mod"><div><b>Cadeirão relax Córdoba</b> <span class="o p">P</span><small>7 fotos</small></div><div class="fts"><img src="20-moher/cordoba-0.jpg" alt=""><img src="20-moher/cordoba-1.jpg" alt=""><img src="20-moher/cordoba-2.jpg" alt=""><img src="20-moher/cordoba-3.jpg" alt=""><img src="20-moher/cordoba-4.jpg" alt=""><img src="20-moher/cordoba-5.jpg" alt=""><img src="20-moher/cordoba-6.jpg" alt=""></div></div>
+<div class="mod"><div><b>Cadeirão relax Diana</b> <span class="o p">P</span><small>1 fotos</small></div><div class="fts"><img src="20-moher/diana-0.jpg" alt=""></div></div>
+<div class="mod"><div><b>Cadeirão relax Goya</b> <span class="o p">P</span><small>7 fotos</small></div><div class="fts"><img src="20-moher/goya-0.jpg" alt=""><img src="20-moher/goya-1.jpg" alt=""><img src="20-moher/goya-2.jpg" alt=""><img src="20-moher/goya-3.jpg" alt=""><img src="20-moher/goya-4.jpg" alt=""><img src="20-moher/goya-5.jpg" alt=""><img src="20-moher/goya-6.jpg" alt=""></div></div>
+<div class="mod"><div><b>Cadeirão relax Hércules</b> <span class="o p">P</span><small>9 fotos</small></div><div class="fts"><img src="20-moher/hercules-0.jpg" alt=""><img src="20-moher/hercules-1.jpg" alt=""><img src="20-moher/hercules-2.jpg" alt=""><img src="20-moher/hercules-3.jpg" alt=""><img src="20-moher/hercules-4.jpg" alt=""><img src="20-moher/hercules-5.jpg" alt=""><img src="20-moher/hercules-6.jpg" alt=""><img src="20-moher/hercules-7.jpg" alt=""></div></div>
+<div class="mod"><div><b>Cadeirão relax Iris</b> <span class="o p">P</span><small>13 fotos</small></div><div class="fts"><img src="20-moher/iris-0.jpg" alt=""><img src="20-moher/iris-1.jpg" alt=""><img src="20-moher/iris-2.jpg" alt=""><img src="20-moher/iris-3.jpg" alt=""><img src="20-moher/iris-4.jpg" alt=""><img src="20-moher/iris-5.jpg" alt=""><img src="20-moher/iris-6.jpg" alt=""><img src="20-moher/iris-7.jpg" alt=""></div></div>
+<div class="mod"><div><b>Cadeirão relax Júpiter</b> <span class="o p">P</span><small>9 fotos</small></div><div class="fts"><img src="20-moher/jupiter-0.jpg" alt=""><img src="20-moher/jupiter-1.jpg" alt=""><img src="20-moher/jupiter-2.jpg" alt=""><img src="20-moher/jupiter-3.jpg" alt=""><img src="20-moher/jupiter-4.jpg" alt=""><img src="20-moher/jupiter-5.jpg" alt=""><img src="20-moher/jupiter-6.jpg" alt=""><img src="20-moher/jupiter-7.jpg" alt=""></div></div>
+<div class="mod"><div><b>Cadeirão relax Lara</b> <span class="o p">P</span><small>5 fotos</small></div><div class="fts"><img src="20-moher/lara-0.jpg" alt=""><img src="20-moher/lara-1.jpg" alt=""><img src="20-moher/lara-2.jpg" alt=""><img src="20-moher/lara-3.jpg" alt=""><img src="20-moher/lara-4.jpg" alt=""></div></div>
+<div class="mod"><div><b>Cadeirão relax Leonardo</b> <span class="o p">P</span><small>4 fotos</small></div><div class="fts"><img src="20-moher/leonardo-0.jpg" alt=""><img src="20-moher/leonardo-1.jpg" alt=""><img src="20-moher/leonardo-2.jpg" alt=""><img src="20-moher/leonardo-3.jpg" alt=""></div></div>
+<div class="mod"><div><b>Cadeirão relax Lisboa</b> <span class="o p">P</span><small>7 fotos</small></div><div class="fts"><img src="20-moher/lisboa-0.jpg" alt=""><img src="20-moher/lisboa-1.jpg" alt=""><img src="20-moher/lisboa-2.jpg" alt=""><img src="20-moher/lisboa-3.jpg" alt=""><img src="20-moher/lisboa-4.jpg" alt=""><img src="20-moher/lisboa-5.jpg" alt=""><img src="20-moher/lisboa-6.jpg" alt=""></div></div>
+<div class="mod"><div><b>Cadeirão relax Lúxor</b> <span class="o p">P</span><small>6 fotos</small></div><div class="fts"><img src="20-moher/luxor-0.jpg" alt=""><img src="20-moher/luxor-1.jpg" alt=""><img src="20-moher/luxor-2.jpg" alt=""><img src="20-moher/luxor-3.jpg" alt=""><img src="20-moher/luxor-4.jpg" alt=""><img src="20-moher/luxor-5.jpg" alt=""></div></div>
+<div class="mod"><div><b>Cadeirão relax Mónaco</b> <span class="o p">P</span><small>2 fotos</small></div><div class="fts"><img src="20-moher/monaco-0.jpg" alt=""><img src="20-moher/monaco-1.jpg" alt=""></div></div>
+<div class="mod"><div><b>Cadeirão relax Neo</b> <span class="o p">P</span><small>8 fotos</small></div><div class="fts"><img src="20-moher/neo-0.jpg" alt=""><img src="20-moher/neo-1.jpg" alt=""><img src="20-moher/neo-2.jpg" alt=""><img src="20-moher/neo-3.jpg" alt=""><img src="20-moher/neo-4.jpg" alt=""><img src="20-moher/neo-5.jpg" alt=""><img src="20-moher/neo-6.jpg" alt=""><img src="20-moher/neo-7.jpg" alt=""></div></div>
+<div class="mod"><div><b>Cadeirão relax New Grecia</b> <span class="o p">P</span><small>5 fotos</small></div><div class="fts"><img src="20-moher/new-grecia-0.jpg" alt=""><img src="20-moher/new-grecia-1.jpg" alt=""><img src="20-moher/new-grecia-2.jpg" alt=""><img src="20-moher/new-grecia-3.jpg" alt=""><img src="20-moher/new-grecia-4.jpg" alt=""></div></div>
+<div class="mod"><div><b>Cadeirão relax Nordic</b> <span class="o p">P</span><small>8 fotos</small></div><div class="fts"><img src="20-moher/nordic-0.jpg" alt=""><img src="20-moher/nordic-1.jpg" alt=""><img src="20-moher/nordic-2.jpg" alt=""><img src="20-moher/nordic-3.jpg" alt=""><img src="20-moher/nordic-4.jpg" alt=""><img src="20-moher/nordic-5.jpg" alt=""><img src="20-moher/nordic-6.jpg" alt=""><img src="20-moher/nordic-7.jpg" alt=""></div></div>
+<div class="mod"><div><b>Cadeirão relax Picasso</b> <span class="o p">P</span><small>5 fotos</small></div><div class="fts"><img src="20-moher/picasso-0.jpg" alt=""><img src="20-moher/picasso-1.jpg" alt=""><img src="20-moher/picasso-2.jpg" alt=""><img src="20-moher/picasso-3.jpg" alt=""><img src="20-moher/picasso-4.jpg" alt=""></div></div>
+<div class="mod"><div><b>Cadeirão relax Toledo XL</b> <span class="o p">P</span><small>2 fotos</small></div><div class="fts"><img src="20-moher/toledo-xl-0.jpg" alt=""><img src="20-moher/toledo-xl-1.jpg" alt=""></div></div>
+<div class="mod"><div><b>Cadeirão relax Venecia</b> <span class="o p">P</span><small>7 fotos</small></div><div class="fts"><img src="20-moher/venecia-0.jpg" alt=""><img src="20-moher/venecia-1.jpg" alt=""><img src="20-moher/venecia-2.jpg" alt=""><img src="20-moher/venecia-3.jpg" alt=""><img src="20-moher/venecia-4.jpg" alt=""><img src="20-moher/venecia-5.jpg" alt=""><img src="20-moher/venecia-6.jpg" alt=""></div></div>
+<div class="mod"><div><b>Cadeirão relax Vénus</b> <span class="o p">P</span><small>7 fotos</small></div><div class="fts"><img src="20-moher/venus-0.jpg" alt=""><img src="20-moher/venus-1.jpg" alt=""><img src="20-moher/venus-2.jpg" alt=""><img src="20-moher/venus-3.jpg" alt=""><img src="20-moher/venus-4.jpg" alt=""><img src="20-moher/venus-5.jpg" alt=""><img src="20-moher/venus-6.jpg" alt=""></div></div>
+</div></div></section>
+<section class="bloco"><h3>Cadeirões, poltronas e pufes · 2</h3><p class="nota">subcategoria que já existe</p><div class="quadro"><div class="contentor" style="padding-block:12px">
+<div class="mod"><div><b>Cadeirão Dakota</b> <span class="o p">P</span><small>3 fotos</small></div><div class="fts"><img src="20-moher/dakota-0.jpg" alt=""><img src="20-moher/dakota-1.jpg" alt=""><img src="20-moher/dakota-2.jpg" alt=""></div></div>
+<div class="mod"><div><b>Cadeirão Montana</b> <span class="o p">P</span><small>4 fotos</small></div><div class="fts"><img src="20-moher/montana-0.jpg" alt=""><img src="20-moher/montana-1.jpg" alt=""><img src="20-moher/montana-2.jpg" alt=""><img src="20-moher/montana-3.jpg" alt=""></div></div>
+</div></div></section>
+<section class="bloco"><h3>Cadeirões, poltronas e pufes · 1</h3><p class="nota">subcategoria que já existe</p><div class="quadro"><div class="contentor" style="padding-block:12px">
+<div class="mod"><div><b>Pufes e mesa de apoio</b> <span class="o p">P</span><small>4 fotos</small></div><div class="fts"><img src="20-moher/pouf-mesa-0.jpg" alt=""><img src="20-moher/pouf-mesa-1.jpg" alt=""><img src="20-moher/pouf-mesa-2.jpg" alt=""><img src="20-moher/pouf-mesa-3.jpg" alt=""></div></div>
+</div></div></section>
+<section class="bloco"><h3>Sofás de 3 e 2 lugares · 5</h3><p class="nota">subcategoria que já existe</p><div class="quadro"><div class="contentor" style="padding-block:12px">
+<div class="mod"><div><b>Sofá Aura</b> <span class="o p">P</span><small>4 fotos</small></div><div class="fts"><img src="20-moher/aura-0.jpg" alt=""><img src="20-moher/aura-1.jpg" alt=""><img src="20-moher/aura-2.jpg" alt=""><img src="20-moher/aura-3.jpg" alt=""></div></div>
+<div class="mod"><div><b>Sofá Pure</b> <span class="o p">P</span><small>1 fotos</small></div><div class="fts"><img src="20-moher/pure-0.jpg" alt=""></div></div>
+<div class="mod"><div><b>Sofá Vita</b> <span class="o p">P</span><small>4 fotos</small></div><div class="fts"><img src="20-moher/vita-0.jpg" alt=""><img src="20-moher/vita-1.jpg" alt=""><img src="20-moher/vita-2.jpg" alt=""><img src="20-moher/vita-3.jpg" alt=""></div></div>
+<div class="mod"><div><b>Sofá Zen</b> <span class="o p">P</span><small>1 fotos</small></div><div class="fts"><img src="20-moher/zen-0.jpg" alt=""></div></div>
+<div class="mod"><div><b>Sofá Toledo</b> <span class="o p">P</span><small>1 fotos</small></div><div class="fts"><img src="20-moher/toledo-sofa-0.jpg" alt=""></div></div>
+</div></div></section>
+<section class="bloco"><h3>Sofás-cama · 2</h3><p class="nota">subcategoria que já existe</p><div class="quadro"><div class="contentor" style="padding-block:12px">
+<div class="mod"><div><b>Sofá-cama Fantasy</b> <span class="o p">P</span><small>4 fotos</small></div><div class="fts"><img src="20-moher/fantasy-0.jpg" alt=""><img src="20-moher/fantasy-1.jpg" alt=""><img src="20-moher/fantasy-2.jpg" alt=""><img src="20-moher/fantasy-3.jpg" alt=""></div></div>
+<div class="mod"><div><b>Sofá-cama Fénix</b> <span class="o p">P</span><small>6 fotos</small></div><div class="fts"><img src="20-moher/fenix-0.jpg" alt=""><img src="20-moher/fenix-1.jpg" alt=""><img src="20-moher/fenix-2.jpg" alt=""><img src="20-moher/fenix-3.jpg" alt=""><img src="20-moher/fenix-4.jpg" alt=""><img src="20-moher/fenix-5.jpg" alt=""></div></div>
+</div></div></section>
+<section class="bloco"><h3>No menu e na página Sofás</h3>
+<p class="omit">Sofás passa a ter 5 subcategorias: Sofás de 3 e 2 lugares · Sofás-cama · Chaiselongs e sofás de canto · Cadeirões, poltronas e pufes · <b>Cadeirões relax e elevatórios</b> (nova, URL <code>/sofas/cadeiroes-relax-e-elevatorios</code>). Total da categoria: 18 → 53 produtos. Cada produto tem "Adicionar ao orçamento" como os outros.</p></section>
+</div></body></html>
