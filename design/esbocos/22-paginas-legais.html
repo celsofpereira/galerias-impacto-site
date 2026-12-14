@@ -1,0 +1,162 @@
+<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esboço 22 — Páginas legais</title>
+<link rel="stylesheet" href="../../node_modules/@fontsource/poppins/400.css"><link rel="stylesheet" href="../../node_modules/@fontsource/poppins/500.css"><link rel="stylesheet" href="../../node_modules/@fontsource/poppins/600.css"><link rel="stylesheet" href="../tokens.css">
+<style>
+  body { margin: 0; font: var(--corpo); color: var(--tinta); background: var(--linha); }
+  .doc { max-width: 1300px; margin: 0 auto; padding: var(--espaco-6) var(--espaco-4); display: grid; gap: var(--espaco-7); }
+  .doc > * { min-width: 0; }
+  .doc > header h1 { font: var(--titulo-2); margin: 0; }
+  .estado { font: var(--corpo-sm); color: var(--tinta-suave); margin: 6px 0 0; }
+  .pagina-titulo { font: var(--titulo-1); margin: 0; padding-top: var(--espaco-5); border-top: 4px solid var(--noite); }
+  .bloco > h3 { font: var(--titulo-3); margin: 0 0 4px; }
+  .nota { font: var(--corpo-sm); color: var(--tinta-suave); margin: 0 0 var(--espaco-3); max-width: 960px; }
+  .quadro { background: var(--fundo); box-shadow: var(--sombra-2); overflow: hidden; }
+  .contentor { max-width: var(--contentor); margin: 0 auto; padding: 0 var(--espaco-5); }
+  p { margin: 0; }
+  .o { font: 600 10px/1 var(--fonte); padding: 2px 5px; border-radius: 3px; vertical-align: middle; margin-left: 4px; }
+  .o.s { background: var(--sucesso-suave); color: var(--sucesso); }
+  .o.a { background: var(--info-suave); color: var(--info); }
+  .o.p { background: var(--laranja-suave); color: var(--laranja-texto); }
+  .legenda-origens { display: flex; gap: var(--espaco-4); flex-wrap: wrap; }
+  .traco { width: 48px; height: 3px; background: var(--laranja); margin-bottom: var(--espaco-3); }
+  .sobre { font: var(--sobretitulo); letter-spacing: .08em; text-transform: uppercase; color: var(--laranja-texto); margin-bottom: var(--espaco-2); }
+  .heroi-curto { background: var(--noite); color: var(--sobre-noite); }
+  .heroi-curto .contentor { padding-block: var(--espaco-7); display:grid; gap: var(--espaco-3); }
+  .heroi-curto h2 { font: var(--titulo-1); margin:0; }
+  .legal { display:grid; grid-template-columns: 260px minmax(0,680px); gap: var(--espaco-7); padding-block: var(--espaco-7); }
+  .legal nav { position: sticky; top: 16px; align-self:start; display:grid; gap:6px; font: var(--corpo-sm); border-left:3px solid var(--laranja); padding-left: var(--espaco-4); }
+  .legal nav a { color: var(--indigo); text-decoration:none; }
+  .legal h3 { font: var(--titulo-3); margin: var(--espaco-6) 0 var(--espaco-2); }
+  .legal h3:first-child { margin-top:0; }
+  .legal p, .legal li { margin: 0 0 var(--espaco-3); }
+  .legal ul { padding-left: 22px; margin:0 0 var(--espaco-3); }
+  .mud { background: var(--laranja-suave); padding: 0 3px; }
+  .riscado { text-decoration: line-through; color: var(--tinta-suave); }
+  .pergunta { border-left: 4px solid var(--info); background: var(--info-suave); padding: var(--espaco-3) var(--espaco-4); font: var(--corpo-sm); margin: 0 0 var(--espaco-3); }
+  table.t { border-collapse: collapse; width:100%; font: var(--corpo-sm); margin-bottom: var(--espaco-3); }
+  table.t th, table.t td { border:1px solid var(--linha); padding:8px; text-align:left; vertical-align:top; }
+  table.t th { background: var(--fundo-alt); }
+  @media (max-width: 900px) { .legal { grid-template-columns: 1fr; } .legal nav { position: static; } }
+</style></head><body><div class="doc">
+<header><h1>Esboço 22 — Páginas legais (/privacidade, /termos, /cookies)</h1>
+<p class="estado">Para aprovação · 2026-12-14 · P-18. O rodapé já liga para as três páginas e os formulários ligam para /privacidade. No site atual há só <b>uma</b> página (/politica-privacidade): os três links do rodapé vão todos para ela. Termos e Cookies não têm texto no site atual, por isso são <b>propostas</b>. Os textos legais devem ser validados pelo cliente (ou por quem trata da parte jurídica) antes do lançamento.</p>
+<p class="estado legenda-origens" style="margin-top:12px"><span><span class="o s">S</span> texto do site atual</span><span><span class="o a">A</span> já aprovado</span><span><span class="o p">P</span> proposta nova, por aprovar</span><span><span class="mud">fundo laranja</span> = correção ao texto do site (AO90, gralhas)</span></p></header>
+
+<section class="bloco"><h3>Estrutura comum às três páginas</h3>
+<p class="nota">Herói curto (como Perguntas frequentes), "Última atualização: <i>data</i>" <span class="o p">P</span>, índice das secções à esquerda (fixo ao rolar; no telemóvel fica por cima) e o texto numa coluna de leitura. Sem fotos, sem botões laranja. As três páginas ligam entre si no fim. Ficam com <code>noindex</code> só enquanto o site está em testes (como o resto).</p></section>
+
+<!-- ===================== PRIVACIDADE ===================== -->
+<section class="bloco"><h3>1. /privacidade — Política de Privacidade <span class="o s">S</span> + acrescentos <span class="o p">P</span></h3>
+<p class="nota">O texto do site atual, com as correções a laranja. Os acrescentos a <span class="o p">P</span> descrevem o que o site novo faz de facto (lista de orçamento, estatísticas sem cookies, alojamento). A caixa azul são perguntas para o cliente.</p>
+<div class="quadro">
+<div class="heroi-curto"><div class="contentor"><span style="font:var(--corpo-sm)">Início › Política de Privacidade</span><h2>Política de Privacidade <span class="o s">S</span></h2><p style="font:var(--corpo-sm);opacity:.85">Última atualização: dezembro de 2026 <span class="o p">P</span></p></div></div>
+<div class="contentor legal">
+<nav><a>Responsável pelo tratamento</a><a>Que dados recolhemos</a><a>Finalidades</a><a>Prazo de conservação</a><a>Consentimento</a><a>Direitos dos utilizadores</a><a>Transmissão de dados</a><a>Transferências internacionais</a><a>Dados obrigatórios</a><a>Medidas de proteção</a><a>Cookies</a><a>Alterações</a></nav>
+<div>
+<p>Esta política de privacidade aplica-se a todos os dados pessoais recolhidos através do site www.galeriasimpacto.com. <span class="o s">S</span></p>
+<h3>Responsável pelo Tratamento de Dados <span class="o s">S</span></h3>
+<p>A Galerias Impacto, com sede em Rua Cidade Lourenço Marques n.º 9, Quinta de São Nicolau, 2855-134 Corroios, <span class="mud">Seixal</span>, com o email galeriasimpacto1@gmail.com, é a <span class="mud">responsável</span> pelo tratamento dos seus dados pessoais.</p>
+<p class="pergunta">❓ Nome legal da empresa e NIF (ex.: "… Lda., NIPC …"): não aparecem no site atual. Os Termos precisam deles; aqui ficam recomendados.</p>
+
+<h3>Que dados recolhemos <span class="o p">P</span></h3>
+<p>Recolhemos apenas os dados que nos envia nos formulários do site (pedido de orçamento, marcação de visita e contacto): nome, telefone, email, localidade e a sua mensagem, bem como os produtos que juntar à lista de orçamento.</p>
+<p>A lista de orçamento fica guardada apenas no seu navegador até a enviar. Não a recebemos enquanto não carregar em "Enviar".</p>
+<p class="pergunta">❓ Os campos exatos dependem dos formulários (P-42, deixado para o fim). Ajusto este parágrafo quando os formulários estiverem fechados.</p>
+
+<h3>Finalidades do Tratamento <span class="o s">S</span></h3>
+<p>Os dados pessoais que tratamos através desta página serão unicamente utilizados para as seguintes finalidades:</p>
+<ul><li>Comunicação com clientes e esclarecimento de dúvidas;</li><li>Processamento de pedidos de informação;</li><li>Comunicações de marketing direto (caso tenha consentido no tratamento dos seus dados pessoais para esta finalidade);</li><li>Solicitação de serviços/produtos<span class="mud">.</span></li></ul>
+<p>Para saber como o site é usado, contamos visitas de forma anónima e agregada, sem cookies e sem identificar quem nos visita. <span class="o p">P</span></p>
+
+<h3>Prazo de Conservação <span class="o s">S</span></h3>
+<p>Conservamos os seus dados apenas durante o período que for necessário no âmbito da finalidade para a qual estes foram recolhidos.</p>
+
+<h3>Consentimento <span class="o s">S</span></h3>
+<p>Ao consentir nesta política de privacidade, está a dar permissão para processar os seus dados pessoais especificamente para os fins identificados e selecionados. Se o consentimento for legalmente necessário para o tratamento de dados pessoais, o titular dos dados tem o direito de retirar o seu consentimento em qualquer altura, embora esse direito não comprometa a licitude do tratamento efetuado com base no consentimento previamente dado nem o tratamento posterior dos mesmos dados, baseado noutra base legal, como é o caso de uma obrigação legal a que a Galerias Impacto esteja sujeita. Para retirar o seu consentimento, pode contactar-nos através de carta ou do endereço de e-mail galeriasimpacto1@gmail.com.</p>
+
+<h3>Direitos dos Utilizadores <span class="o s">S</span></h3>
+<p>O utilizador pode exercer a todo o tempo os seus direitos de acesso, retificação, apagamento, limitação, oposição e portabilidade, através de solicitação por qualquer dos seguintes meios:</p>
+<p><b>Correio:</b> Rua Cidade Lourenço Marques n.º 9, Quinta de São Nicolau, 2855-134 Corroios, <span class="mud">Seixal</span><br><b>E-mail:</b> galeriasimpacto1@gmail.com</p>
+<p>O titular poderá ainda apresentar reclamações sobre o tratamento de dados junto da Comissão Nacional de Proteção de Dados<span class="mud"> (www.cnpd.pt)</span>.</p>
+
+<h3>Transmissão de Dados <span class="o s">S</span></h3>
+<p>O tratamento dos dados dos utilizadores poderá ser realizado por um prestador de serviços idóneo, contratado pela Galerias Impacto. Quando tal sucede, a Galerias Impacto toma as medidas adequadas, de forma a assegurar que as entidades que tenham acesso aos dados oferecem as mais elevadas garantias no que respeita à proteção de dados. Assim, qualquer <span class="mud">subcontratado tratará</span> os dados pessoais dos <span class="mud">utilizadores</span>, em nome e por conta da Galerias Impacto, cumprindo rigorosamente as normas legais sobre proteção de dados pessoais, segurança da informação e demais normas aplicáveis.</p>
+<p>O site está alojado na Vercel e as estatísticas de visitas são feitas pela Plausible Analytics, que não usa cookies nem guarda dados pessoais. <span class="o p">P</span></p>
+
+<h3>Transferências Internacionais de Dados <span class="o s">S</span></h3>
+<p>A Galerias Impacto <span class="mud">poderá, no âmbito</span> das finalidades descritas, transferir os <span class="mud">dados do utilizador</span> para fora do território do Espaço Económico Europeu (EEE). Nestes casos, cumprirá rigorosamente as disposições legais aplicáveis, nomeadamente <span class="mud">quanto</span> à determinação da adequabilidade do(s) país(es) de destino no que respeita à proteção de dados pessoais e aos requisitos aplicáveis a tais transferências.</p>
+
+<h3>Carácter obrigatório dos Dados Solicitados <span class="o s">S</span></h3>
+<p>Os dados <span class="mud">dos formulários</span> que estejam identificados com um asterisco (*) <span class="mud">são</span> de preenchimento obrigatório para cumprir a finalidade estabelecida. Como tal, se o utilizador não facultar os mesmos, a Galerias Impacto não poderá atender ao pedido deste.</p>
+<p class="nota">No site atual diz "Os dados que constam no registo de cliente": o site novo não tem registo de cliente, só formulários.</p>
+
+<h3 class="riscado">Decisões Automatizadas <span class="o s">S</span></h3>
+<p class="riscado">A Galerias Impacto poderá elaborar perfis dos utilizadores, o que permitirá a adoção de decisões automatizadas, baseadas nas características pessoais, preferências, histórico de comportamento e localização. Nestes casos, o utilizador terá o direito de obter uma intervenção humana na decisão, de expressar o seu ponto de vista e de impugnar a decisão adotada.</p>
+<p class="pergunta">❓ Proposta: <b>retirar esta secção</b>. O site novo não cria perfis nem toma decisões automáticas, e dizer que o faz assusta quem lê. Se o cliente usar alguma ferramenta de marketing que crie perfis, fica.</p>
+
+<h3>Medidas de <span class="mud">proteção</span> dos Dados Pessoais <span class="o s">S</span></h3>
+<p>A Galerias Impacto aplica diversas medidas técnicas e organizativas adequadas para proteger os dados pessoais dos utilizadores.</p>
+
+<h3>Uso de <span class="mud">cookies</span> <span class="o s">S</span></h3>
+<p>A <span class="mud">Política de Cookies</span> encontra-se disponível no website<span class="mud">: ver <u>Política de Cookies</u></span>.</p>
+
+<h3>Alterações à <span class="mud">Política</span> de Privacidade <span class="o s">S</span></h3>
+<p>Ocasionalmente, a Galerias Impacto atualizará esta Política de Privacidade. Solicitamos-lhe que reveja periodicamente este documento para se manter atualizado.</p>
+</div></div></div></section>
+
+<!-- ===================== COOKIES ===================== -->
+<section class="bloco"><h3>2. /cookies — Política de Cookies <span class="o p">P</span> (não existe no site atual)</h3>
+<p class="nota">Descreve o que o site novo faz. Ponto importante: <b>o site não põe cookies sem um clique da pessoa</b>. O mapa do Google só carrega com "Mostrar mapa" <span class="o a">A</span>, as estatísticas não usam cookies e a lista de orçamento fica no navegador. Por isso <b>proponho não haver barra de cookies</b> (a spec previa uma): menos uma barra à frente de um público 50+, e cumpre a lei porque não há cookies não essenciais antes do consentimento.</p>
+<div class="quadro">
+<div class="heroi-curto"><div class="contentor"><span style="font:var(--corpo-sm)">Início › Política de Cookies</span><h2>Política de Cookies</h2><p style="font:var(--corpo-sm);opacity:.85">Última atualização: dezembro de 2026</p></div></div>
+<div class="contentor legal">
+<nav><a>O que são cookies</a><a>Cookies que usamos</a><a>Mapa do Google</a><a>Lista de orçamento</a><a>Estatísticas</a><a>Como gerir</a></nav>
+<div>
+<h3>O que são cookies</h3>
+<p>Cookies são pequenos ficheiros que um site guarda no seu computador ou telemóvel para se lembrar de informações sobre a sua visita.</p>
+<h3>Cookies que usamos</h3>
+<p>O site da Galerias Impacto não usa cookies de publicidade nem de estatística, e não guarda cookies quando abre as páginas.</p>
+<table class="t"><tr><th>O quê</th><th>Para quê</th><th>Quando</th></tr>
+<tr><td>Mapa do Google</td><td>Mostrar onde fica a loja</td><td>Só depois de carregar em "Mostrar mapa". O Google pode então guardar cookies próprios.</td></tr>
+<tr><td>Lista de orçamento (armazenamento local)</td><td>Lembrar os produtos que juntou ao orçamento</td><td>Quando carrega em "Adicionar ao orçamento". Fica só no seu navegador.</td></tr>
+<tr><td>Estatísticas (Plausible)</td><td>Contar visitas de forma anónima</td><td>Sem cookies e sem dados pessoais.</td></tr></table>
+<h3>Mapa do Google</h3>
+<p>Nas páginas Contactos e Visite-nos, o mapa só aparece quando carrega em "Mostrar mapa". A partir desse momento aplica-se a política de privacidade da Google.</p>
+<h3>Lista de orçamento</h3>
+<p>Os produtos que junta à lista ficam guardados no seu navegador para não se perderem quando muda de página. Pode apagá-los a qualquer momento na página Orçamento ou limpando os dados do navegador.</p>
+<h3>Estatísticas</h3>
+<p>Usamos a Plausible Analytics para saber quantas pessoas visitam o site e que páginas veem. Não usa cookies, não identifica visitantes e os dados ficam na União Europeia.</p>
+<h3>Como gerir</h3>
+<p>Pode bloquear ou apagar cookies nas definições do seu navegador. O site continua a funcionar; só o mapa deixa de aparecer.</p>
+</div></div></div></section>
+
+<!-- ===================== TERMOS ===================== -->
+<section class="bloco"><h3>3. /termos — Termos e Condições <span class="o p">P</span> (não existe no site atual)</h3>
+<p class="nota">Curto e adaptado a um site sem vendas online. Inclui o que a lei pede a uma loja que vende a consumidores: identificação da empresa, Livro de Reclamações e entidade de resolução alternativa de litígios (RAL).</p>
+<div class="quadro">
+<div class="heroi-curto"><div class="contentor"><span style="font:var(--corpo-sm)">Início › Termos e Condições</span><h2>Termos e Condições</h2><p style="font:var(--corpo-sm);opacity:.85">Última atualização: dezembro de 2026</p></div></div>
+<div class="contentor legal">
+<nav><a>Quem somos</a><a>Sobre este site</a><a>Preços e orçamentos</a><a>Fotografias e cores</a><a>Propriedade intelectual</a><a>Livro de Reclamações</a><a>Resolução de litígios</a><a>Lei aplicável</a></nav>
+<div>
+<h3>Quem somos</h3>
+<p>Este site pertence à Galerias Impacto <b>[nome legal ❓]</b>, NIPC <b>[❓]</b>, com sede na Rua Cidade Lourenço Marques n.º 9, Quinta de São Nicolau, 2855-134 Corroios, Seixal. Email: galeriasimpacto1@gmail.com · Telefone: 212 588 975 (custo de chamada para rede fixa nacional).</p>
+<h3>Sobre este site</h3>
+<p>Este site serve para conhecer os nossos produtos e serviços e para nos pedir orçamentos, marcar visitas e contactar-nos. Não é possível comprar nem pagar no site: todas as vendas são feitas na loja, com orçamento.</p>
+<h3>Preços e orçamentos</h3>
+<p>Os preços são sob consulta, porque dependem das medidas, cores e acabamentos de cada móvel. Os orçamentos são gratuitos e sem compromisso. Um pedido de orçamento feito no site não é uma encomenda.</p>
+<h3>Fotografias e cores</h3>
+<p>As fotografias são ilustrativas. As cores e os acabamentos podem variar um pouco em relação ao que vê no ecrã. Recomendamos que veja as amostras na loja.</p>
+<h3>Propriedade intelectual</h3>
+<p>Os textos, fotografias e logótipos deste site pertencem à Galerias Impacto ou aos seus fornecedores e não podem ser copiados sem autorização.</p>
+<h3>Livro de Reclamações</h3>
+<p>Pode apresentar uma reclamação no Livro de Reclamações na loja ou no <u>Livro de Reclamações Eletrónico</u> (www.livroreclamacoes.pt).</p>
+<h3>Resolução alternativa de litígios</h3>
+<p>Em caso de litígio de consumo, pode recorrer a uma entidade de resolução alternativa de litígios: <b>[entidade ❓]</b>. Mais informação no Portal do Consumidor (www.consumidor.gov.pt).</p>
+<p class="pergunta">❓ A lei (Lei 144/2015) obriga a indicar a entidade RAL. O cliente tem de confirmar qual (ex.: o centro de arbitragem a que está aderente ou o CNIACC, de competência nacional).</p>
+<h3>Lei aplicável</h3>
+<p>Estes termos regem-se pela lei portuguesa.</p>
+</div></div></div></section>
+
+<section class="bloco"><h3>Por fazer quando aprovado</h3>
+<p class="nota">3 páginas com um só componente (<code>PaginaLegal.astro</code>) e os textos em <code>src/data/legal.ts</code>; 301 de /politica-privacidade → /privacidade já existe <span class="o a">A</span>. Os ❓ (nome legal, NIPC, entidade RAL, "Decisões automatizadas") ficam marcados no código e registados nos pendentes até o cliente responder.</p></section>
+</div></body></html>

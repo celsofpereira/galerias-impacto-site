@@ -1,0 +1,198 @@
+---
+// Página legal — esboço 22 aprovado (D-038). Textos em src/data/legal.ts.
+import Base from '../layouts/Base.astro';
+import { type PaginaLegal, paginasLegais } from '../data/legal';
+
+interface Props {
+  pagina: PaginaLegal;
+}
+
+const { pagina } = Astro.props;
+const outras = paginasLegais.filter((p) => p.href !== pagina.href);
+---
+
+<Base title={`${pagina.titulo} - Galerias Impacto - Seixal`} description={pagina.descricao}>
+  <main>
+    <section class="heroi-curto">
+      <div class="contentor heroi-curto__in">
+        <nav class="migalhas" aria-label="Migalhas">
+          <a href="/">Início</a> <span aria-hidden="true">›</span> <span aria-current="page">{pagina.titulo}</span>
+        </nav>
+        <h1 class="heroi-curto__titulo">{pagina.titulo}</h1>
+        <p class="heroi-curto__data">Última atualização: {pagina.atualizacao}</p>
+      </div>
+    </section>
+
+    <div class="contentor legal">
+      <nav class="indice" aria-label="Nesta página">
+        {pagina.seccoes.map((s) => <a href={`#${s.id}`}>{s.indice ?? s.titulo}</a>)}
+      </nav>
+
+      <article class="texto">
+        {pagina.intro && <p>{pagina.intro}</p>}
+        {pagina.seccoes.map((s) => (
+          <section id={s.id}>
+            <h2>{s.titulo}</h2>
+            {s.blocos.map((b) =>
+              typeof b === 'string' ? (
+                <p set:html={b} />
+              ) : 'lista' in b ? (
+                <ul>{b.lista.map((l) => <li set:html={l} />)}</ul>
+              ) : (
+                <div class="tabela">
+                  <table>
+                    <thead><tr>{b.tabela.cabecalho.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+                    <tbody>{b.tabela.linhas.map((l) => <tr>{l.map((c, i) => (i === 0 ? <th scope="row">{c}</th> : <td>{c}</td>))}</tr>)}</tbody>
+                  </table>
+                </div>
+              ),
+            )}
+          </section>
+        ))}
+
+        <nav class="outras" aria-label="Outras páginas legais">
+          {outras.map((p) => <a href={p.href}>{p.titulo}</a>)}
+        </nav>
+      </article>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .heroi-curto {
+    color: var(--sobre-noite);
+    background: var(--noite);
+  }
+
+  .heroi-curto__in {
+    display: grid;
+    gap: var(--espaco-3);
+    padding-block: var(--espaco-7);
+  }
+
+  .migalhas,
+  .heroi-curto__data {
+    font: var(--corpo-sm);
+  }
+
+  .migalhas a {
+    color: inherit;
+  }
+
+  .heroi-curto__data {
+    opacity: 0.9;
+  }
+
+  .heroi-curto__titulo {
+    font: var(--titulo-1);
+  }
+
+  .legal {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--espaco-6);
+    padding-block: var(--espaco-7) var(--espaco-8);
+  }
+
+  .indice {
+    display: grid;
+    gap: var(--espaco-2);
+    padding-left: var(--espaco-4);
+    font: var(--corpo-sm);
+    border-left: 3px solid var(--laranja);
+  }
+
+  .indice a {
+    color: var(--indigo);
+    text-decoration: none;
+  }
+
+  .indice a:hover {
+    text-decoration: underline;
+  }
+
+  .texto {
+    max-width: var(--coluna-texto);
+  }
+
+  .texto section {
+    scroll-margin-top: 120px;
+  }
+
+  .texto h2 {
+    margin: var(--espaco-6) 0 var(--espaco-3);
+    font: var(--titulo-3);
+  }
+
+  .texto section:first-child h2 {
+    margin-top: 0;
+  }
+
+  .texto p,
+  .texto ul {
+    margin-bottom: var(--espaco-4);
+  }
+
+  .texto ul {
+    padding-left: var(--espaco-5);
+  }
+
+  .texto li {
+    margin-bottom: var(--espaco-2);
+  }
+
+  .texto :global(a) {
+    color: var(--indigo);
+    overflow-wrap: anywhere;
+  }
+
+  .tabela {
+    margin-bottom: var(--espaco-4);
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    font: var(--corpo-sm);
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    padding: var(--espaco-3);
+    text-align: left;
+    vertical-align: top;
+    border: 1px solid var(--linha);
+  }
+
+  thead th {
+    background: var(--fundo-alt);
+  }
+
+  tbody th {
+    font-weight: 600;
+  }
+
+  .outras {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-5);
+    margin-top: var(--espaco-7);
+    padding-top: var(--espaco-5);
+    font-weight: 500;
+    border-top: 1px solid var(--linha);
+  }
+
+  @media (min-width: 900px) {
+    .legal {
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: var(--espaco-8);
+    }
+
+    .indice {
+      position: sticky;
+      top: 120px;
+      align-self: start;
+    }
+  }
+</style>

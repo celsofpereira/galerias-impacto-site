@@ -40,7 +40,7 @@ O que falta decidir, receber ou fazer. Quando um ponto fica resolvido, regista-s
 | P-16 | **Página `/inspiracao`:** entra na v1? (`/projetos` já está feita, D-034) | Cliente + LT | Dependem de P-10. |
 | P-26 | **Marcas:** com que marcas trabalha a loja (por exemplo, Molaflex)? | Cliente | Para o filtro "Marca" nos colchões (navegacao.md Q6). |
 | P-27 | **"Em exposição na loja":** a loja consegue manter esta etiqueta atualizada? | Cliente | Se não conseguir, a etiqueta e o filtro saem (navegacao.md Q7). |
-| P-18 | **Textos legais:** termos, privacidade e cookies | Cliente | Ligação ao Livro de Reclamações. |
+| P-50 | **Dados legais em falta:** nome legal da empresa e NIPC (Termos e Condições); entidade de resolução alternativa de litígios (RAL, Lei 144/2015); confirmar que a secção "Decisões automatizadas" pode sair da Política de Privacidade; validação jurídica das 3 páginas. | Cliente | As páginas já existem (D-038), com "[… a confirmar]" no lugar dos dados. Alterar em `src/data/legal.ts`. |
 
 ## ⚪ Podem esperar
 
@@ -62,6 +62,7 @@ Notas que não bloqueiam a construção. Resolvem-se todas no fim, numa só rond
 | P-46 | **Perguntas frequentes por confirmar com o cliente:** (1) entregas a mais de 30 km: "em qualquer ponto do país, com viaturas próprias; o custo fica no orçamento"; (2) "Porque é que o site não mostra preços?" (móveis ajustáveis em medidas, cores e acabamentos). Faltam ainda respostas sobre formas de pagamento, prazos de entrega e garantia dos colchões. | Já estão online (D-033). Ajustar em `src/data/perguntas.ts`. |
 | P-47 | **Fotos de fornecedores (Movimar, Moher):** confirmar com o cliente que pode usá-las no site (normalmente os revendedores podem). | Antes de as publicar nas páginas por medida e nos produtos novos. |
 | P-48 | **Características dos produtos Moher** (35, D-036): motores (relax, elevatório, giratório), medidas, tecidos e cores. Pedir ao cliente o catálogo ou as fichas do fornecedor. | Os produtos já estão online, só com fotos e nome. |
+| P-49 | **Campanha para a página Promoções:** o site atual não tem página de promoções (`/promocoes` dá 404; só há a frase "Promoções vantajosas"). Pedir ao cliente a campanha atual ou a próxima: produtos, descontos, datas e fotos. | A página e o link "Promoções" no menu só se fazem quando houver campanha ativa (navegacao.md, Q5). Até lá, o link fica escondido. |
 | P-29 | **Fotos pequenas nas categorias:** sofás (756px), colchões (900px), salas de jantar (1000px) | Ampliadas e tratadas (esboço 03b), mas originais maiores seriam melhores (ligado a P-06). Quartos já tem foto nova em alta resolução. |
 | P-30 | **Originais sem marca de água:** cozinha-05, cozinha-06, cozinha-18, ripados e sofás | Por agora a marca de água foi cortada da imagem (`design/assets/heroi/`, `design/assets/categorias/`; nas páginas de Cozinhas e Portas e chão foram cortados os 18% de baixo das 53 fotos, D-029). Com os originais, deixa de ser preciso cortar. |
 | P-33 | **Acabamentos dos roupeiros e cozinhas:** lista e amostras (cores, materiais, portas) | Previstos na spec para "Soluções por medida". O site atual não tem esta informação. Pedir ao cliente. Também faltam textos próprios e testemunhos de cozinhas e de portas e chão (D-029). |
@@ -75,6 +76,7 @@ Notas que não bloqueiam a construção. Resolvem-se todas no fim, numa só rond
 
 | # | Pendente | Decisão |
 |---|---|---|
+| P-18 | Textos legais: termos, privacidade e cookies | D-038: Privacidade com o texto do site atual (corrigido); Termos e Cookies propostos e aprovados; sem barra de cookies. Dados em falta na P-50. |
 | P-28 | Perguntas frequentes: lista de perguntas e respostas | D-033: 11 perguntas aprovadas pelo Celso, feitas com factos do site; 2 respostas a confirmar com o cliente (P-46). |
 | P-41 | Esboço das alterações da reunião | D-028 (2026-12-14): esboço 12 aprovado e construído |
 | P-03 | Preços nos produtos | D-026 (2026-11-23): sem preços, só o produto e "Pedir orçamento" |

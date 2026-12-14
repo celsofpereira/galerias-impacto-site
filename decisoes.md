@@ -5,6 +5,25 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-038 · 2026-12-14 · Páginas legais e sem barra de cookies (esboço 22)
+**Decisão:** aprovado o [esboço 22](design/esbocos/22-paginas-legais.html). Ficam feitas `/privacidade`, `/termos` e `/cookies`, que o rodapé e os formulários já ligavam. Resolve a P-18.
+- **Política de Privacidade:**
+  - É o texto de `/politica-privacidade` do site atual, com correções AO90 e de gralhas. "Registo de cliente" passa a "formulários" e acrescenta-se o link da CNPD.
+  - Acrescentos aprovados: que dados recolhemos, a lista de orçamento que fica no navegador, estatísticas sem cookies (Plausible) e alojamento na Vercel.
+  - Sai a secção "Decisões Automatizadas": o site não cria perfis. O cliente confirma (P-50).
+- **Termos e Condições** (não existiam; proposta aprovada):
+  - Quem somos; o site não vende (as vendas são na loja, com orçamento); preços sob consulta e orçamentos gratuitos; fotografias ilustrativas; propriedade intelectual.
+  - Livro de Reclamações, resolução alternativa de litígios e lei portuguesa.
+  - Nome legal, NIPC e entidade RAL aparecem como "[… a confirmar]" (P-50).
+- **Política de Cookies** (não existia; proposta aprovada): descreve o que o site faz de facto, numa tabela com o mapa do Google, a lista de orçamento e as estatísticas.
+- **Sem barra de cookies.** Substitui a barra prevista na spec. O site não guarda cookies sem um clique: o mapa só carrega com "Mostrar mapa", a lista de orçamento usa armazenamento local e a Plausible não usa cookies. Se um dia entrar uma ferramenta com cookies (ex.: Meta Pixel, Google Analytics), a barra volta a ser precisa.
+- **Formato:**
+  - Um componente (`PaginaLegal.astro`), textos em `src/data/legal.ts` e morada e email vindos de `loja.ts`.
+  - Herói curto com a data da última atualização, índice fixo à esquerda (por cima no telemóvel) e texto na coluna de leitura.
+  - No fim, links para as outras duas páginas.
+
+---
+
 ### D-037 · 2026-12-14 · Página de pesquisa e sugestões no cabeçalho (esboço 21)
 **Decisão:** aprovado o [esboço 21](design/esbocos/21-pesquisa.html). A caixa "Procurar móveis…" do cabeçalho e o ícone da lupa no telemóvel abrem `/pesquisa?q=`.
 - **Onde procura:** nos 400 produtos (nome, subcategoria e categoria), nas categorias e subcategorias do catálogo e nas 3 páginas por medida.
