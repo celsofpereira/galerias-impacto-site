@@ -5,6 +5,25 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-033 · 2026-12-14 · Páginas Serviços e Perguntas frequentes (esboço 17)
+**Decisão:** aprovado o [esboço 17](design/esbocos/17-servicos-faq.html).
+- **/servicos** (substitui /transporte-montagem, 301 já configurado):
+  - Herói com a foto da carrinha da loja, na versão original de 2000px. No ecrã largo a foto fica na metade direita, para o texto não ficar por cima das letras da carrinha.
+  - "Transporte e montagem" e o texto da página do site, com duas correções: "de todos os seus" e maiúsculas a meio da frase.
+  - Botões "Pedir orçamento" (abre /contactos#visita já com o assunto "Pedir orçamento") e "Ligar 929 143 784" (Coordenação da loja e equipas de distribuição).
+  - Os 4 serviços grátis com o texto do site e as âncoras do rodapé (#entrega-e-montagem, #assistencia-tecnica, e também #orcamentos). O subtítulo "Durante os primeiros 2 anos" é texto novo aprovado.
+  - A faixa "Orçamentos gratuitos · Assistência técnica ao cliente · Transporte em viaturas próprias · Promoções vantajosas", depois "Ver perguntas frequentes", Testemunhos e "Visite-nos!".
+  - **Sem as 3 fotos da página antiga:** são imagens de banco da Wix (prefixo 11062b_), com licença só para sites alojados na Wix.
+- **/perguntas-frequentes** (resolve P-28):
+  - 11 perguntas em 3 temas (Entrega e montagem · Orçamentos · Visitar a loja), com atalhos no topo.
+  - Acordeão nativo (`<details name>`, abre uma de cada vez, sem JavaScript) e dados estruturados FAQPage.
+  - Fecha com "Não encontrou a resposta?" (Contactos · WhatsApp) e o "Visite-nos!" com "Ligar".
+  - Perguntas e redação aprovadas; as respostas usam só factos do site. Morada e horário vêm de `loja.ts`.
+  - Duas respostas estão online mas a confirmar com o cliente (P-46).
+  - Dados em `src/data/perguntas.ts`, para passar depois para o Sanity (P-37).
+
+---
+
 ### D-032 · 2026-12-14 · Páginas Contactos e Sobre nós (esboço 16)
 **Decisão:** aprovado o [esboço 16](design/esbocos/16-contactos-sobre.html). Os textos vêm das páginas Contactos, Início e Transporte e montagem do site atual. Os dados vêm de `src/data/loja.ts`.
 - **/contactos:**

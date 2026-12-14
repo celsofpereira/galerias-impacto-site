@@ -1,0 +1,194 @@
+<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esboço 17 — Serviços e Perguntas frequentes</title>
+<link rel="stylesheet" href="../../node_modules/@fontsource/poppins/400.css"><link rel="stylesheet" href="../../node_modules/@fontsource/poppins/500.css"><link rel="stylesheet" href="../../node_modules/@fontsource/poppins/600.css"><link rel="stylesheet" href="../tokens.css">
+<style>
+  body { margin: 0; font: var(--corpo); color: var(--tinta); background: var(--linha); }
+  .doc { max-width: 1300px; margin: 0 auto; padding: var(--espaco-6) var(--espaco-4); display: grid; gap: var(--espaco-7); }
+  .doc > * { min-width: 0; }
+  .doc > header h1 { font: var(--titulo-2); margin: 0; }
+  .estado { font: var(--corpo-sm); color: var(--tinta-suave); margin: 6px 0 0; }
+  .pagina-titulo { font: var(--titulo-1); margin: 0; padding-top: var(--espaco-5); border-top: 4px solid var(--noite); }
+  .bloco > h3 { font: var(--titulo-3); margin: 0 0 4px; }
+  .nota { font: var(--corpo-sm); color: var(--tinta-suave); margin: 0 0 var(--espaco-3); max-width: 960px; }
+  .quadro { background: var(--fundo); box-shadow: var(--sombra-2); overflow: hidden; }
+  .contentor { max-width: var(--contentor); margin: 0 auto; padding: 0 var(--espaco-5); }
+  p { margin: 0; }
+  .o { font: 600 10px/1 var(--fonte); padding: 2px 5px; border-radius: 3px; vertical-align: middle; margin-left: 4px; }
+  .o.s { background: var(--sucesso-suave); color: var(--sucesso); }
+  .o.a { background: var(--info-suave); color: var(--info); }
+  .o.p { background: var(--laranja-suave); color: var(--laranja-texto); }
+  .legenda-origens { display: flex; gap: var(--espaco-4); flex-wrap: wrap; }
+  .traco { width: 48px; height: 3px; background: var(--laranja); margin-bottom: var(--espaco-3); }
+  .sobre { font: var(--sobretitulo); letter-spacing: .08em; text-transform: uppercase; color: var(--laranja-texto); margin-bottom: var(--espaco-2); }
+  .h2 { font: var(--titulo-1); margin: 0 0 var(--espaco-6); }
+  .sec { padding: var(--espaco-8) 0; }
+  .alt { background: var(--fundo-alt); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 var(--espaco-6); font: var(--botao); border: 2px solid currentColor; color: var(--indigo); }
+  .btn--laranja { background: var(--laranja); border-color: var(--laranja); color: var(--sobre-laranja); }
+  .btn--claro { color: var(--sobre-noite); }
+
+  .heroi { position: relative; min-height: 500px; display: flex; align-items: flex-end; color: var(--sobre-noite); }
+  .heroi img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .heroi::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, var(--veu) 0%, var(--veu) 40%, transparent 80%); }
+  .heroi .contentor { position: relative; z-index: 2; width: 100%; padding-bottom: var(--espaco-8); display: grid; gap: var(--espaco-3); }
+  .heroi .sub { font: var(--sobretitulo); letter-spacing: .08em; text-transform: uppercase; display: flex; gap: 12px; align-items: center; }
+  .heroi .sub::before { content: ""; width: 32px; height: 2px; background: var(--laranja); }
+  .heroi h2 { font: var(--display); margin: 0; }
+  .heroi p.txt { font: var(--corpo-lg); max-width: 600px; }
+  .botoes { display: flex; flex-wrap: wrap; gap: var(--espaco-3); margin-top: var(--espaco-3); }
+
+  .faixa { background: var(--fundo-alt); }
+  .faixa .contentor { padding-block: var(--espaco-6); display: flex; justify-content: space-between; align-items: center; gap: var(--espaco-5); flex-wrap: wrap; }
+  .faixa p { font: var(--titulo-4); max-width: 640px; }
+  .faixa ul { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--espaco-5); font: var(--corpo-sm); font-weight: 500; }
+  .faixa li::before { content: "✓"; color: var(--laranja); margin-right: 6px; font-weight: 700; }
+
+  .passos { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--espaco-4); list-style: none; margin: 0; padding: 0; }
+  .passos li { border: 1px solid var(--linha); padding: var(--espaco-5) var(--espaco-4); display: grid; gap: 6px; }
+  .passos li:first-child { border-color: var(--laranja); box-shadow: var(--sombra-2); transform: translateY(-8px); border-bottom: 4px solid var(--laranja); }
+  .passos b { font: var(--titulo-2); color: var(--laranja); } .passos strong { font: var(--titulo-4); } .passos span { color: var(--tinta-suave); }
+
+  .projetos { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--espaco-3); }
+  .projetos img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
+  .ver-mais { margin-top: var(--espaco-5); text-align: center; }
+
+  .grupo + .grupo { margin-top: var(--espaco-7); }
+  .grupo h4 { font: var(--titulo-3); margin: 0 0 var(--espaco-4); display: flex; align-items: baseline; gap: 12px; }
+  .grupo h4 small { font: var(--corpo-sm); color: var(--tinta-suave); }
+  .cat { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--espaco-4); }
+  .cat figure { margin: 0; background: var(--superficie); border: 1px solid var(--linha); }
+  .cat img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+  .cat figcaption { padding: var(--espaco-3); font: 600 16px/1.35 var(--fonte); }
+  .filtros { display: flex; gap: var(--espaco-2); margin-bottom: var(--espaco-6); flex-wrap: wrap; }
+  .chip { font: 500 16px/1 var(--fonte); padding: 14px 20px; border-radius: 999px; background: var(--indigo-suave); color: var(--indigo); }
+  .chip--on { background: var(--noite); color: var(--sobre-noite); }
+
+  .pedido { background: var(--noite); color: var(--sobre-noite); }
+  .pedido .contentor { display: grid; grid-template-columns: 1fr 1.2fr; gap: var(--espaco-8); padding-block: var(--espaco-8); }
+  .pedido h3 { font: var(--titulo-1); margin: 0 0 var(--espaco-4); }
+  .pedido .lado p { opacity: .9; } .pedido .lado p + p { margin-top: var(--espaco-3); }
+  .pedido .tel { font: 600 28px/1.2 var(--fonte); display: block; margin-top: var(--espaco-5); }
+  .pedido .tel small { display: block; font: var(--legenda); opacity: .8; margin-top: 4px; }
+  .form { background: var(--fundo); color: var(--tinta); padding: var(--espaco-6); display: grid; gap: var(--espaco-3); }
+  .form span.campo { display: block; border: 2px solid var(--linha-forte); min-height: 52px; padding: 14px; color: var(--tinta-suave); }
+  .form label { font-weight: 600; }
+
+  .pergunta { background: var(--laranja-suave); border-left: 4px solid var(--laranja); padding: var(--espaco-3) var(--espaco-4); font: var(--corpo-sm); }
+  .omit { font: var(--corpo-sm); color: var(--tinta-suave); padding: var(--espaco-4); border: 2px dashed var(--linha-forte); }
+</style>
+<style>
+  .heroi-curto { background: var(--noite); color: var(--sobre-noite); }
+  .heroi-curto .contentor { padding-block: var(--espaco-8); display:grid; gap: var(--espaco-3); }
+  .heroi-curto h2 { font: var(--display); margin:0; }
+  .heroi-curto p { font: var(--corpo-lg); max-width: 680px; }
+  .tels { display:grid; grid-template-columns:repeat(4,1fr); gap: var(--espaco-4); }
+  .tel-card { border:1px solid var(--linha); padding: var(--espaco-5); display:grid; gap:8px; align-content:start; background: var(--superficie); }
+  .tel-card small { color: var(--tinta-suave); font: var(--legenda); }
+  .tel-card strong { font: 600 26px/1.2 var(--fonte); color: var(--indigo); }
+  .tel-card .dep { font-weight:600; }
+  .extra { display:flex; gap: var(--espaco-6); margin-top: var(--espaco-5); flex-wrap:wrap; font-weight:500; }
+  .duas { display:grid; grid-template-columns: 1fr 1.2fr; gap: var(--espaco-8); align-items:start; }
+  .numeros { display:grid; grid-template-columns:repeat(4,1fr); gap: var(--espaco-4); text-align:center; }
+  .numeros b { display:block; font: 600 48px/1.1 var(--fonte); color: var(--laranja-texto); }
+  .serv { display:grid; grid-template-columns:repeat(4,1fr); gap: var(--espaco-4); }
+  .serv div { border-top: 3px solid var(--laranja); padding-top: var(--espaco-3); }
+  .serv h4 { font: var(--titulo-4); margin:0 0 6px; }
+  .serv p { color: var(--tinta-suave); font: var(--corpo-sm); }
+  .ph { background: var(--fundo-alt); border: 2px dashed var(--linha-forte); padding: var(--espaco-5); text-align:center; color: var(--tinta-suave); }
+  .heroi { min-height: 420px; }
+<style>
+  .heroi-f { position:relative; min-height:440px; color: var(--sobre-noite); background: var(--noite); }
+  .heroi-f img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.45; }
+  .heroi-f .contentor { position:relative; padding-block: var(--espaco-9, 96px); display:grid; gap: var(--espaco-3); max-width: 760px; margin-left: max(var(--espaco-5), calc((100% - var(--contentor))/2)); }
+  .heroi-f h2 { font: var(--display); margin:0; }
+  .heroi-f p { font: var(--corpo-lg); }
+  .botoes { display:flex; gap: var(--espaco-3); flex-wrap:wrap; margin-top: var(--espaco-3); }
+  .bl { display:grid; grid-template-columns: 64px 1fr; gap: var(--espaco-5); padding-block: var(--espaco-6); border-top:1px solid var(--linha); }
+  .bl:first-of-type { border-top:0; }
+  .bl .ic { width:64px; height:64px; border:2px solid var(--laranja); display:grid; place-items:center; font-size:28px; }
+  .bl h4 { font: var(--titulo-3); margin:0 0 4px; }
+  .bl .sub { color: var(--laranja-texto); font-weight:600; margin-bottom: 8px; display:block; }
+  .bl .ancora { font: var(--legenda); color: var(--tinta-suave); }
+  .faixa { display:flex; gap: var(--espaco-6); flex-wrap:wrap; justify-content:center; padding: var(--espaco-5); background: var(--superficie); font-weight:500; }
+  .grupo-faq { margin-top: var(--espaco-6); }
+  .grupo-faq h4 { font: var(--titulo-3); margin: 0 0 var(--espaco-3); }
+  details { border-top:1px solid var(--linha); padding: var(--espaco-4) 0; }
+  details:last-child { border-bottom:1px solid var(--linha); }
+  summary { font: 600 19px/1.4 var(--fonte); cursor:pointer; }
+  details p { margin-top: var(--espaco-3); max-width: 760px; color: var(--tinta-suave); }
+  .chips { display:flex; gap: var(--espaco-2); flex-wrap:wrap; }
+  .chip { font: 500 16px/1 var(--fonte); padding: 14px 20px; border-radius: 999px; background: var(--indigo-suave); color: var(--indigo); }
+  .ajuda { background: var(--noite); color: var(--sobre-noite); padding: var(--espaco-7) var(--espaco-5); display:grid; gap: var(--espaco-3); }
+  .ajuda .h2 { color: inherit; }
+</style></head><body><div class="doc">
+<header><h1>Esboço 17 — Serviços e Perguntas frequentes</h1>
+<p class="estado">Para aprovação · 2026-12-14 · Os textos dos serviços vêm da página <b>Transporte e montagem</b> do site atual (galeriasimpacto.com/transporte-montagem, que passa a /servicos por 301). O site atual <b>não tem</b> perguntas frequentes (P-28): as respostas usam só factos que já estão no site, mas as perguntas e a redação são propostas.</p>
+<p class="estado legenda-origens" style="margin-top:12px"><span><span class="o s">S</span> texto do site atual</span><span><span class="o a">A</span> já aprovado</span><span><span class="o p">P</span> proposta nova, por aprovar</span></p></header>
+
+<h2 class="pagina-titulo">A · /servicos</h2>
+
+<section class="bloco"><h3>1. Herói com a foto da carrinha da loja</h3>
+<div class="quadro heroi-f"><img src="https://static.wixstatic.com/media/a98268_80584b1811364f528c89f1e4e1ce7ea5~mv2.jpg" alt=""><div class="contentor">
+<span style="font:var(--corpo-sm)">Início › Serviços</span>
+<span class="sobre" style="color:var(--sobre-noite)">Serviços <span class="o a">A</span></span>
+<h2>Transporte e montagem <span class="o s">S</span></h2>
+<p>A Galerias Impacto faz a entrega, montagem, transporte e assistência técnica de todos os seus produtos, móveis, mobiliário, entre outros equipamentos. Procura empresa de móveis? Fale connosco! <span class="o s">S</span></p>
+<div class="botoes"><span class="btn btn--laranja">Pedir orçamento <span class="o p">P</span></span><span class="btn btn--claro">Ligar 929 143 784</span></div>
+</div></div>
+<p class="nota" style="margin-top:8px">Foto da carrinha da própria loja (original de 2000px no site atual, melhor do que a de 1000px que já usamos no "Visite-nos!"). "Ligar" usa o número da <b>Coordenação da loja e equipas de distribuição</b> <span class="o s">S</span>. Correções ao texto do site: "de todo os seus" → "de todos os seus"; maiúsculas a meio da frase passam a minúsculas.</p></section>
+
+<section class="bloco"><h3>2. Os 4 serviços grátis, um bloco cada (com âncoras para o rodapé)</h3>
+<div class="quadro"><div class="contentor sec">
+<div class="bl" id="entrega-e-montagem"><span class="ic">🚚</span><div><h4>Entregas grátis <span class="o s">S</span></h4><span class="sub">Distâncias até 30 km <span class="o s">S</span></span><p>Ao adquirir a sua mobília nas Galerias Impacto não precisa de se preocupar em alugar veículos para o transporte das mesmas. Utilizando um serviço especializado faremos chegar os seus móveis até à sua morada no dia e hora pretendidos. <span class="o s">S</span></p><span class="ancora">âncora #entrega-e-montagem</span></div></div>
+<div class="bl"><span class="ic">🔧</span><div><h4>Montagem grátis <span class="o s">S</span></h4><p>Após o transporte da sua mobília, não se preocupe com a sua montagem. Nas Galerias Impacto existem técnicos especializados que garantem a montagem da sua mobília em perfeitas condições sem custos adicionais. <span class="o s">S</span></p></div></div>
+<div class="bl" id="assistencia-tecnica"><span class="ic">🛠</span><div><h4>Assistência grátis <span class="o s">S</span></h4><span class="sub">Durante os primeiros 2 anos <span class="o p">P</span></span><p>Precisa afinar alguma mobília? Encontrou algum problema no mobiliário e não sabe como resolver? Contacte-nos que nós resolvemos o seu problema gratuitamente* durante os primeiros 2 anos. <span class="o s">S</span></p><p style="font:var(--legenda);color:var(--tinta-suave);margin-top:6px">*Apenas mobiliário fornecido pelas Galerias Impacto. <span class="o s">S</span></p><span class="ancora">âncora #assistencia-tecnica</span></div></div>
+<div class="bl" id="orcamentos"><span class="ic">📋</span><div><h4>Orçamentos grátis <span class="o s">S</span></h4><p>Na Galerias Impacto fazemos diversos orçamentos gratuitos. Fornecemos orçamentos para todos os nossos produtos, incluindo a respetiva entrega, montagem e assistência técnica, mas também orçamentos à medida das soluções dos nossos clientes. <span class="o s">S</span></p></div></div>
+</div></div>
+<p class="nota" style="margin-top:8px">No site, os ícones são os mesmos da faixa de serviços (o emoji aqui é só marcador). Fica sem fotos: as 3 fotos da página antiga (ferramentas, mudança, berbequim) são <b>imagens de banco da Wix</b> (prefixo 11062b_), cuja licença só cobre sites alojados na Wix, por isso não as usamos. "respectiva" → "respetiva" (AO90).</p></section>
+
+<section class="bloco"><h3>3. Faixa de serviços + ligação às perguntas</h3>
+<div class="quadro"><div class="faixa"><span>Orçamentos gratuitos</span><span>Assistência técnica ao cliente</span><span>Transporte em viaturas próprias</span><span>Promoções vantajosas</span> <span class="o s">S</span></div>
+<div class="contentor sec" style="text-align:center"><span class="btn">Ver perguntas frequentes <span class="o p">P</span></span></div></div>
+<p class="nota" style="margin-top:8px">A faixa é o componente <code>FaixaServicos</code> que já existe. Depois disto vêm os Testemunhos e o "Visite-nos!" (iguais aos do Sobre nós).</p></section>
+
+<h2 class="pagina-titulo">B · /perguntas-frequentes</h2>
+
+<section class="bloco"><h3>1. Herói curto + atalhos por tema</h3>
+<div class="quadro heroi-curto"><div class="contentor">
+<span style="font:var(--corpo-sm)">Início › Perguntas frequentes</span>
+<h2>Perguntas frequentes <span class="o a">A</span></h2>
+<p>As respostas às dúvidas mais comuns sobre entregas, orçamentos e visitas à loja. <span class="o p">P</span></p>
+</div></div>
+<div class="quadro"><div class="contentor sec"><div class="chips"><span class="chip">Entrega e montagem</span><span class="chip">Orçamentos</span><span class="chip">Visitar a loja</span> <span class="o p">P</span></div></div></div></section>
+
+<section class="bloco"><h3>2. Perguntas em acordeão (abre uma de cada vez com toque; todas indexáveis com dados estruturados FAQPage)</h3>
+<div class="quadro"><div class="contentor sec">
+
+<div class="grupo-faq"><h4>Entrega e montagem <span class="o p">P</span></h4>
+<details open><summary>A entrega é grátis? <span class="o p">P</span></summary><p>Sim, para distâncias até 30 km da loja, em Corroios. Fazemos chegar os seus móveis até à sua morada no dia e hora pretendidos. <span class="o p">P</span> <i>(factos do site)</i></p></details>
+<details open><summary>E se eu morar a mais de 30 km? <span class="o p">P</span></summary><p>Também entregamos, com transporte em viaturas próprias. O custo da entrega fica indicado no orçamento. <span class="o p">P</span> <i>(a confirmar com o cliente: até onde entregam e como cobram)</i></p></details>
+<details><summary>A montagem tem custos? <span class="o p">P</span></summary><p>Não. Os nossos técnicos especializados montam a sua mobília em perfeitas condições, sem custos adicionais. <span class="o p">P</span> <i>(factos do site)</i></p></details>
+<details><summary>O que faço se um móvel tiver um problema depois da montagem? <span class="o p">P</span></summary><p>Contacte-nos: resolvemos o problema gratuitamente durante os primeiros 2 anos. Válido apenas para mobiliário fornecido pelas Galerias Impacto. <span class="o p">P</span> <i>(factos do site)</i></p></details>
+</div>
+
+<div class="grupo-faq"><h4>Orçamentos <span class="o p">P</span></h4>
+<details><summary>Os orçamentos são gratuitos? <span class="o p">P</span></summary><p>Sim. Fazemos orçamentos gratuitos para todos os nossos produtos, incluindo a entrega, montagem e assistência técnica, e também para soluções por medida. <span class="o p">P</span> <i>(factos do site)</i></p></details>
+<details><summary>Porque é que o site não mostra preços? <span class="o p">P</span></summary><p>Muitos dos nossos móveis podem ser ajustados em medidas, cores e acabamentos, por isso preparamos um orçamento para cada pedido. Junte os produtos que lhe interessam à lista de orçamento e envie-nos o pedido. <span class="o p">P</span> <i>(a confirmar com o cliente)</i></p></details>
+<details><summary>Como peço um orçamento? <span class="o p">P</span></summary><p>Pode juntar produtos à lista de orçamento e enviar o pedido pelo site, ligar-nos, enviar uma mensagem pelo WhatsApp ou visitar a loja. <span class="o p">P</span></p></details>
+<details><summary>Fazem móveis por medida? <span class="o p">P</span></summary><p>Sim: roupeiros, cozinhas, portas e chão por medida. <span class="o p">P</span> <i>(cada um liga para a sua página)</i></p></details>
+</div>
+
+<div class="grupo-faq"><h4>Visitar a loja <span class="o p">P</span></h4>
+<details><summary>Onde fica a loja? <span class="o p">P</span></summary><p>Estamos situados na Quinta de São Nicolau, em Corroios, junto à pastelaria Santa Isabel e parque infantil. Rua Cidade Lourenço Marques, nº 9, 2855-134 Corroios, Seixal. <span class="o s">S</span></p></details>
+<details><summary>Qual é o horário? <span class="o p">P</span></summary><p>Segunda a sábado, das 09h às 13h e das 15h às 19h. Domingos e feriados: encerrado. Em julho e agosto, ao sábado, encerramos às 13h. <span class="o s">S</span></p></details>
+<details><summary>Preciso de marcar a visita? <span class="o p">P</span></summary><p>Não é obrigatório, mas pode marcar a sua visita com um dos nossos especialistas para um atendimento mais personalizado. Para orçamentos de roupeiros e/ou cozinhas, pedimos que chegue sempre com o mínimo de 1h de antecedência em relação aos horários de fecho. <span class="o s">S</span> + <span class="o p">P</span></p></details>
+</div>
+</div></div>
+<p class="nota" style="margin-top:8px">Morada, horário e telefones vêm de <code>src/data/loja.ts</code>, por isso mudam sozinhos se os dados mudarem. As perguntas ficam num ficheiro de dados (<code>src/data/perguntas.ts</code>), fácil de passar depois para o Sanity (P-37). Ficou de fora, por falta de informação: formas de pagamento, prazos de entrega, garantia dos colchões. Podemos acrescentar quando o cliente responder.</p></section>
+
+<section class="bloco"><h3>3. Não encontrou a resposta?</h3>
+<div class="quadro ajuda"><p class="h2">Não encontrou a resposta? <span class="o p">P</span></p><p>Fale connosco. Responderemos às suas mensagens com a maior brevidade possível. <span class="o s">S</span></p>
+<div class="botoes"><span class="btn btn--laranja">Contactos</span><span class="btn btn--claro">WhatsApp</span></div></div>
+<p class="nota" style="margin-top:8px">Depois, o "Visite-nos!" com "Ligar".</p></section>
+
+</div></body></html>

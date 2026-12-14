@@ -40,7 +40,6 @@ O que falta decidir, receber ou fazer. Quando um ponto fica resolvido, regista-s
 | P-16 | **Páginas `/inspiracao` e `/projetos`:** entram na v1? | Cliente + LT | Dependem de P-10. |
 | P-26 | **Marcas:** com que marcas trabalha a loja (por exemplo, Molaflex)? | Cliente | Para o filtro "Marca" nos colchões (navegacao.md Q6). |
 | P-27 | **"Em exposição na loja":** a loja consegue manter esta etiqueta atualizada? | Cliente | Se não conseguir, a etiqueta e o filtro saem (navegacao.md Q7). |
-| P-28 | **Perguntas frequentes:** lista de perguntas e respostas | Cliente + LT | Para `/perguntas-frequentes`. A LT faz o rascunho a partir dos pedidos mais comuns. |
 | P-18 | **Textos legais:** termos, privacidade e cookies | Cliente | Ligação ao Livro de Reclamações. |
 
 ## ⚪ Podem esperar
@@ -60,6 +59,7 @@ Notas que não bloqueiam a construção. Resolvem-se todas no fim, numa só rond
 |---|---|---|
 | P-44 | **Nomes dos 11 produtos com código do fornecedor** (Aparador ref. R_580688R_E… e 3 vitrines) e confirmação das subcategorias de Quartos e Salas de jantar | Ficaram como "Aparador (ref. …)" e "Vitrine (ref. …)" (D-030). A Ana dá os nomes e confirma também "Quarto Toronto" vs "Quarto de Casal Toronto". |
 | P-45 | **Colchões "Match Hydra/Mira/Moon/Orion" e "Colchão Hydra/Mira/Moon/Orion"**: são o mesmo colchão? E as colagens de catálogo em Entrada ("Consolas: Ondas/Lake/Obelix mate"…): separar por modelo? | Por agora ficam como no site (D-031). Com as fotos da Ana (P-06), cada modelo pode ter o seu cartão. |
+| P-46 | **Perguntas frequentes por confirmar com o cliente:** (1) entregas a mais de 30 km: "em qualquer ponto do país, com viaturas próprias; o custo fica no orçamento"; (2) "Porque é que o site não mostra preços?" (móveis ajustáveis em medidas, cores e acabamentos). Faltam ainda respostas sobre formas de pagamento, prazos de entrega e garantia dos colchões. | Já estão online (D-033). Ajustar em `src/data/perguntas.ts`. |
 | P-29 | **Fotos pequenas nas categorias:** sofás (756px), colchões (900px), salas de jantar (1000px) | Ampliadas e tratadas (esboço 03b), mas originais maiores seriam melhores (ligado a P-06). Quartos já tem foto nova em alta resolução. |
 | P-30 | **Originais sem marca de água:** cozinha-05, cozinha-06, cozinha-18, ripados e sofás | Por agora a marca de água foi cortada da imagem (`design/assets/heroi/`, `design/assets/categorias/`; nas páginas de Cozinhas e Portas e chão foram cortados os 18% de baixo das 53 fotos, D-029). Com os originais, deixa de ser preciso cortar. |
 | P-33 | **Acabamentos dos roupeiros e cozinhas:** lista e amostras (cores, materiais, portas) | Previstos na spec para "Soluções por medida". O site atual não tem esta informação. Pedir ao cliente. Também faltam textos próprios e testemunhos de cozinhas e de portas e chão (D-029). |
@@ -73,6 +73,7 @@ Notas que não bloqueiam a construção. Resolvem-se todas no fim, numa só rond
 
 | # | Pendente | Decisão |
 |---|---|---|
+| P-28 | Perguntas frequentes: lista de perguntas e respostas | D-033: 11 perguntas aprovadas pelo Celso, feitas com factos do site; 2 respostas a confirmar com o cliente (P-46). |
 | P-41 | Esboço das alterações da reunião | D-028 (2026-12-14): esboço 12 aprovado e construído |
 | P-03 | Preços nos produtos | D-026 (2026-11-23): sem preços, só o produto e "Pedir orçamento" |
 | P-08 | Foto de cozinha | 2026-11-02: 15 fotos do site atual em `design/assets/site-atual/cozinhas/` (mais 15 de portas e chão) |

@@ -1,0 +1,310 @@
+---
+// Serviços — esboço 17 aprovado (D-033). Textos da página Transporte e montagem do site atual
+// (/transporte-montagem → /servicos por 301). Sem as fotos de banco da Wix (licença só para sites Wix).
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icone from '../components/Icone.astro';
+import Testemunhos from '../components/Testemunhos.astro';
+import VisiteNos from '../components/VisiteNos.astro';
+import { loja, servicos as faixa } from '../data/loja';
+import carrinha from '../assets/servicos/carrinha.jpg';
+
+const distribuicao = loja.telefones[1]; // Coordenação da loja e equipas de distribuição
+
+const servicos = [
+  {
+    id: 'entrega-e-montagem',
+    icone: 'entrega',
+    titulo: 'Entregas grátis',
+    sub: 'Distâncias até 30 km',
+    texto:
+      'Ao adquirir a sua mobília nas Galerias Impacto não precisa de se preocupar em alugar veículos para o transporte das mesmas. Utilizando um serviço especializado faremos chegar os seus móveis até à sua morada no dia e hora pretendidos.',
+  },
+  {
+    icone: 'montagem',
+    titulo: 'Montagem grátis',
+    texto:
+      'Após o transporte da sua mobília, não se preocupe com a sua montagem. Nas Galerias Impacto existem técnicos especializados que garantem a montagem da sua mobília em perfeitas condições sem custos adicionais.',
+  },
+  {
+    id: 'assistencia-tecnica',
+    icone: 'assistencia',
+    titulo: 'Assistência grátis',
+    sub: 'Durante os primeiros 2 anos',
+    texto:
+      'Precisa afinar alguma mobília? Encontrou algum problema no mobiliário e não sabe como resolver? Contacte-nos que nós resolvemos o seu problema gratuitamente* durante os primeiros 2 anos.',
+    nota: '*Apenas mobiliário fornecido pelas Galerias Impacto.',
+  },
+  {
+    id: 'orcamentos',
+    icone: 'orcamento',
+    titulo: 'Orçamentos grátis',
+    texto:
+      'Na Galerias Impacto fazemos diversos orçamentos gratuitos. Fornecemos orçamentos para todos os nossos produtos, incluindo a respetiva entrega, montagem e assistência técnica, mas também orçamentos à medida das soluções dos nossos clientes.',
+  },
+] as const;
+---
+
+<Base
+  title="Transporte e montagem - Galerias Impacto - Seixal"
+  description="Entrega e montagem grátis até 30 km, assistência técnica grátis durante 2 anos e orçamentos gratuitos. Galerias Impacto, Corroios, Seixal."
+>
+  <main>
+    <section class="heroi-f">
+      <Image class="heroi-f__foto" src={carrinha} alt="" widths={[800, 1200, 1600, 2000]} sizes="(min-width: 900px) 52vw, 100vw" loading="eager" fetchpriority="high" />
+      <div class="contentor heroi-f__in">
+        <nav class="migalhas" aria-label="Migalhas">
+          <a href="/">Início</a> <span aria-hidden="true">›</span> <span aria-current="page">Serviços</span>
+        </nav>
+        <p class="heroi-f__sobre">Serviços</p>
+        <h1 class="heroi-f__titulo">Transporte e montagem</h1>
+        <p class="heroi-f__texto">
+          A Galerias Impacto faz a entrega, montagem, transporte e assistência técnica de todos os seus produtos, móveis, mobiliário, entre
+          outros equipamentos. Procura empresa de móveis? Fale connosco!
+        </p>
+        <div class="heroi-f__botoes">
+          <a class="botao botao--lg botao--primario" href="/contactos?assunto=Pedir%20or%C3%A7amento#visita">Pedir orçamento</a>
+          <a class="botao botao--lg botao--contorno-claro" href={`tel:${distribuicao.tel}`}>Ligar {distribuicao.numero}</a>
+        </div>
+        <p class="heroi-f__aviso">{distribuicao.departamentos[0]} · {distribuicao.aviso}</p>
+      </div>
+    </section>
+
+    <section class="seccao" aria-label="Serviços grátis">
+      <div class="contentor">
+        <ul class="blocos">
+          {servicos.map((s) => (
+            <li class="bloco" id={'id' in s ? s.id : undefined} data-entrada>
+              <span class="bloco__icone"><Icone nome={s.icone} tamanho={32} /></span>
+              <div>
+                <h2 class="bloco__titulo">{s.titulo}</h2>
+                {'sub' in s && <p class="bloco__sub">{s.sub}</p>}
+                <p class="bloco__texto">{s.texto}</p>
+                {'nota' in s && <p class="bloco__nota">{s.nota}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="faixa" aria-label="Vantagens">
+      <ul class="contentor faixa__in">
+        {faixa.map((f) => (
+          <li><Icone nome="visto" tamanho={20} /> {f}</li>
+        ))}
+      </ul>
+    </section>
+
+    <div class="contentor mais">
+      <a class="botao botao--lg botao--contorno" href="/perguntas-frequentes">Ver perguntas frequentes</a>
+    </div>
+
+    <Testemunhos />
+    <VisiteNos />
+  </main>
+</Base>
+
+<style>
+  .heroi-f {
+    position: relative;
+    display: grid;
+    min-height: 480px;
+    overflow: hidden;
+    color: var(--sobre-noite);
+    background: var(--noite);
+  }
+
+  .heroi-f :global(.heroi-f__foto) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 70% 50%;
+  }
+
+  /* Véu azul-noite: mais denso do lado do texto, para manter o contraste. */
+  .heroi-f::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--noite);
+    opacity: 0.72;
+  }
+
+  .heroi-f__in {
+    position: relative;
+    width: 100%;
+    z-index: 1;
+    display: grid;
+    gap: var(--espaco-3);
+    align-content: center;
+    padding-block: var(--espaco-8);
+  }
+
+  .heroi-f__in > * {
+    max-width: 680px;
+  }
+
+  .migalhas {
+    font: var(--corpo-sm);
+  }
+
+  .migalhas a {
+    color: inherit;
+  }
+
+  .heroi-f__sobre {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-3);
+    font: var(--sobretitulo);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .heroi-f__sobre::before {
+    content: '';
+    flex: 0 0 32px;
+    height: 2px;
+    background: var(--laranja);
+  }
+
+  .heroi-f__titulo {
+    font: var(--titulo-1);
+  }
+
+  .heroi-f__texto {
+    font: var(--corpo-lg);
+  }
+
+  .heroi-f__botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-3);
+    margin-top: var(--espaco-3);
+  }
+
+  .heroi-f__aviso {
+    font: var(--legenda);
+    opacity: 0.85;
+  }
+
+  .blocos {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bloco {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: var(--espaco-4);
+    padding-block: var(--espaco-6);
+    border-top: 1px solid var(--linha);
+    scroll-margin-top: 120px;
+  }
+
+  .bloco:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .bloco__icone {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border: 2px solid var(--laranja);
+    color: var(--indigo);
+  }
+
+  .bloco__titulo {
+    font: var(--titulo-3);
+  }
+
+  .bloco__sub {
+    margin-top: var(--espaco-1);
+    font-weight: 600;
+    color: var(--laranja-texto);
+  }
+
+  .bloco__texto {
+    max-width: 760px;
+    margin-top: var(--espaco-3);
+    font: var(--corpo-lg);
+  }
+
+  .bloco__nota {
+    margin-top: var(--espaco-2);
+    font: var(--corpo-sm);
+    color: var(--tinta-suave);
+  }
+
+  .faixa {
+    padding-block: var(--espaco-5);
+    background: var(--fundo-alt);
+  }
+
+  .faixa__in {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--espaco-3) var(--espaco-6);
+    margin: 0 auto;
+    list-style: none;
+    font-weight: 500;
+  }
+
+  .faixa__in li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espaco-2);
+  }
+
+  .faixa__in :global(.icone) {
+    color: var(--laranja-texto);
+  }
+
+  .mais {
+    padding-block: var(--espaco-7) 0;
+    text-align: center;
+  }
+
+  @media (min-width: 900px) {
+    .heroi-f {
+      min-height: 560px;
+    }
+
+    /* No ecrã largo a foto ocupa só a metade direita, para o texto não ficar sobre as letras da carrinha. */
+    .heroi-f :global(.heroi-f__foto) {
+      left: 48%;
+      width: 52%;
+    }
+
+    .heroi-f::after {
+      opacity: 1;
+      background: linear-gradient(90deg, var(--noite) 0%, var(--noite) 48%, transparent 62%);
+    }
+
+    .heroi-f__in > * {
+      max-width: 560px;
+    }
+
+    .heroi-f__titulo {
+      font: var(--display);
+    }
+
+    .bloco {
+      grid-template-columns: 72px 1fr;
+      gap: var(--espaco-6);
+    }
+
+    .bloco__icone {
+      width: 72px;
+      height: 72px;
+    }
+  }
+</style>

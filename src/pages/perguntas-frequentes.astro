@@ -1,0 +1,228 @@
+---
+// Perguntas frequentes — esboço 17 aprovado (D-033). Perguntas em src/data/perguntas.ts.
+import Base from '../layouts/Base.astro';
+import VisiteNos from '../components/VisiteNos.astro';
+import { grupos } from '../data/perguntas';
+import { loja } from '../data/loja';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: grupos.flatMap((g) =>
+    g.perguntas.map((p) => ({
+      '@type': 'Question',
+      name: p.pergunta,
+      acceptedAnswer: { '@type': 'Answer', text: p.resposta },
+    })),
+  ),
+};
+---
+
+<Base
+  title="Perguntas frequentes - Galerias Impacto - Seixal"
+  description="Entregas, montagem, assistência, orçamentos e visitas à loja: as respostas às dúvidas mais comuns sobre a Galerias Impacto, em Corroios."
+>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <main>
+    <section class="heroi-curto">
+      <div class="contentor heroi-curto__in">
+        <nav class="migalhas" aria-label="Migalhas">
+          <a href="/">Início</a> <span aria-hidden="true">›</span> <span aria-current="page">Perguntas frequentes</span>
+        </nav>
+        <h1 class="heroi-curto__titulo">Perguntas frequentes</h1>
+        <p class="heroi-curto__texto">As respostas às dúvidas mais comuns sobre entregas, orçamentos e visitas à loja.</p>
+      </div>
+    </section>
+
+    <section class="seccao">
+      <div class="contentor faq">
+        <nav class="atalhos" aria-label="Temas">
+          {grupos.map((g) => <a class="atalho" href={`#${g.id}`}>{g.titulo}</a>)}
+        </nav>
+
+        {grupos.map((g) => (
+          <section class="grupo" id={g.id} aria-labelledby={`${g.id}-titulo`} data-entrada>
+            <h2 class="grupo__titulo" id={`${g.id}-titulo`}>{g.titulo}</h2>
+            {g.perguntas.map((p) => (
+              <details class="pergunta" name="faq">
+                <summary>{p.pergunta}</summary>
+                <div class="pergunta__resposta">
+                  <p>{p.resposta}</p>
+                  {p.ligacoes && (
+                    <p class="pergunta__ligacoes">
+                      {p.ligacoes.map((l) => (
+                        <a href={l.href} {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{l.rotulo}</a>
+                      ))}
+                    </p>
+                  )}
+                </div>
+              </details>
+            ))}
+          </section>
+        ))}
+      </div>
+    </section>
+
+    <section class="ajuda">
+      <div class="contentor ajuda__in">
+        <h2 class="ajuda__titulo">Não encontrou a resposta?</h2>
+        <p class="ajuda__texto">Fale connosco. Responderemos às suas mensagens com a maior brevidade possível.</p>
+        <div class="ajuda__botoes">
+          <a class="botao botao--lg botao--primario" href="/contactos">Contactos</a>
+          <a class="botao botao--lg botao--contorno-claro" href={loja.whatsapp.href} target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <VisiteNos id="loja" ligar />
+  </main>
+</Base>
+
+<style>
+  .heroi-curto {
+    color: var(--sobre-noite);
+    background: var(--noite);
+  }
+
+  .heroi-curto__in {
+    display: grid;
+    gap: var(--espaco-3);
+    padding-block: var(--espaco-7);
+  }
+
+  .migalhas {
+    font: var(--corpo-sm);
+  }
+
+  .migalhas a {
+    color: inherit;
+  }
+
+  .heroi-curto__titulo {
+    font: var(--titulo-1);
+  }
+
+  .heroi-curto__texto {
+    max-width: 680px;
+    font: var(--corpo-lg);
+    opacity: 0.9;
+  }
+
+  .faq {
+    display: grid;
+    gap: var(--espaco-7);
+  }
+
+  .faq > * {
+    max-width: 920px;
+  }
+
+  .atalhos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-2);
+  }
+
+  .atalho {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 var(--espaco-5);
+    border-radius: 999px;
+    font-weight: 500;
+    color: var(--indigo);
+    text-decoration: none;
+    background: var(--indigo-suave);
+  }
+
+  .atalho:hover {
+    color: var(--sobre-noite);
+    background: var(--noite);
+  }
+
+  .grupo {
+    scroll-margin-top: 120px;
+  }
+
+  .grupo__titulo {
+    margin-bottom: var(--espaco-4);
+    font: var(--titulo-2);
+  }
+
+  .pergunta {
+    border-top: 1px solid var(--linha);
+  }
+
+  .pergunta:last-child {
+    border-bottom: 1px solid var(--linha);
+  }
+
+  .pergunta summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espaco-4);
+    min-height: 64px;
+    padding-block: var(--espaco-4);
+    font: 600 19px/1.4 var(--fonte);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .pergunta summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .pergunta summary::after {
+    content: '+';
+    flex: 0 0 auto;
+    font: 400 28px/1 var(--fonte);
+    color: var(--laranja-texto);
+  }
+
+  .pergunta[open] summary::after {
+    content: '−';
+  }
+
+  .pergunta__resposta {
+    display: grid;
+    gap: var(--espaco-3);
+    max-width: 760px;
+    padding-bottom: var(--espaco-5);
+    font: var(--corpo-lg);
+  }
+
+  .pergunta__ligacoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-2) var(--espaco-5);
+    font-weight: 600;
+  }
+
+  .ajuda {
+    color: var(--sobre-noite);
+    background: var(--noite);
+  }
+
+  .ajuda__in {
+    display: grid;
+    gap: var(--espaco-3);
+    padding-block: var(--espaco-8);
+  }
+
+  .ajuda__titulo {
+    font: var(--titulo-2);
+  }
+
+  .ajuda__texto {
+    font: var(--corpo-lg);
+    opacity: 0.9;
+  }
+
+  .ajuda__botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-3);
+    margin-top: var(--espaco-3);
+  }
+</style>

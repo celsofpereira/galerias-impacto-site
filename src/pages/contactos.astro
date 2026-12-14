@@ -91,6 +91,9 @@ const assuntos = ['Marcar visita', 'Pedir orçamento', 'Outra questão'];
   document.querySelectorAll<HTMLFormElement>('[data-contacto]').forEach((form) => {
     const assunto = form.querySelector<HTMLSelectElement>('[data-assunto]')!;
     const dia = form.querySelector<HTMLElement>('[data-dia]')!;
+    // ?assunto=Pedir orçamento (vindo de /servicos) escolhe o assunto à partida.
+    const pedido = new URLSearchParams(location.search).get('assunto');
+    if (pedido && [...assunto.options].some((o) => o.value === pedido)) assunto.value = pedido;
     const atualizar = () => (dia.hidden = assunto.value !== 'Marcar visita');
     assunto.addEventListener('change', atualizar);
     atualizar();
