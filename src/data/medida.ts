@@ -9,6 +9,13 @@ import { projetos as montagens, type Categoria } from './projetos';
 /** Montagens da loja de uma categoria, pela ordem de /projetos. */
 const novas = (c: Categoria) => montagens.filter((m) => m.categoria === c).map((m) => `projetos/${m.foto}`);
 
+/** Grupo da secção "Inspiração" com fotos inspiracao-<prefixo>-1..n. */
+const grupo = (nome: string, texto: string, prefixo: string, n: number) => ({
+  nome,
+  texto,
+  fotos: Array.from({ length: n }, (_, i) => `inspiracao-${prefixo}-${i + 1}`),
+});
+
 export interface ItemCatalogo {
   /** Nome do modelo (legenda do site, sem o "NN - Galerias Impacto -"). */
   nome: string;
@@ -25,8 +32,11 @@ export interface SolucaoMedida {
   faixa: string;
   /** Bloco de texto do site (ex.: "Closet à Medida"). */
   bloco?: { sobretitulo: string; titulo: string; paragrafos: string[]; foto: string };
-  /** Fotos de fornecedor (secção "Inspiração", esboço 24, D-040): ficheiros em src/assets/<pasta>/. Nunca em `projetos`. */
-  inspiracao?: string[];
+  /**
+   * Fotos de fornecedor (secção "Inspiração", esboços 24 e 25, D-040/D-041): ficheiros em src/assets/<pasta>/. Nunca em `projetos`.
+   * Com mais de um grupo, cada grupo é um separador com nome e frase.
+   */
+  inspiracao?: { nome?: string; texto?: string; fotos: string[] }[];
   /** Palavra a procurar no `contexto` dos testemunhos. */
   testemunhos: string;
   /** Índice em loja.telefones do departamento. */
@@ -57,6 +67,13 @@ export const solucoes: SolucaoMedida[] = [
       ],
       foto: 'closet',
     },
+    // Renders Movimar (esboço 25); nomes dos separadores e frases: propostas aprovadas.
+    inspiracao: [
+      grupo('Portas de correr', 'Não ocupam espaço ao abrir: a melhor escolha para quartos mais pequenos.', 'correr', 3),
+      grupo('Portas de abrir', 'Abrem por inteiro e mostram todo o interior de uma vez.', 'abrir', 4),
+      grupo('Closets', 'Abertos ou com portas de vidro, para ver tudo num relance.', 'closet', 6),
+      grupo('Estrutura à vista', 'Prateleiras, gavetas e varões numa estrutura metálica sem caixa: leve e fácil de adaptar.', 'estrutura', 6),
+    ],
     testemunhos: 'Roupeiro',
     telefone: 2,
     // Montagens novas primeiro; do site saem 185, 190 e 191 (repetidas em /projetos ou não são roupeiros).
@@ -74,7 +91,7 @@ export const solucoes: SolucaoMedida[] = [
     titulo: 'Cozinhas por medida',
     texto: 'Na Galerias Impacto realizamos cozinhas por medida, à sua medida. Especialistas em fazer clientes satisfeitos... Seja o próximo!',
     faixa: 'Visite-nos em Corroios, no Seixal, garantimos a melhor qualidade preço!',
-    inspiracao: Array.from({ length: 9 }, (_, i) => `inspiracao-${i + 1}`), // Movimar (esboço 24)
+    inspiracao: [{ fotos: Array.from({ length: 9 }, (_, i) => `inspiracao-${i + 1}`) }], // Movimar (esboço 24)
     testemunhos: 'Cozinha',
     telefone: 3,
     // Ordem da galeria do site (19 → 1), com as 6 fotos de estúdio (01 a 06) no fim.

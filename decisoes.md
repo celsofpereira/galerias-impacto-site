@@ -5,6 +5,15 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-041 · 2026-12-14 · Roupeiros por medida: Inspiração por tipos, com renders Movimar (esboço 25)
+**Decisão:** aprovado o [esboço 25](design/esbocos/25-roupeiros-movimar.html). A página Roupeiros por medida ganha a secção "Inspiração" no mesmo lugar e com o mesmo título da de Cozinhas (D-040).
+- **4 separadores (propostas aprovadas):** Portas de correr (3 fotos), Portas de abrir (4), Closets (6) e Estrutura à vista (6), cada um com uma frase curta.
+- **19 dos 31 renders Movimar** (`src/assets/roupeiros/inspiracao-<tipo>-N.jpg`, 2000px). Ficam de fora os ângulos repetidos e os planos de pormenor quase vazios. Os nomes do fornecedor (Movimar, Portland, FLEX, Pablo) não aparecem no site.
+- **Mosaico sem vazios** para 3, 4, 6 e 9 fotos. As setas do ecrã inteiro só percorrem o separador aberto. Sem JavaScript, os grupos aparecem todos seguidos.
+- **O campo `inspiracao`** (`src/data/medida.ts`) passa a ter grupos com nome e frase. Cozinhas tem um só grupo, sem separadores.
+
+---
+
 ### D-040 · 2026-12-14 · Cozinhas por medida: secção Inspiração com fotos Movimar (esboço 24)
 **Decisão:** aprovado o [esboço 24](design/esbocos/24-cozinhas-movimar.html). A página Cozinhas por medida ganha uma secção "Inspiração" antes de "Como funciona".
 - **Título:** "Inspiração" e "Temos os móveis certos para o seu lar." (vem do site).
