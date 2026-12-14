@@ -1,0 +1,94 @@
+<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esboço 23 — Inspiração</title>
+<link rel="stylesheet" href="../../node_modules/@fontsource/poppins/400.css"><link rel="stylesheet" href="../../node_modules/@fontsource/poppins/500.css"><link rel="stylesheet" href="../../node_modules/@fontsource/poppins/600.css"><link rel="stylesheet" href="../tokens.css">
+<style>
+  body { margin: 0; font: var(--corpo); color: var(--tinta); background: var(--linha); }
+  .doc { max-width: 1300px; margin: 0 auto; padding: var(--espaco-6) var(--espaco-4); display: grid; gap: var(--espaco-7); }
+  .doc > * { min-width: 0; }
+  .doc > header h1 { font: var(--titulo-2); margin: 0; }
+  .estado { font: var(--corpo-sm); color: var(--tinta-suave); margin: 6px 0 0; }
+  .pagina-titulo { font: var(--titulo-1); margin: 0; padding-top: var(--espaco-5); border-top: 4px solid var(--noite); }
+  .bloco > h3 { font: var(--titulo-3); margin: 0 0 4px; }
+  .nota { font: var(--corpo-sm); color: var(--tinta-suave); margin: 0 0 var(--espaco-3); max-width: 960px; }
+  .quadro { background: var(--fundo); box-shadow: var(--sombra-2); overflow: hidden; }
+  .contentor { max-width: var(--contentor); margin: 0 auto; padding: 0 var(--espaco-5); }
+  p { margin: 0; }
+  .o { font: 600 10px/1 var(--fonte); padding: 2px 5px; border-radius: 3px; vertical-align: middle; margin-left: 4px; }
+  .o.s { background: var(--sucesso-suave); color: var(--sucesso); }
+  .o.a { background: var(--info-suave); color: var(--info); }
+  .o.p { background: var(--laranja-suave); color: var(--laranja-texto); }
+  .legenda-origens { display: flex; gap: var(--espaco-4); flex-wrap: wrap; }
+  .traco { width: 48px; height: 3px; background: var(--laranja); margin-bottom: var(--espaco-3); }
+  .sobre { font: var(--sobretitulo); letter-spacing: .08em; text-transform: uppercase; color: var(--laranja-texto); margin-bottom: var(--espaco-2); }
+  .heroi-curto { background: var(--noite); color: var(--sobre-noite); }
+  .heroi-curto .contentor { padding-block: var(--espaco-7); display:grid; gap: var(--espaco-3); }
+  .heroi-curto h2 { font: var(--titulo-1); margin:0; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; } .chip { border:2px solid currentColor; border-radius:999px; padding:8px 18px; font-weight:500; }
+  .amb { padding-block: var(--espaco-7); border-bottom: 1px solid var(--linha); }
+  .amb h3 { font: var(--titulo-2); margin:0 0 var(--espaco-4); }
+  .foto { position:relative; } .foto img { width:100%; display:block; aspect-ratio: 16/8; object-fit:cover; }
+  .ponto { position:absolute; width:28px; height:28px; margin:-14px; border-radius:50%; background: var(--laranja); box-shadow: 0 0 0 6px rgba(232,124,50,.35); }
+  .card { position:absolute; background:#fff; padding:12px; width:240px; box-shadow: var(--sombra-2); font: var(--corpo-sm); display:grid; gap:6px; }
+  .card img { width:100%; aspect-ratio:4/3; object-fit:contain; background:#fff; }
+  .pecas { display:grid; grid-template-columns: repeat(5, 1fr); gap: var(--espaco-3); margin-top: var(--espaco-4); }
+  .peca { border:1px solid var(--linha); padding:10px; font: var(--corpo-sm); display:grid; gap:4px; }
+  .peca img { width:100%; aspect-ratio:4/3; object-fit:contain; }
+  .peca small { color: var(--tinta-suave); }
+  .lk { color: var(--indigo); font-weight:600; }
+  .linha { display:flex; justify-content:space-between; align-items:center; gap: var(--espaco-4); margin-top: var(--espaco-4); flex-wrap:wrap; }
+  .mini { display:grid; grid-template-columns: repeat(5,1fr); gap: var(--espaco-3); }
+  .mini figure { margin:0; } .mini img { width:100%; aspect-ratio: 4/3; object-fit:cover; display:block; } .mini figcaption { font: var(--corpo-sm); font-weight:600; margin-top:6px; }
+  .proj { display:grid; grid-template-columns: repeat(6,1fr); gap:8px; } .proj img { width:100%; aspect-ratio:1; object-fit:cover; display:block; }
+  .fecho { background: var(--noite); color: var(--sobre-noite); padding: var(--espaco-7) 0; }
+  .fecho .contentor { display:flex; justify-content:space-between; gap: var(--espaco-5); align-items:center; flex-wrap:wrap; }
+  .fecho h3 { font: var(--titulo-2); margin:0 0 6px; }
+</style></head><body><div class="doc">
+<header><h1>Esboço 23 — Inspiração (/inspiracao)</h1>
+<p class="estado">Para aprovação · 2026-12-14 · P-16. O menu, o rodapé e o "Ver mais inspiração" da página inicial já ligam para /inspiracao, mas a página não existe (dá erro). Uso os 5 ambientes que já foram aprovados com pontos sobre as peças (D-019): os 3 da página inicial e os 2 que saíram dela na D-028 (Sala de estar Toronto e Sala de estar Milão). Nada de fotos novas.</p>
+<p class="estado legenda-origens" style="margin-top:12px"><span><span class="o s">S</span> texto do site atual</span><span><span class="o a">A</span> já aprovado</span><span><span class="o p">P</span> proposta nova, por aprovar</span></p></header>
+
+<section class="bloco"><h3>1. Herói curto e atalhos para cada ambiente</h3>
+<div class="quadro heroi-curto"><div class="contentor">
+<span style="font:var(--corpo-sm)">Início › Inspiração</span>
+<h2>Inspiração <span class="o a">A</span></h2>
+<p style="font:var(--corpo-lg)">Temos os móveis certos para o seu lar. <span class="o s">S</span></p>
+<div class="chips"><span class="chip">Roupeiros por medida</span><span class="chip">Sala de jantar Toronto</span><span class="chip">Quarto Toronto</span><span class="chip">Sala de estar Toronto</span><span class="chip">Sala de estar Milão</span> <span class="o a">A</span></div>
+</div></div>
+<p class="nota" style="margin-top:8px">"Temos os móveis certos para o seu lar." é o título do bloco Inspiração na página inicial (vem do site). Aqui passa a frase de apoio, por baixo de "Inspiração". Os atalhos levam a cada ambiente na mesma página.</p></section>
+
+<section class="bloco"><h3>2. Os ambientes, um por baixo do outro (não em separadores)</h3>
+<p class="nota">Na página inicial os ambientes estão em separadores. Aqui ficam todos à vista, a rolar, o que é mais fácil para o público 50+. Cada um tem a foto a toda a largura com os pontos laranja, o cartão da peça ao clicar no ponto (igual à página inicial <span class="o a">A</span>) e "Peças deste ambiente" por baixo.</p>
+<div class="quadro"><div class="contentor amb">
+<h3>Sala de estar Toronto <span class="o a">A</span></h3>
+<div class="foto"><img src="../../src/assets/inspiracao/sala-estar-toronto.jpg" alt="">
+<span class="ponto" style="left:44%;top:60%"></span><span class="ponto" style="left:59%;top:39%"></span><span class="ponto" style="left:57%;top:69%"></span><span class="ponto" style="left:82%;top:44%"></span>
+<div class="card" style="left:61%;top:12%"><img src="../../src/assets/inspiracao/estante-toronto.jpg" alt=""><small>Salas de estar · Estantes</small><b>Estante Toronto</b><span class="lk">Adicionar ao orçamento +</span><span class="lk">Ver peça →</span></div></div>
+<div class="pecas">
+<div class="peca"><img src="../../src/assets/inspiracao/base-tv-toronto.jpg" alt=""><small>Bases de TV</small><b>Base TV Toronto</b></div>
+<div class="peca"><img src="../../src/assets/inspiracao/estante-toronto.jpg" alt=""><small>Estantes</small><b>Estante Toronto</b></div>
+<div class="peca"><img src="../../src/assets/inspiracao/mesa-centro-toronto.jpg" alt=""><small>Mesas de centro</small><b>Mesa de centro Toronto</b></div>
+<div class="peca"><img src="../../src/assets/inspiracao/movel-bar-toronto.jpg" alt=""><small>Salas de jantar</small><b>Móvel bar Toronto</b></div>
+</div>
+<div class="linha"><span></span><span class="lk">Ver a Sala de Estar Toronto completa → <span class="o p">P</span></span></div>
+</div></div>
+<p class="nota" style="margin-top:8px"><b>Novidade em relação à página inicial:</b> desde a D-030 há páginas de produto. Os pontos das peças Toronto passam a levar à página do produto ("Ver peça" → /salas-de-estar/estantes/estante-toronto), e não só à subcategoria. As peças sem página própria (Milão, cabeceira/cómoda no quarto…) continuam a levar à subcategoria. No fim de cada ambiente, um link para o conjunto completo, quando existe como produto: Sala de Jantar Toronto, Quarto Toronto, Sala de Estar Toronto e Sala de Estar Milão. A mesma mudança de links aplica-se ao bloco da página inicial.</p></section>
+
+<section class="bloco"><h3>3. Ordem dos ambientes</h3>
+<div class="mini">
+<figure><img src="../../src/assets/inspiracao/roupeiros.jpg" alt=""><figcaption>1. Roupeiros por medida</figcaption></figure>
+<figure><img src="../../src/assets/inspiracao/sala-jantar-toronto.jpg" alt=""><figcaption>2. Sala de jantar Toronto</figcaption></figure>
+<figure><img src="../../src/assets/inspiracao/quarto-toronto.jpg" alt=""><figcaption>3. Quarto Toronto</figcaption></figure>
+<figure><img src="../../src/assets/inspiracao/sala-estar-toronto.jpg" alt=""><figcaption>4. Sala de estar Toronto</figcaption></figure>
+<figure><img src="../../src/assets/inspiracao/sala-estar-milao.jpg" alt=""><figcaption>5. Sala de estar Milão</figcaption></figure>
+</div>
+<p class="nota" style="margin-top:8px">Primeiro os 3 do foco da cliente (roupeiros, salas de jantar e quartos, D-028), depois as 2 salas de estar. O ambiente Roupeiros mantém "Ver projetos" nos pontos <span class="o a">A</span>. Mais ambientes entram quando houver fotos de divisões completas (podem ser geridos no Sanity, P-37).</p></section>
+
+<section class="bloco"><h3>4. Projetos e fecho</h3>
+<div class="quadro"><div class="contentor" style="padding-block:var(--espaco-7)">
+<div class="linha" style="margin:0 0 var(--espaco-4)"><h3 style="font:var(--titulo-2);margin:0">Projetos <span class="o a">A</span></h3><span class="lk">Ver projetos → <span class="o a">A</span></span></div>
+<div class="proj"><img src="../../src/assets/projetos/projeto-31.jpg" alt=""><img src="../../src/assets/projetos/projeto-44.jpg" alt=""><img src="../../src/assets/projetos/projeto-23.jpg" alt=""><img src="../../src/assets/projetos/projeto-11.jpg" alt=""><img src="../../src/assets/projetos/projeto-20.jpg" alt=""><img src="../../src/assets/projetos/projeto-42.jpg" alt=""></div>
+</div>
+<div class="fecho"><div class="contentor"><div><h3>Tem dúvidas? Entre em contacto! <span class="o s">S</span></h3><p>Marque a sua visita com um dos nossos especialistas para um atendimento mais personalizado! <span class="o s">S</span></p></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><span class="btn btn--laranja">Pedir orçamento</span><span class="btn btn--claro">Marcar visita</span></div></div></div></div>
+<p class="nota" style="margin-top:8px">Uma faixa com as 6 primeiras fotos de /projetos (as mesmas que abrem a página Projetos), a levar para lá. Depois o mesmo fecho das páginas de categoria <span class="o a">A</span>.</p></section>
+</div></body></html>

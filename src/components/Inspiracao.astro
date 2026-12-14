@@ -2,72 +2,27 @@
 // Inspiração para a casa — esboço 06 aprovado (D-019).
 // Ambientes com pontos clicáveis sobre as peças; fotos a toda a largura.
 // Esboço 12 (D-028): foco em roupeiros, salas de jantar e quartos.
+// Esboço 23 (D-039): dados em src/data/ambientes.ts; em /inspiracao (pagina) ficam todos à vista, um por baixo do outro.
 import { Image, getImage } from 'astro:assets';
 import Icone from './Icone.astro';
 import CabecaSeccao from './CabecaSeccao.astro';
-import { categorias, urlCategoria, urlSubcategoria } from '../data/navegacao';
+import { type Peca, ambientes as todos, ambientesInicio } from '../data/ambientes';
+
+interface Props {
+  /** Página /inspiracao: sem cabeça nem separadores, todos os ambientes. */
+  pagina?: boolean;
+}
+
+const { pagina = false } = Astro.props;
+const ambientes = pagina ? todos : ambientesInicio;
 
 const fotos = import.meta.glob<{ default: ImageMetadata }>('../assets/inspiracao/*.jpg', { eager: true });
 const foto = (nome: string) => fotos[`../assets/inspiracao/${nome}.jpg`].default;
 
-/** URL de uma categoria ou subcategoria a partir dos dados da navegação (nunca à mão). */
-const url = (cat: string, sub?: string) => {
-  const c = categorias.find((x) => x.slug === cat)!;
-  if (!sub) return urlCategoria(c);
-  return urlSubcategoria(c, c.subcategorias.find((s) => s.slug === sub)!);
-};
-
-interface Peca {
-  nome: string;
-  /** Linha por cima do nome: categoria (peça Toronto) ou ambiente (peça sem foto própria). */
-  rotulo: string;
-  img: string;
-  href: string;
-  x: number;
-  y: number;
-  /** Peça à venda em separado, com foto de produto: pode ir para o orçamento. */
-  produto?: boolean;
-  /** Texto da ligação quando não é produto (por omissão "Ver peças"). */
-  acao?: string;
-}
-
-const ambientes: { id: string; nome: string; foto: string; pecas: Peca[] }[] = [
-  {
-    id: 'roupeiros',
-    nome: 'Roupeiros por medida',
-    foto: 'roupeiros',
-    pecas: [
-      { nome: 'Roupeiros por medida', rotulo: 'Por medida', img: 'roupeiro-projeto', href: '/roupeiros-por-medida#projetos', x: 70, y: 45, acao: 'Ver projetos' },
-      { nome: 'Closet à Medida', rotulo: 'Por medida', img: 'closet', href: '/roupeiros-por-medida', x: 32, y: 42, acao: 'Ver projetos' },
-    ],
-  },
-  {
-    id: 'sala-jantar-toronto',
-    nome: 'Sala de jantar Toronto',
-    foto: 'sala-jantar-toronto',
-    pecas: [
-      { nome: 'Mesa extensível Toronto', rotulo: 'Salas de jantar · Mesas de refeição', img: 'mesa-extensivel-toronto', href: url('salas-de-jantar', 'mesas-de-refeicao'), x: 40, y: 64, produto: true },
-      { nome: 'Aparador Toronto', rotulo: 'Salas de jantar · Aparadores', img: 'aparador-toronto', href: url('salas-de-jantar', 'aparadores'), x: 64, y: 62, produto: true },
-    ],
-  },
-  {
-    id: 'quarto-toronto',
-    nome: 'Quarto Toronto',
-    foto: 'quarto-toronto',
-    pecas: [
-      { nome: 'Cama Toronto', rotulo: 'Quartos · Camas', img: 'cama-toronto', href: url('quartos', 'camas'), x: 44, y: 73, produto: true },
-      { nome: 'Mesas de cabeceira', rotulo: 'Quarto Toronto', img: 'mesa-cabeceira-toronto', href: url('quartos', 'mesas-de-cabeceira'), x: 26, y: 71 },
-      { nome: 'Cómodas', rotulo: 'Quarto Toronto', img: 'comoda-toronto', href: url('quartos', 'comodas'), x: 13, y: 76 },
-      { nome: 'Camiseiros', rotulo: 'Quarto Toronto', img: 'camiseiro-toronto', href: url('entrada-e-arrumacao'), x: 89, y: 69 },
-      { nome: 'Cadeirões, poltronas e pufes', rotulo: 'Quarto Toronto', img: 'cadeirao-toronto', href: url('sofas', 'cadeiroes-poltronas-e-pufes'), x: 70, y: 70 },
-    ],
-  },
-];
-
-/** Dados para "Adicionar ao orçamento" (miniatura e subcategoria para a lista em /orcamento). */
+/** Dados para "Adicionar ao orçamento" (o id é o do produto, como nos cartões). */
 const itemOrcamento = async (p: Peca) =>
   JSON.stringify({
-    id: p.img,
+    id: p.produto,
     nome: p.nome,
     href: p.href,
     foto: (await getImage({ src: foto(p.img), width: 200, format: 'webp' })).src,
@@ -81,32 +36,45 @@ const itens = Object.fromEntries(
 const lado = (p: Peca) => [p.x > 65 ? 'esq' : p.x < 35 ? 'dir' : 'centro', p.y < 40 ? 'baixo' : 'cima'];
 ---
 
-<section class="seccao inspiracao" aria-labelledby="inspiracao-titulo" data-inspiracao>
-  <div class="contentor">
-    <div class="topo">
-      <CabecaSeccao id="inspiracao-titulo" sobretitulo="Inspiração" titulo="Temos os móveis certos para o seu lar." />
-      <a class="ver-mais" href="/inspiracao">Ver mais inspiração <Icone nome="seta-direita" tamanho={20} /></a>
-    </div>
+<section class:list={['inspiracao', { seccao: !pagina, 'inspiracao--pagina': pagina }]} aria-labelledby={pagina ? undefined : 'inspiracao-titulo'} aria-label={pagina ? 'Ambientes' : undefined} data-inspiracao>
+  {!pagina && (
+    <div class="contentor">
+      <div class="topo">
+        <CabecaSeccao id="inspiracao-titulo" sobretitulo="Inspiração" titulo="Temos os móveis certos para o seu lar." />
+        <a class="ver-mais" href="/inspiracao">Ver mais inspiração <Icone nome="seta-direita" tamanho={20} /></a>
+      </div>
 
-    <div class="separadores" role="tablist" aria-label="Ambientes">
-      {ambientes.map((a, i) => (
-        <button
-          class="separador"
-          type="button"
-          role="tab"
-          id={`sep-${a.id}`}
-          aria-controls={`amb-${a.id}`}
-          aria-selected={i === 0 ? 'true' : 'false'}
-          tabindex={i === 0 ? 0 : -1}
-        >
-          {a.nome}
-        </button>
-      ))}
+      <div class="separadores" role="tablist" aria-label="Ambientes">
+        {ambientes.map((a, i) => (
+          <button
+            class="separador"
+            type="button"
+            role="tab"
+            id={`sep-${a.id}`}
+            aria-controls={`amb-${a.id}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+          >
+            {a.nome}
+          </button>
+        ))}
+      </div>
     </div>
-  </div>
+  )}
 
   {ambientes.map((a, i) => (
-    <div class="ambiente" role="tabpanel" id={`amb-${a.id}`} aria-labelledby={`sep-${a.id}`} hidden={i !== 0}>
+    <div
+      class="ambiente"
+      id={pagina ? a.id : `amb-${a.id}`}
+      role={pagina ? undefined : 'tabpanel'}
+      aria-labelledby={pagina ? `titulo-${a.id}` : `sep-${a.id}`}
+      hidden={!pagina && i !== 0}
+    >
+      {pagina && (
+        <div class="contentor">
+          <h2 class="ambiente__titulo" id={`titulo-${a.id}`}>{a.nome}</h2>
+        </div>
+      )}
       <div class="ambiente__foto">
         <Image
           src={foto(a.foto)}
@@ -175,6 +143,11 @@ const lado = (p: Peca) => [p.x > 65 ? 'esq' : p.x < 35 ? 'dir' : 'centro', p.y <
             </li>
           ))}
         </ul>
+        {a.conjunto && (
+          <p class="conjunto">
+            <a class="ver-mais" href={a.conjunto.href}>{a.conjunto.rotulo} <Icone nome="seta-direita" tamanho={20} /></a>
+          </p>
+        )}
       </div>
     </div>
   ))}
@@ -499,6 +472,30 @@ const lado = (p: Peca) => [p.x > 65 ? 'esq' : p.x < 35 ? 'dir' : 'centro', p.y <
   .peca__nome {
     margin-bottom: var(--espaco-1);
     font: var(--titulo-4);
+  }
+
+  /* Página /inspiracao (D-039): ambientes um por baixo do outro */
+  .inspiracao--pagina .ambiente {
+    padding-block: var(--espaco-8);
+    scroll-margin-top: 100px;
+  }
+
+  .inspiracao--pagina .ambiente + .ambiente {
+    border-top: 1px solid var(--linha);
+  }
+
+  .ambiente__titulo {
+    margin-bottom: var(--espaco-5);
+    font: var(--titulo-2);
+  }
+
+  .conjunto {
+    margin-top: var(--espaco-4);
+    text-align: right;
+  }
+
+  .conjunto .ver-mais {
+    margin-bottom: 0;
   }
 
   @media (min-width: 900px) {

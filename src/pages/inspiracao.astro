@@ -1,0 +1,207 @@
+---
+// Inspiração — esboço 23 aprovado (D-039). Os ambientes vêm de src/data/ambientes.ts.
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Inspiracao from '../components/Inspiracao.astro';
+import Icone from '../components/Icone.astro';
+import { ambientes } from '../data/ambientes';
+import { projetos } from '../data/projetos';
+import { orcamento, marcarVisita } from '../data/navegacao';
+
+const ficheiros = import.meta.glob<{ default: ImageMetadata }>('../assets/projetos/*.jpg', { eager: true });
+const faixa = projetos.slice(0, 6).map((p) => ficheiros[`../assets/projetos/${p.foto}.jpg`].default);
+---
+
+<Base
+  title="Inspiração - Galerias Impacto - Seixal"
+  description="Ambientes completos com roupeiros por medida, salas de jantar, quartos e salas de estar. Veja as peças de cada ambiente e peça o seu orçamento."
+>
+  <main>
+    <section class="heroi-curto">
+      <div class="contentor heroi-curto__in">
+        <nav class="migalhas" aria-label="Migalhas">
+          <a href="/">Início</a> <span aria-hidden="true">›</span> <span aria-current="page">Inspiração</span>
+        </nav>
+        <h1 class="heroi-curto__titulo">Inspiração</h1>
+        <p class="heroi-curto__texto">Temos os móveis certos para o seu lar.</p>
+        <nav class="atalhos" aria-label="Ambientes">
+          {ambientes.map((a) => <a class="atalho" href={`#${a.id}`}>{a.nome}</a>)}
+        </nav>
+      </div>
+    </section>
+
+    <Inspiracao pagina />
+
+    <section class="projetos">
+      <div class="contentor">
+        <div class="projetos__topo">
+          <h2 class="projetos__titulo">Projetos</h2>
+          <a class="ver-mais" href="/projetos">Ver projetos <Icone nome="seta-direita" tamanho={20} /></a>
+        </div>
+        <a class="projetos__faixa" href="/projetos" tabindex="-1" aria-hidden="true">
+          {faixa.map((img) => (
+            <Image src={img} alt="" widths={[240, 400]} sizes="(min-width: 900px) 190px, 33vw" loading="lazy" decoding="async" />
+          ))}
+        </a>
+      </div>
+    </section>
+
+    <section class="fecho-cat">
+      <div class="contentor fecho-cat__in">
+        <div>
+          <h2 class="fecho-cat__titulo">Tem dúvidas? Entre em contacto!</h2>
+          <p>Marque a sua visita com um dos nossos especialistas para um atendimento mais personalizado!</p>
+        </div>
+        <div class="fecho-cat__botoes">
+          <a class="botao botao--lg botao--primario" href={orcamento.href}>Pedir orçamento</a>
+          <a class="botao botao--lg botao--contorno-claro" href={marcarVisita.href}>{marcarVisita.rotulo}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .heroi-curto {
+    color: var(--sobre-noite);
+    background: var(--noite);
+  }
+
+  .heroi-curto__in {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--espaco-3);
+    padding-block: var(--espaco-7);
+  }
+
+  .migalhas {
+    font: var(--corpo-sm);
+  }
+
+  .migalhas a {
+    color: inherit;
+  }
+
+  .heroi-curto__titulo {
+    font: var(--titulo-1);
+  }
+
+  .heroi-curto__texto {
+    max-width: 680px;
+    font: var(--corpo-lg);
+    opacity: 0.9;
+  }
+
+  .atalhos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-2);
+    margin-top: var(--espaco-3);
+  }
+
+  .atalho {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 var(--espaco-5);
+    font-weight: 500;
+    color: var(--sobre-noite);
+    text-decoration: none;
+    border: 2px solid currentColor;
+    border-radius: 999px;
+  }
+
+  .atalho:hover {
+    color: var(--noite);
+    background: var(--sobre-noite);
+    border-color: var(--sobre-noite);
+  }
+
+  .projetos {
+    padding-block: var(--espaco-8);
+    background: var(--fundo-alt);
+  }
+
+  .projetos__topo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 var(--espaco-5);
+    margin-bottom: var(--espaco-4);
+  }
+
+  .projetos__titulo {
+    font: var(--titulo-2);
+  }
+
+  .ver-mais {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espaco-2);
+    min-height: var(--altura-botao);
+    font: var(--botao);
+    color: var(--indigo);
+    text-decoration: none;
+  }
+
+  .ver-mais :global(.icone) {
+    color: var(--laranja);
+  }
+
+  .ver-mais:hover {
+    color: var(--laranja-texto);
+  }
+
+  .projetos__faixa {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--espaco-2);
+  }
+
+  .projetos__faixa :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  .fecho-cat {
+    color: var(--sobre-noite);
+    background: var(--noite);
+  }
+
+  .fecho-cat__in {
+    display: grid;
+    gap: var(--espaco-5);
+    padding-block: var(--espaco-8);
+  }
+
+  .fecho-cat__titulo {
+    margin-bottom: var(--espaco-2);
+    font: var(--titulo-2);
+  }
+
+  .fecho-cat p {
+    opacity: 0.85;
+  }
+
+  .fecho-cat__botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-3);
+  }
+
+  @media (min-width: 900px) {
+    .projetos__faixa {
+      grid-template-columns: repeat(6, 1fr);
+    }
+
+    .fecho-cat__in {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--espaco-6);
+    }
+  }
+</style>

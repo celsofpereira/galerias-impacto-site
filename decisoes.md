@@ -5,6 +5,25 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-039 · 2026-12-14 · Página Inspiração (esboço 23)
+**Decisão:** aprovado o [esboço 23](design/esbocos/23-inspiracao.html). `/inspiracao`, que o menu, o rodapé e o "Ver mais inspiração" da página inicial já ligavam, passa a existir. Resolve a P-16.
+- **Herói curto:** "Inspiração" e "Temos os móveis certos para o seu lar." (vem do site), com atalhos para cada ambiente.
+- **Os 5 ambientes aprovados na D-019, um por baixo do outro** (não em separadores):
+  - Roupeiros por medida, Sala de jantar Toronto e Quarto Toronto, que são o foco da cliente (D-028);
+  - depois a Sala de estar Toronto e a Sala de estar Milão, que tinham saído da página inicial.
+  - Cada ambiente tem a foto a toda a largura com os pontos, o cartão da peça e "Peças deste ambiente".
+- **Links para as páginas de produto (também no bloco da página inicial):**
+  - As peças Toronto com página própria levam ao produto e podem ir para o orçamento com o id do produto, como nos cartões. São a cama, a mesa de cabeceira, a cómoda, o aparador, a mesa extensível, a base TV, a estante, a mesa de centro e o móvel bar.
+  - A mesa de cabeceira e a cómoda do Quarto Toronto passam a "Mesa de cabeceira Toronto" e "Cómoda Toronto". Têm página de produto, ao contrário do que dizia o esboço.
+  - As peças Milão, os camiseiros e os cadeirões continuam a levar à subcategoria.
+- **Link para o conjunto [P aprovado]** no fim de cada ambiente: "Ver a Sala de Jantar Toronto completa", "Ver o Quarto Toronto completo", "Ver a Sala de Estar Toronto completa" e "Ver a Sala de Estar Milão completa".
+- **Fim da página:**
+  - Faixa "Projetos" com as 6 primeiras fotos de /projetos e "Ver projetos".
+  - Fecho "Tem dúvidas? Entre em contacto!" com Pedir orçamento e Marcar visita, como nas categorias.
+- **Técnica:** os dados dos ambientes estão em `src/data/ambientes.ts`. `Inspiracao.astro` tem o modo `pagina` e a página inicial mostra os 3 primeiros.
+
+---
+
 ### D-038 · 2026-12-14 · Páginas legais e sem barra de cookies (esboço 22)
 **Decisão:** aprovado o [esboço 22](design/esbocos/22-paginas-legais.html). Ficam feitas `/privacidade`, `/termos` e `/cookies`, que o rodapé e os formulários já ligavam. Resolve a P-18.
 - **Política de Privacidade:**
