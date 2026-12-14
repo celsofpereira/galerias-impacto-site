@@ -1,0 +1,77 @@
+---
+// Barra fixa no telemóvel com "Ligar" e "Pedir orçamento" — esboço 12 aprovado (D-028).
+// Só no telemóvel. Esconde-se quando outro botão laranja está à vista (um só laranja por ecrã).
+import Icone from './Icone.astro';
+import type { Telefone } from '../data/loja';
+
+interface Props {
+  telefone: Telefone;
+  /** Destino de "Pedir orçamento" (por omissão a página de orçamento). */
+  href?: string;
+}
+
+const { telefone, href = '/orcamento' } = Astro.props;
+---
+
+<div class="barra-orc" data-barra-orcamento>
+  <a class="botao botao--contorno" href={`tel:${telefone.tel}`} aria-label={`Ligar ${telefone.numero}`}>
+    <Icone nome="telefone" tamanho={20} /> Ligar
+  </a>
+  <a class="botao botao--primario" href={href}>Pedir orçamento</a>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-barra-orcamento]').forEach((barra) => {
+    const outros = [...document.querySelectorAll<HTMLElement>('main .botao--primario')].filter((b) => !barra.contains(b));
+    if (!outros.length) return;
+    const visiveis = new Set<Element>();
+    const io = new IntersectionObserver((entradas) => {
+      entradas.forEach((e) => (e.isIntersecting ? visiveis.add(e.target) : visiveis.delete(e.target)));
+      barra.classList.toggle('barra-orc--escondida', visiveis.size > 0);
+    });
+    outros.forEach((b) => io.observe(b));
+  });
+</script>
+
+<style>
+  .barra-orc {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 45;
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: var(--espaco-2);
+    padding: var(--espaco-2) var(--espaco-3) calc(var(--espaco-2) + env(safe-area-inset-bottom));
+    background: var(--superficie);
+    box-shadow: 0 -4px 16px rgba(20, 22, 64, 0.12);
+    transition: transform var(--duracao-entrada) var(--easing);
+  }
+
+  .barra-orc .botao {
+    gap: var(--espaco-2);
+    padding-inline: var(--espaco-3);
+  }
+
+  .barra-orc--escondida {
+    transform: translateY(110%);
+  }
+
+  /* O botão do WhatsApp sobe e o rodapé ganha espaço para não ficarem tapados */
+  @media (max-width: 899px) {
+    :global(body:has(.barra-orc)) {
+      padding-bottom: 80px;
+    }
+
+    :global(body:has(.barra-orc) .whatsapp) {
+      bottom: 88px;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .barra-orc {
+      display: none;
+    }
+  }
+</style>

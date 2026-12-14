@@ -16,8 +16,7 @@ O que falta decidir, receber ou fazer. Quando um ponto fica resolvido, regista-s
 | P-05 | **Domínio:** está nas Páginas Amarelas | Cliente | A Ana dá ao Celso os dados das Páginas Amarelas para passar o domínio para as Galerias Impacto. Resolver a situação com as Páginas Amarelas. O alojamento já está decidido (Netlify, D-010). |
 | P-24 | **Contas:** Sanity e Plausible (Vercel: equipa da LT, D-027) | LT | **Decidir em nome de quem fica a conta Sanity: LT ou Galerias Impacto** (não de uma pessoa). A Sanity é precisa para o backoffice (P-37); o site está na Vercel, na equipa "Lt marketing digital". |
 | P-37 | **Backoffice com login (Sanity Studio)** para o cliente gerir o site | LT | Confirmar o Sanity como backoffice (já previsto na D-010). Painel em `galeriasimpacto.com/admin`, login por email ou Google, vários utilizadores. O cliente gere **produtos e fotos, artigos do blog, projetos realizados, testemunhos, fotos do herói, promoções e dados da loja**; carrega em "Publicar" e o site atualiza-se em 1–2 min; as fotos são otimizadas automaticamente; mexe no conteúdo, não no design. **Do lado da LT:** criar a conta (P-24), definir os campos, migrar o conteúdo atual, ligar o site ao Sanity com reconstrução automática na Netlify, formação ou guia para o cliente. **Quando:** recomendado depois de todas as páginas estarem feitas, para os campos ficarem definidos de uma vez. |
-| P-41 | **Esboço das alterações da reunião** (D-026) | LT | Formulário mais à vista, destaque para Roupeiros, Salas de jantar e Quartos, produtos mais apelativos, mais movimento, legibilidade para 50+. |
-| P-42 | **Formulários na Vercel** | LT | A Netlify Forms não funciona na Vercel: os formulários de orçamento ainda não enviam. Escolher a alternativa (função da Vercel que envia email, ou serviço como Formspree/Web3Forms) e o email de destino (P-14). |
+| P-42 | **Formulários na Vercel** | LT | A Netlify Forms não funciona na Vercel: os formulários de orçamento ainda não enviam. Hipótese: o modelo do site Compasso (função `/api/contacto` na Vercel → n8n, com bilhete assinado e campo isco); qual n8n usar fica para depois (Celso, 2026-11-23). Escolher a alternativa (função da Vercel que envia email, ou serviço como Formspree/Web3Forms) e o email de destino (P-14). |
 | P-38 | **Blog** (novo, pedido pelo Celso a 2026-11-03) | Celso + LT | Não está na navegação aprovada (D-011) nem na spec. Decidir onde fica no menu (dentro de "Inspiração" ou item "Blog" próprio), fazer o esboço da lista de artigos e da página de artigo, e acrescentar o tipo "Artigo" ao backoffice (P-37). |
 
 ## 🟠 Necessários antes do lançamento
@@ -72,6 +71,7 @@ Notas que não bloqueiam a construção. Resolvem-se todas no fim, numa só rond
 
 | # | Pendente | Decisão |
 |---|---|---|
+| P-41 | Esboço das alterações da reunião | D-028 (2026-12-14): esboço 12 aprovado e construído |
 | P-03 | Preços nos produtos | D-026 (2026-11-23): sem preços, só o produto e "Pedir orçamento" |
 | P-08 | Foto de cozinha | 2026-11-02: 15 fotos do site atual em `design/assets/site-atual/cozinhas/` (mais 15 de portas e chão) |
 | P-19 | Login/registo: remover? | D-012 (2026-11-02): removido |

@@ -39,8 +39,11 @@ const schema = {
   brand: { '@type': 'Brand', name: loja.nome },
   url: new URL(href, Astro.site).href,
 };
+import BarraOrcamento from './BarraOrcamento.astro';
 ---
 
+
+<BarraOrcamento telefone={telefone} />
 <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 
 <div class="contentor">
@@ -141,10 +144,11 @@ const schema = {
   <div class="contentor">
     <CabecaSeccao id="relacionados-titulo" titulo="Também poderá gostar" />
     <div class="relacionados__grelha">
-      {relacionados(produto).map((r, i) => (
+      {relacionados(produto, 3).map((r, i) => (
         <CartaoProduto
           produto={r}
           foto={foto(r.foto)}
+          foto2={r.galeria?.[0] ? foto(r.galeria[0]) : undefined}
           subcategoria={categoria.subcategorias.find((s) => s.slug === r.subcategoria)!.rotulo}
           ordem={i}
         />
@@ -493,15 +497,20 @@ const schema = {
     background: var(--fundo-alt);
   }
 
+  /* Cartões grandes (D-028): 1 coluna no telemóvel, 2 no tablet, 3 no computador */
   .relacionados__grelha {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--espaco-3);
+    grid-template-columns: 1fr;
+    gap: var(--espaco-4);
   }
 
   @media (min-width: 600px) {
     .acoes__linha {
       grid-template-columns: 1fr 1fr;
+    }
+
+    .relacionados__grelha {
+      grid-template-columns: repeat(2, 1fr);
     }
   }
 
@@ -523,8 +532,8 @@ const schema = {
     }
 
     .relacionados__grelha {
-      grid-template-columns: repeat(4, 1fr);
-      gap: var(--espaco-4);
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--espaco-5);
     }
   }
 </style>

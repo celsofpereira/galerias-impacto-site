@@ -5,6 +5,23 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-028 · 2026-12-14 · Alterações da reunião: leitura 50+, movimento, Inspiração e formulário (esboço 12)
+**Decisão:** aprovado o [esboço 12](design/esbocos/12-alteracoes-reuniao.html), com as respostas da reunião (D-026):
+- **Leitura para 50+ (todo o site, em `design/tokens.css`):** corpo 18px, títulos e legendas maiores, botões de 56px com letra de 17px e contorno de 2px, `--tinta-suave` mais escura. O cabeçalho mantém medidas compactas; entre 1100 e 1440px a pesquisa passa a ícone.
+- **Barra de progresso do scroll** laranja por baixo do cabeçalho.
+- **Fita a correr** (azul-noite, estrelas laranja; lenta, para ao passar o rato) depois do herói e antes do "Visite-nos": "Desde 1990 em Corroios", os 4 serviços do site e "Roupeiros e cozinhas por medida" (texto novo aprovado). Substitui o traço laranja da faixa de serviços.
+- **Inspiração com o foco da cliente:** separadores **Roupeiros por medida** (foto de projeto real; peças "Roupeiros por medida" e "Closet à Medida" com "Ver projetos"), **Sala de jantar Toronto** e **Quarto Toronto**. Saem a Sala de estar Toronto e a Sala de estar Milão. As fotos aproximam-se devagar ao passar o rato.
+- **Cartões de produto maiores:** 3 por linha (1 no telemóvel, 2 no tablet), segunda foto ao passar o rato (quando há galeria), "Preço sob consulta", botão "Adicionar ao orçamento" grande e sempre visível. "Também poderá gostar" mostra 3.
+- **"Como funciona" animado** nas páginas por medida: 4,5 s por passo, o ícone desenha-se e a barra enche; para com o rato por cima e fora do ecrã.
+- **Formulário à vista na página inicial** ("Solicite o seu orçamento", entre os Testemunhos e o "Visite-nos"), com "O que procura?" (rótulos do menu + "Outro") e "Prefere ligar?" (textos novos aprovados).
+- **Barra fixa no telemóvel** com "Ligar" (telefone do departamento) e "Pedir orçamento" nas páginas de categoria, produto e por medida; esconde-se quando outro botão laranja está à vista.
+- **Pino do mapa com ondas** no "Visite-nos".
+- **Fica de fora:** títulos palavra a palavra, botões magnéticos, inclinação 3D, partículas e herói em vídeo.
+
+**Falta:** o envio dos formulários (P-42).
+
+---
+
 ### D-027 · 2026-11-23 · Alojamento na Vercel (substitui a Netlify da D-010)
 **Decisão:** o site fica alojado na **Vercel**, na equipa "Lt marketing digital", ligado ao repositório do GitHub (publica sozinho a cada `git push` no `main`). Substitui a parte de alojamento da D-010; Astro, Sanity e Plausible mantêm-se.
 - `netlify.toml` dá lugar a `vercel.json` (os mesmos 22 redirecionamentos 301).

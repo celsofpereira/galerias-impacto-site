@@ -1,0 +1,215 @@
+---
+// "Solicite o seu orçamento" na página inicial — esboço 12 aprovado (D-028).
+// O formulário fica à vista (pedido da cliente). Envio: P-42 (ainda com os atributos da Netlify Forms).
+import { categorias, porMedida } from '../data/navegacao';
+import { loja, servicos } from '../data/loja';
+
+const geral = loja.telefones[0];
+const opcoes = [...porMedida.map((l) => l.rotulo), ...categorias.map((c) => c.rotulo), 'Outro'];
+---
+
+<section class="pedido" id="pedir-orcamento" aria-labelledby="pedido-inicio-titulo">
+  <div class="contentor pedido__in">
+    <div data-entrada>
+      <span class="pedido__traco" aria-hidden="true"></span>
+      <p class="pedido__sobre">Orçamento</p>
+      <h2 class="pedido__titulo" id="pedido-inicio-titulo">Solicite o seu orçamento</h2>
+      <p class="pedido__texto">Responderemos às suas mensagens com a maior brevidade possível.</p>
+      <ul class="pedido__lista">
+        {[servicos[0], servicos[2], servicos[1]].map((s) => <li>{s}</li>)}
+      </ul>
+      <p class="pedido__ligar">Prefere ligar?</p>
+      <a class="pedido__tel" href={`tel:${geral.tel}`}>
+        {geral.numero}
+        <small>{geral.aviso}</small>
+      </a>
+    </div>
+
+    <form class="form" name="orcamento" method="POST" action="/orcamento/enviado" data-netlify="true" netlify-honeypot="campo-isco" data-entrada style="--atraso: 120ms">
+      <input type="hidden" name="form-name" value="orcamento" />
+      <input type="hidden" name="origem" value="Página inicial" />
+      <p class="isco" aria-hidden="true"><label>Não preencher <input name="campo-isco" tabindex="-1" autocomplete="off" /></label></p>
+      <h3 class="form__titulo">Os seus dados</h3>
+      <div class="form__2">
+        <label>Nome<input name="nome" autocomplete="name" placeholder="O seu nome" required /></label>
+        <label>Telefone<input name="telefone" type="tel" autocomplete="tel" placeholder="9xx xxx xxx" required /></label>
+      </div>
+      <label>Email<input name="email" type="email" autocomplete="email" placeholder="o.seu@email.com" required /></label>
+      <label>O que procura?
+        <select name="procura">
+          {opcoes.map((o) => <option>{o}</option>)}
+        </select>
+      </label>
+      <label>Mensagem<textarea name="mensagem" rows="3" placeholder="Conte-nos o que precisa (medidas, cores, prazo…)"></textarea></label>
+      <label class="form__consent">
+        <input type="checkbox" name="consentimento" value="Sim" required />
+        <span>Li e concordo com a <a href="/privacidade">política de privacidade</a>.</span>
+      </label>
+      <button class="botao botao--lg botao--primario" type="submit">Enviar pedido de orçamento</button>
+      <p class="form__nota">Orçamento gratuito e sem compromisso.</p>
+    </form>
+  </div>
+</section>
+
+<style>
+  .pedido {
+    color: var(--sobre-noite);
+    background: var(--noite);
+  }
+
+  .pedido__in {
+    display: grid;
+    gap: var(--espaco-6);
+    padding-block: var(--espaco-8);
+  }
+
+  .pedido__traco {
+    display: block;
+    width: 48px;
+    height: 3px;
+    margin-bottom: var(--espaco-4);
+    background: var(--laranja);
+  }
+
+  .pedido__sobre {
+    margin-bottom: var(--espaco-2);
+    font: var(--sobretitulo);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--laranja);
+  }
+
+  .pedido__titulo {
+    margin-bottom: var(--espaco-4);
+    font: var(--titulo-2);
+  }
+
+  .pedido__texto {
+    font: var(--corpo-lg);
+    opacity: 0.9;
+  }
+
+  .pedido__lista {
+    display: grid;
+    gap: var(--espaco-2);
+    margin: var(--espaco-5) 0;
+    padding: 0;
+    list-style: none;
+    font: var(--corpo);
+    font-weight: 500;
+  }
+
+  .pedido__lista li::before {
+    content: '✓';
+    margin-right: var(--espaco-3);
+    font-weight: 700;
+    color: var(--laranja);
+  }
+
+  .pedido__ligar {
+    font: var(--corpo-sm);
+    opacity: 0.85;
+  }
+
+  .pedido__tel {
+    display: block;
+    margin-top: var(--espaco-1);
+    font: 600 28px/1.2 var(--fonte);
+    text-decoration: none;
+  }
+
+  .pedido__tel small {
+    display: block;
+    margin-top: var(--espaco-1);
+    font: var(--legenda);
+    opacity: 0.75;
+  }
+
+  .form {
+    display: grid;
+    gap: var(--espaco-4);
+    padding: var(--espaco-5) var(--espaco-4);
+    color: var(--tinta);
+    background: var(--superficie);
+  }
+
+  .form__titulo {
+    font: var(--titulo-3);
+  }
+
+  .form__2 {
+    display: grid;
+    gap: var(--espaco-4);
+  }
+
+  .form label {
+    display: block;
+    font: var(--corpo);
+    font-weight: 600;
+  }
+
+  .form input:not([type='checkbox']),
+  .form select,
+  .form textarea {
+    display: block;
+    width: 100%;
+    min-height: var(--altura-botao);
+    margin-top: var(--espaco-2);
+    padding: var(--espaco-2) var(--espaco-3);
+    font: var(--corpo);
+    color: var(--tinta);
+    background: var(--superficie);
+    border: 2px solid var(--linha-forte);
+    border-radius: var(--raio-1);
+  }
+
+  .form .form__consent {
+    display: flex;
+    gap: var(--espaco-3);
+    font-weight: 400;
+  }
+
+  .form__consent input {
+    flex: 0 0 24px;
+    height: 24px;
+    margin: 0;
+    accent-color: var(--laranja);
+  }
+
+  .form__consent a {
+    color: var(--indigo);
+  }
+
+  .form__nota {
+    font: var(--corpo-sm);
+    text-align: center;
+    color: var(--tinta-suave);
+  }
+
+  .isco {
+    position: absolute;
+    left: -9999px;
+  }
+
+  @media (min-width: 600px) {
+    .form__2 {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .pedido__in {
+      grid-template-columns: 1fr 1.25fr;
+      gap: var(--espaco-8);
+      padding-block: var(--espaco-9);
+    }
+
+    .pedido__titulo {
+      font: var(--titulo-1);
+    }
+
+    .form {
+      padding: var(--espaco-6);
+    }
+  }
+</style>

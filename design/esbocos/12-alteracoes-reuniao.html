@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esboço 12 — Alterações da reunião</title>
+<link rel="stylesheet" href="../../node_modules/@fontsource/poppins/400.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource/poppins/500.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource/poppins/600.css">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  body { margin: 0; font: var(--corpo); color: var(--tinta); background: var(--linha); }
+  .doc { max-width: 1300px; margin: 0 auto; padding: var(--espaco-6) var(--espaco-4); display: grid; gap: var(--espaco-7); }
+  .doc > * { min-width: 0; }
+  .doc > header h1 { font: var(--titulo-2); margin: 0; }
+  .estado { font: var(--corpo-sm); color: var(--tinta-suave); margin: 6px 0 0; }
+  .bloco > h2 { font: var(--titulo-3); margin: 0 0 4px; }
+  .bloco > .nota { font: var(--corpo-sm); color: var(--tinta-suave); margin: 0 0 var(--espaco-3); max-width: 900px; }
+  .quadro { background: var(--fundo); box-shadow: var(--sombra-2); overflow: hidden; position: relative; }
+  .contentor { max-width: var(--contentor); margin: 0 auto; padding: 0 var(--espaco-5); }
+  p { margin: 0; }
+  .o { font: 600 10px/1 var(--fonte); padding: 2px 5px; border-radius: 3px; vertical-align: middle; margin-left: 4px; letter-spacing: .02em; }
+  .o.s { background: var(--sucesso-suave); color: var(--sucesso); }
+  .o.a { background: var(--info-suave); color: var(--info); }
+  .o.p { background: var(--laranja-suave); color: var(--laranja-texto); }
+  .legenda-origens { font: var(--corpo-sm); display: flex; gap: var(--espaco-4); flex-wrap: wrap; }
+  .pergunta { background: var(--laranja-suave); border-left: 4px solid var(--laranja); padding: var(--espaco-3) var(--espaco-4); font: var(--corpo-sm); margin-top: var(--espaco-3); }
+  .pergunta strong { display: block; margin-bottom: 4px; }
+  .traco { width: 48px; height: 3px; background: var(--laranja); margin-bottom: var(--espaco-3); }
+  .sobre { font: 600 14px/1.4 var(--fonte); letter-spacing: .08em; text-transform: uppercase; color: var(--laranja-texto); margin-bottom: var(--espaco-2); }
+  .sec { padding: var(--espaco-8) 0; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; padding: 0 var(--espaco-6); font: 600 17px/1.3 var(--fonte); border: 2px solid currentColor; background: none; color: var(--indigo); cursor: pointer; }
+  .btn--laranja { background: var(--laranja); border-color: var(--laranja); color: var(--sobre-laranja); }
+  .reduz { font: var(--legenda); color: var(--tinta-suave); }
+
+  /* ---------- 1. Leitura 50+ ---------- */
+  .compara { display: grid; grid-template-columns: 1fr 1fr; }
+  .compara > div { padding: var(--espaco-6); display: grid; gap: var(--espaco-3); align-content: start; }
+  .compara > div + div { border-left: 1px solid var(--linha); }
+  .compara .tag { font: var(--legenda); text-transform: uppercase; letter-spacing: .08em; color: var(--tinta-suave); }
+  .antes h3 { font: var(--titulo-2); margin: 0; } .antes p { font: var(--corpo); color: var(--linha-forte); }
+  .antes .sobre { font: var(--sobretitulo); }
+  .antes .btn { min-height: 48px; font: var(--botao); border-width: 1px; }
+  .depois h3 { font: 600 32px/1.25 var(--fonte); margin: 0; } .depois p { font: 400 18px/1.65 var(--fonte); color: var(--tinta); }
+  .lista-50 { margin: 0; padding-left: 20px; font: var(--corpo-sm); display: grid; gap: 4px; }
+
+  /* ---------- 2. Cabeçalho com barra de progresso ---------- */
+  .cab { background: var(--noite); color: var(--sobre-noite); position: relative; }
+  .cab .topo { display: flex; justify-content: space-between; font: 500 14px/1 var(--fonte); padding: 12px var(--espaco-5); border-bottom: 1px solid rgba(255,255,255,.12); }
+  .cab .topo a { color: var(--laranja); text-decoration: none; font-weight: 600; }
+  .cab .menu { display: flex; align-items: center; gap: var(--espaco-5); padding: 18px var(--espaco-5); font: 600 16px/1 var(--fonte); }
+  .cab .menu .esp { flex: 1; }
+  .progresso { position: absolute; left: 0; bottom: -3px; height: 3px; background: var(--laranja); width: 38%; animation: prog 8s linear infinite; }
+  @keyframes prog { from { width: 0; } to { width: 100%; } }
+  .cab-movel { width: 390px; }
+  .cab-movel .menu { justify-content: space-between; }
+  .ic { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.3); font-size: 18px; }
+
+  /* ---------- 3. Fita ---------- */
+  .fita { background: var(--noite); color: var(--sobre-noite); overflow: hidden; padding: 18px 0; border-top: 3px solid var(--laranja); }
+  .fita__trilho { display: flex; width: max-content; animation: fita 60s linear infinite; }
+  .fita:hover .fita__trilho { animation-play-state: paused; }
+  .fita span { font: 500 20px/1 var(--fonte); white-space: nowrap; padding: 0 28px; display: inline-flex; align-items: center; gap: 28px; }
+  .fita span::after { content: "✦"; color: var(--laranja); }
+  @keyframes fita { to { transform: translateX(-50%); } }
+
+  /* ---------- 4. Inspiração ---------- */
+  .insp-cab { display: flex; justify-content: space-between; align-items: end; gap: var(--espaco-4); }
+  .insp-cab h3 { font: var(--titulo-1); margin: 0; }
+  .insp-cab a { color: var(--indigo); font: 600 16px/1 var(--fonte); text-decoration: none; }
+  .tabs { display: flex; gap: 4px; margin: var(--espaco-5) 0 0; flex-wrap: wrap; }
+  .tabs button { font: 500 17px/1 var(--fonte); padding: 16px 18px; border: 0; border-bottom: 3px solid var(--linha); background: none; cursor: pointer; color: var(--tinta-suave); }
+  .tabs button[aria-selected="true"] { color: var(--tinta); border-color: var(--laranja); }
+  .tabs .opcional { opacity: .55; }
+  .amb { position: relative; height: 520px; overflow: hidden; }
+  .amb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 6s ease; }
+  .amb:hover img { transform: scale(1.04); }
+  .amb[hidden] { display: none; }
+  .ponto { position: absolute; width: 34px; height: 34px; border-radius: 50%; background: var(--laranja); color: var(--sobre-laranja); border: 3px solid var(--fundo); display: grid; place-items: center; font: 700 18px/1 var(--fonte); transform: translate(-50%, -50%); }
+  .ponto::before { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid var(--laranja); animation: onda 2.4s ease-out infinite; }
+  .cartao-peca { position: absolute; background: var(--fundo); padding: var(--espaco-3) var(--espaco-4); box-shadow: var(--sombra-2); font: var(--corpo-sm); display: grid; gap: 6px; min-width: 220px; }
+  .cartao-peca strong { font: var(--titulo-4); }
+  .cartao-peca a { color: var(--indigo); font-weight: 600; text-decoration: none; }
+
+  /* ---------- 5. Cartões de produto ---------- */
+  .grelha-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--espaco-5); }
+  .prod { display: grid; gap: var(--espaco-3); }
+  .prod .foto { position: relative; aspect-ratio: 4/3; overflow: hidden; background: var(--fundo-alt); }
+  .prod .foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .5s ease, transform 1.2s ease; }
+  .prod .foto img + img { opacity: 0; }
+  .prod:hover .foto img + img { opacity: 1; }
+  .prod:hover .foto img { transform: scale(1.04); }
+  .prod .etq { position: absolute; top: 12px; left: 12px; background: var(--laranja); color: var(--sobre-laranja); font: 600 13px/1 var(--fonte); padding: 7px 10px; z-index: 2; }
+  .prod .sub { font: 500 14px/1.3 var(--fonte); color: var(--tinta-suave); }
+  .prod h4 { font: 600 20px/1.35 var(--fonte); margin: 0; }
+  .prod .preco { font: 400 16px/1.4 var(--fonte); color: var(--tinta-suave); }
+  .prod .btn { width: 100%; }
+
+  /* ---------- 6. Passos ---------- */
+  .passos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--espaco-4); position: relative; }
+  .passo { padding: var(--espaco-5) var(--espaco-4); background: var(--fundo); border: 1px solid var(--linha); display: grid; gap: 8px; transition: transform .5s ease, box-shadow .5s ease, border-color .5s; position: relative; overflow: hidden; }
+  .passo .num { font: 600 32px/1 var(--fonte); color: var(--linha-forte); transition: color .5s; }
+  .passo strong { font: 600 20px/1.3 var(--fonte); }
+  .passo span { font: 400 17px/1.55 var(--fonte); color: var(--tinta-suave); }
+  .passo svg { width: 40px; height: 40px; fill: none; stroke: var(--indigo); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .passo svg path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .passo .tempo { position: absolute; left: 0; bottom: 0; height: 4px; background: var(--laranja); width: 0; }
+  .passo.ativo { transform: translateY(-8px); box-shadow: var(--sombra-2); border-color: var(--laranja); }
+  .passo.ativo .num { color: var(--laranja); }
+  .passo.ativo svg path { animation: desenhar 1.2s ease forwards; }
+  .passo.ativo .tempo { animation: encher var(--ciclo, 4.5s) linear forwards; }
+  .passo.feito .num { color: var(--laranja); }
+  @keyframes desenhar { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes encher { to { width: 100%; } }
+
+  /* ---------- 7. Formulário na homepage ---------- */
+  .pedido { background: var(--noite); color: var(--sobre-noite); }
+  .pedido .contentor { display: grid; grid-template-columns: 1fr 1.25fr; gap: var(--espaco-8); padding-block: var(--espaco-8); }
+  .pedido h3 { font: 600 36px/1.2 var(--fonte); margin: 0 0 var(--espaco-4); }
+  .pedido .lado p { font: 400 18px/1.6 var(--fonte); opacity: .9; }
+  .pedido .lado ul { list-style: none; padding: 0; margin: var(--espaco-5) 0; display: grid; gap: 10px; font: 500 17px/1.4 var(--fonte); }
+  .pedido .lado li::before { content: "✓"; color: var(--laranja); font-weight: 700; margin-right: 10px; }
+  .pedido .tel { display: grid; gap: 4px; margin-top: var(--espaco-5); }
+  .pedido .tel a { color: var(--sobre-noite); font: 600 26px/1.2 var(--fonte); text-decoration: none; }
+  .pedido .tel small { font: var(--legenda); opacity: .75; }
+  .form { background: var(--fundo); color: var(--tinta); padding: var(--espaco-6); display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-4); }
+  .form h4 { grid-column: 1 / -1; font: var(--titulo-3); margin: 0; }
+  .campo { display: grid; gap: 6px; } .campo--largo { grid-column: 1 / -1; }
+  .campo label { font: 600 16px/1.3 var(--fonte); }
+  .campo input, .campo select, .campo textarea { font: 400 18px/1.4 var(--fonte); padding: 14px; border: 2px solid var(--linha-forte); background: var(--fundo); min-height: 56px; box-sizing: border-box; width: 100%; }
+  .campo textarea { min-height: 96px; }
+  .consent { grid-column: 1 / -1; display: flex; gap: 10px; font: 400 16px/1.4 var(--fonte); align-items: start; }
+  .consent input { width: 24px; height: 24px; margin: 0; }
+  .form .btn { grid-column: 1 / -1; font-size: 18px; min-height: 60px; }
+  .form .nota-f { grid-column: 1 / -1; font: var(--corpo-sm); color: var(--tinta-suave); text-align: center; }
+
+  /* barra fixa no telemóvel */
+  .tel-quadro { width: 390px; height: 300px; background: var(--fundo-alt); position: relative; }
+  .tel-quadro .conteudo { padding: var(--espaco-4); font: var(--corpo-sm); color: var(--tinta-suave); }
+  .barra-fixa { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px; padding: 10px; background: var(--fundo); box-shadow: 0 -4px 16px rgba(0,0,0,.12); }
+  .barra-fixa .btn { min-height: 56px; padding: 0 12px; font-size: 16px; }
+
+  /* ---------- 8. Mapa ---------- */
+  .mapa { height: 300px; background: repeating-linear-gradient(45deg, var(--fundo-alt) 0 14px, var(--fundo) 14px 28px); position: relative; }
+  .pino { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; border-radius: 50%; background: var(--laranja); border: 4px solid var(--fundo); transform: translate(-50%, -50%); box-shadow: var(--sombra-2); }
+  .pino i { position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--laranja); animation: onda 2.4s ease-out infinite; }
+  .pino i:nth-child(2) { animation-delay: .8s; } .pino i:nth-child(3) { animation-delay: 1.6s; }
+  @keyframes onda { from { transform: scale(1); opacity: .9; } to { transform: scale(3.2); opacity: 0; } }
+
+  .duas { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-5); }
+  .nao { margin: 0; padding-left: 20px; font: var(--corpo-sm); display: grid; gap: 6px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="doc">
+
+<header>
+  <h1>Esboço 12 — Alterações da reunião com a Ana (D-026)</h1>
+  <p class="estado">Para aprovação · 2026-12-14 · Abrange: leitura para 50+, movimento, Inspiração (roupeiros, salas de jantar, quartos), formulário visível e cartões de produto. Tudo respeita quem tem as animações desligadas no computador.</p>
+  <p class="estado legenda-origens" style="margin-top:12px">
+    <span><span class="o s">S</span> texto do site atual</span>
+    <span><span class="o a">A</span> já aprovado (esboços/decisões anteriores)</span>
+    <span><span class="o p">P</span> proposta nova, por aprovar</span>
+  </p>
+</header>
+
+<!-- 1 -->
+<section class="bloco">
+  <h2>1. Leitura mais fácil para o público 50+ (todo o site)</h2>
+  <p class="nota">Aumentar letra, botões e contraste em todo o site. Mantém-se a Poppins e as cores da marca.</p>
+  <div class="quadro compara">
+    <div class="antes">
+      <span class="tag">Hoje</span>
+      <div><div class="sobre">Por medida</div><h3>Personalizados à sua medida</h3></div>
+      <p>Especialistas em fazer clientes satisfeitos... Seja o próximo!</p>
+      <div><span class="btn">Conheça a nossa oferta!</span></div>
+    </div>
+    <div class="depois">
+      <span class="tag">Proposta</span>
+      <div><div class="sobre">Por medida</div><h3>Personalizados à sua medida</h3></div>
+      <p>Especialistas em fazer clientes satisfeitos... Seja o próximo!</p>
+      <div><span class="btn">Conheça a nossa oferta!</span></div>
+    </div>
+  </div>
+  <ul class="lista-50" style="margin-top:12px">
+    <li>Texto normal de 16 para <strong>18 px</strong>; títulos maiores; sobretítulos de 12 para 14 px.</li>
+    <li>Botões com <strong>56 px de altura</strong>, letra de 17 px e contorno mais grosso; campos dos formulários com letra de 18 px.</li>
+    <li>Texto secundário mais escuro (o cinzento passa a cumprir o contraste AA com folga).</li>
+    <li>Telefone sempre à vista: na barra de cima (computador) e num ícone 📞 ao lado do menu (telemóvel).</li>
+    <li>Menos texto em maiúsculas pequenas; ligações sublinhadas ao passar.</li>
+  </ul>
+</section>
+
+<!-- 2 -->
+<section class="bloco">
+  <h2>2. Barra de progresso do scroll + telefone no telemóvel</h2>
+  <p class="nota">Uma linha laranja fina por baixo do cabeçalho mostra quanto falta da página (aqui está a encher sozinha só para se ver).</p>
+  <div class="duas">
+    <div class="quadro cab">
+      <div class="topo"><span>Orçamentos gratuitos · Transporte em viaturas próprias</span><span>Contacto <a href="#">212 588 975</a></span></div>
+      <div class="menu"><span>Galerias Impacto</span><span>Produtos</span><span>Por medida</span><span>Inspiração</span><span class="esp"></span><span>Orçamento</span></div>
+      <span class="progresso"></span>
+    </div>
+    <div class="quadro cab cab-movel">
+      <div class="menu"><span>Galerias Impacto</span><span style="display:flex;gap:8px"><span class="ic" title="Ligar">📞</span><span class="ic">☰</span></span></div>
+      <span class="progresso"></span>
+    </div>
+  </div>
+  <p class="nota" style="margin-top:8px">Ícone "Ligar" <span class="o p">P</span> liga para o 212 588 975 <span class="o s">S</span>.</p>
+</section>
+
+<!-- 3 -->
+<section class="bloco">
+  <h2>3. Fita a correr entre secções (página inicial)</h2>
+  <p class="nota">Fundo azul-noite com estrelas laranja (nunca texto branco sobre laranja). Velocidade lenta para se conseguir ler; para ao passar o rato. Entraria logo a seguir ao herói, no lugar do traço laranja atual, e uma segunda vez antes do "Visite-nos".</p>
+  <div class="quadro fita" aria-hidden="true">
+    <div class="fita__trilho">
+      <span>Desde 1990 em Corroios</span><span>Orçamentos gratuitos</span><span>Transporte em viaturas próprias</span><span>Assistência técnica ao cliente</span><span>Promoções vantajosas</span><span>Roupeiros e cozinhas por medida</span>
+      <span>Desde 1990 em Corroios</span><span>Orçamentos gratuitos</span><span>Transporte em viaturas próprias</span><span>Assistência técnica ao cliente</span><span>Promoções vantajosas</span><span>Roupeiros e cozinhas por medida</span>
+    </div>
+  </div>
+  <p class="nota" style="margin-top:8px">"Desde 1990 em Corroios" <span class="o a">A</span> · os 4 serviços <span class="o s">S</span> · "Roupeiros e cozinhas por medida" <span class="o p">P</span></p>
+</section>
+
+<!-- 4 -->
+<section class="bloco">
+  <h2>4. Inspiração com o foco em roupeiros, salas de jantar e quartos</h2>
+  <p class="nota">Pedido da cliente. O separador dos roupeiros usa uma foto real de um projeto do site; o ponto leva à página "Roupeiros por medida". As fotos aproximam-se devagar ao passar o rato e os pontos laranja têm uma onda a pulsar.</p>
+  <div class="quadro">
+    <div class="contentor sec" style="padding-bottom:0">
+      <div class="traco"></div>
+      <div class="sobre">Inspiração <span class="o a">A</span></div>
+      <div class="insp-cab"><h3>Temos os móveis certos para o seu lar. <span class="o a">A</span></h3><a href="#">Ver mais inspiração →</a></div>
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-tab="r">Roupeiros por medida</button>
+        <button role="tab" aria-selected="false" data-tab="j">Sala de jantar Toronto</button>
+        <button role="tab" aria-selected="false" data-tab="q">Quarto Toronto</button>
+        <button role="tab" aria-selected="false" data-tab="e" class="opcional">Sala de estar Toronto (?)</button>
+      </div>
+    </div>
+    <div class="amb" data-amb="r">
+      <img src="../../src/assets/roupeiros/heroi.jpg" alt="">
+      <span class="ponto" style="left:46%;top:46%">+</span>
+      <div class="cartao-peca" style="left:50%;top:40%"><span class="reduz">Por medida</span><strong>Roupeiros por medida</strong><a href="#">Ver projetos →</a></div>
+    </div>
+    <div class="amb" data-amb="j" hidden>
+      <img src="../../src/assets/inspiracao/sala-jantar-toronto.jpg" alt="">
+      <span class="ponto" style="left:40%;top:64%">+</span><span class="ponto" style="left:64%;top:62%">+</span>
+    </div>
+    <div class="amb" data-amb="q" hidden>
+      <img src="../../src/assets/inspiracao/quarto-toronto.jpg" alt="">
+      <span class="ponto" style="left:44%;top:73%">+</span><span class="ponto" style="left:26%;top:71%">+</span><span class="ponto" style="left:13%;top:76%">+</span><span class="ponto" style="left:89%;top:69%">+</span>
+    </div>
+    <div class="amb" data-amb="e" hidden>
+      <img src="../../src/assets/inspiracao/sala-estar-toronto.jpg" alt="">
+      <span class="ponto" style="left:44%;top:60%">+</span><span class="ponto" style="left:59%;top:39%">+</span>
+    </div>
+  </div>
+  <p class="nota" style="margin-top:8px">Separadores: "Roupeiros por medida" <span class="o a">A</span> (rótulo do menu) · "Sala de jantar Toronto" e "Quarto Toronto" <span class="o a">A</span> · cartão do roupeiro: "Por medida" e "Ver projetos" <span class="o a">A</span>.</p>
+  <div class="pergunta"><strong>Pergunta 1:</strong> a "Sala de estar Toronto" fica como 4.º separador, no fim (opção A), ou sai e ficam só os três da cliente (opção B)? A "Sala de estar Milão" sai em ambos os casos.</div>
+</section>
+
+<!-- 5 -->
+<section class="bloco">
+  <h2>5. Produtos mais apelativos (categorias e "Também poderá gostar")</h2>
+  <p class="nota">3 por linha em vez de 4 (fotos maiores); a segunda foto aparece ao passar o rato quando existe (passe por cima do Sofá Luna); botão "Adicionar ao orçamento" sempre visível e grande. Sem preço (D-026).</p>
+  <div class="quadro"><div class="contentor sec">
+    <div class="grelha-3">
+      <article class="prod">
+        <div class="foto"><img src="../../src/assets/produtos/sofas/sofa-luna.jpg" alt=""><img src="../../src/assets/produtos/sofas/luna-2.jpg" alt=""></div>
+        <span class="sub">Chaiselongs e sofás de canto</span>
+        <h4>Sofá Luna 3+2 lugares + chaise com 2 pufes</h4>
+        <span class="preco">Preço sob consulta</span>
+        <button class="btn">Adicionar ao orçamento</button>
+      </article>
+      <article class="prod">
+        <div class="foto"><span class="etq">Novidade</span><img src="../../src/assets/produtos/sofas/sofa-karol.jpg" alt=""></div>
+        <span class="sub">Chaiselongs e sofás de canto</span>
+        <h4>Sofá Karol – canto modular XXL + chaise + 3+2 lugares + terminal</h4>
+        <span class="preco">Preço sob consulta</span>
+        <button class="btn">Adicionar ao orçamento</button>
+      </article>
+      <article class="prod">
+        <div class="foto"><img src="../../src/assets/produtos/sofas/cadeirao-vienna.jpg" alt=""></div>
+        <span class="sub">Cadeirões, poltronas e pufes</span>
+        <h4>Cadeirão Vienna</h4>
+        <span class="preco">Preço sob consulta</span>
+        <button class="btn">Adicionar ao orçamento</button>
+      </article>
+    </div>
+  </div></div>
+  <p class="nota" style="margin-top:8px">Todos os textos <span class="o a">A</span> (nomes do site, rótulos da D-023). O botão é de contorno: o laranja fica para o formulário de orçamento.</p>
+</section>
+
+<!-- 6 -->
+<section class="bloco">
+  <h2>6. "Como funciona" com passos que avançam sozinhos (páginas por medida)</h2>
+  <p class="nota">O passo ativo sobe, o ícone desenha-se e a barra laranja enche. <strong>4,5 s por passo</strong> (no site Compasso são 1,6 s: demasiado rápido para 50+). Para quando o rato está por cima.</p>
+  <div class="quadro"><div class="contentor sec">
+    <ol class="passos" id="passos">
+      <li class="passo"><svg viewBox="0 0 24 24"><path pathLength="1" d="M3 10.5 12 4l9 6.5M5 9.5V20h14V9.5M10 20v-5h4v5"/></svg><span class="num">01</span><strong>Visita à loja</strong><span>Conhece os materiais e acabamentos em Corroios.</span><i class="tempo"></i></li>
+      <li class="passo"><svg viewBox="0 0 24 24"><path pathLength="1" d="M3 8h18v8H3zM7 8v3M11 8v4M15 8v3M19 8v4"/></svg><span class="num">02</span><strong>Medição</strong><span>Vamos a sua casa medir o espaço.</span><i class="tempo"></i></li>
+      <li class="passo"><svg viewBox="0 0 24 24"><path pathLength="1" d="M5 3h10l4 4v14H5zM14 3v5h5M8 13h8M8 17h5"/></svg><span class="num">03</span><strong>Projeto e orçamento</strong><span>Desenhamos a solução e apresentamos o orçamento gratuito.</span><i class="tempo"></i></li>
+      <li class="passo"><svg viewBox="0 0 24 24"><path pathLength="1" d="m14.5 6.5 3-3 3 3-3 3M17.5 3.5 8 13M4 20l4-1 6-6-3-3-6 6z"/></svg><span class="num">04</span><strong>Montagem</strong><span>Os nossos técnicos montam tudo em sua casa.</span><i class="tempo"></i></li>
+    </ol>
+  </div></div>
+  <p class="nota" style="margin-top:8px">Textos dos passos <span class="o a">A</span> (D-018/D-025, ainda por confirmar com o cliente no P-11).</p>
+</section>
+
+<!-- 7 -->
+<section class="bloco">
+  <h2>7. Formulário à vista na página inicial + barra fixa no telemóvel</h2>
+  <p class="nota">"O formulário está muito escondido." Novo bloco na página inicial, <strong>entre os Testemunhos e o Visite-nos</strong>, com o formulário já aberto. É o único botão laranja deste ecrã.</p>
+  <div class="quadro pedido"><div class="contentor">
+    <div class="lado">
+      <div class="sobre" style="color:var(--laranja)">Orçamento <span class="o a">A</span></div>
+      <h3>Solicite o seu orçamento <span class="o s">S</span></h3>
+      <p>Responderemos às suas mensagens com a maior brevidade possível. <span class="o s">S</span></p>
+      <ul>
+        <li>Orçamentos gratuitos <span class="o s">S</span></li>
+        <li>Transporte em viaturas próprias <span class="o s">S</span></li>
+        <li>Assistência técnica ao cliente <span class="o s">S</span></li>
+      </ul>
+      <div class="tel">
+        <span style="font:var(--corpo-sm);opacity:.8">Prefere ligar? <span class="o p">P</span></span>
+        <a href="#">212 588 975</a>
+        <small>(Custo de chamada para rede fixa nacional)</small>
+      </div>
+    </div>
+    <form class="form" onsubmit="return false">
+      <h4>Os seus dados <span class="o a">A</span></h4>
+      <div class="campo"><label>Nome</label><input placeholder="O seu nome"></div>
+      <div class="campo"><label>Telefone</label><input placeholder="9xx xxx xxx"></div>
+      <div class="campo campo--largo"><label>Email</label><input placeholder="o.seu@email.com"></div>
+      <div class="campo campo--largo"><label>O que procura? <span class="o p">P</span></label>
+        <select><option>Roupeiros por medida</option><option>Cozinhas por medida</option><option>Quartos</option><option>Colchões</option><option>Salas de jantar</option><option>Salas de estar</option><option>Sofás</option><option>Portas e chão</option><option>Outro</option></select></div>
+      <div class="campo campo--largo"><label>Mensagem</label><textarea placeholder="Conte-nos o que precisa (medidas, cores, prazo…)"></textarea></div>
+      <label class="consent"><input type="checkbox"> Li e concordo com a política de privacidade. <span class="o s">S</span></label>
+      <button class="btn btn--laranja">Enviar pedido de orçamento</button>
+      <p class="nota-f">Orçamento gratuito e sem compromisso. <span class="o a">A</span></p>
+    </form>
+  </div></div>
+  <p class="nota" style="margin-top:8px">Campos e botão <span class="o a">A</span> (D-024). Opções de "O que procura?" = rótulos do menu <span class="o a">A</span> + "Outro" <span class="o p">P</span>. Placeholder da mensagem <span class="o p">P</span>. O envio fica para o P-42 (Vercel).</p>
+
+  <div style="display:flex;gap:var(--espaco-5);align-items:end;margin-top:var(--espaco-5);flex-wrap:wrap">
+    <div class="quadro tel-quadro">
+      <div class="conteudo">Página de produto ou de categoria no telemóvel…</div>
+      <div class="barra-fixa"><span class="btn">📞 Ligar</span><span class="btn btn--laranja">Pedir orçamento</span></div>
+    </div>
+    <p class="nota" style="max-width:420px">No telemóvel, nas páginas de categoria, produto e por medida, fica uma <strong>barra fixa em baixo</strong> com "Ligar" <span class="o p">P</span> (número do departamento certo) e "Pedir orçamento" <span class="o a">A</span>. O botão do WhatsApp sobe para não ficar tapado.</p>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="bloco">
+  <h2>8. Pino do mapa com ondas (Visite-nos)</h2>
+  <p class="nota">Antes de carregar o mapa do Google, a imagem do mapa mostra a loja com um pino a pulsar.</p>
+  <div class="quadro mapa"><span class="pino"><i></i><i></i><i></i></span></div>
+</section>
+
+<!-- 9 -->
+<section class="bloco">
+  <h2>9. Movimento que <u>não</u> entra (por ser público 50+)</h2>
+  <ul class="nao">
+    <li>Títulos a entrar palavra a palavra: atrasam a leitura.</li>
+    <li>Botões "magnéticos" que fogem do rato: dificultam o clique.</li>
+    <li>Cartões a inclinar em 3D e partículas a flutuar: distraem e pesam em telemóveis antigos.</li>
+    <li>Herói com vídeo ligado ao scroll: mantém-se o loop de fotos aprovado (D-013). O vídeo-compilação fica para quando houver vídeos.</li>
+  </ul>
+  <div class="pergunta"><strong>Pergunta 2:</strong> aprova tudo como está, ou quer tirar/ajustar algum ponto (1 a 8)?</div>
+</section>
+
+</div>
+
+<script>
+  // separadores da Inspiração
+  document.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-tab]').forEach((x) => x.setAttribute('aria-selected', x === b));
+    document.querySelectorAll('[data-amb]').forEach((a) => (a.hidden = a.dataset.amb !== b.dataset.tab));
+  }));
+  // passos em ciclo
+  const lista = document.getElementById('passos');
+  const passos = [...lista.children];
+  const CICLO = 4500; lista.style.setProperty('--ciclo', CICLO / 1000 + 's');
+  let atual = -1, rel = null;
+  const ir = (i) => { atual = i; passos.forEach((p, j) => { p.classList.remove('ativo'); void p.offsetWidth; p.classList.toggle('ativo', j === i); p.classList.toggle('feito', j < i); }); };
+  const ligar = () => { if (!rel && !matchMedia('(prefers-reduced-motion: reduce)').matches) rel = setInterval(() => ir((atual + 1) % passos.length), CICLO); };
+  ir(0); ligar();
+  passos.forEach((p, i) => { p.addEventListener('pointerenter', () => { clearInterval(rel); rel = null; ir(i); }); p.addEventListener('pointerleave', ligar); });
+</script>
+</body>
+</html>

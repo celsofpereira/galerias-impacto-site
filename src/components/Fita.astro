@@ -1,0 +1,65 @@
+---
+// Fita a correr entre secções — esboço 12 aprovado (D-028).
+// Fundo azul-noite com estrelas laranja (nunca texto branco sobre laranja). Lenta, para ao passar o rato.
+import { servicos } from '../data/loja';
+
+const frases = ['Desde 1990 em Corroios', ...servicos, 'Roupeiros e cozinhas por medida'];
+---
+
+<div class="fita">
+  <p class="sr-only">{frases.join(' · ')}</p>
+  <div class="fita__trilho" aria-hidden="true">
+    {[0, 1].map(() => frases.map((f) => <span>{f}</span>))}
+  </div>
+</div>
+
+<style>
+  .fita {
+    overflow: hidden;
+    padding-block: var(--espaco-4);
+    color: var(--sobre-noite);
+    background: var(--noite);
+    border-top: 3px solid var(--laranja);
+  }
+
+  .fita__trilho {
+    display: flex;
+    width: max-content;
+    animation: correr 70s linear infinite;
+  }
+
+  .fita:hover .fita__trilho {
+    animation-play-state: paused;
+  }
+
+  .fita span {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espaco-6);
+    padding-inline: var(--espaco-6) 0;
+    font: 500 20px/1.3 var(--fonte);
+    white-space: nowrap;
+  }
+
+  .fita span::after {
+    content: '✦';
+    color: var(--laranja);
+  }
+
+  @keyframes correr {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Sem animação: a fita fica parada e pode deslizar-se à mão */
+  @media (prefers-reduced-motion: reduce) {
+    .fita {
+      overflow-x: auto;
+    }
+
+    .fita__trilho {
+      animation: none;
+    }
+  }
+</style>

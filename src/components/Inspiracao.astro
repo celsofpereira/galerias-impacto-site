@@ -1,6 +1,7 @@
 ---
 // Inspiração para a casa — esboço 06 aprovado (D-019).
 // Ambientes com pontos clicáveis sobre as peças; fotos a toda a largura.
+// Esboço 12 (D-028): foco em roupeiros, salas de jantar e quartos.
 import { Image, getImage } from 'astro:assets';
 import Icone from './Icone.astro';
 import CabecaSeccao from './CabecaSeccao.astro';
@@ -26,18 +27,18 @@ interface Peca {
   y: number;
   /** Peça à venda em separado, com foto de produto: pode ir para o orçamento. */
   produto?: boolean;
+  /** Texto da ligação quando não é produto (por omissão "Ver peças"). */
+  acao?: string;
 }
 
 const ambientes: { id: string; nome: string; foto: string; pecas: Peca[] }[] = [
   {
-    id: 'sala-estar-toronto',
-    nome: 'Sala de estar Toronto',
-    foto: 'sala-estar-toronto',
+    id: 'roupeiros',
+    nome: 'Roupeiros por medida',
+    foto: 'roupeiros',
     pecas: [
-      { nome: 'Base TV Toronto', rotulo: 'Salas de estar · Bases de TV', img: 'base-tv-toronto', href: url('salas-de-estar', 'bases-de-tv'), x: 44, y: 60, produto: true },
-      { nome: 'Estante Toronto', rotulo: 'Salas de estar · Estantes', img: 'estante-toronto', href: url('salas-de-estar', 'estantes'), x: 59, y: 39, produto: true },
-      { nome: 'Mesa de centro Toronto', rotulo: 'Salas de estar · Mesas de centro', img: 'mesa-centro-toronto', href: url('salas-de-estar', 'mesas-de-centro'), x: 57, y: 69, produto: true },
-      { nome: 'Móvel bar Toronto', rotulo: 'Salas de jantar', img: 'movel-bar-toronto', href: url('salas-de-jantar'), x: 82, y: 44, produto: true },
+      { nome: 'Roupeiros por medida', rotulo: 'Por medida', img: 'roupeiro-projeto', href: '/roupeiros-por-medida#projetos', x: 70, y: 45, acao: 'Ver projetos' },
+      { nome: 'Closet à Medida', rotulo: 'Por medida', img: 'closet', href: '/roupeiros-por-medida', x: 32, y: 42, acao: 'Ver projetos' },
     ],
   },
   {
@@ -59,17 +60,6 @@ const ambientes: { id: string; nome: string; foto: string; pecas: Peca[] }[] = [
       { nome: 'Cómodas', rotulo: 'Quarto Toronto', img: 'comoda-toronto', href: url('quartos', 'comodas'), x: 13, y: 76 },
       { nome: 'Camiseiros', rotulo: 'Quarto Toronto', img: 'camiseiro-toronto', href: url('entrada-e-arrumacao', 'camiseiros'), x: 89, y: 69 },
       { nome: 'Cadeirões, poltronas e pufes', rotulo: 'Quarto Toronto', img: 'cadeirao-toronto', href: url('sofas', 'cadeiroes-poltronas-e-pufes'), x: 70, y: 70 },
-    ],
-  },
-  {
-    id: 'sala-estar-milao',
-    nome: 'Sala de estar Milão',
-    foto: 'sala-estar-milao',
-    pecas: [
-      { nome: 'Bases de TV', rotulo: 'Sala de estar Milão', img: 'base-tv-milao', href: url('salas-de-estar', 'bases-de-tv'), x: 57, y: 62 },
-      { nome: 'Mesas de centro', rotulo: 'Sala de estar Milão', img: 'mesa-centro-milao', href: url('salas-de-estar', 'mesas-de-centro'), x: 31, y: 75 },
-      { nome: 'Consolas', rotulo: 'Sala de estar Milão', img: 'consola-milao', href: url('entrada-e-arrumacao', 'consolas'), x: 93, y: 52 },
-      { nome: 'Cadeirões, poltronas e pufes', rotulo: 'Sala de estar Milão', img: 'cadeirao-milao', href: url('sofas', 'cadeiroes-poltronas-e-pufes'), x: 14, y: 56 },
     ],
   },
 ];
@@ -157,7 +147,7 @@ const lado = (p: Peca) => [p.x > 65 ? 'esq' : p.x < 35 ? 'dir' : 'centro', p.y <
                     <a class="peca-acao" href={p.href}>Ver peça <Icone nome="seta-direita" tamanho={16} /></a>
                   </>
                 ) : (
-                  <a class="peca-acao" href={p.href}>Ver peças <Icone nome="seta-direita" tamanho={16} /></a>
+                  <a class="peca-acao" href={p.href}>{p.acao ?? 'Ver peças'} <Icone nome="seta-direita" tamanho={16} /></a>
                 )}
               </div>
             </div>
@@ -179,7 +169,7 @@ const lado = (p: Peca) => [p.x > 65 ? 'esq' : p.x < 35 ? 'dir' : 'centro', p.y <
                     Adicionar ao orçamento <span aria-hidden="true">+</span>
                   </button>
                 ) : (
-                  <a class="peca-acao" href={p.href}>Ver peças <Icone nome="seta-direita" tamanho={16} /></a>
+                  <a class="peca-acao" href={p.href}>{p.acao ?? 'Ver peças'} <Icone nome="seta-direita" tamanho={16} /></a>
                 )}
               </div>
             </li>
@@ -317,12 +307,19 @@ const lado = (p: Peca) => [p.x > 65 ? 'esq' : p.x < 35 ? 'dir' : 'centro', p.y <
 
   .ambiente__foto {
     position: relative;
+    overflow: hidden;
   }
 
   .ambiente__foto > :global(img) {
     display: block;
     width: 100%;
     height: auto;
+    transition: transform 6s var(--easing);
+  }
+
+  /* Aproximação lenta ao passar o rato (D-028) */
+  .ambiente__foto:hover > :global(img) {
+    transform: scale(1.03);
   }
 
   .ponto {

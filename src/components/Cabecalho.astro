@@ -132,7 +132,7 @@ const fotosMedida: Record<string, string | undefined> = {
         <Icone nome="pesquisa" tamanho={20} />
         <input id="pesquisa-q" name="q" type="search" placeholder="Procurar móveis…" />
       </form>
-      <a class="icone-botao so-mobile" href="/pesquisa" aria-label="Pesquisar"><Icone nome="pesquisa" /></a>
+      <a class="icone-botao so-mobile pesquisa-icone" href="/pesquisa" aria-label="Pesquisar"><Icone nome="pesquisa" /></a>
       <a class="icone-botao so-mobile" href={`tel:${geral.tel}`} aria-label={`Ligar ${geral.numero}`}><Icone nome="telefone" /></a>
       <a class="lista-orcamento" href={orcamento.href}>
         <Icone nome="orcamento" />
@@ -145,6 +145,7 @@ const fotosMedida: Record<string, string | undefined> = {
       </button>
     </div>
   </div>
+  <span class="progresso" aria-hidden="true" data-progresso></span>
 </header>
 
 <!-- Menu mobile por níveis -->
@@ -283,16 +284,52 @@ const fotosMedida: Record<string, string | undefined> = {
   };
   mostrarContador(lerOrcamento().length);
   document.addEventListener(EVENTO, (e) => mostrarContador((e as CustomEvent<number>).detail));
+
+  // Barra de progresso do scroll (esboço 12, D-028)
+  const progresso = document.querySelector<HTMLElement>('[data-progresso]');
+  if (progresso) {
+    let pedido = false;
+    const atualizar = () => {
+      pedido = false;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      progresso.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+    };
+    addEventListener('scroll', () => {
+      if (!pedido) {
+        pedido = true;
+        requestAnimationFrame(atualizar);
+      }
+    }, { passive: true });
+    addEventListener('resize', atualizar);
+    atualizar();
+  }
 </script>
 
 <style>
   .cabecalho {
+    /* O cabeçalho mantém medidas compactas para caber tudo numa linha;
+       o resto do site usa as medidas maiores para o público 50+ (D-028). */
+    --altura-botao: 44px;
+    --botao: 600 16px/1.3 var(--fonte);
+    --legenda: 400 13px/1.4 var(--fonte);
     position: sticky;
     top: 0;
     z-index: 50;
     background: var(--noite);
     color: var(--sobre-noite);
     transition: background-color var(--duracao-rapida) var(--easing), box-shadow var(--duracao-rapida) var(--easing);
+  }
+
+  .progresso {
+    position: absolute;
+    right: 0;
+    bottom: -3px;
+    left: 0;
+    height: 3px;
+    background: var(--laranja);
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
   }
 
   .cabecalho--transparente {
@@ -349,6 +386,10 @@ const fotosMedida: Record<string, string | undefined> = {
     align-items: center;
     gap: var(--espaco-5);
     min-height: 72px;
+  }
+
+  .logo {
+    flex-shrink: 0;
   }
 
   .logo img {
@@ -802,6 +843,31 @@ const fotosMedida: Record<string, string | undefined> = {
 
     .cabecalho__in {
       min-height: 80px;
+    }
+  }
+
+  /* Ecrãs médios: com a letra maior (D-028) não cabe tudo; a pesquisa passa a ícone
+     e o "Orçamento" fica só com o ícone e o contador. */
+  @media (min-width: 1100px) and (max-width: 1439px) {
+    .pesquisa,
+    .lista-orcamento__rotulo {
+      display: none;
+    }
+
+    .pesquisa-icone {
+      display: inline-flex;
+    }
+
+    .lista-orcamento__contador {
+      left: 28px;
+    }
+
+    .cabecalho__in {
+      gap: var(--espaco-4);
+    }
+
+    .nav__link {
+      padding-inline: var(--espaco-2);
     }
   }
 </style>

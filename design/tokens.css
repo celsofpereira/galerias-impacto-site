@@ -12,7 +12,7 @@
   --linha: #DBDBDB;
   --linha-forte: #757575;
   --tinta: #1E1E1E;
-  --tinta-suave: #565656;
+  --tinta-suave: #474747;      /* mais escuro para o público 50+ (D-028); era #565656 */
   --laranja: #E87C32;
   --sobre-laranja: #141640;
   --laranja-vivo: #E54B1C;
@@ -37,15 +37,16 @@
   --display-xl: 600 clamp(40px, 5vw + 1rem, 72px)/1.05 var(--fonte); /* herói da homepage; letter-spacing: -0.02em */
   --display: 600 56px/1.1 var(--fonte);       /* letter-spacing: -0.01em */
   --titulo-1: 600 44px/1.2 var(--fonte);
-  --titulo-2: 600 28px/1.3 var(--fonte);
-  --titulo-3: 600 22px/1.4 var(--fonte);
-  --titulo-4: 600 18px/1.4 var(--fonte);
-  --corpo-lg: 400 18px/1.6 var(--fonte);
-  --corpo: 400 16px/1.6 var(--fonte);
-  --corpo-sm: 400 14px/1.4 var(--fonte);
-  --legenda: 400 12px/1.4 var(--fonte);
-  --sobretitulo: 600 12px/1.4 var(--fonte);   /* letter-spacing: 0.08em; uppercase */
-  --botao: 600 14px/1.4 var(--fonte);
+  --titulo-2: 600 32px/1.25 var(--fonte);
+  --titulo-3: 600 24px/1.35 var(--fonte);
+  --titulo-4: 600 20px/1.4 var(--fonte);
+  /* Leitura para o público 50+ (D-028): corpo 18px, botões 17px/56px */
+  --corpo-lg: 400 20px/1.6 var(--fonte);
+  --corpo: 400 18px/1.65 var(--fonte);
+  --corpo-sm: 400 16px/1.5 var(--fonte);
+  --legenda: 400 14px/1.4 var(--fonte);
+  --sobretitulo: 600 14px/1.4 var(--fonte);   /* letter-spacing: 0.08em; uppercase */
+  --botao: 600 17px/1.3 var(--fonte);
   --preco: 700 28px/1.1 var(--fonte);
 
   /* Espaço — não inventar valores intermédios */
@@ -74,7 +75,7 @@
   /* Layout */
   --contentor: 1200px;
   --coluna-texto: 680px;
-  --altura-botao: 44px;
+  --altura-botao: 56px;
 
   /* Movimento — ajustado ao moodboard (2026-10-26) */
   --duracao-rapida: 180ms;   /* hover, botões, cartões */

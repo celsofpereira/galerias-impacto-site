@@ -20,6 +20,15 @@ const MOSTRAR = 8;
 const telefone = loja.telefones[s.telefone];
 const relevantes = testemunhos.filter((t) => t.contexto?.includes(s.testemunhos)).slice(0, 3);
 const iniciais = (nome: string) => nome.split(' ').map((p) => p[0]).slice(0, 2).join('');
+
+/** "Como funciona": passos que avançam sozinhos (esboço 12, D-028). Textos da D-018/D-025 (P-11). */
+const passos = [
+  { titulo: 'Visita à loja', texto: 'Conhece os materiais e acabamentos em Corroios.', icone: 'M3 10.5 12 4l9 6.5M5 9.5V20h14V9.5M10 20v-5h4v5' },
+  { titulo: 'Medição', texto: 'Vamos a sua casa medir o espaço.', icone: 'M3 8h18v8H3zM7 8v3M11 8v4M15 8v3M19 8v4' },
+  { titulo: 'Projeto e orçamento', texto: 'Desenhamos a solução e apresentamos o orçamento gratuito.', icone: 'M5 3h10l4 4v14H5zM14 3v5h5M8 13h8M8 17h5' },
+  { titulo: 'Montagem', texto: 'Os nossos técnicos montam tudo em sua casa.', icone: 'm14.5 6.5 3-3 3 3-3 3M17.5 3.5 8 13M4 20l4-1 6-6-3-3-6 6z' },
+];
+import BarraOrcamento from './BarraOrcamento.astro';
 ---
 
 <section class="heroi-m">
@@ -52,11 +61,16 @@ const iniciais = (nome: string) => nome.split(' ').map((p) => p[0]).slice(0, 2).
 <section class="seccao" aria-labelledby="como-titulo">
   <div class="contentor">
     <CabecaSeccao id="como-titulo" titulo="Como funciona" />
-    <ol class="passos" data-entrada>
-      <li><strong>Visita à loja</strong><span>Conhece os materiais e acabamentos em Corroios.</span></li>
-      <li><strong>Medição</strong><span>Vamos a sua casa medir o espaço.</span></li>
-      <li><strong>Projeto e orçamento</strong><span>Desenhamos a solução e apresentamos o orçamento gratuito.</span></li>
-      <li><strong>Montagem</strong><span>Os nossos técnicos montam tudo em sua casa.</span></li>
+    <ol class="passos" data-entrada data-passos>
+      {passos.map((p, i) => (
+        <li class="passo">
+          <svg class="passo__icone" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d={p.icone} /></svg>
+          <span class="passo__num" aria-hidden="true">0{i + 1}</span>
+          <strong>{p.titulo}</strong>
+          <span>{p.texto}</span>
+          <i class="passo__tempo" aria-hidden="true"></i>
+        </li>
+      ))}
     </ol>
   </div>
 </section>
@@ -148,7 +162,57 @@ const iniciais = (nome: string) => nome.split(' ').map((p) => p[0]).slice(0, 2).
   </div>
 </section>
 
+
+<BarraOrcamento telefone={telefone} href="#pedido" />
 <script>
+  // Passos em ciclo (4,5 s cada); param com o rato por cima, fora do ecrã ou sem animações.
+  document.querySelectorAll<HTMLElement>('[data-passos]').forEach((lista) => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const passos = [...lista.children] as HTMLElement[];
+    const CICLO = 4500;
+    let atual = -1;
+    let relogio: number | undefined;
+    let visivel = false;
+    let preso = false;
+    const ir = (i: number) => {
+      atual = i;
+      passos.forEach((p, j) => {
+        p.classList.remove('ativo');
+        void p.offsetWidth; // recomeça as animações
+        p.classList.toggle('ativo', j === i);
+        p.classList.toggle('feito', j < i);
+      });
+    };
+    const ligar = () => {
+      if (relogio || !visivel || preso) return;
+      relogio = window.setInterval(() => ir((atual + 1) % passos.length), CICLO);
+    };
+    const desligar = () => {
+      clearInterval(relogio);
+      relogio = undefined;
+    };
+    new IntersectionObserver(([e]) => {
+      visivel = e.isIntersecting;
+      if (visivel) {
+        if (atual < 0) ir(0);
+        ligar();
+      } else desligar();
+    }).observe(lista);
+    passos.forEach((p, i) => {
+      p.addEventListener('pointerenter', () => {
+        preso = true;
+        lista.classList.add('preso');
+        desligar();
+        if (i !== atual) ir(i);
+      });
+      p.addEventListener('pointerleave', () => {
+        preso = false;
+        lista.classList.remove('preso');
+        ligar();
+      });
+    });
+  });
+
   document.querySelectorAll<HTMLElement>('[data-galeria-projetos]').forEach((sec) => {
     const itens = [...sec.querySelectorAll<HTMLLIElement>('.projetos li')];
     sec.querySelector('[data-mais]')?.addEventListener('click', (e) => {
@@ -306,39 +370,112 @@ const iniciais = (nome: string) => nome.split(' ').map((p) => p[0]).slice(0, 2).
     color: var(--laranja);
   }
 
-  /* Como funciona */
+  /* Como funciona: o passo ativo sobe, o ícone desenha-se e a barra enche (D-028) */
   .passos {
+    --ciclo: 4.5s;
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--espaco-5) var(--espaco-4);
+    grid-template-columns: 1fr;
+    gap: var(--espaco-4);
     margin: 0;
     padding: 0;
     list-style: none;
-    counter-reset: passo;
   }
 
-  .passos li {
+  .passo {
+    position: relative;
     display: grid;
     align-content: start;
-    gap: var(--espaco-1);
-    padding-top: var(--espaco-4);
-    border-top: 2px solid var(--linha);
+    gap: var(--espaco-2);
+    padding: var(--espaco-5) var(--espaco-4);
+    overflow: hidden;
+    background: var(--superficie);
+    border: 1px solid var(--linha);
+    transition: transform var(--duracao-entrada) var(--easing), box-shadow var(--duracao-entrada) var(--easing),
+      border-color var(--duracao-entrada) var(--easing);
   }
 
-  .passos li::before {
-    counter-increment: passo;
-    content: '0' counter(passo);
+  .passo__icone {
+    width: 40px;
+    height: 40px;
+    fill: none;
+    stroke: var(--indigo);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .passo__icone path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+
+  .passo__num {
     font: var(--titulo-2);
-    color: var(--laranja);
+    color: var(--linha-forte);
+    transition: color var(--duracao-entrada) var(--easing);
   }
 
-  .passos strong {
+  .passo strong {
     font: var(--titulo-4);
   }
 
-  .passos span {
-    font: var(--corpo-sm);
+  .passo > span:last-of-type {
+    font: var(--corpo);
     color: var(--tinta-suave);
+  }
+
+  .passo__tempo {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 4px;
+    background: var(--laranja);
+  }
+
+  .passo.ativo {
+    transform: translateY(-8px);
+    border-color: var(--laranja);
+    box-shadow: var(--sombra-2);
+  }
+
+  .passo.ativo .passo__num,
+  .passo.feito .passo__num {
+    color: var(--laranja);
+  }
+
+  .passo.ativo .passo__icone path {
+    animation: desenhar 1.2s var(--easing) forwards;
+  }
+
+  .passo.ativo .passo__tempo {
+    animation: encher var(--ciclo) linear forwards;
+  }
+
+  .passos.preso .passo.ativo .passo__tempo {
+    animation: none;
+    width: 100%;
+  }
+
+  @keyframes desenhar {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes encher {
+    to {
+      width: 100%;
+    }
+  }
+
+  @media (min-width: 600px) {
+    .passos {
+      grid-template-columns: repeat(2, 1fr);
+    }
   }
 
   /* Projetos */
@@ -651,7 +788,6 @@ const iniciais = (nome: string) => nome.split(' ').map((p) => p[0]).slice(0, 2).
 
     .passos {
       grid-template-columns: repeat(4, 1fr);
-      gap: var(--espaco-5);
     }
 
     .projetos {

@@ -54,7 +54,7 @@ const geral = loja.telefones[0];
 
     <div class="mapa" data-mapa>
       <div class="mapa__aviso">
-        <Icone nome="local" tamanho={44} />
+        <span class="pino" aria-hidden="true"><Icone nome="local" tamanho={44} /><i></i><i></i><i></i></span>
         <p>{loja.gps.texto}</p>
         <button class="botao botao--contorno mapa__botao" type="button" data-mostrar-mapa>Mostrar mapa</button>
         <p>O mapa do Google só carrega depois deste clique, para não usar cookies sem autorização.</p>
@@ -191,6 +191,43 @@ const geral = loja.telefones[0];
 
   .mapa__aviso :global(.icone) {
     color: var(--laranja);
+  }
+
+  /* Pino com ondas a pulsar (esboço 12, D-028) */
+  .pino {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+  }
+
+  .pino i {
+    position: absolute;
+    inset: 8px;
+    border: 2px solid var(--laranja);
+    border-radius: var(--raio-pilula);
+    opacity: 0;
+    animation: onda 3s var(--easing) infinite;
+  }
+
+  .pino i:nth-child(3) {
+    animation-delay: 1s;
+  }
+
+  .pino i:nth-child(4) {
+    animation-delay: 2s;
+  }
+
+  @keyframes onda {
+    from {
+      transform: scale(0.6);
+      opacity: 0.9;
+    }
+    to {
+      transform: scale(2.4);
+      opacity: 0;
+    }
   }
 
   .mapa__botao {

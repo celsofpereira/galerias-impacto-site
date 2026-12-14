@@ -31,3 +31,9 @@ Contexto e notas de trabalho que não são decisões nem pendentes.
 
 ## Repositório
 - GitHub (privado): https://github.com/celsofpereira/galerias-impacto-site — ramo `main`. Ligado em 2026-11-02.
+
+## Site Compasso como referência (2026-11-23)
+- Pré-visualização: https://site-compasso-git-alteracoes-lt-marketing-digital-servicos.vercel.app/ (protegida; abre-se pela Vercel da equipa LT).
+- A aproveitar: formulário aberto no fim da homepage, envio por `/api/contacto` → n8n (P-42), fita laranja a correr, passos animados em ciclo (mais lentos para 50+), barra de progresso do scroll, pino do mapa com ondas, nota do Google nos testemunhos.
+- A evitar para o público 50+: títulos palavra a palavra, botões magnéticos, inclinação 3D, partículas.
+- Inspiração da homepage: a cliente quer o foco em **roupeiros, salas de jantar e quartos** (P-41).
