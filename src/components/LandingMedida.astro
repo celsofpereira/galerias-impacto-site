@@ -18,6 +18,8 @@ const foto = (nome: string) => ficheiros[nome.includes('/') ? `../assets/${nome}
 const projetos = s.projetos.map(foto);
 const grandes = await Promise.all(projetos.map((p) => getImage({ src: p, width: Math.min(p.width, 1200), format: 'webp' })));
 const MOSTRAR = 8;
+const inspiracao = (s.inspiracao ?? []).map(foto);
+const grandesInsp = await Promise.all(inspiracao.map((p) => getImage({ src: p, width: Math.min(p.width, 1600), format: 'webp' })));
 
 /** Catálogo com nomes, por grupo (Portas e chão, esboço 13, D-029). */
 let n = 0; // índice corrido dos itens, para o ecrã inteiro
@@ -80,6 +82,29 @@ import BarraOrcamento from './BarraOrcamento.astro';
     </ul>
   </div>
 </section>
+
+{inspiracao.length > 0 && (
+<section class="seccao" id="inspiracao" aria-labelledby="inspiracao-titulo" data-galeria>
+  <div class="contentor">
+    <CabecaSeccao id="inspiracao-titulo" sobretitulo="Inspiração" titulo="Temos os móveis certos para o seu lar." />
+    <ul class="mosaico">
+      {inspiracao.map((p, i) => (
+        <li>
+          <button type="button" aria-label={`Ampliar foto ${i + 1} de ${inspiracao.length}`} data-abrir={i}>
+            <Image src={p} alt="" widths={i === 0 ? [600, 900, 1200] : [300, 450, 600]} sizes={i === 0 ? '(min-width: 900px) 584px, 100vw' : '(min-width: 900px) 285px, 50vw'} loading="lazy" />
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <dialog class="ecra" data-dialogo>
+    <img alt="" data-grande data-fontes={JSON.stringify(grandesInsp.map((g) => g.src))} />
+    <button class="ecra__seta ecra__seta--ant" type="button" aria-label="Foto anterior" data-ant><Icone nome="chevron-esquerda" /></button>
+    <button class="ecra__seta ecra__seta--seg" type="button" aria-label="Foto seguinte" data-seg><Icone nome="chevron-direita" /></button>
+    <form method="dialog"><button class="ecra__fechar" aria-label="Fechar"><Icone nome="fechar" /></button></form>
+  </dialog>
+</section>
+)}
 
 <section class="seccao" aria-labelledby="como-titulo">
   <div class="contentor">
@@ -570,6 +595,54 @@ import BarraOrcamento from './BarraOrcamento.astro';
   }
 
   /* Projetos */
+  /* Inspiração (esboço 24): a primeira grande, as outras em 2 colunas; 4 colunas no computador */
+  .mosaico {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--espaco-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .mosaico li:first-child {
+    grid-column: span 2;
+  }
+
+  .mosaico button {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    overflow: hidden;
+    background: none;
+    border: 0;
+    cursor: zoom-in;
+  }
+
+  .mosaico :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    transition: transform var(--duracao-entrada) var(--easing);
+  }
+
+  .mosaico button:hover :global(img) {
+    transform: scale(1.03);
+  }
+
+  @media (min-width: 900px) {
+    .mosaico {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .mosaico li:first-child {
+      grid-row: span 2;
+    }
+  }
+
   .projetos {
     display: grid;
     grid-template-columns: repeat(2, 1fr);

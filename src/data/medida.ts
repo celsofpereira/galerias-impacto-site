@@ -25,6 +25,8 @@ export interface SolucaoMedida {
   faixa: string;
   /** Bloco de texto do site (ex.: "Closet à Medida"). */
   bloco?: { sobretitulo: string; titulo: string; paragrafos: string[]; foto: string };
+  /** Fotos de fornecedor (secção "Inspiração", esboço 24, D-040): ficheiros em src/assets/<pasta>/. Nunca em `projetos`. */
+  inspiracao?: string[];
   /** Palavra a procurar no `contexto` dos testemunhos. */
   testemunhos: string;
   /** Índice em loja.telefones do departamento. */
@@ -72,6 +74,7 @@ export const solucoes: SolucaoMedida[] = [
     titulo: 'Cozinhas por medida',
     texto: 'Na Galerias Impacto realizamos cozinhas por medida, à sua medida. Especialistas em fazer clientes satisfeitos... Seja o próximo!',
     faixa: 'Visite-nos em Corroios, no Seixal, garantimos a melhor qualidade preço!',
+    inspiracao: Array.from({ length: 9 }, (_, i) => `inspiracao-${i + 1}`), // Movimar (esboço 24)
     testemunhos: 'Cozinha',
     telefone: 3,
     // Ordem da galeria do site (19 → 1), com as 6 fotos de estúdio (01 a 06) no fim.

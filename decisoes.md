@@ -5,6 +5,15 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-040 · 2026-12-14 · Cozinhas por medida: secção Inspiração com fotos Movimar (esboço 24)
+**Decisão:** aprovado o [esboço 24](design/esbocos/24-cozinhas-movimar.html). A página Cozinhas por medida ganha uma secção "Inspiração" antes de "Como funciona".
+- **Título:** "Inspiração" e "Temos os móveis certos para o seu lar." (vem do site).
+- **9 fotos de cozinhas Movimar** (`src/assets/cozinhas/inspiracao-1..9.jpg`, 2000px, tratadas como as outras), em mosaico: a primeira grande; 4 colunas no computador, 2 no telemóvel. Abrem na galeria em ecrã inteiro.
+- **Campo novo `inspiracao`** nas soluções por medida (`src/data/medida.ts`), separado de `projetos`: as fotos de fornecedor nunca entram em "Projetos" (D-035).
+- Das 12 cozinhas Movimar, ficaram de fora 2 quase repetidas; a outra já é o herói da página.
+
+---
+
 ### D-039 · 2026-12-14 · Página Inspiração (esboço 23)
 **Decisão:** aprovado o [esboço 23](design/esbocos/23-inspiracao.html). `/inspiracao`, que o menu, o rodapé e o "Ver mais inspiração" da página inicial já ligavam, passa a existir. Resolve a P-16.
 - **Herói curto:** "Inspiração" e "Temos os móveis certos para o seu lar." (vem do site), com atalhos para cada ambiente.

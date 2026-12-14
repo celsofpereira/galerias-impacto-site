@@ -1,0 +1,39 @@
+<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esboço 24 — Cozinhas Movimar</title>
+<link rel="stylesheet" href="esboco.css">
+<style>
+  .ordem { display:flex; gap:8px; flex-wrap:wrap; font: var(--corpo-sm); }
+  .ordem span { padding:8px 14px; border:1px solid var(--linha-forte); background: var(--fundo); }
+  .ordem .novo { border:2px solid var(--laranja); font-weight:600; }
+  .mosaico { display:grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .mosaico img { width:100%; height:100%; aspect-ratio: 3/2; object-fit:cover; display:block; }
+  .mosaico .g { grid-column: span 2; grid-row: span 2; }
+  .cab { margin-bottom: var(--espaco-5); }
+  .cab h2 { font: var(--titulo-1); margin: 0; }
+  .movel { display:grid; grid-template-columns: 1fr 1fr; gap:6px; max-width: 360px; }
+  .movel img { width:100%; aspect-ratio: 3/2; object-fit: cover; display:block; } .movel .g { grid-column: span 2; }
+</style></head><body><div class="doc">
+<header><h1>Esboço 24 — Cozinhas Movimar na página Cozinhas por medida</h1>
+<p class="estado">Para aprovação · 2026-12-14 · P-51. A pasta "Movimar Cozinhas" tem 12 fotos do fornecedor em alta resolução (até 7000px). Uma já é o herói da página. Proponho uma secção nova com 9 das 11 restantes: 6 cozinhas completas e 3 pormenores (gavetas e nichos). Ficam de fora a "cozinha2 (3)" e a "cozinha5 (2)", quase iguais a outras.</p>
+<p class="estado legenda-origens" style="margin-top:12px"><span><span class="o s">S</span> texto do site atual</span><span><span class="o a">A</span> já aprovado</span><span><span class="o p">P</span> proposta nova, por aprovar</span></p></header>
+
+<section class="bloco"><h3>1. Onde entra</h3>
+<div class="ordem"><span>Herói (igual)</span><span>Faixa</span><span class="novo">Inspiração (nova)</span><span>Como funciona</span><span>Projetos realizados</span><span>Testemunhos</span><span>Pedido de orçamento</span></div>
+<p class="nota" style="margin-top:8px">Primeiro a inspiração (o que é possível fazer), depois como trabalhamos e só então os projetos reais da loja. As fotos do fornecedor ficam numa secção própria e nunca se misturam com "Projetos realizados", que mostra só trabalho da loja (D-035).</p></section>
+
+<section class="bloco"><h3>2. A secção (computador)</h3>
+<div class="quadro"><div class="contentor" style="padding-block:var(--espaco-7)">
+<div class="cab"><span class="sobre">Inspiração <span class="o a">A</span></span><h2>Temos os móveis certos para o seu lar. <span class="o s">S</span></h2></div>
+<div class="mosaico">
+<img class="g" src="24-cozinhas/m1.jpg" alt=""><img src="24-cozinhas/m2.jpg" alt=""><img src="24-cozinhas/m3.jpg" alt=""><img src="24-cozinhas/m4.jpg" alt=""><img src="24-cozinhas/m5.jpg" alt="">
+<img src="24-cozinhas/m6.jpg" alt=""><img src="24-cozinhas/m7.jpg" alt=""><img src="24-cozinhas/m8.jpg" alt=""><img src="24-cozinhas/m9.jpg" alt="">
+</div></div></div>
+<p class="nota" style="margin-top:8px">"Temos os móveis certos para o seu lar." está na página Cozinhas do site atual (por baixo da galeria). O sobretítulo "Inspiração" é o do menu. Sem mais texto. Clicar numa foto abre-a em ecrã inteiro com setas, como a galeria de projetos <span class="o a">A</span>. Fotos tratadas como as outras (máx. 2000px, nitidez, sem aumentar).</p></section>
+
+<section class="bloco"><h3>3. No telemóvel</h3>
+<div class="movel"><img class="g" src="24-cozinhas/m1.jpg" alt=""><img src="24-cozinhas/m2.jpg" alt=""><img src="24-cozinhas/m3.jpg" alt=""><img src="24-cozinhas/m4.jpg" alt=""><img src="24-cozinhas/m5.jpg" alt=""></div>
+<p class="nota" style="margin-top:8px">A primeira foto a toda a largura e as outras em 2 colunas.</p></section>
+
+<section class="bloco"><h3>4. Técnica</h3>
+<p class="nota">Campo novo <code>inspiracao</code> nos dados das páginas por medida (<code>src/data/medida.ts</code>). A página Roupeiros pode usá-lo mais tarde com os renders Movimar, sem código novo. Fotos de fornecedor dependem da autorização do cliente (P-47).</p></section>
+</div></body></html>
