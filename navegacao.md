@@ -25,11 +25,11 @@ O catálogo tem **três níveis**: categoria → subcategoria → produto. Qualq
 | Categoria | URL | Subcategorias (URL `/categoria/subcategoria`) |
 |---|---|---|
 | **Quartos** | `/quartos` | Quartos completos (D-030) · Camas · Mesas de cabeceira · Cómodas · Roupeiros → liga a *Roupeiros por medida* |
-| **Colchões** ❓ (Q3) | `/colchoes` | Colchões · Bases e estrados · Almofadas e têxteis ❓ |
-| **Salas de estar** | `/salas-de-estar` | Bases de TV · Mesas de centro · Estantes |
+| **Colchões** ❓ (Q3) | `/colchoes` | Colchões · Bases e estrados · Almofadas, protetores e toppers (D-031) |
+| **Salas de estar** | `/salas-de-estar` | Salas de estar completas (D-031) · Bases de TV · Mesas de centro · Estantes |
 | **Salas de jantar** | `/salas-de-jantar` | Salas de jantar completas (D-030) · Aparadores · Mesas de refeição · Cadeiras · Vitrines |
 | **Sofás** | `/sofas` | Sofás de 3 e 2 lugares · Sofás-cama · Chaiselongs e sofás de canto · Cadeirões, poltronas e pufes |
-| **Entrada e arrumação** ❓ (Q4) | `/entrada-e-arrumacao` | Sapateiras · Consolas · Camiseiros · Espelhos · Bengaleiros e cabides |
+| **Entrada e arrumação** ❓ (Q4) | `/entrada-e-arrumacao` | Consolas · Sapateiras · Móveis de entrada (D-031) · Bengaleiros e cabides. Camiseiros e Espelhos só quando houver produtos. |
 
 **Por medida** (são landing pages com processo e formulário, não listagens de produtos):
 
@@ -181,7 +181,7 @@ Faixa final: © 2026 Galerias Impacto · Termos e Condições · Política de Pr
 | `/cadeiroes-poltronas-poufs` | `/sofas/cadeiroes-poltronas-e-pufes` |
 | `/pecas-de-mobiliario-diversas` | `/entrada-e-arrumacao` |
 | `/sapateiras-e-consolas` | `/entrada-e-arrumacao/sapateiras` |
-| `/camiseiros-e-espelhos` | `/entrada-e-arrumacao/camiseiros` |
+| `/camiseiros-e-espelhos` | `/entrada-e-arrumacao` (sem produtos, D-031) |
 | `/bengaleiros-e-cabides` | `/entrada-e-arrumacao/bengaleiros-e-cabides` |
 | `/cozinhas-por-medida` · `/roupeiros-por-medida` · `/portas-e-chao` | iguais |
 | `/transporte-montagem` | `/servicos` |

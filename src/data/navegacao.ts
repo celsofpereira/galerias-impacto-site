@@ -42,13 +42,14 @@ export const categorias: Categoria[] = [
     subcategorias: [
       { rotulo: 'Colchões', slug: 'colchoes' },
       { rotulo: 'Bases e estrados', slug: 'bases-e-estrados' },
-      // Almofadas e têxteis: confirmar com o cliente se faz parte da oferta.
+      { rotulo: 'Almofadas, protetores e toppers', slug: 'almofadas-protetores-e-toppers' }, // D-031
     ],
   },
   {
     rotulo: 'Salas de estar',
     slug: 'salas-de-estar',
     subcategorias: [
+      { rotulo: 'Salas de estar completas', slug: 'salas-de-estar-completas' }, // D-031
       { rotulo: 'Bases de TV', slug: 'bases-de-tv' },
       { rotulo: 'Mesas de centro', slug: 'mesas-de-centro' },
       { rotulo: 'Estantes', slug: 'estantes' },
@@ -79,11 +80,11 @@ export const categorias: Categoria[] = [
     rotulo: 'Entrada e arrumação',
     slug: 'entrada-e-arrumacao',
     subcategorias: [
-      { rotulo: 'Sapateiras', slug: 'sapateiras' },
       { rotulo: 'Consolas', slug: 'consolas' },
-      { rotulo: 'Camiseiros', slug: 'camiseiros' },
-      { rotulo: 'Espelhos', slug: 'espelhos' },
+      { rotulo: 'Sapateiras', slug: 'sapateiras' },
+      { rotulo: 'Móveis de entrada', slug: 'moveis-de-entrada' }, // D-031
       { rotulo: 'Bengaleiros e cabides', slug: 'bengaleiros-e-cabides' },
+      // Camiseiros e Espelhos: voltam quando houver produtos (no site atual estão vazias, D-031).
     ],
   },
 ];

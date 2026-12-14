@@ -91,7 +91,7 @@
     },
     {
       "source": "/camiseiros-e-espelhos",
-      "destination": "/entrada-e-arrumacao/camiseiros",
+      "destination": "/entrada-e-arrumacao",
       "statusCode": 301
     },
     {

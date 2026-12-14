@@ -1,0 +1,307 @@
+<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esboço 15 — Salas de estar, Entrada e arrumação, Colchões</title>
+<link rel="stylesheet" href="../../node_modules/@fontsource/poppins/400.css"><link rel="stylesheet" href="../../node_modules/@fontsource/poppins/500.css"><link rel="stylesheet" href="../../node_modules/@fontsource/poppins/600.css"><link rel="stylesheet" href="../tokens.css">
+<style>
+  body { margin: 0; font: var(--corpo); color: var(--tinta); background: var(--linha); }
+  .doc { max-width: 1300px; margin: 0 auto; padding: var(--espaco-6) var(--espaco-4); display: grid; gap: var(--espaco-7); }
+  .doc > * { min-width: 0; }
+  .doc > header h1 { font: var(--titulo-2); margin: 0; }
+  .estado { font: var(--corpo-sm); color: var(--tinta-suave); margin: 6px 0 0; }
+  .pagina-titulo { font: var(--titulo-1); margin: 0; padding-top: var(--espaco-5); border-top: 4px solid var(--noite); }
+  .bloco > h3 { font: var(--titulo-3); margin: 0 0 4px; }
+  .nota { font: var(--corpo-sm); color: var(--tinta-suave); margin: 0 0 var(--espaco-3); max-width: 960px; }
+  .quadro { background: var(--fundo); box-shadow: var(--sombra-2); overflow: hidden; }
+  .contentor { max-width: var(--contentor); margin: 0 auto; padding: 0 var(--espaco-5); }
+  p { margin: 0; }
+  .o { font: 600 10px/1 var(--fonte); padding: 2px 5px; border-radius: 3px; vertical-align: middle; margin-left: 4px; }
+  .o.s { background: var(--sucesso-suave); color: var(--sucesso); }
+  .o.a { background: var(--info-suave); color: var(--info); }
+  .o.p { background: var(--laranja-suave); color: var(--laranja-texto); }
+  .legenda-origens { display: flex; gap: var(--espaco-4); flex-wrap: wrap; }
+  .traco { width: 48px; height: 3px; background: var(--laranja); margin-bottom: var(--espaco-3); }
+  .sobre { font: var(--sobretitulo); letter-spacing: .08em; text-transform: uppercase; color: var(--laranja-texto); margin-bottom: var(--espaco-2); }
+  .h2 { font: var(--titulo-1); margin: 0 0 var(--espaco-6); }
+  .sec { padding: var(--espaco-8) 0; }
+  .alt { background: var(--fundo-alt); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 var(--espaco-6); font: var(--botao); border: 2px solid currentColor; color: var(--indigo); }
+  .btn--laranja { background: var(--laranja); border-color: var(--laranja); color: var(--sobre-laranja); }
+  .btn--claro { color: var(--sobre-noite); }
+
+  .heroi { position: relative; min-height: 500px; display: flex; align-items: flex-end; color: var(--sobre-noite); }
+  .heroi img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .heroi::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, var(--veu) 0%, var(--veu) 40%, transparent 80%); }
+  .heroi .contentor { position: relative; z-index: 2; width: 100%; padding-bottom: var(--espaco-8); display: grid; gap: var(--espaco-3); }
+  .heroi .sub { font: var(--sobretitulo); letter-spacing: .08em; text-transform: uppercase; display: flex; gap: 12px; align-items: center; }
+  .heroi .sub::before { content: ""; width: 32px; height: 2px; background: var(--laranja); }
+  .heroi h2 { font: var(--display); margin: 0; }
+  .heroi p.txt { font: var(--corpo-lg); max-width: 600px; }
+  .botoes { display: flex; flex-wrap: wrap; gap: var(--espaco-3); margin-top: var(--espaco-3); }
+
+  .faixa { background: var(--fundo-alt); }
+  .faixa .contentor { padding-block: var(--espaco-6); display: flex; justify-content: space-between; align-items: center; gap: var(--espaco-5); flex-wrap: wrap; }
+  .faixa p { font: var(--titulo-4); max-width: 640px; }
+  .faixa ul { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--espaco-5); font: var(--corpo-sm); font-weight: 500; }
+  .faixa li::before { content: "✓"; color: var(--laranja); margin-right: 6px; font-weight: 700; }
+
+  .passos { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--espaco-4); list-style: none; margin: 0; padding: 0; }
+  .passos li { border: 1px solid var(--linha); padding: var(--espaco-5) var(--espaco-4); display: grid; gap: 6px; }
+  .passos li:first-child { border-color: var(--laranja); box-shadow: var(--sombra-2); transform: translateY(-8px); border-bottom: 4px solid var(--laranja); }
+  .passos b { font: var(--titulo-2); color: var(--laranja); } .passos strong { font: var(--titulo-4); } .passos span { color: var(--tinta-suave); }
+
+  .projetos { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--espaco-3); }
+  .projetos img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
+  .ver-mais { margin-top: var(--espaco-5); text-align: center; }
+
+  .grupo + .grupo { margin-top: var(--espaco-7); }
+  .grupo h4 { font: var(--titulo-3); margin: 0 0 var(--espaco-4); display: flex; align-items: baseline; gap: 12px; }
+  .grupo h4 small { font: var(--corpo-sm); color: var(--tinta-suave); }
+  .cat { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--espaco-4); }
+  .cat figure { margin: 0; background: var(--superficie); border: 1px solid var(--linha); }
+  .cat img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+  .cat figcaption { padding: var(--espaco-3); font: 600 16px/1.35 var(--fonte); }
+  .filtros { display: flex; gap: var(--espaco-2); margin-bottom: var(--espaco-6); flex-wrap: wrap; }
+  .chip { font: 500 16px/1 var(--fonte); padding: 14px 20px; border-radius: 999px; background: var(--indigo-suave); color: var(--indigo); }
+  .chip--on { background: var(--noite); color: var(--sobre-noite); }
+
+  .pedido { background: var(--noite); color: var(--sobre-noite); }
+  .pedido .contentor { display: grid; grid-template-columns: 1fr 1.2fr; gap: var(--espaco-8); padding-block: var(--espaco-8); }
+  .pedido h3 { font: var(--titulo-1); margin: 0 0 var(--espaco-4); }
+  .pedido .lado p { opacity: .9; } .pedido .lado p + p { margin-top: var(--espaco-3); }
+  .pedido .tel { font: 600 28px/1.2 var(--fonte); display: block; margin-top: var(--espaco-5); }
+  .pedido .tel small { display: block; font: var(--legenda); opacity: .8; margin-top: 4px; }
+  .form { background: var(--fundo); color: var(--tinta); padding: var(--espaco-6); display: grid; gap: var(--espaco-3); }
+  .form span.campo { display: block; border: 2px solid var(--linha-forte); min-height: 52px; padding: 14px; color: var(--tinta-suave); }
+  .form label { font-weight: 600; }
+
+  .pergunta { background: var(--laranja-suave); border-left: 4px solid var(--laranja); padding: var(--espaco-3) var(--espaco-4); font: var(--corpo-sm); }
+  .omit { font: var(--corpo-sm); color: var(--tinta-suave); padding: var(--espaco-4); border: 2px dashed var(--linha-forte); }
+</style>
+<style>
+  .mini { display:grid; grid-template-columns:repeat(8,1fr); gap:10px; }
+  .mini figure { margin:0; background:var(--superficie); border:1px solid var(--linha); }
+  .mini img { width:100%; aspect-ratio:1; object-fit:cover; display:block; }
+  .mini figcaption { padding:6px 8px; font:500 13px/1.3 var(--fonte); }
+  .mini figcaption i { display:block; font-style:normal; color:var(--laranja-texto); font-size:11px; }
+  .heroi { min-height:300px; }
+  table.t { border-collapse:collapse; font:var(--corpo-sm); width:100%; background:var(--fundo); }
+  .t td,.t th { border:1px solid var(--linha); padding:8px 10px; text-align:left; vertical-align:top; }
+</style></head><body><div class="doc">
+<header><h1>Esboço 15 — Salas de estar, Entrada e arrumação, Colchões</h1>
+<p class="estado">Para aprovação · 2026-12-14 · São as últimas 3 categorias do menu Produtos e usam o mesmo modelo dos Sofás, Quartos e Salas de jantar, com as regras da D-030. Os produtos são todos do site atual (até à página 4). Ficam assim, já sem repetidos e sem fotos de trabalhos da loja: Salas de estar 27, Entrada e arrumação 65, Colchões 55.</p>
+<p class="estado legenda-origens" style="margin-top:12px"><span><span class="o s">S</span> texto do site atual</span><span><span class="o a">A</span> já aprovado</span><span><span class="o p">P</span> proposta nova, por aprovar</span></p></header>
+
+<section class="bloco"><h3>O que muda em relação ao site atual</h3>
+<table class="t">
+<tr><th>Situação no site</th><th>Proposta</th></tr>
+<tr><td><b>Colchões:</b> no site atual, os 59 produtos estão na página "Universo do sono".</td><td>Os produtos ficam, mas já sem o nome da outra loja (D-026). Subcategorias: Colchões (30), Bases e estrados (8) e uma nova, <b>Almofadas, protetores e toppers</b> (17) <span class="o p">P</span>. As 4 cabeceiras passam para Quartos › Camas, onde já está a Cabeceira estofada Myra <span class="o p">P</span>.</td></tr>
+<tr><td><b>Salas de estar:</b> os conjuntos aparecem em Bases de TV, Mesas de centro e Estantes ao mesmo tempo.</td><td>Criar a subcategoria <b>Salas de estar completas</b> (15) <span class="o p">P</span>, como nos quartos e nas salas de jantar.</td></tr>
+<tr><td><b>Entrada:</b> "Peças diversas" tem 31 móveis com o nome "Móvel 66", "Móveis 61", "Madrid Hall Carvalho"… As páginas Camiseiros e espelhos e Bengaleiros e cabides do site estão vazias.</td><td>Criar a subcategoria <b>Móveis de entrada</b> (31) <span class="o p">P</span>. Os nomes ficam como no site. Os chips de Camiseiros e de Espelhos só aparecem quando houver produtos <span class="o p">P</span>.</td></tr>
+<tr><td>Há 11 fotos de trabalhos da loja ("N - Galerias Impacto - Base de TV / Sapateira / Estante por Medida").</td><td>Passam para a página Projetos, como na D-030.</td></tr>
+<tr><td>Há produtos com vários modelos no mesmo nome ("Consolas: Ondas/Lake/Obelix mate") e uma referência como nome ("Ref. E03001").</td><td>Os nomes com vários modelos ficam como no site. A referência passa a "Estante (ref. E03001)", como na D-030.</td></tr>
+<tr><td>Existem "Match Hydra/Mira/Moon/Orion" e "Colchão Hydra/Mira/Moon/Orion".</td><td>Ficam os dois. Fica a pergunta para a Ana: são o mesmo colchão?</td></tr>
+</table></section>
+
+<h2 class="pagina-titulo">A · /salas-de-estar</h2>
+<section class="bloco"><h3>1. Herói, chips e grelha (modelo dos Sofás, D-022 e D-028)</h3>
+<div class="quadro heroi"><img src="../../src/assets/categorias/salas-de-estar.jpg" alt=""><div class="contentor">
+<span style="font:var(--corpo-sm)">Início › Salas de estar</span><h2>Salas de estar <span class="o a">A</span></h2><p class="txt">27 produtos</p></div></div>
+<div class="quadro"><div class="contentor sec" style="padding-block:24px"><div class="filtros" style="margin:0"><span class="chip chip--on">Todos 27</span><span class="chip">Salas de estar completas 15</span><span class="chip">Bases de TV 2</span><span class="chip">Mesas de centro 1</span><span class="chip">Estantes 9</span></div></div></div>
+<p class="nota" style="margin-top:8px">Herói com a foto do cartão Salas de estar da página inicial (D-018). O "Precisa de ajuda a escolher?" usa a Estante Toronto.</p></section>
+<section class="bloco"><h3>2. Produtos (27), por subcategoria</h3>
+<p class="nota">Na página ficam como os cartões dos sofás. A laranja estão os nomes que mudam e os produtos repetidos.</p>
+<div class="grupo"><h4>Salas de estar completas <span class="o p">P</span> <small>15 produtos</small></h4><div class="mini">
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_2e26d9064234491a8bdf9225abdca3b2~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Sala de Estar Odessa</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_f603a94ee642415cafa5abf49dfac580~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Sala de Estar Milão</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_54d85a49aaf642b28069e1e54459a536~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Sala de Estar Toronto<i>no site: Sala de estar Toronto · 2 fotos (repetido fundido)</i></figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_6e9a81bb64ca4c2a9acd2e3dcc7ee941~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Sala de Estar 92</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_049476e74a9147948e26348d0afad8da~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Sala de Estar 87</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_fa69ef7dbc984ff4afd4c714d2bc152a~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Sala de Estar Oriental</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_ed3a3e73f2374865906717fcf3840319~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Sala de Estar Elipse (Marte)</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_8326bd96ec164ece8f42175b0bdf1462~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Sala de Estar Elipse (Neptuno)</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_9b78c69f4cc34bb68e0b967cd7822105~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Sala de Estar Elipse (Plutão)</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_1904b4d7464e4ecda5999085e35dc672~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Sala de Estar Elipse (Saturno)</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_5e492a62790140ce8910a0694da43c10~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Sala de Estar Viena Cinza Branco<i>no site: VIENA SALA ESTAR CINZA BRANCO</i></figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_1c81bd69afc64140a9f6b7dca9ad048e~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Sala de Estar Madrid Nogueira<i>no site: MADRID SALA ESTAR nogueira</i></figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_eeab5295d5ea47c59e5eaae7ee921daf~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Sala de Estar Madrid Carvalho<i>no site: MADRID SALA ESTAR carvalho</i></figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_e3701f5233784076900c05e6d7c2165f~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Sala de Estar Chiado Branca<i>no site: CHIADO SALA ESTAR BRANCA</i></figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_5f9bc73b21704f9283496a3c375194f5~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Sala de Estar Florença Branca<i>no site: FLORENCA sala estar branca</i></figcaption></figure>
+</div></div>
+<div class="grupo"><h4>Bases de TV <span class="o s">S</span> <small>2 produtos</small></h4><div class="mini">
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_fd24cc78e4894636aa9e229f03ba8bfe~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Base TV Toronto</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_5a00113f4d1841fa9656044e18f86f8b~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Base TV Led</figcaption></figure>
+</div></div>
+<div class="grupo"><h4>Mesas de centro <span class="o s">S</span> <small>1 produtos</small></h4><div class="mini">
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_768c59aacbf44dfc83e3aec968e13854~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Mesa de Centro Toronto</figcaption></figure>
+</div></div>
+<div class="grupo"><h4>Estantes <span class="o s">S</span> <small>9 produtos</small></h4><div class="mini">
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_97f18d64659f4f8687128d890cd6ecd8~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Estante Toronto</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_af5b55e684024b8b9aff3dcd5dc78904~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Estante Milão</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_85e9829faebe4d8a8f27efde70456c88~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Estante Marés</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_77f8cd64854a4e62b3b194d8bfab3d4e~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Estante Veneza</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_612a8c6cf5b44d75b17b1cae6ddb16ec~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Estante Viana</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_bc5de0235e6e462a9bfa3df00d09210c~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Estante Invicto III</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_6ca37e3dbb6546bcae7fece4619c6321~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Estante Invicto</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_6531f1dbc0a14c7190e785271544af71~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Estante Saturno II</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_2443782fa8c94320b27f8ca7e6571ba9~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Estante (ref. E03001)<i>no site: Ref. E03001</i></figcaption></figure>
+</div></div></section>
+
+<h2 class="pagina-titulo">B · /entrada-e-arrumacao</h2>
+<section class="bloco"><h3>1. Herói, chips e grelha (modelo dos Sofás, D-022 e D-028)</h3>
+<div class="quadro heroi"><img src="../../src/assets/categorias/entrada-e-arrumacao.jpg" alt=""><div class="contentor">
+<span style="font:var(--corpo-sm)">Início › Entrada e arrumação</span><h2>Entrada e arrumação <span class="o a">A</span></h2><p class="txt">65 produtos</p></div></div>
+<div class="quadro"><div class="contentor sec" style="padding-block:24px"><div class="filtros" style="margin:0"><span class="chip chip--on">Todos 65</span><span class="chip">Consolas 29</span><span class="chip">Sapateiras 2</span><span class="chip">Móveis de entrada 31</span><span class="chip">Bengaleiros e cabides 3</span></div></div></div>
+<p class="nota" style="margin-top:8px">Herói com a foto do cartão Entrada e arrumação da página inicial (D-018). O "Precisa de ajuda a escolher?" usa a Consola Milão.</p></section>
+<section class="bloco"><h3>2. Produtos (65), por subcategoria</h3>
+<p class="nota">Na página ficam como os cartões dos sofás. A laranja estão os nomes que mudam e os produtos repetidos.</p>
+<div class="grupo"><h4>Consolas <span class="o s">S</span> <small>29 produtos</small></h4><div class="mini">
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_cb15c67347c04288837a1c154bea1afd~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Consola Odessa</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_51d7d8e09388473badfee931763efbb4~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Consola Elegance/Harpa/Lego</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_315558ca964e403fb8de7b96616b0d45~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Consolas: Pé Torto/Z com Gav /3 Degraus/Contemporânea Grande</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_f9fce8047d0947d99cef084a86086a81~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Consola Infinity/Inox MP/Dani Porta Lacada</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_363b78ffdb8d42ef809cdf6f2f656dbc~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Consolas: Ondas/Lake/Obelix mate</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_8f23687f2bc94731b728be705f87a5e9~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Consolas: C/ gav. Inox/Victory/Arcos/Gotica</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_c852eb1b523f492293ae8f3ef6e1a10a~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Consolas: S 2 gavetas / Pé Torto</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_6a3e39edcef74d9a8aad306b583180c3~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Consola Laço/Moldura Laço</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_6174b7a13d9340199001cf5c09059315~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Consola Caravela</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_3dfbc8a3a95047cebfe8a7ef4d1c7b9d~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Consola 53</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_a861661e25e242e69e5a58e6bda70b9c~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Consola 51</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_1d986709040d43069d75fe66c3228bcb~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Consola 50</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_70214c93bd40457788e3ec28717abd42~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Consola 49</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_ac4e56b734974621841cbb0b6f5f86ea~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Consola 48</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_582dc6bef4e2406692819dc21e690673~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Consola e Moldura Oceano/ Consola e Moldura Invicta</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_63b9e8023dd24a779eee16a30038d4b2~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Consola / Moldura Nilo/ Cabide Snoker Lacado/Tentador</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_58c64d72264a422ab3d4859cc017d63a~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Consola Ref. 1765/904/1975/1880/1872 Moldura Ref. 2876</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_d6c9057de8f5454bb3cbf7efb720ede6~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Consola 43</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_51aff5ebfa4e474287cbd8313d24a640~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Consola 42</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_1ae79538e9e249e3a288b7e019e3a40e~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Consola 38</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_891e8045b8c6464891be954a633f6e16~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Consolas 37</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_14c5d7d6ea5e46b78dc935f4e279b23b~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Consola 36</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_029fb56be58341f796122b72920c3e7f~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Consolas 33</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_3cf3de24419f4b9b87ca2dcafc7b4b5e~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Consola 32</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_383f60323ccd4284850dbccf4b301712~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Consola 31</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_5b28cb3c977043da9f2fbbcdc63991fa~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Consola 30</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_1e7d5e6660b74862ad1cdf87b6c7f1ad~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Consola 25</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_95c7d0f502734c7e902a988658913b7d~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Consolas 23</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_5df77e0fd52546beb9008bc973d184bd~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Consola Elipse</figcaption></figure>
+</div></div>
+<div class="grupo"><h4>Sapateiras <span class="o s">S</span> <small>2 produtos</small></h4><div class="mini">
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_53dc60ea9a4a4eb1b069844a2ecac08c~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Sapateira Toronto</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_36dae758d38b40b7944a6c13c4e0b3ae~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Sapateira 2 portas c/ Leds/Moldura Harpa/Moldura Elegance</figcaption></figure>
+</div></div>
+<div class="grupo"><h4>Móveis de entrada <span class="o p">P</span> <small>31 produtos</small></h4><div class="mini">
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_c4e3bcfb567f4d72993adedc73c5e22a~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Móvel Hall<i>no site: Movél Hall</i></figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_2443782fa8c94320b27f8ca7e6571ba9~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Estante (ref. E03001)<i>no site: Ref. E03001</i></figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_15519df383b1423da1398e983898d8f6~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Móvel 66</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_c0647324c4da463ca6c56f6b1ce8244a~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Móvel 65</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_11b5df8efe0a479ab201f83f8c8e08f7~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Móvel 64</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_ec97b93a5db94d208c0bb121708f9242~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Móvel 63</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_673db9f817c14f3f9a9ec83faaf6c61f~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Móvel 62</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_55fddd5860cc4772835764dc35b18f41~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Móveis 61</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_7ca4084b79b0481cade0d38b812f5cb9~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Móvel 60</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_a15e93fb779149d98f353ebe1a5b8290~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Móvel 59</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_14094ec974bc4ac9a6cd86b74b302a3a~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Móvel 58</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_01c1921f1a5246c9a52987090670c364~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Móvel 57</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_93a23cb8581d4b6185c0839646d53fad~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Móvel 56</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_f33d8b3e09a14c54b1706feb14e1796c~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Móvel 55</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_e9e3bfc373494b64a8632b6e568c9b74~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Móvel 54</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_68f2ae311bbc4ac2ae2d5a2dac72993a~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Móvel 52</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_496bc13c41b04e0ca2ef7f8b8278db5d~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Móveis 41</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_b648d6011476451394b122d8d3aefb71~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Móvel 26</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_1b6c582344934afabb0a225898ffeb0f~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Móvel 24</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_9bad5cbf99c441b8bc039865eceda589~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Móvel 19</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_cc7b0e00da684af3b71e9a943f317a18~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Móvel 18</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_79849a72ccf04670a597313567e29870~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Móvel 15</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_be8f2e70cd0849128256d3af4828975e~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Móvel 12</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_bae2ff973eb94d299995c9e1139bc1e1~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Móvel 11</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_693ae23a39d54b75a4ddd4c0191ac98c~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Móvel de Entrada Viena Faia<i>no site: Viena Faia</i></figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_1a8f0eaf17414c069ff6089d6aa63c6c~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Móvel de Entrada Viena Cinza Branco<i>no site: Viena Cinza Branco</i></figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_59a8de81636543b9925b88aa01618c47~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Móvel de Entrada Madrid Nogueira<i>no site: Madrid Nogueira</i></figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_819f16f62f5c4bbd82237b46f4de366e~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Madrid Hall Carvalho</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_d6d2b2a45459404f924ae4ea4f602961~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Chiado Hall Branco<i>3 fotos (repetido fundido)</i></figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_cff0bf82f90a417a93956ac9ac32c116~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Bar Mango</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_2cfeab215aa44fbfa6a9ae0ae7d8ea8a~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Móveis Diversos</figcaption></figure>
+</div></div>
+<div class="grupo"><h4>Bengaleiros e cabides <span class="o s">S</span> <small>3 produtos</small></h4><div class="mini">
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_0545e2844675422c8c1110a09268d080~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Cabide Joe /Moldura Reta Brilhante</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_996d40b07bce4b8986352d45dcf3e228~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Cabides Vários</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/a98268_f956c05afa20443da99f317d95a78a58~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Cabides 34</figcaption></figure>
+</div></div></section>
+
+<h2 class="pagina-titulo">C · /colchoes</h2>
+<section class="bloco"><h3>1. Herói, chips e grelha (modelo dos Sofás, D-022 e D-028)</h3>
+<div class="quadro heroi"><img src="../../src/assets/categorias/colchoes.jpg" alt=""><div class="contentor">
+<span style="font:var(--corpo-sm)">Início › Colchões</span><h2>Colchões <span class="o a">A</span></h2><p class="txt">55 produtos</p></div></div>
+<div class="quadro"><div class="contentor sec" style="padding-block:24px"><div class="filtros" style="margin:0"><span class="chip chip--on">Todos 55</span><span class="chip">Colchões 30</span><span class="chip">Bases e estrados 8</span><span class="chip">Almofadas, protetores e toppers 17</span></div></div></div>
+<p class="nota" style="margin-top:8px">Herói com a foto do cartão Colchões da página inicial (D-018). O "Precisa de ajuda a escolher?" usa uma foto do mesmo cartão. O telefone é o 917 041 180, dos colchões.</p></section>
+<section class="bloco"><h3>2. Produtos (55), por subcategoria</h3>
+<p class="nota">Na página ficam como os cartões dos sofás. A laranja estão os nomes que mudam e os produtos repetidos.</p>
+<div class="grupo"><h4>Colchões <span class="o s">S</span> <small>30 produtos</small></h4><div class="mini">
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_025436b03e1148f9a2161e3123beb47f~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Selection Art</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_08b0d4f48c77482da009ae72bfd0f5f3~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Young Inf</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_9c04719c60094c3c96b6ec62afc75444~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Young</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_bcd6e4b94f8843b2a58bcb160ca6365c~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Selection Multielástic</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_3ffa6c1c54684caf9cfff4f5655c3912~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Selection Airvex</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_09fbaa74aa6b4e189963bffddebd70b6~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Selection Pocket</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_d65598f2d3ed43759cf51e8247f68a4f~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Match Hydra</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_d5f696d8e8d94bb4931941b375d01048~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Match Mira</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_a41fe44e5859481abde3c6a10a4c2c70~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Match Moon</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_c92dd9311ae74179a066a7bb8e71383d~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Match Orion</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_91335b8889b141c596b915ce95942ee1~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Colchão Eternity Pocket</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_7e1cf0289cb04bf7b70ee6617f9d6114~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Colchão Infinity Pocket F.S.</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_255c1cc56b54477c9722f46cbda97278~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Colchão Eternity Multi</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_adb63f4a723449ef9a8e1d02a8a741fb~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Colchão Gravity Pocket</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_690fb32363fd4a37bd3242ca14b489c7~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Colchão Mystic Multi</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_3e5ace9eda6e48ce9c9aeaa90e9a0550~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Colchão Levity Airvex</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_0ff81282ccad420585c6c8d9327e8b4e~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Colchão WBX Steel</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_2cbaabcf1ec249df8f757bae0ea9228b~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Colchão WBX Body</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_25846ad364cc4a35b455f6681dccd481~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Colchão WBX Air</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_17750080ba8940d692f251e2b21e707b~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Colchão Vital Pocket</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_17750080ba8940d692f251e2b21e707b~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Colchão Vital Multi</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_11d97b5aec8b42cdabac8dbe4ddf5816~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Colchão Vital Articulado</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_5246615d6c80473eb4d7c5e390a31fd3~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Colchão Vital Airvex</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_565899a7f5ed4eb2bc8a680966ea9568~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Colchão Orion</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_e671490f61ee41dfbdb2127ce21981c3~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Colchão Moon</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_ac6c0a322fb046f0a927e8ff41d21385~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Colchão Mira</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_4bf512face2e4666a77f115ea546457b~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Colchão Hydra</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_1e3331c5788840a7b3fe20e21db57f31~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Colchão Essential Firm</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_154c6a1d3aa54fdf835c4796bc03566b~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Colchão Essential Adapt</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_826bcf83ab6d42bebd9b7a889232fb3e~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Colchão Essential Comfort</figcaption></figure>
+</div></div>
+<div class="grupo"><h4>Bases e estrados <span class="o s">S</span> <small>8 produtos</small></h4><div class="mini">
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_abb98232cb51475b91d394ac8a8d446f~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Sommier Wood Lateral</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_589e69cfd09b4285b870e709a69ab219~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Base Wood 19</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_42ee6192a6134527a1c54ea74b6e6a71~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Base Wood 25</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_f3809b28b1ef4564a4049bcaedbdf559~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Base Wood 25 Sapateira</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_7358cea52b1d4b55818f62a0d039956a~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Base Living</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_85ccdbe8de6244f18e568cccbb951fab~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Base F2 Duplo</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_f8abcaf1abae4ad189c6a66d6f4b7cc0~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Base Laminex</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_da0f49899fc14ef49b3c38532f65dfc3~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Base Articulado Somiflex</figcaption></figure>
+</div></div>
+<div class="grupo"><h4>Almofadas, protetores e toppers <span class="o p">P</span> <small>17 produtos</small></h4><div class="mini">
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_b611680bac574de2a22c45de6b59ef31~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Almofada Allerban Kids</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_5c50d5883835444dbca734558b546261~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Almofada Ecofiber</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_e668d062897542c0b2b933bfa8091010~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Almofada Visco Prata</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_99d7b0fee97f4b86a65ff840d8a34613~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Almofada Natur</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_85727065126d4919b95c23ba9083dda9~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Almofada Brasília</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_96a26c036e6340ecb2e216ae740d1ff1~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Almofada Soft</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_35b367940b2c40dd86e9c20821017cc8~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Almofada Thai</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_d335863493af42cfb82ac7e1bdf80240~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Almofada Pluma</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_85d947c514cb4be1a03382419ada9624~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Capa Para Almofada</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_4c0f954aec0a44a892a0e4529e9948bc~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Protetor Comfort</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_2c8be5a447424d71bb4164d4f9a07e7c~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Protetor Tencel Kids</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_81a8e10eb03d432093af6e44eacda01e~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Edredão Eco Anti-ácaros</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_f5d698aa2f2042e08ced0dd49e2d865e~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Topper Visco Acticarbon</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_0525b575754345b08098298d8c8e1912~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Topper Duo</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_ed7df42dd9a7467ba21486ce0a51bf3c~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Topper Visco</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_5cb6bc1e62684e7897cdce3a341df517~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Topper</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_70099946f5e74038a0273a585a6318d4~mv2.png/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Protetor Tencel Essential</figcaption></figure>
+</div></div>
+<div class="grupo"><h4>Vão para Quartos › Camas <span class="o p">P</span> <small>4 produtos</small></h4><div class="mini">
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_a65b015ff06347f0aee6c4e95fb8d2ac~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Cabeceira Vitória</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_4c4e05831b43464c9829300c49d257b9~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Cabeceira Deco</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_9aac344afdec4d17aa5ffe7664469e8f~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Cabeceira Lisa</figcaption></figure>
+<figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_71ca1e8894cc4f9ba761476e43551372~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>Cabeceira Elite</figcaption></figure>
+</div></div></section>
+
+<section class="bloco"><h3>Vão para a página Projetos <span class="o p">P</span></h3><div class="grupo"><h4>Trabalhos da loja <span class="o p">P</span> <small>11</small></h4><div class="mini"><figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_760a5c36f8384f3188f383fb48ef7171~mv2.jpeg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>6 - Galerias Impacto - Aparador por Medida</figcaption></figure><figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_21ffebef72084bd49f45d17b45e29ad7~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>1 - Galerias Impacto - Aparador/Base de TV</figcaption></figure><figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_ee40fbca93e048c69aee11fb7b66dd15~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>5 - Galerias Impacto - Base de TV</figcaption></figure><figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_9d263a8791b54b3aac2fbaedf554782e~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>4 - Galerias Impacto - Base de TV</figcaption></figure><figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_3c4a905d4e564e9f823e5c8a5485c624~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>2 - Galerias Impacto - Base de TV</figcaption></figure><figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_e04b69f42c79403aa3ec92d21d4b2cd0~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>1 - Galerias Impacto - Base TV</figcaption></figure><figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_8cb53248896c4a95be2ac021962ca6b7~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>3 - Galerias Impacto - Base de TV</figcaption></figure><figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_221185a53a8b4a93b67344135ac7eab3~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>3 - Galerias Impacto - Sapateira</figcaption></figure><figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_aefce70a482a4cd8a679e0d2a38a8020~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>2 - Galerias Impacto - Sapateira</figcaption></figure><figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_b425d0245c454c49b68f060c7c86186a~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>1 - Galerias Impacto - Sapateira</figcaption></figure><figure><img loading="lazy" src="https://static.wixstatic.com/media/87a82a_a22c0f8b70b94243a7802e7930a8818f~mv2.jpg/v1/fill/w_240,h_240,al_c,q_80/f.jpg" alt=""><figcaption>3 - Galerias Impacto - Estante por Medida</figcaption></figure></div></div></section>
+</div></body></html>

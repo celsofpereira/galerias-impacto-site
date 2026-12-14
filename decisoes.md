@@ -5,6 +5,18 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-031 · 2026-12-14 · Categorias Salas de estar, Entrada e arrumação e Colchões (esboço 15)
+**Decisão:** aprovado o [esboço 15](design/esbocos/15-salas-estar-entrada-colchoes.html), com as regras da D-030. O menu Produtos fica completo.
+- **Salas de estar: 27 produtos.** Salas de estar completas 15 (subcategoria nova) · Bases de TV 2 · Mesas de centro 1 · Estantes 9.
+- **Entrada e arrumação: 65 produtos.** Consolas 29 · Sapateiras 2 · Móveis de entrada 31 (subcategoria nova: "Móvel 66", "Madrid Hall Carvalho"…) · Bengaleiros e cabides 3. Os nomes são os do site. As colagens de catálogo com vários modelos ficam no fim de cada subcategoria.
+- **Camiseiros e Espelhos** saem do menu até haver produtos, porque no site atual estão vazias. O 301 de `/camiseiros-e-espelhos` passa a levar a `/entrada-e-arrumacao`, e o ponto "Camiseiros" da Inspiração liga para a categoria.
+- **Colchões: 55 produtos**, da antiga página "Universo do sono", já sem o nome da outra loja (D-026). Colchões 30 · Bases e estrados 8 · Almofadas, protetores e toppers 17 (subcategoria nova). As 4 cabeceiras foram para Quartos › Camas.
+- As 11 fotos de trabalhos da loja vão para Projetos (`design/assets/site-atual/projetos-loja/`). "Ref. E03001" passa a "Estante (ref. E03001)". Os repetidos (Chiado Hall Branco ×3, Sala de Estar Toronto) ficam num só produto.
+- **Fotos:** nas fotos de produto sobre fundo branco (colchões, bases, almofadas, Móvel 62 e 63), o logótipo foi pintado de branco em vez de cortado. Nas outras foi cortado; em 5 foi corrigido à mão.
+- Heróis com as fotos dos cartões da página inicial (D-018). O bloco "Precisa de ajuda a escolher?" usa a Estante Toronto, a Consola Milão e a foto de Colchões.
+
+---
+
 ### D-030 · 2026-12-14 · Categorias Quartos e Salas de jantar (esboço 14)
 **Decisão:** aprovado o [esboço 14](design/esbocos/14-quartos-salas-jantar.html). As duas categorias usam o modelo dos Sofás (D-022, D-028), com os produtos do site atual (incluindo as páginas 2 e 3) em `src/data/produtos.ts`:
 - **Quartos: 71 produtos.** Quartos completos 62 · Camas 6 · Mesas de cabeceira 1 · Cómodas 2.
