@@ -5,14 +5,17 @@ interface Props {
   titulo: string;
   sobretitulo?: string;
   texto?: string;
+  /** 1 quando é o título da página (ex.: /orcamento). */
+  nivel?: 1 | 2;
 }
 
-const { id, titulo, sobretitulo, texto } = Astro.props;
+const { id, titulo, sobretitulo, texto, nivel = 2 } = Astro.props;
+const H = nivel === 1 ? 'h1' : 'h2';
 ---
 
 <header class="cabeca" data-entrada>
   {sobretitulo && <p class="cabeca__sobretitulo">{sobretitulo}</p>}
-  <h2 id={id} class="cabeca__titulo">{titulo}</h2>
+  <H id={id} class="cabeca__titulo">{titulo}</H>
   {texto && <p class="cabeca__texto">{texto}</p>}
 </header>
 

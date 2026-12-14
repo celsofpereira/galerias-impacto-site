@@ -2,7 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import PaginaProduto from '../../../components/PaginaProduto.astro';
 import { categorias } from '../../../data/navegacao';
-import { produtos } from '../../../data/produtos';
+import { produtos, urlProduto } from '../../../data/produtos';
 
 export function getStaticPaths() {
   return produtos.map((p) => ({
@@ -12,12 +12,21 @@ export function getStaticPaths() {
 }
 
 const { produto, categoria } = Astro.props;
-const descricao = produto.caracteristicas
-  ? `${produto.nome}: ${produto.caracteristicas.join(', ').toLowerCase()}. Peça o seu orçamento gratuito em Corroios.`
+// O mesmo produto em duas categorias (ex.: Estante E03001): a primeira página é a canónica.
+const original = produtos.find((p) => p.nome === produto.nome);
+const canonico = original && original !== produto ? urlProduto(original) : undefined;
+// Só as características que cabem em ~160 caracteres (o Google corta o resto).
+const FIM = '. Peça o seu orçamento gratuito em Corroios.';
+const cabem = (produto.caracteristicas ?? []).reduce<string[]>((acc, c) => {
+  const prova = [...acc, c.toLowerCase()];
+  return `${produto.nome}: ${prova.join(', ')}${FIM}`.length <= 160 || acc.length === 0 ? prova : acc;
+}, []);
+const descricao = cabem.length
+  ? `${produto.nome}: ${cabem.join(', ')}${FIM}`
   : `${produto.nome} na Galerias Impacto, em Corroios. Peça o seu orçamento gratuito.`;
 ---
 
-<Base title={`${produto.nome} - Galerias Impacto - Seixal`} description={descricao}>
+<Base title={`${produto.nome} - Galerias Impacto - Seixal`} description={descricao} canonico={canonico}>
   <main>
     <PaginaProduto produto={produto} categoria={categoria} />
   </main>

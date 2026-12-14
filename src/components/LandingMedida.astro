@@ -431,7 +431,13 @@ import BarraOrcamento from './BarraOrcamento.astro';
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: linear-gradient(0deg, var(--veu) 0%, var(--veu) 55%, transparent 90%);
+    /* Véu mais forte para o texto branco se ler sobre fotos claras (ajustes finais) */
+    background: linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--noite) 88%, transparent) 0%,
+      color-mix(in srgb, var(--noite) 75%, transparent) 60%,
+      color-mix(in srgb, var(--noite) 35%, transparent) 100%
+    );
   }
 
   .heroi-m__in {
@@ -1205,7 +1211,12 @@ import BarraOrcamento from './BarraOrcamento.astro';
     }
 
     .heroi-m::before {
-      background: linear-gradient(90deg, var(--veu) 0%, var(--veu) 40%, transparent 80%);
+      background: linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--noite) 85%, transparent) 0%,
+        color-mix(in srgb, var(--noite) 70%, transparent) 45%,
+        color-mix(in srgb, var(--noite) 15%, transparent) 85%
+      );
     }
 
     .heroi-m__titulo {
