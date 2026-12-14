@@ -1,0 +1,190 @@
+<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esboço 16 — Contactos e Sobre nós</title>
+<link rel="stylesheet" href="../../node_modules/@fontsource/poppins/400.css"><link rel="stylesheet" href="../../node_modules/@fontsource/poppins/500.css"><link rel="stylesheet" href="../../node_modules/@fontsource/poppins/600.css"><link rel="stylesheet" href="../tokens.css">
+<style>
+  body { margin: 0; font: var(--corpo); color: var(--tinta); background: var(--linha); }
+  .doc { max-width: 1300px; margin: 0 auto; padding: var(--espaco-6) var(--espaco-4); display: grid; gap: var(--espaco-7); }
+  .doc > * { min-width: 0; }
+  .doc > header h1 { font: var(--titulo-2); margin: 0; }
+  .estado { font: var(--corpo-sm); color: var(--tinta-suave); margin: 6px 0 0; }
+  .pagina-titulo { font: var(--titulo-1); margin: 0; padding-top: var(--espaco-5); border-top: 4px solid var(--noite); }
+  .bloco > h3 { font: var(--titulo-3); margin: 0 0 4px; }
+  .nota { font: var(--corpo-sm); color: var(--tinta-suave); margin: 0 0 var(--espaco-3); max-width: 960px; }
+  .quadro { background: var(--fundo); box-shadow: var(--sombra-2); overflow: hidden; }
+  .contentor { max-width: var(--contentor); margin: 0 auto; padding: 0 var(--espaco-5); }
+  p { margin: 0; }
+  .o { font: 600 10px/1 var(--fonte); padding: 2px 5px; border-radius: 3px; vertical-align: middle; margin-left: 4px; }
+  .o.s { background: var(--sucesso-suave); color: var(--sucesso); }
+  .o.a { background: var(--info-suave); color: var(--info); }
+  .o.p { background: var(--laranja-suave); color: var(--laranja-texto); }
+  .legenda-origens { display: flex; gap: var(--espaco-4); flex-wrap: wrap; }
+  .traco { width: 48px; height: 3px; background: var(--laranja); margin-bottom: var(--espaco-3); }
+  .sobre { font: var(--sobretitulo); letter-spacing: .08em; text-transform: uppercase; color: var(--laranja-texto); margin-bottom: var(--espaco-2); }
+  .h2 { font: var(--titulo-1); margin: 0 0 var(--espaco-6); }
+  .sec { padding: var(--espaco-8) 0; }
+  .alt { background: var(--fundo-alt); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 var(--espaco-6); font: var(--botao); border: 2px solid currentColor; color: var(--indigo); }
+  .btn--laranja { background: var(--laranja); border-color: var(--laranja); color: var(--sobre-laranja); }
+  .btn--claro { color: var(--sobre-noite); }
+
+  .heroi { position: relative; min-height: 500px; display: flex; align-items: flex-end; color: var(--sobre-noite); }
+  .heroi img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .heroi::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, var(--veu) 0%, var(--veu) 40%, transparent 80%); }
+  .heroi .contentor { position: relative; z-index: 2; width: 100%; padding-bottom: var(--espaco-8); display: grid; gap: var(--espaco-3); }
+  .heroi .sub { font: var(--sobretitulo); letter-spacing: .08em; text-transform: uppercase; display: flex; gap: 12px; align-items: center; }
+  .heroi .sub::before { content: ""; width: 32px; height: 2px; background: var(--laranja); }
+  .heroi h2 { font: var(--display); margin: 0; }
+  .heroi p.txt { font: var(--corpo-lg); max-width: 600px; }
+  .botoes { display: flex; flex-wrap: wrap; gap: var(--espaco-3); margin-top: var(--espaco-3); }
+
+  .faixa { background: var(--fundo-alt); }
+  .faixa .contentor { padding-block: var(--espaco-6); display: flex; justify-content: space-between; align-items: center; gap: var(--espaco-5); flex-wrap: wrap; }
+  .faixa p { font: var(--titulo-4); max-width: 640px; }
+  .faixa ul { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--espaco-5); font: var(--corpo-sm); font-weight: 500; }
+  .faixa li::before { content: "✓"; color: var(--laranja); margin-right: 6px; font-weight: 700; }
+
+  .passos { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--espaco-4); list-style: none; margin: 0; padding: 0; }
+  .passos li { border: 1px solid var(--linha); padding: var(--espaco-5) var(--espaco-4); display: grid; gap: 6px; }
+  .passos li:first-child { border-color: var(--laranja); box-shadow: var(--sombra-2); transform: translateY(-8px); border-bottom: 4px solid var(--laranja); }
+  .passos b { font: var(--titulo-2); color: var(--laranja); } .passos strong { font: var(--titulo-4); } .passos span { color: var(--tinta-suave); }
+
+  .projetos { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--espaco-3); }
+  .projetos img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
+  .ver-mais { margin-top: var(--espaco-5); text-align: center; }
+
+  .grupo + .grupo { margin-top: var(--espaco-7); }
+  .grupo h4 { font: var(--titulo-3); margin: 0 0 var(--espaco-4); display: flex; align-items: baseline; gap: 12px; }
+  .grupo h4 small { font: var(--corpo-sm); color: var(--tinta-suave); }
+  .cat { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--espaco-4); }
+  .cat figure { margin: 0; background: var(--superficie); border: 1px solid var(--linha); }
+  .cat img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+  .cat figcaption { padding: var(--espaco-3); font: 600 16px/1.35 var(--fonte); }
+  .filtros { display: flex; gap: var(--espaco-2); margin-bottom: var(--espaco-6); flex-wrap: wrap; }
+  .chip { font: 500 16px/1 var(--fonte); padding: 14px 20px; border-radius: 999px; background: var(--indigo-suave); color: var(--indigo); }
+  .chip--on { background: var(--noite); color: var(--sobre-noite); }
+
+  .pedido { background: var(--noite); color: var(--sobre-noite); }
+  .pedido .contentor { display: grid; grid-template-columns: 1fr 1.2fr; gap: var(--espaco-8); padding-block: var(--espaco-8); }
+  .pedido h3 { font: var(--titulo-1); margin: 0 0 var(--espaco-4); }
+  .pedido .lado p { opacity: .9; } .pedido .lado p + p { margin-top: var(--espaco-3); }
+  .pedido .tel { font: 600 28px/1.2 var(--fonte); display: block; margin-top: var(--espaco-5); }
+  .pedido .tel small { display: block; font: var(--legenda); opacity: .8; margin-top: 4px; }
+  .form { background: var(--fundo); color: var(--tinta); padding: var(--espaco-6); display: grid; gap: var(--espaco-3); }
+  .form span.campo { display: block; border: 2px solid var(--linha-forte); min-height: 52px; padding: 14px; color: var(--tinta-suave); }
+  .form label { font-weight: 600; }
+
+  .pergunta { background: var(--laranja-suave); border-left: 4px solid var(--laranja); padding: var(--espaco-3) var(--espaco-4); font: var(--corpo-sm); }
+  .omit { font: var(--corpo-sm); color: var(--tinta-suave); padding: var(--espaco-4); border: 2px dashed var(--linha-forte); }
+</style>
+<style>
+  .heroi-curto { background: var(--noite); color: var(--sobre-noite); }
+  .heroi-curto .contentor { padding-block: var(--espaco-8); display:grid; gap: var(--espaco-3); }
+  .heroi-curto h2 { font: var(--display); margin:0; }
+  .heroi-curto p { font: var(--corpo-lg); max-width: 680px; }
+  .tels { display:grid; grid-template-columns:repeat(4,1fr); gap: var(--espaco-4); }
+  .tel-card { border:1px solid var(--linha); padding: var(--espaco-5); display:grid; gap:8px; align-content:start; background: var(--superficie); }
+  .tel-card small { color: var(--tinta-suave); font: var(--legenda); }
+  .tel-card strong { font: 600 26px/1.2 var(--fonte); color: var(--indigo); }
+  .tel-card .dep { font-weight:600; }
+  .extra { display:flex; gap: var(--espaco-6); margin-top: var(--espaco-5); flex-wrap:wrap; font-weight:500; }
+  .duas { display:grid; grid-template-columns: 1fr 1.2fr; gap: var(--espaco-8); align-items:start; }
+  .numeros { display:grid; grid-template-columns:repeat(4,1fr); gap: var(--espaco-4); text-align:center; }
+  .numeros b { display:block; font: 600 48px/1.1 var(--fonte); color: var(--laranja-texto); }
+  .serv { display:grid; grid-template-columns:repeat(4,1fr); gap: var(--espaco-4); }
+  .serv div { border-top: 3px solid var(--laranja); padding-top: var(--espaco-3); }
+  .serv h4 { font: var(--titulo-4); margin:0 0 6px; }
+  .serv p { color: var(--tinta-suave); font: var(--corpo-sm); }
+  .ph { background: var(--fundo-alt); border: 2px dashed var(--linha-forte); padding: var(--espaco-5); text-align:center; color: var(--tinta-suave); }
+  .heroi { min-height: 420px; }
+</style></head><body><div class="doc">
+<header><h1>Esboço 16 — Contactos e Sobre nós</h1>
+<p class="estado">Para aprovação · 2026-12-14 · Os textos vêm das páginas Contactos, Início e Transporte e montagem do site atual. Os dados da loja vêm de <code>src/data/loja.ts</code> (spec §7.3). O menu "A loja" e o botão "Marcar visita" (<code>/contactos#visita</code>) já ligam para estas páginas.</p>
+<p class="estado legenda-origens" style="margin-top:12px"><span><span class="o s">S</span> texto do site atual</span><span><span class="o a">A</span> já aprovado</span><span><span class="o p">P</span> proposta nova, por aprovar</span></p></header>
+
+<h2 class="pagina-titulo">A · /contactos</h2>
+
+<section class="bloco"><h3>1. Herói curto (sem foto, fundo azul-noite)</h3>
+<div class="quadro heroi-curto"><div class="contentor">
+<span style="font:var(--corpo-sm)">Início › Contactos</span>
+<h2>Contactos <span class="o s">S</span></h2>
+<p>Contacte-nos para esclarecer as suas dúvidas. Responderemos às suas mensagens com a maior brevidade possível. <span class="o s">S</span></p>
+</div></div></section>
+
+<section class="bloco"><h3>2. Telefones por departamento</h3>
+<div class="quadro"><div class="contentor sec">
+<div class="traco"></div><p class="h2">Tem dúvidas? Entre em contacto! <span class="o s">S</span></p>
+<div class="tels">
+<div class="tel-card"><span class="dep">Assistente de direção</span><strong>212 588 975</strong><small>(Custo de chamada para rede fixa nacional)</small><span class="btn">Ligar</span></div>
+<div class="tel-card"><span class="dep">Coordenação da loja e equipas de distribuição</span><strong>929 143 784</strong><small>(Custo de chamada para rede móvel nacional)</small><span class="btn">Ligar</span></div>
+<div class="tel-card"><span class="dep">Roupeiros por medida · Colchões e bases de descanso · Mobiliário em geral</span><strong>917 041 180</strong><small>(Custo de chamada para rede móvel nacional)</small><span class="btn">Ligar</span></div>
+<div class="tel-card"><span class="dep">Cozinhas, portas e chão</span><strong>913 887 539</strong><small>(Custo de chamada para rede móvel nacional)</small><span class="btn">Ligar</span></div>
+</div>
+<div class="extra"><span>Atendimento geral: galeriasimpacto1@gmail.com <span class="o s">S</span></span><span>WhatsApp: +351 912 470 416 <span class="o a">A</span></span></div>
+</div></div>
+<p class="nota" style="margin-top:8px">Departamentos e avisos de custo de chamada como no site (D-012). No telemóvel, os 4 cartões ficam um por baixo do outro e cada um liga com um toque.</p></section>
+
+<section class="bloco"><h3>3. Marcar visita / Entre em contacto (âncora #visita)</h3>
+<div class="quadro"><div class="contentor sec alt duas">
+<div><div class="traco"></div><p class="h2" style="margin-bottom:16px">Entre em contacto <span class="o s">S</span></p>
+<p>Marque a sua visita com um dos nossos especialistas para um atendimento mais personalizado! <span class="o s">S</span></p>
+<p style="margin-top:12px;color:var(--tinta-suave)">Para orçamentos de roupeiros e/ou cozinhas, pedimos que chegue sempre com o mínimo de 1h de antecedência em relação aos horários de fecho! <span class="o s">S</span></p></div>
+<div class="form">
+<label>Nome</label><span class="campo"></span>
+<label>Telefone</label><span class="campo"></span>
+<label>Email</label><span class="campo"></span>
+<label>Assunto <span class="o p">P</span></label><span class="campo">Marcar visita · Pedir orçamento · Outra questão</span>
+<label>Dia preferido para a visita (opcional) <span class="o p">P</span></label><span class="campo">Ex.: sábado de manhã</span>
+<label>Mensagem</label><span class="campo" style="min-height:90px"></span>
+<span style="font:var(--corpo-sm)">☐ Li e concordo com a política de privacidade.</span>
+<span class="btn btn--laranja">Enviar mensagem <span class="o p">P</span></span>
+</div></div></div>
+<p class="nota" style="margin-top:8px">É o único botão laranja da página. Quem chega por "Marcar visita" já entra com o assunto "Marcar visita" escolhido. O envio fica para o fim (P-42), como os outros formulários.</p></section>
+
+<section class="bloco"><h3>4. Visite-nos! (componente da página inicial, D-020)</h3>
+<p class="omit">Igual ao da página inicial: fotos da fachada e da carrinha, morada, "Estamos situados na Quinta de São Nicolau, em Corroios, junto à pastelaria Santa Isabel e parque infantil" <span class="o s">S</span>, horário (com a nota de julho e agosto) <span class="o s">S</span>, "Como chegar" e o mapa que só carrega ao clicar. Aqui o segundo botão é "Ligar" em vez de "Marcar visita", porque o formulário já está acima.</p></section>
+
+<h2 class="pagina-titulo">B · /sobre</h2>
+
+<section class="bloco"><h3>1. Herói com a foto da fachada</h3>
+<div class="quadro heroi"><img src="../../src/assets/visita/fachada.jpg" alt=""><div class="contentor">
+<span style="font:var(--corpo-sm)">Início › Sobre nós</span>
+<span class="sub">Desde 1990 em Corroios <span class="o a">A</span></span>
+<h2>Apaixone-se pela sua casa <span class="o s">S</span></h2>
+<p class="txt">Vasta gama de móveis e roupeiros por medida. <span class="o s">S</span></p>
+<div class="botoes"><span class="btn btn--laranja">Marcar visita</span><span class="btn btn--claro">Ver produtos <span class="o p">P</span></span></div>
+</div></div>
+<p class="nota" style="margin-top:8px">O título da página no menu e nas migalhas é "Sobre nós" <span class="o a">A</span>. O H1 usa a frase do site.</p></section>
+
+<section class="bloco"><h3>2. A nossa história</h3>
+<div class="quadro"><div class="contentor sec duas">
+<div><div class="sobre">Sobre nós</div><p class="h2">Galerias Impacto - Móveis Mobiliário e Design <span class="o s">S</span></p></div>
+<div><p>A empresa Galerias Impacto - Móveis Mobiliário e Design surge em 1990 e desde logo se impôs no mercado devido à qualidade dos seus produtos e à excelência dos serviços prestados. Atualmente a empresa possui um espaço moderno e atrativo onde pode apreciar vários tipos de móveis para quarto e sala, sofás, colchões e artigos de decoração. <span class="o s">S</span></p>
+<p style="margin-top:12px">Colocamos ao seu dispor vários artigos de mobiliário, nomeadamente mobiliário diverso, estofos, roupeiros por medida, cozinhas, chão, ripados e colchoaria. <span class="o s">S</span></p></div>
+</div></div>
+<p class="nota" style="margin-top:8px">Texto da página inicial do site, com a ortografia do AO90 ("atractivo" → "atrativo"). A frase sobre a morada sai daqui, porque a morada já aparece no "Visite-nos!".</p></section>
+
+<section class="bloco"><h3>3. Números que contam ao entrar no ecrã <span class="o p">P</span></h3>
+<div class="quadro"><div class="contentor sec alt"><div class="numeros">
+<div><b>1990</b>ano de abertura em Corroios</div>
+<div><b>30 km</b>de entrega e montagem grátis</div>
+<div><b>2 anos</b>de assistência grátis</div>
+<div><b>365</b>produtos em catálogo</div>
+</div></div></div>
+<p class="nota" style="margin-top:8px">Os números são todos do site (1990; "raio de 30Km"; "durante os primeiros 2 anos") e o total do catálogo novo. As legendas são texto novo <span class="o p">P</span>. Contam devagar, uma só vez, e sem animação quando o sistema pede menos movimento (D-028).</p></section>
+
+<section class="bloco"><h3>4. Os nossos serviços</h3>
+<div class="quadro"><div class="contentor sec">
+<div class="traco"></div><p class="h2">Transporte e montagem <span class="o s">S</span></p>
+<div class="serv">
+<div><h4>Entregas grátis <span class="o s">S</span></h4><p>Distâncias até 30 km. Ao adquirir a sua mobília nas Galerias Impacto não precisa de se preocupar em alugar veículos para o transporte das mesmas.</p></div>
+<div><h4>Montagem grátis <span class="o s">S</span></h4><p>Nas Galerias Impacto existem técnicos especializados que garantem a montagem da sua mobília em perfeitas condições sem custos adicionais.</p></div>
+<div><h4>Assistência grátis <span class="o s">S</span></h4><p>Contacte-nos que nós resolvemos o seu problema gratuitamente* durante os primeiros 2 anos. *Apenas mobiliário fornecido pelas Galerias Impacto.</p></div>
+<div><h4>Orçamentos grátis <span class="o s">S</span></h4><p>Na Galerias Impacto fazemos diversos orçamentos gratuitos.</p></div>
+</div>
+<p style="margin-top:20px"><span class="btn">Saber mais sobre os serviços <span class="o p">P</span></span></p>
+</div></div>
+<p class="nota" style="margin-top:8px">Textos da página "Transporte e montagem" do site, encurtados. O botão leva a /servicos, que é a próxima página a esboçar.</p></section>
+
+<section class="bloco"><h3>5. Testemunhos e Visite-nos!</h3>
+<p class="omit">Os componentes da página inicial: o carrossel com os 12 testemunhos (D-021) e o "Visite-nos!" (D-020).</p></section>
+</div></body></html>

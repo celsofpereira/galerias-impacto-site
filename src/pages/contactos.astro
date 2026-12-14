@@ -1,0 +1,322 @@
+---
+// Contactos — esboço 16 aprovado (D-032). Textos do site atual; campos do formulário aprovados.
+// Envio do formulário: P-42 (ainda com os atributos da Netlify Forms, como os outros).
+import Base from '../layouts/Base.astro';
+import VisiteNos from '../components/VisiteNos.astro';
+import { loja } from '../data/loja';
+
+const assuntos = ['Marcar visita', 'Pedir orçamento', 'Outra questão'];
+---
+
+<Base
+  title="Contactos - Galerias Impacto - Seixal"
+  description="Contacte a Galerias Impacto, em Corroios, Seixal: telefones por departamento, email, morada e horário. Marque a sua visita com um dos nossos especialistas."
+>
+  <main>
+    <section class="heroi-curto">
+      <div class="contentor heroi-curto__in">
+        <nav class="migalhas" aria-label="Migalhas">
+          <a href="/">Início</a> <span aria-hidden="true">›</span> <span aria-current="page">Contactos</span>
+        </nav>
+        <h1 class="heroi-curto__titulo">Contactos</h1>
+        <p class="heroi-curto__texto">
+          Contacte-nos para esclarecer as suas dúvidas. Responderemos às suas mensagens com a maior brevidade possível.
+        </p>
+      </div>
+    </section>
+
+    <section class="seccao" aria-labelledby="telefones-titulo">
+      <div class="contentor">
+        <header class="cabeca" data-entrada>
+          <span class="traco" aria-hidden="true"></span>
+          <h2 class="cabeca__titulo" id="telefones-titulo">Tem dúvidas? Entre em contacto!</h2>
+        </header>
+        <ul class="tels" data-entrada>
+          {loja.telefones.map((t) => (
+            <li class="tel">
+              <span class="tel__dep">{t.departamentos.join(' · ')}</span>
+              <a class="tel__num" href={`tel:${t.tel}`}>{t.numero}</a>
+              <small class="tel__aviso">{t.aviso}</small>
+              <a class="botao botao--contorno tel__ligar" href={`tel:${t.tel}`}>Ligar</a>
+            </li>
+          ))}
+        </ul>
+        <p class="extra" data-entrada>
+          <span>Atendimento geral: <a href={`mailto:${loja.email}`}>{loja.email}</a></span>
+          <span>WhatsApp: <a href={loja.whatsapp.href} target="_blank" rel="noopener">{loja.whatsapp.numero}</a></span>
+        </p>
+      </div>
+    </section>
+
+    <section class="seccao fundo-alt" id="visita" aria-labelledby="contacto-titulo">
+      <div class="contentor contacto">
+        <div data-entrada>
+          <span class="traco" aria-hidden="true"></span>
+          <h2 class="contacto__titulo" id="contacto-titulo">Entre em contacto</h2>
+          <p class="contacto__texto">Marque a sua visita com um dos nossos especialistas para um atendimento mais personalizado!</p>
+          <p class="contacto__nota">{loja.horario.notaOrcamentos}</p>
+        </div>
+
+        <form class="form" name="contacto" method="POST" action="/orcamento/enviado" data-netlify="true" netlify-honeypot="campo-isco" data-entrada data-contacto style="--atraso: 120ms">
+          <input type="hidden" name="form-name" value="contacto" />
+          <input type="hidden" name="origem" value="Contactos" />
+          <p class="isco" aria-hidden="true"><label>Não preencher <input name="campo-isco" tabindex="-1" autocomplete="off" /></label></p>
+          <div class="form__2">
+            <label>Nome<input name="nome" autocomplete="name" required /></label>
+            <label>Telefone<input name="telefone" type="tel" autocomplete="tel" required /></label>
+          </div>
+          <label>Email<input name="email" type="email" autocomplete="email" required /></label>
+          <label>Assunto
+            <select name="assunto" data-assunto>
+              {assuntos.map((a) => <option>{a}</option>)}
+            </select>
+          </label>
+          <label data-dia>Dia preferido para a visita <span class="opcional">(opcional)</span><input name="dia" placeholder="Ex.: sábado de manhã" /></label>
+          <label>Mensagem<textarea name="mensagem" rows="4"></textarea></label>
+          <label class="form__consent">
+            <input type="checkbox" name="consentimento" value="Sim" required />
+            <span>Li e concordo com a <a href="/privacidade">política de privacidade</a>.</span>
+          </label>
+          <button class="botao botao--lg botao--primario" type="submit">Enviar mensagem</button>
+        </form>
+      </div>
+    </section>
+
+    <VisiteNos id="loja" ligar />
+  </main>
+</Base>
+
+<script>
+  // O campo "Dia preferido" só aparece quando o assunto é "Marcar visita" (o assunto por omissão).
+  document.querySelectorAll<HTMLFormElement>('[data-contacto]').forEach((form) => {
+    const assunto = form.querySelector<HTMLSelectElement>('[data-assunto]')!;
+    const dia = form.querySelector<HTMLElement>('[data-dia]')!;
+    const atualizar = () => (dia.hidden = assunto.value !== 'Marcar visita');
+    assunto.addEventListener('change', atualizar);
+    atualizar();
+  });
+</script>
+
+<style>
+  .heroi-curto {
+    color: var(--sobre-noite);
+    background: var(--noite);
+  }
+
+  .heroi-curto__in {
+    display: grid;
+    gap: var(--espaco-3);
+    padding-block: var(--espaco-7);
+  }
+
+  .migalhas {
+    font: var(--corpo-sm);
+  }
+
+  .migalhas a {
+    color: inherit;
+  }
+
+  .heroi-curto__titulo {
+    font: var(--titulo-1);
+  }
+
+  .heroi-curto__texto {
+    max-width: 680px;
+    font: var(--corpo-lg);
+    opacity: 0.9;
+  }
+
+  .fundo-alt {
+    background: var(--fundo-alt);
+  }
+
+  .traco {
+    display: block;
+    width: 48px;
+    height: 3px;
+    margin-bottom: var(--espaco-4);
+    background: var(--laranja);
+  }
+
+  .cabeca {
+    margin-bottom: var(--espaco-6);
+  }
+
+  .cabeca__titulo,
+  .contacto__titulo {
+    font: var(--titulo-2);
+  }
+
+  .tels {
+    display: grid;
+    gap: var(--espaco-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-2);
+    padding: var(--espaco-5);
+    background: var(--superficie);
+    border: 1px solid var(--linha);
+  }
+
+  .tel__dep {
+    flex: 1;
+    font: var(--corpo);
+    font-weight: 600;
+  }
+
+  .tel__num {
+    font: 600 28px/1.2 var(--fonte);
+    color: var(--indigo);
+    text-decoration: none;
+  }
+
+  .tel__aviso {
+    font: var(--legenda);
+    color: var(--tinta-suave);
+  }
+
+  .tel__ligar {
+    margin-top: var(--espaco-2);
+  }
+
+  .extra {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-3) var(--espaco-6);
+    margin-top: var(--espaco-5);
+    font: var(--corpo);
+    font-weight: 500;
+  }
+
+  .extra a {
+    color: var(--indigo);
+  }
+
+  .contacto {
+    display: grid;
+    gap: var(--espaco-6);
+  }
+
+  .contacto__titulo {
+    margin-bottom: var(--espaco-4);
+  }
+
+  .contacto__texto {
+    font: var(--corpo-lg);
+  }
+
+  .contacto__nota {
+    margin-top: var(--espaco-4);
+    color: var(--tinta-suave);
+  }
+
+  .form {
+    display: grid;
+    gap: var(--espaco-4);
+    padding: var(--espaco-5) var(--espaco-4);
+    background: var(--superficie);
+    box-shadow: var(--sombra-1);
+  }
+
+  .form__2 {
+    display: grid;
+    gap: var(--espaco-4);
+  }
+
+  .form label {
+    display: block;
+    font: var(--corpo);
+    font-weight: 600;
+  }
+
+  .form label[hidden] {
+    display: none;
+  }
+
+  .opcional {
+    font-weight: 400;
+    color: var(--tinta-suave);
+  }
+
+  .form input:not([type='checkbox']),
+  .form select,
+  .form textarea {
+    display: block;
+    width: 100%;
+    min-height: var(--altura-botao);
+    margin-top: var(--espaco-2);
+    padding: var(--espaco-2) var(--espaco-3);
+    font: var(--corpo);
+    color: var(--tinta);
+    background: var(--superficie);
+    border: 2px solid var(--linha-forte);
+    border-radius: var(--raio-1);
+  }
+
+  .form .form__consent {
+    display: flex;
+    gap: var(--espaco-3);
+    font-weight: 400;
+  }
+
+  .form__consent input {
+    flex: 0 0 24px;
+    height: 24px;
+    margin: 0;
+    accent-color: var(--laranja);
+  }
+
+  .form__consent a {
+    color: var(--indigo);
+  }
+
+  .isco {
+    position: absolute;
+    left: -9999px;
+  }
+
+  @media (min-width: 600px) {
+    .tels,
+    .form__2 {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .heroi-curto__in {
+      padding-block: var(--espaco-8);
+    }
+
+    .heroi-curto__titulo {
+      font: var(--display);
+    }
+
+    .cabeca__titulo,
+    .contacto__titulo {
+      font: var(--titulo-1);
+    }
+
+    .contacto {
+      grid-template-columns: 1fr 1.2fr;
+      gap: var(--espaco-8);
+      align-items: start;
+    }
+
+    .form {
+      padding: var(--espaco-6);
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .tels {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

@@ -5,6 +5,23 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-032 · 2026-12-14 · Páginas Contactos e Sobre nós (esboço 16)
+**Decisão:** aprovado o [esboço 16](design/esbocos/16-contactos-sobre.html). Os textos vêm das páginas Contactos, Início e Transporte e montagem do site atual. Os dados vêm de `src/data/loja.ts`.
+- **/contactos:**
+  - Herói curto azul-noite com "Contactos" e "Contacte-nos para esclarecer as suas dúvidas…".
+  - "Tem dúvidas? Entre em contacto!" com os 4 telefones por departamento, cada um com "Ligar", mais o email de atendimento geral e o WhatsApp.
+  - Formulário "Entre em contacto" na âncora `#visita`, para onde leva "Marcar visita". Campos novos aprovados: "Assunto" (Marcar visita · Pedir orçamento · Outra questão) e "Dia preferido para a visita (opcional)", que só aparece com "Marcar visita". O botão é "Enviar mensagem". O envio fica para o fim (P-42).
+  - No fim, o "Visite-nos!" com "Ligar" no lugar de "Marcar visita".
+- **/sobre:**
+  - Herói em duas colunas, com "Desde 1990 em Corroios", "Apaixone-se pela sua casa", "Vasta gama de móveis e roupeiros por medida." e a foto da fachada ao lado. Fica ao lado porque a foto só tem 604px e não pode ser ampliada.
+  - A história (texto de 1990 do site, em AO90).
+  - Números que contam ao entrar no ecrã: 1990, 30 km, 2 anos e o total do catálogo (365). As legendas são texto novo aprovado.
+  - Os 4 serviços grátis da página Transporte e montagem, com "Saber mais sobre os serviços" (leva a /servicos).
+  - Testemunhos e "Visite-nos!".
+- O componente `VisiteNos` passa a aceitar `id` e `ligar`. A secção "Descobrir por divisão" da página inicial ganha a âncora `#divisoes`, para onde leva "Ver produtos".
+
+---
+
 ### D-031 · 2026-12-14 · Categorias Salas de estar, Entrada e arrumação e Colchões (esboço 15)
 **Decisão:** aprovado o [esboço 15](design/esbocos/15-salas-estar-entrada-colchoes.html), com as regras da D-030. O menu Produtos fica completo.
 - **Salas de estar: 27 produtos.** Salas de estar completas 15 (subcategoria nova) · Bases de TV 2 · Mesas de centro 1 · Estantes 9.

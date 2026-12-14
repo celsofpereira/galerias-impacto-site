@@ -1,0 +1,349 @@
+---
+// Sobre nós — esboço 16 aprovado (D-032). Textos do site atual (Início e Transporte e montagem);
+// legendas dos números e botões "Ver produtos" / "Saber mais sobre os serviços" aprovados.
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Testemunhos from '../components/Testemunhos.astro';
+import VisiteNos from '../components/VisiteNos.astro';
+import { marcarVisita } from '../data/navegacao';
+import { produtos } from '../data/produtos';
+import fachada from '../assets/visita/fachada.jpg';
+
+// A foto da fachada só tem 604px: fica ao lado do texto, sem ampliar.
+const numeros = [
+  { de: 1950, ate: 1990, sufixo: '', legenda: 'ano de abertura em Corroios' },
+  { de: 0, ate: 30, sufixo: ' km', legenda: 'de entrega e montagem grátis' },
+  { de: 0, ate: 2, sufixo: ' anos', legenda: 'de assistência grátis' },
+  { de: 0, ate: produtos.length, sufixo: '', legenda: 'produtos em catálogo' },
+];
+
+const servicos = [
+  {
+    titulo: 'Entregas grátis',
+    texto: 'Distâncias até 30 km. Ao adquirir a sua mobília nas Galerias Impacto não precisa de se preocupar em alugar veículos para o transporte das mesmas.',
+  },
+  {
+    titulo: 'Montagem grátis',
+    texto: 'Nas Galerias Impacto existem técnicos especializados que garantem a montagem da sua mobília em perfeitas condições sem custos adicionais.',
+  },
+  {
+    titulo: 'Assistência grátis',
+    texto: 'Contacte-nos que nós resolvemos o seu problema gratuitamente* durante os primeiros 2 anos.',
+    nota: '*Apenas mobiliário fornecido pelas Galerias Impacto.',
+  },
+  { titulo: 'Orçamentos grátis', texto: 'Na Galerias Impacto fazemos diversos orçamentos gratuitos.' },
+];
+---
+
+<Base
+  title="Sobre nós - Galerias Impacto - Seixal"
+  description="A Galerias Impacto - Móveis Mobiliário e Design surge em 1990, em Corroios. Móveis para quarto e sala, sofás, colchões, roupeiros e cozinhas por medida."
+>
+  <main>
+    <section class="heroi-s">
+      <div class="contentor heroi-s__in">
+        <div class="heroi-s__texto">
+          <nav class="migalhas" aria-label="Migalhas">
+            <a href="/">Início</a> <span aria-hidden="true">›</span> <span aria-current="page">Sobre nós</span>
+          </nav>
+          <p class="heroi-s__sobre">Desde 1990 em Corroios</p>
+          <h1 class="heroi-s__titulo">Apaixone-se pela sua casa</h1>
+          <p class="heroi-s__frase">Vasta gama de móveis e roupeiros por medida.</p>
+          <div class="heroi-s__botoes">
+            <a class="botao botao--lg botao--primario" href={marcarVisita.href}>{marcarVisita.rotulo}</a>
+            <a class="botao botao--lg botao--contorno-claro" href="/#divisoes">Ver produtos</a>
+          </div>
+        </div>
+        <figure class="heroi-s__foto">
+          <Image src={fachada} alt="Fachada da loja Galerias Impacto em Corroios" widths={[480, 604]} sizes="(min-width: 900px) 520px, 100vw" loading="eager" fetchpriority="high" />
+        </figure>
+      </div>
+    </section>
+
+    <section class="seccao" aria-labelledby="historia-titulo">
+      <div class="contentor historia">
+        <header data-entrada>
+          <span class="traco" aria-hidden="true"></span>
+          <p class="sobretitulo">Sobre nós</p>
+          <h2 class="historia__titulo" id="historia-titulo">Galerias Impacto - Móveis Mobiliário e Design</h2>
+        </header>
+        <div class="historia__texto" data-entrada style="--atraso: 120ms">
+          <p>
+            A empresa Galerias Impacto - Móveis Mobiliário e Design surge em 1990 e desde logo se impôs no mercado devido à qualidade dos
+            seus produtos e à excelência dos serviços prestados. Atualmente a empresa possui um espaço moderno e atrativo onde pode apreciar
+            vários tipos de móveis para quarto e sala, sofás, colchões e artigos de decoração.
+          </p>
+          <p>
+            Colocamos ao seu dispor vários artigos de mobiliário, nomeadamente mobiliário diverso, estofos, roupeiros por medida, cozinhas,
+            chão, ripados e colchoaria.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="numeros-sec fundo-alt" aria-label="Em números">
+      <ul class="contentor numeros" data-numeros>
+        {numeros.map((n) => (
+          <li>
+            <b><span data-de={n.de} data-ate={n.ate}>{n.ate}</span>{n.sufixo}</b>
+            <span>{n.legenda}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="seccao" id="servicos" aria-labelledby="servicos-titulo">
+      <div class="contentor">
+        <header data-entrada>
+          <span class="traco" aria-hidden="true"></span>
+          <h2 class="servicos__titulo" id="servicos-titulo">Transporte e montagem</h2>
+        </header>
+        <ul class="servicos" data-entrada>
+          {servicos.map((s) => (
+            <li>
+              <h3>{s.titulo}</h3>
+              <p>{s.texto}</p>
+              {s.nota && <p class="servicos__nota">{s.nota}</p>}
+            </li>
+          ))}
+        </ul>
+        <p class="servicos__mais"><a class="botao botao--lg botao--contorno" href="/servicos">Saber mais sobre os serviços</a></p>
+      </div>
+    </section>
+
+    <Testemunhos />
+    <VisiteNos />
+  </main>
+</Base>
+
+<script>
+  // Números que contam ao entrar no ecrã (uma vez, ~1,6 s); sem animação com "reduzir movimento".
+  document.querySelectorAll<HTMLElement>('[data-numeros]').forEach((lista) => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const alvos = [...lista.querySelectorAll<HTMLElement>('[data-ate]')];
+    alvos.forEach((a) => (a.textContent = a.dataset.de!));
+    new IntersectionObserver(
+      ([e], obs) => {
+        if (!e.isIntersecting) return;
+        obs.disconnect();
+        const inicio = performance.now();
+        const DUR = 1600;
+        const passo = (t: number) => {
+          const p = Math.min(1, (t - inicio) / DUR);
+          const suave = 1 - Math.pow(1 - p, 3);
+          alvos.forEach((a) => {
+            const de = Number(a.dataset.de), ate = Number(a.dataset.ate);
+            a.textContent = String(Math.round(de + (ate - de) * suave));
+          });
+          if (p < 1) requestAnimationFrame(passo);
+        };
+        requestAnimationFrame(passo);
+      },
+      { threshold: 0.5 },
+    ).observe(lista);
+  });
+</script>
+
+<style>
+  .heroi-s {
+    color: var(--sobre-noite);
+    background: var(--noite);
+  }
+
+  .heroi-s__in {
+    display: grid;
+    gap: var(--espaco-6);
+    padding-block: var(--espaco-7);
+  }
+
+  .heroi-s__texto {
+    display: grid;
+    gap: var(--espaco-3);
+    align-content: center;
+  }
+
+  .migalhas {
+    font: var(--corpo-sm);
+  }
+
+  .migalhas a {
+    color: inherit;
+  }
+
+  .heroi-s__sobre {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-3);
+    font: var(--sobretitulo);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .heroi-s__sobre::before {
+    content: '';
+    flex: 0 0 32px;
+    height: 2px;
+    background: var(--laranja);
+  }
+
+  .heroi-s__titulo {
+    font: var(--titulo-1);
+  }
+
+  .heroi-s__frase {
+    font: var(--corpo-lg);
+    opacity: 0.9;
+  }
+
+  .heroi-s__botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-3);
+    margin-top: var(--espaco-3);
+  }
+
+  .heroi-s__foto {
+    margin: 0;
+  }
+
+  .heroi-s__foto :global(img) {
+    display: block;
+    width: 100%;
+    max-width: 604px;
+    height: auto;
+    box-shadow: var(--sombra-2);
+  }
+
+  .fundo-alt {
+    background: var(--fundo-alt);
+  }
+
+  .traco {
+    display: block;
+    width: 48px;
+    height: 3px;
+    margin-bottom: var(--espaco-4);
+    background: var(--laranja);
+  }
+
+  .sobretitulo {
+    margin-bottom: var(--espaco-2);
+    font: var(--sobretitulo);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--laranja-texto);
+  }
+
+  .historia {
+    display: grid;
+    gap: var(--espaco-5);
+  }
+
+  .historia__titulo,
+  .servicos__titulo {
+    font: var(--titulo-2);
+  }
+
+  .historia__texto {
+    display: grid;
+    gap: var(--espaco-4);
+    font: var(--corpo-lg);
+  }
+
+  .numeros-sec {
+    padding-block: var(--espaco-7);
+  }
+
+  .numeros {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--espaco-6) var(--espaco-4);
+    margin: 0 auto;
+    list-style: none;
+    text-align: center;
+  }
+
+  .numeros b {
+    display: block;
+    font: 600 40px/1.1 var(--fonte);
+    color: var(--laranja-texto);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .numeros li > span {
+    display: block;
+    margin-top: var(--espaco-2);
+    font: var(--corpo);
+  }
+
+  .servicos {
+    display: grid;
+    gap: var(--espaco-5);
+    margin: var(--espaco-6) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .servicos li {
+    padding-top: var(--espaco-3);
+    border-top: 3px solid var(--laranja);
+  }
+
+  .servicos h3 {
+    margin-bottom: var(--espaco-2);
+    font: var(--titulo-4);
+  }
+
+  .servicos p {
+    color: var(--tinta-suave);
+  }
+
+  .servicos__nota {
+    margin-top: var(--espaco-2);
+    font: var(--corpo-sm);
+  }
+
+  .servicos__mais {
+    margin-top: var(--espaco-6);
+  }
+
+  @media (min-width: 600px) {
+    .servicos {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .heroi-s__in {
+      grid-template-columns: 1.1fr 1fr;
+      gap: var(--espaco-8);
+      padding-block: var(--espaco-8);
+    }
+
+    .heroi-s__titulo {
+      font: var(--display);
+    }
+
+    .historia {
+      grid-template-columns: 1fr 1.3fr;
+      gap: var(--espaco-8);
+    }
+
+    .historia__titulo,
+    .servicos__titulo {
+      font: var(--titulo-1);
+    }
+
+    .numeros {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .numeros b {
+      font-size: 52px;
+    }
+
+    .servicos {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

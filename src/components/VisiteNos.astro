@@ -8,10 +8,18 @@ import { loja } from '../data/loja';
 import fachada from '../assets/visita/fachada.jpg';
 import carrinha from '../assets/visita/carrinha.jpg';
 
+interface Props {
+  /** Âncora da secção ("visita" na página inicial; em /contactos o #visita é o formulário). */
+  id?: string;
+  /** Segundo botão "Ligar" em vez de "Marcar visita" (em /contactos, D-032). */
+  ligar?: boolean;
+}
+
+const { id = 'visita', ligar = false } = Astro.props;
 const geral = loja.telefones[0];
 ---
 
-<section class="seccao visita" id="visita" aria-labelledby="visita-titulo">
+<section class="seccao visita" id={id} aria-labelledby="visita-titulo">
   <div class="contentor">
     <CabecaSeccao id="visita-titulo" sobretitulo="A loja" titulo="Visite-nos!" />
 
@@ -47,7 +55,11 @@ const geral = loja.telefones[0];
         </div>
         <div class="info__botoes">
           <a class="botao botao--lg botao--primario" href={loja.comoChegar} target="_blank" rel="noopener">Como chegar</a>
-          <a class="botao botao--lg botao--contorno" href={marcarVisita.href}>{marcarVisita.rotulo}</a>
+          {ligar ? (
+            <a class="botao botao--lg botao--contorno" href={`tel:${geral.tel}`}>Ligar</a>
+          ) : (
+            <a class="botao botao--lg botao--contorno" href={marcarVisita.href}>{marcarVisita.rotulo}</a>
+          )}
         </div>
       </div>
     </div>
