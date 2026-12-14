@@ -5,6 +5,15 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-029 · 2026-12-14 · Cozinhas por medida e Portas e chão (esboço 13)
+**Decisão:** aprovado o [esboço 13](design/esbocos/13-cozinhas-portas.html). As duas páginas usam o modelo das páginas por medida (D-025, D-028); os dados estão em `src/data/medida.ts`.
+- **/cozinhas-por-medida:** herói com a cozinha-03; sobretítulo "Cozinhas personalizadas à sua medida" (texto novo aprovado); faixa "Visite-nos em Corroios, no Seixal, garantimos a melhor qualidade preço!" (do site); os 4 passos animados; 19 projetos, primeiro os reais (19 → 7) e as 6 fotos de estúdio no fim, com 8 visíveis e "Ver mais projetos". Não há bloco de texto nem testemunhos, porque o site não os tem; as secções aparecem quando houver conteúdo.
+- **/portas-e-chao:** herói com os ripados; "A melhor relação qualidade preço!" (do site); "Portas, pavimento vinílico, escadas e ripados." e "Ver produtos" (textos novos aprovados). No lugar dos projetos há um **catálogo "Os nossos produtos"** com os nomes do site, em 3 grupos (Portas 20, Pavimentos e escadas 6, Ripados 8). Tem filtros no topo, ecrã inteiro com o nome e setas que só percorrem o grupo filtrado, e **"Adicionar ao orçamento" em cada modelo**.
+- Ambas as páginas mostram o telefone 913 887 539 (Cozinhas, portas e chão), no pedido e na barra fixa do telemóvel.
+- **Fotos:** as 53 fotos são do site atual (galerias, incluindo as páginas 2 e 3). Foi cortada a faixa de baixo (18%) para tirar a marca de água, e as fotos têm o tratamento habitual.
+
+---
+
 ### D-028 · 2026-12-14 · Alterações da reunião: leitura 50+, movimento, Inspiração e formulário (esboço 12)
 **Decisão:** aprovado o [esboço 12](design/esbocos/12-alteracoes-reuniao.html), com as respostas da reunião (D-026):
 - **Leitura para 50+ (todo o site, em `design/tokens.css`):** corpo 18px, títulos e legendas maiores, botões de 56px com letra de 17px e contorno de 2px, `--tinta-suave` mais escura. O cabeçalho mantém medidas compactas; entre 1100 e 1440px a pesquisa passa a ícone.

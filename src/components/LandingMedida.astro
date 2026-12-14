@@ -17,6 +17,24 @@ const foto = (nome: string) => ficheiros[`../assets/${s.pasta}/${nome}.jpg`].def
 const projetos = s.projetos.map(foto);
 const grandes = await Promise.all(projetos.map((p) => getImage({ src: p, width: Math.min(p.width, 1200), format: 'webp' })));
 const MOSTRAR = 8;
+
+/** Catálogo com nomes, por grupo (Portas e chão, esboço 13, D-029). */
+let n = 0; // índice corrido dos itens, para o ecrã inteiro
+const grupos = (s.catalogo?.grupos ?? []).map((g) => ({
+  ...g,
+  itens: g.itens.map((it) => ({ ...it, img: foto(it.foto), i: n++ })),
+}));
+const itensCat = grupos.flatMap((g) => g.itens);
+const grandesCat = await Promise.all(itensCat.map((it) => getImage({ src: it.img, width: Math.min(it.img.width, 1200), format: 'webp' })));
+const miniaturas = await Promise.all(itensCat.map((it) => getImage({ src: it.img, width: 160, format: 'webp' })));
+const pedidoItem = (i: number) =>
+  JSON.stringify({
+    id: `${s.slug}-${itensCat[i].foto}`,
+    nome: itensCat[i].nome,
+    href: `/${s.slug}#${itensCat[i].foto}`,
+    foto: miniaturas[i].src,
+    sub: s.titulo,
+  });
 const telefone = loja.telefones[s.telefone];
 const relevantes = testemunhos.filter((t) => t.contexto?.includes(s.testemunhos)).slice(0, 3);
 const iniciais = (nome: string) => nome.split(' ').map((p) => p[0]).slice(0, 2).join('');
@@ -42,7 +60,11 @@ import BarraOrcamento from './BarraOrcamento.astro';
     <p class="heroi-m__texto">{s.texto}</p>
     <div class="heroi-m__botoes">
       <a class="botao botao--lg botao--primario" href="#pedido">Solicite o seu orçamento</a>
-      <a class="botao botao--lg botao--contorno-claro" href="#projetos">Ver projetos</a>
+      {s.catalogo ? (
+        <a class="botao botao--lg botao--contorno-claro" href="#produtos">Ver produtos</a>
+      ) : (
+        <a class="botao botao--lg botao--contorno-claro" href="#projetos">Ver projetos</a>
+      )}
     </div>
   </div>
 </section>
@@ -75,7 +97,49 @@ import BarraOrcamento from './BarraOrcamento.astro';
   </div>
 </section>
 
-<section class="seccao fundo-alt" id="projetos" aria-labelledby="projetos-titulo" data-galeria-projetos>
+{s.catalogo && (
+  <section class="seccao fundo-alt" id="produtos" aria-labelledby="produtos-titulo" data-galeria>
+    <div class="contentor">
+      <CabecaSeccao id="produtos-titulo" sobretitulo={s.catalogo.sobretitulo} titulo={s.catalogo.titulo} />
+      <div class="filtros" role="group" aria-label="Filtrar produtos">
+        <button type="button" aria-pressed="true" data-filtro="">Todos <span>{itensCat.length}</span></button>
+        {grupos.map((g) => (
+          <button type="button" aria-pressed="false" data-filtro={g.nome}>{g.nome} <span>{g.itens.length}</span></button>
+        ))}
+      </div>
+      {grupos.map((g) => (
+        <div class="grupo" data-grupo={g.nome}>
+          <h3 class="grupo__titulo">{g.nome} <small>{g.itens.length} modelos</small></h3>
+          <ul class="cat">
+            {g.itens.map((it) => (
+                <li class="cat__item" id={it.foto}>
+                  <button class="cat__foto" type="button" aria-label={`Ampliar ${it.nome}`} data-abrir={it.i}>
+                    <Image src={it.img} alt="" widths={[300, 450, 600]} sizes="(min-width: 900px) 285px, (min-width: 560px) 50vw, 100vw" loading="lazy" />
+                  </button>
+                  <div class="cat__corpo">
+                    <p class="cat__nome">{it.nome}</p>
+                    <button class="cat__orc" type="button" data-orcamento={pedidoItem(it.i)}>
+                      <span aria-hidden="true">+</span> Adicionar ao orçamento
+                    </button>
+                  </div>
+                </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <dialog class="ecra" data-dialogo>
+      <img alt="" data-grande data-fontes={JSON.stringify(grandesCat.map((g) => g.src))} data-nomes={JSON.stringify(itensCat.map((it) => it.nome))} />
+      <p class="ecra__legenda" data-legenda></p>
+      <button class="ecra__seta ecra__seta--ant" type="button" aria-label="Anterior" data-ant><Icone nome="chevron-esquerda" /></button>
+      <button class="ecra__seta ecra__seta--seg" type="button" aria-label="Seguinte" data-seg><Icone nome="chevron-direita" /></button>
+      <form method="dialog"><button class="ecra__fechar" aria-label="Fechar"><Icone nome="fechar" /></button></form>
+    </dialog>
+  </section>
+)}
+
+{projetos.length > 0 && (
+<section class="seccao fundo-alt" id="projetos" aria-labelledby="projetos-titulo" data-galeria>
   <div class="contentor">
     <CabecaSeccao id="projetos-titulo" sobretitulo="Projetos" titulo="Projetos realizados" />
     <ul class="projetos">
@@ -98,6 +162,7 @@ import BarraOrcamento from './BarraOrcamento.astro';
     <form method="dialog"><button class="ecra__fechar" aria-label="Fechar"><Icone nome="fechar" /></button></form>
   </dialog>
 </section>
+)}
 
 {s.bloco && (
   <section class="seccao" aria-labelledby="bloco-titulo">
@@ -139,7 +204,7 @@ import BarraOrcamento from './BarraOrcamento.astro';
       <p>{loja.horario.notaOrcamentos}</p>
       <a class="pedido__tel" href={`tel:${telefone.tel}`}>
         {telefone.numero}
-        <small>{s.titulo} · {telefone.aviso}</small>
+        <small>{telefone.departamentos[0]} · {telefone.aviso}</small>
       </a>
     </div>
     <form class="form-curto" name="orcamento" method="POST" action="/orcamento/enviado" data-netlify="true" netlify-honeypot="campo-isco">
@@ -165,6 +230,8 @@ import BarraOrcamento from './BarraOrcamento.astro';
 
 <BarraOrcamento telefone={telefone} href="#pedido" />
 <script>
+  import { ligarBotoesOrcamento } from '../scripts/orcamento';
+
   // Passos em ciclo (4,5 s cada); param com o rato por cima, fora do ecrã ou sem animações.
   document.querySelectorAll<HTMLElement>('[data-passos]').forEach((lista) => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -213,7 +280,9 @@ import BarraOrcamento from './BarraOrcamento.astro';
     });
   });
 
-  document.querySelectorAll<HTMLElement>('[data-galeria-projetos]').forEach((sec) => {
+  // Galerias (projetos e catálogo): "Ver mais", filtros, ecrã inteiro com setas e orçamento.
+  document.querySelectorAll<HTMLElement>('[data-galeria]').forEach((sec) => {
+    ligarBotoesOrcamento(sec);
     const itens = [...sec.querySelectorAll<HTMLLIElement>('.projetos li')];
     sec.querySelector('[data-mais]')?.addEventListener('click', (e) => {
       itens.forEach((li) => (li.hidden = false));
@@ -223,23 +292,44 @@ import BarraOrcamento from './BarraOrcamento.astro';
 
     const dialogo = sec.querySelector<HTMLDialogElement>('[data-dialogo]')!;
     const grande = dialogo.querySelector<HTMLImageElement>('[data-grande]')!;
+    const legenda = dialogo.querySelector<HTMLElement>('[data-legenda]');
     const fontes: string[] = JSON.parse(grande.dataset.fontes!);
+    const nomes: string[] = JSON.parse(grande.dataset.nomes ?? '[]');
+    const botoes = [...sec.querySelectorAll<HTMLButtonElement>('[data-abrir]')];
+    // As setas percorrem só o que o filtro deixa ver.
+    const ordem = () => botoes.filter((b) => !b.closest('[data-grupo][hidden]')).map((b) => Number(b.dataset.abrir));
     let atual = 0;
     const mostrar = (i: number) => {
-      atual = (i + fontes.length) % fontes.length;
-      grande.src = fontes[atual];
+      atual = i;
+      grande.src = fontes[i];
+      grande.alt = nomes[i] ?? '';
+      if (legenda) legenda.textContent = nomes[i] ?? '';
     };
-    sec.querySelectorAll<HTMLButtonElement>('[data-abrir]').forEach((b) =>
+    const passo = (d: number) => {
+      const o = ordem();
+      mostrar(o[(o.indexOf(atual) + d + o.length) % o.length]);
+    };
+
+    const filtros = [...sec.querySelectorAll<HTMLButtonElement>('[data-filtro]')];
+    filtros.forEach((f) =>
+      f.addEventListener('click', () => {
+        filtros.forEach((o) => o.setAttribute('aria-pressed', String(o === f)));
+        sec.querySelectorAll<HTMLElement>('[data-grupo]').forEach((g) => {
+          g.hidden = !!f.dataset.filtro && g.dataset.grupo !== f.dataset.filtro;
+        });
+      }),
+    );
+    botoes.forEach((b) =>
       b.addEventListener('click', () => {
         mostrar(Number(b.dataset.abrir));
         dialogo.showModal();
       }),
     );
-    dialogo.querySelector('[data-ant]')!.addEventListener('click', () => mostrar(atual - 1));
-    dialogo.querySelector('[data-seg]')!.addEventListener('click', () => mostrar(atual + 1));
+    dialogo.querySelector('[data-ant]')!.addEventListener('click', () => passo(-1));
+    dialogo.querySelector('[data-seg]')!.addEventListener('click', () => passo(1));
     dialogo.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft') mostrar(atual - 1);
-      if (e.key === 'ArrowRight') mostrar(atual + 1);
+      if (e.key === 'ArrowLeft') passo(-1);
+      if (e.key === 'ArrowRight') passo(1);
     });
     dialogo.addEventListener('click', (e) => {
       if (e.target === dialogo) dialogo.close();
@@ -524,7 +614,7 @@ import BarraOrcamento from './BarraOrcamento.astro';
     max-height: 95vh;
     padding: 0;
     overflow: visible;
-    background: #fff;
+    background: var(--superficie);
     border: 0;
   }
 
@@ -537,6 +627,21 @@ import BarraOrcamento from './BarraOrcamento.astro';
     max-width: 95vw;
     max-height: 95vh;
     object-fit: contain;
+  }
+
+  .ecra__legenda {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    padding: var(--espaco-2) var(--espaco-3);
+    font: var(--corpo);
+    font-weight: 600;
+    color: var(--tinta);
+    background: var(--superficie);
+  }
+
+  .ecra__legenda:empty {
+    display: none;
   }
 
   .ecra__seta,
@@ -569,6 +674,158 @@ import BarraOrcamento from './BarraOrcamento.astro';
   .ecra__fechar {
     top: var(--espaco-2);
     right: var(--espaco-2);
+  }
+
+  /* Catálogo (Portas e chão) */
+  .filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-2);
+    margin-bottom: var(--espaco-6);
+  }
+
+  .filtros button {
+    min-height: 48px;
+    padding: 0 var(--espaco-3);
+    font: var(--botao);
+    font-size: 16px;
+    color: var(--tinta);
+    background: var(--superficie);
+    border: 2px solid var(--linha-forte);
+    cursor: pointer;
+  }
+
+  .filtros button span {
+    margin-left: 4px;
+    color: var(--tinta-suave);
+    font-weight: 400;
+  }
+
+  .filtros button:hover {
+    border-color: var(--indigo);
+  }
+
+  .filtros button[aria-pressed='true'] {
+    color: var(--sobre-noite);
+    background: var(--indigo);
+    border-color: var(--indigo);
+  }
+
+  .filtros button[aria-pressed='true'] span {
+    color: inherit;
+  }
+
+  .grupo + .grupo {
+    margin-top: var(--espaco-8);
+  }
+
+  .grupo[hidden] {
+    display: none;
+  }
+
+  .grupo__titulo {
+    display: flex;
+    align-items: baseline;
+    gap: var(--espaco-2);
+    margin-bottom: var(--espaco-4);
+    padding-bottom: var(--espaco-2);
+    font: var(--titulo-3);
+    border-bottom: 2px solid var(--laranja);
+  }
+
+  .grupo__titulo small {
+    font: var(--corpo-sm);
+    color: var(--tinta-suave);
+  }
+
+  .cat {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espaco-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cat__item {
+    display: flex;
+    flex-direction: column;
+    background: var(--superficie);
+    box-shadow: var(--sombra-1);
+    scroll-margin-top: 120px;
+  }
+
+  .cat__foto {
+    display: block;
+    width: 100%;
+    padding: 0;
+    overflow: hidden;
+    background: none;
+    border: 0;
+    cursor: zoom-in;
+  }
+
+  .cat__foto :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    transition: transform var(--duracao-entrada) var(--easing);
+  }
+
+  .cat__foto:hover :global(img) {
+    transform: scale(1.03);
+  }
+
+  .cat__corpo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--espaco-3);
+    padding: var(--espaco-3);
+  }
+
+  .cat__nome {
+    flex: 1;
+    font: 600 18px/1.35 var(--fonte);
+  }
+
+  .cat__orc {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--espaco-1);
+    width: 100%;
+    min-height: var(--altura-botao);
+    padding-inline: var(--espaco-3);
+    font: var(--botao);
+    font-size: 16px;
+    color: var(--indigo);
+    background: none;
+    border: 2px solid var(--indigo);
+    cursor: pointer;
+  }
+
+  .cat__orc span {
+    color: var(--laranja);
+  }
+
+  .cat__orc:hover {
+    color: var(--sobre-noite);
+    background: var(--indigo);
+  }
+
+  .cat__orc:disabled {
+    color: var(--sucesso);
+    border-color: var(--sucesso);
+    background: none;
+    cursor: default;
+  }
+
+  @media (min-width: 560px) {
+    .cat {
+      grid-template-columns: repeat(2, 1fr);
+    }
   }
 
   /* Bloco de texto */
@@ -790,7 +1047,8 @@ import BarraOrcamento from './BarraOrcamento.astro';
       grid-template-columns: repeat(4, 1fr);
     }
 
-    .projetos {
+    .projetos,
+    .cat {
       grid-template-columns: repeat(4, 1fr);
     }
 

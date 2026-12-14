@@ -1,7 +1,15 @@
 /*
  * Páginas "por medida" — esboço 11 aprovado (D-025). Copy do site atual.
  * As fotos estão em src/assets/<pasta>/ (heroi.jpg, bloco e projeto-*.jpg).
+ * Cozinhas e Portas e chão: esboço 13 aprovado (D-029).
  */
+
+export interface ItemCatalogo {
+  /** Nome do modelo (legenda do site, sem o "NN - Galerias Impacto -"). */
+  nome: string;
+  /** Ficheiro em src/assets/<pasta>/ (sem .jpg); serve também de id no orçamento. */
+  foto: string;
+}
 
 export interface SolucaoMedida {
   slug: string;
@@ -16,8 +24,10 @@ export interface SolucaoMedida {
   testemunhos: string;
   /** Índice em loja.telefones do departamento. */
   telefone: number;
-  /** Fotos dos projetos, pela ordem da galeria do site. */
+  /** Fotos dos projetos, pela ordem da galeria do site (vazio = sem secção). */
   projetos: string[];
+  /** Catálogo de modelos com nome, por grupo, com filtros e "Adicionar ao orçamento" (Portas e chão). */
+  catalogo?: { sobretitulo: string; titulo: string; grupos: { nome: string; itens: ItemCatalogo[] }[] };
   descricao: string;
 }
 
@@ -47,5 +57,89 @@ export const solucoes: SolucaoMedida[] = [
     ),
     descricao:
       'Roupeiros e closets por medida em Corroios, Seixal. Na Galerias Impacto realizamos roupeiros por medida, à sua medida. Orçamento gratuito.',
+  },
+  {
+    slug: 'cozinhas-por-medida',
+    pasta: 'cozinhas',
+    sobretitulo: 'Cozinhas personalizadas à sua medida', // proposta aprovada (esboço 13)
+    titulo: 'Cozinhas por medida',
+    texto: 'Na Galerias Impacto realizamos cozinhas por medida, à sua medida. Especialistas em fazer clientes satisfeitos... Seja o próximo!',
+    faixa: 'Visite-nos em Corroios, no Seixal, garantimos a melhor qualidade preço!',
+    testemunhos: 'Cozinha',
+    telefone: 3,
+    // Ordem da galeria do site (19 → 1), com as 6 fotos de estúdio (01 a 06) no fim.
+    projetos: ['19', '18', '17', '16', '15', '14', '13', '12', '11', '10', '09', '08', '07', '01', '02', '03', '04', '05', '06'].map(
+      (n) => `projeto-${n}`,
+    ),
+    descricao:
+      'Cozinhas por medida em Corroios, Seixal. Na Galerias Impacto realizamos cozinhas por medida, à sua medida. Orçamento gratuito.',
+  },
+  {
+    slug: 'portas-e-chao',
+    pasta: 'portas-e-chao',
+    sobretitulo: 'A melhor relação qualidade preço!',
+    titulo: 'Portas e chão',
+    texto: 'Portas, pavimento vinílico, escadas e ripados.', // proposta aprovada (esboço 13)
+    faixa: 'Visite-nos em Corroios, no Seixal, garantimos a melhor qualidade preço!',
+    testemunhos: 'Porta',
+    telefone: 3,
+    projetos: [],
+    catalogo: {
+      sobretitulo: 'Portas e chão',
+      titulo: 'Os nossos produtos', // proposta aprovada (esboço 13), tal como os nomes dos grupos
+      grupos: [
+        {
+          nome: 'Portas',
+          itens: [
+            ['Porta Premium', 'porta-premium'],
+            ['Porta Power', 'porta-power'],
+            ['Porta Newline', 'porta-newline'],
+            ['Porta Luxdoor', 'porta-luxdoor'],
+            ['Porta Fixo', 'porta-fixo'],
+            ['Porta Exterior', 'porta-exterior'],
+            ['Porta Multiusos', 'porta-multiusos'],
+            ['Porta Technicdoor', 'porta-technicdoor'],
+            ['Portas RC4', 'portas-rc4'],
+            ['Porta Push', 'porta-push'],
+            ['Porta Magma', 'porta-magma'],
+            ['Porta Linedoor', 'porta-linedoor'],
+            ['Porta Hi-Tech', 'porta-hi-tech'],
+            ['Porta EURO', 'porta-euro'],
+            ['Porta Ecodoor', 'porta-ecodoor'],
+            ['Porta DSE', 'porta-dse'],
+            ['Porta Double', 'porta-double'],
+            ['Porta Crossplane', 'porta-crossplane'],
+            ['Porta Balística', 'porta-balistica'],
+            ['Porta Interior', 'porta-interior-01'],
+          ].map(([nome, foto]) => ({ nome, foto })),
+        },
+        {
+          nome: 'Pavimentos e escadas',
+          itens: [
+            ['Pavimento Vinílico', 'pavimento-vinilico'],
+            ['Escadas Revestidas Pavimento Vinílico', 'escadas-pavimento-vinilico'],
+            ['Escada e corrimão revestido a madeira', 'escada-corrimao-02'],
+            ['Escadaria', 'escadaria-10'],
+            ['Escadaria', 'escadaria-03'],
+            ['Prumos Para Escada', 'prumos-escada'],
+          ].map(([nome, foto]) => ({ nome, foto })),
+        },
+        {
+          nome: 'Ripados',
+          itens: [
+            ['Ripados', 'ripados'],
+            ['Ripado Vão de Escada', 'ripado-vao-de-escada'],
+            ['Ripado', 'ripado-04'],
+            ['Ripado', 'ripado-05'],
+            ['Ripado', 'ripado-06'],
+            ['Ripado', 'ripado-07'],
+            ['Ripado', 'ripado-08'],
+            ['Ripados', 'ripados-09'],
+          ].map(([nome, foto]) => ({ nome, foto })),
+        },
+      ],
+    },
+    descricao:
+      'Portas, pavimento vinílico, escadas e ripados em Corroios, Seixal. A melhor relação qualidade preço! Orçamento gratuito na Galerias Impacto.',
   },
 ];

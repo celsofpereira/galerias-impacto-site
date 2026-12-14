@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esboço 13 — Cozinhas por medida e Portas e chão</title>
+<link rel="stylesheet" href="../../node_modules/@fontsource/poppins/400.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource/poppins/500.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource/poppins/600.css">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  body { margin: 0; font: var(--corpo); color: var(--tinta); background: var(--linha); }
+  .doc { max-width: 1300px; margin: 0 auto; padding: var(--espaco-6) var(--espaco-4); display: grid; gap: var(--espaco-7); }
+  .doc > * { min-width: 0; }
+  .doc > header h1 { font: var(--titulo-2); margin: 0; }
+  .estado { font: var(--corpo-sm); color: var(--tinta-suave); margin: 6px 0 0; }
+  .pagina-titulo { font: var(--titulo-1); margin: 0; padding-top: var(--espaco-5); border-top: 4px solid var(--noite); }
+  .bloco > h3 { font: var(--titulo-3); margin: 0 0 4px; }
+  .nota { font: var(--corpo-sm); color: var(--tinta-suave); margin: 0 0 var(--espaco-3); max-width: 960px; }
+  .quadro { background: var(--fundo); box-shadow: var(--sombra-2); overflow: hidden; }
+  .contentor { max-width: var(--contentor); margin: 0 auto; padding: 0 var(--espaco-5); }
+  p { margin: 0; }
+  .o { font: 600 10px/1 var(--fonte); padding: 2px 5px; border-radius: 3px; vertical-align: middle; margin-left: 4px; }
+  .o.s { background: var(--sucesso-suave); color: var(--sucesso); }
+  .o.a { background: var(--info-suave); color: var(--info); }
+  .o.p { background: var(--laranja-suave); color: var(--laranja-texto); }
+  .legenda-origens { display: flex; gap: var(--espaco-4); flex-wrap: wrap; }
+  .traco { width: 48px; height: 3px; background: var(--laranja); margin-bottom: var(--espaco-3); }
+  .sobre { font: var(--sobretitulo); letter-spacing: .08em; text-transform: uppercase; color: var(--laranja-texto); margin-bottom: var(--espaco-2); }
+  .h2 { font: var(--titulo-1); margin: 0 0 var(--espaco-6); }
+  .sec { padding: var(--espaco-8) 0; }
+  .alt { background: var(--fundo-alt); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 var(--espaco-6); font: var(--botao); border: 2px solid currentColor; color: var(--indigo); }
+  .btn--laranja { background: var(--laranja); border-color: var(--laranja); color: var(--sobre-laranja); }
+  .btn--claro { color: var(--sobre-noite); }
+
+  .heroi { position: relative; min-height: 500px; display: flex; align-items: flex-end; color: var(--sobre-noite); }
+  .heroi img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .heroi::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, var(--veu) 0%, var(--veu) 40%, transparent 80%); }
+  .heroi .contentor { position: relative; z-index: 2; width: 100%; padding-bottom: var(--espaco-8); display: grid; gap: var(--espaco-3); }
+  .heroi .sub { font: var(--sobretitulo); letter-spacing: .08em; text-transform: uppercase; display: flex; gap: 12px; align-items: center; }
+  .heroi .sub::before { content: ""; width: 32px; height: 2px; background: var(--laranja); }
+  .heroi h2 { font: var(--display); margin: 0; }
+  .heroi p.txt { font: var(--corpo-lg); max-width: 600px; }
+  .botoes { display: flex; flex-wrap: wrap; gap: var(--espaco-3); margin-top: var(--espaco-3); }
+
+  .faixa { background: var(--fundo-alt); }
+  .faixa .contentor { padding-block: var(--espaco-6); display: flex; justify-content: space-between; align-items: center; gap: var(--espaco-5); flex-wrap: wrap; }
+  .faixa p { font: var(--titulo-4); max-width: 640px; }
+  .faixa ul { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--espaco-5); font: var(--corpo-sm); font-weight: 500; }
+  .faixa li::before { content: "✓"; color: var(--laranja); margin-right: 6px; font-weight: 700; }
+
+  .passos { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--espaco-4); list-style: none; margin: 0; padding: 0; }
+  .passos li { border: 1px solid var(--linha); padding: var(--espaco-5) var(--espaco-4); display: grid; gap: 6px; }
+  .passos li:first-child { border-color: var(--laranja); box-shadow: var(--sombra-2); transform: translateY(-8px); border-bottom: 4px solid var(--laranja); }
+  .passos b { font: var(--titulo-2); color: var(--laranja); } .passos strong { font: var(--titulo-4); } .passos span { color: var(--tinta-suave); }
+
+  .projetos { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--espaco-3); }
+  .projetos img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
+  .ver-mais { margin-top: var(--espaco-5); text-align: center; }
+
+  .grupo + .grupo { margin-top: var(--espaco-7); }
+  .grupo h4 { font: var(--titulo-3); margin: 0 0 var(--espaco-4); display: flex; align-items: baseline; gap: 12px; }
+  .grupo h4 small { font: var(--corpo-sm); color: var(--tinta-suave); }
+  .cat { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--espaco-4); }
+  .cat figure { margin: 0; background: var(--superficie); border: 1px solid var(--linha); }
+  .cat img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+  .cat figcaption { padding: var(--espaco-3); font: 600 16px/1.35 var(--fonte); }
+  .filtros { display: flex; gap: var(--espaco-2); margin-bottom: var(--espaco-6); flex-wrap: wrap; }
+  .chip { font: 500 16px/1 var(--fonte); padding: 14px 20px; border-radius: 999px; background: var(--indigo-suave); color: var(--indigo); }
+  .chip--on { background: var(--noite); color: var(--sobre-noite); }
+
+  .pedido { background: var(--noite); color: var(--sobre-noite); }
+  .pedido .contentor { display: grid; grid-template-columns: 1fr 1.2fr; gap: var(--espaco-8); padding-block: var(--espaco-8); }
+  .pedido h3 { font: var(--titulo-1); margin: 0 0 var(--espaco-4); }
+  .pedido .lado p { opacity: .9; } .pedido .lado p + p { margin-top: var(--espaco-3); }
+  .pedido .tel { font: 600 28px/1.2 var(--fonte); display: block; margin-top: var(--espaco-5); }
+  .pedido .tel small { display: block; font: var(--legenda); opacity: .8; margin-top: 4px; }
+  .form { background: var(--fundo); color: var(--tinta); padding: var(--espaco-6); display: grid; gap: var(--espaco-3); }
+  .form span.campo { display: block; border: 2px solid var(--linha-forte); min-height: 52px; padding: 14px; color: var(--tinta-suave); }
+  .form label { font-weight: 600; }
+
+  .pergunta { background: var(--laranja-suave); border-left: 4px solid var(--laranja); padding: var(--espaco-3) var(--espaco-4); font: var(--corpo-sm); }
+  .omit { font: var(--corpo-sm); color: var(--tinta-suave); padding: var(--espaco-4); border: 2px dashed var(--linha-forte); }
+</style>
+</head>
+<body>
+<div class="doc">
+
+<header>
+  <h1>Esboço 13 — Cozinhas por medida e Portas e chão</h1>
+  <p class="estado">Para aprovação · 2026-12-14 · Mesmo modelo da página "Roupeiros por medida" (D-025), com a leitura 50+ e o movimento da D-028. Fotos: todas do site atual (19 de cozinhas e 34 de portas e chão, incluindo as páginas 2 e 3 das galerias). A marca de água do canto é retirada nas fotos finais.</p>
+  <p class="estado legenda-origens" style="margin-top:12px">
+    <span><span class="o s">S</span> texto do site atual</span>
+    <span><span class="o a">A</span> já aprovado</span>
+    <span><span class="o p">P</span> proposta nova, por aprovar</span>
+  </p>
+</header>
+
+<!-- ===================== COZINHAS ===================== -->
+<h2 class="pagina-titulo">A · /cozinhas-por-medida</h2>
+
+<section class="bloco">
+  <h3>1. Herói</h3>
+  <div class="quadro heroi">
+    <img src="../assets/site-atual/cozinhas/cozinha-03.jpg" alt="">
+    <div class="contentor">
+      <span style="font:var(--corpo-sm)">Início › Cozinhas por medida</span>
+      <span class="sub">Cozinhas personalizadas à sua medida <span class="o p">P</span></span>
+      <h2>Cozinhas por medida <span class="o a">A</span></h2>
+      <p class="txt">Na Galerias Impacto realizamos cozinhas por medida, à sua medida. <span class="o a">A</span> Especialistas em fazer clientes satisfeitos... Seja o próximo! <span class="o s">S</span></p>
+      <div class="botoes"><span class="btn btn--laranja">Solicite o seu orçamento</span><span class="btn btn--claro">Ver projetos</span></div>
+    </div>
+  </div>
+  <p class="nota" style="margin-top:8px">Sobretítulo segue o dos roupeiros ("Roupeiros personalizados à sua medida e standardizados"), que vem do site. O site atual não tem texto para as cozinhas além do título "Cozinhas".</p>
+</section>
+
+<section class="bloco">
+  <h3>2. Faixa</h3>
+  <div class="quadro faixa"><div class="contentor">
+    <p>Visite-nos em Corroios, no Seixal, garantimos a melhor qualidade preço! <span class="o s">S</span></p>
+    <ul><li>Orçamentos grátis</li><li>Montagem grátis</li><li>Assistência grátis</li></ul>
+  </div></div>
+  <p class="nota" style="margin-top:8px">Frase do site (título da página atual das cozinhas). Serviços <span class="o a">A</span>.</p>
+</section>
+
+<section class="bloco">
+  <h3>3. Como funciona (passos animados, D-028)</h3>
+  <div class="quadro"><div class="contentor sec">
+    <div class="traco"></div><p class="h2">Como funciona</p>
+    <ol class="passos">
+      <li><b>01</b><strong>Visita à loja</strong><span>Conhece os materiais e acabamentos em Corroios.</span></li>
+      <li><b>02</b><strong>Medição</strong><span>Vamos a sua casa medir o espaço.</span></li>
+      <li><b>03</b><strong>Projeto e orçamento</strong><span>Desenhamos a solução e apresentamos o orçamento gratuito.</span></li>
+      <li><b>04</b><strong>Montagem</strong><span>Os nossos técnicos montam tudo em sua casa.</span></li>
+    </ol>
+  </div></div>
+  <p class="nota" style="margin-top:8px">Iguais aos dos roupeiros <span class="o a">A</span> (P-11).</p>
+</section>
+
+<section class="bloco">
+  <h3>4. Projetos realizados (19 fotos; mostram-se 8 + "Ver mais projetos", ecrã inteiro com setas)</h3>
+  <div class="quadro"><div class="contentor sec alt" style="background:var(--fundo-alt)">
+    <div class="traco"></div><div class="sobre">Projetos</div><p class="h2">Projetos realizados <span class="o a">A</span></p>
+    <div class="projetos">
+      <img src="../assets/site-atual/cozinhas/cozinha-19.jpg" alt=""><img src="../assets/site-atual/cozinhas/cozinha-18.jpg" alt=""><img src="../assets/site-atual/cozinhas/cozinha-17.jpg" alt=""><img src="../assets/site-atual/cozinhas/cozinha-16.jpg" alt="">
+      <img src="../assets/site-atual/cozinhas/cozinha-11.jpg" alt=""><img src="../assets/site-atual/cozinhas/cozinha-09.jpg" alt=""><img src="../assets/site-atual/cozinhas/cozinha-14.jpg" alt=""><img src="../assets/site-atual/cozinhas/cozinha-04.jpg" alt="">
+    </div>
+    <div class="ver-mais"><span class="btn">Ver mais projetos (11)</span></div>
+  </div></div>
+  <p class="nota" style="margin-top:8px">Ordem da galeria do site (19 → 1), com as reais primeiro. As 6 fotos de estúdio (01 a 06: vintage, ilha azul, etc.) ficam no fim.</p>
+</section>
+
+<section class="bloco">
+  <h3>5. Bloco de texto e testemunhos</h3>
+  <p class="omit">Não entram: o site atual não tem texto próprio sobre cozinhas, e nenhum dos 12 testemunhos fala de cozinhas. As secções aparecem sozinhas quando houver conteúdo (pelo backoffice, P-37).</p>
+</section>
+
+<section class="bloco">
+  <h3>6. Solicite o seu orçamento</h3>
+  <div class="quadro pedido"><div class="contentor">
+    <div class="lado">
+      <div class="traco"></div>
+      <h3>Solicite o seu orçamento <span class="o s">S</span></h3>
+      <p>Na Galerias Impacto fazemos diversos orçamentos gratuitos. <span class="o a">A</span></p>
+      <p>Para orçamentos de roupeiros e/ou cozinhas, pedimos que chegue sempre com o mínimo de 1h de antecedência em relação aos horários de fecho! <span class="o s">S</span></p>
+      <span class="tel">913 887 539<small>Cozinhas, portas e chão · (Custo de chamada para rede móvel nacional)</small></span>
+    </div>
+    <div class="form">
+      <label>Nome</label><span class="campo"></span>
+      <label>Telefone</label><span class="campo"></span>
+      <label>Email</label><span class="campo"></span>
+      <label>Medidas aproximadas (opcional)</label><span class="campo">Ex.: parede de 3,20 m × 2,60 m de altura</span>
+      <span class="btn btn--laranja">Enviar pedido de orçamento</span>
+    </div>
+  </div></div>
+  <p class="nota" style="margin-top:8px">Igual ao dos roupeiros <span class="o a">A</span>, com o telefone das cozinhas <span class="o s">S</span>. No telemóvel, a barra fixa "Ligar / Pedir orçamento" liga para o 913 887 539.</p>
+</section>
+
+<!-- ===================== PORTAS E CHÃO ===================== -->
+<h2 class="pagina-titulo">B · /portas-e-chao</h2>
+
+<section class="bloco">
+  <h3>1. Herói</h3>
+  <div class="quadro heroi">
+    <img src="../assets/site-atual/portas-e-chao/ripados.jpg" alt="">
+    <div class="contentor">
+      <span style="font:var(--corpo-sm)">Início › Portas e chão</span>
+      <span class="sub">A melhor relação qualidade preço! <span class="o s">S</span></span>
+      <h2>Portas e chão <span class="o a">A</span></h2>
+      <p class="txt">Portas, pavimento vinílico, escadas e ripados. <span class="o p">P</span></p>
+      <div class="botoes"><span class="btn btn--laranja">Solicite o seu orçamento</span><span class="btn btn--claro">Ver produtos <span class="o p">P</span></span></div>
+    </div>
+  </div>
+  <p class="nota" style="margin-top:8px">O site atual só tem o título e "A melhor relação qualidade preço!". A frase do herói limita-se a dizer o que está na galeria.</p>
+</section>
+
+<section class="bloco">
+  <h3>2. Faixa e Como funciona</h3>
+  <p class="omit">Iguais às das cozinhas (frase "Visite-nos em Corroios, no Seixal, garantimos a melhor qualidade preço!" <span class="o s">S</span> e os 4 passos <span class="o a">A</span>).</p>
+</section>
+
+<section class="bloco">
+  <h3>3. Os nossos produtos: catálogo com nomes, por grupo</h3>
+  <p class="nota">Aqui não são "projetos": a galeria do site mostra modelos com nome (Porta Premium, Porta Power…). Proposta: mostrá-los por grupos, com o nome por baixo de cada foto e filtros no topo. Clique na foto = ecrã inteiro com setas.</p>
+  <div class="quadro"><div class="contentor sec" style="background:var(--fundo-alt)">
+    <div class="traco"></div><div class="sobre">Portas e chão <span class="o a">A</span></div><p class="h2">Os nossos produtos <span class="o p">P</span></p>
+    <div class="filtros"><span class="chip chip--on">Todos 34</span><span class="chip">Portas 20</span><span class="chip">Pavimentos e escadas 6</span><span class="chip">Ripados 8</span></div>
+
+    <div class="grupo">
+      <h4>Portas <span class="o p">P</span> <small>20 modelos</small></h4>
+      <div class="cat">
+        <figure><img src="../assets/site-atual/portas-e-chao/porta-premium.jpg" alt=""><figcaption>Porta Premium</figcaption></figure>
+        <figure><img src="../assets/site-atual/portas-e-chao/porta-power.jpg" alt=""><figcaption>Porta Power</figcaption></figure>
+        <figure><img src="../assets/site-atual/portas-e-chao/porta-newline.jpg" alt=""><figcaption>Porta Newline</figcaption></figure>
+        <figure><img src="../assets/site-atual/portas-e-chao/porta-luxdoor.jpg" alt=""><figcaption>Porta Luxdoor</figcaption></figure>
+        <figure><img src="../assets/site-atual/portas-e-chao/porta-fixo.jpg" alt=""><figcaption>Porta Fixo</figcaption></figure>
+      </div>
+      <p class="nota" style="margin-top:12px">+ 15: Porta Exterior, Porta Multiusos, Porta Technicdoor, Portas RC4, Porta Push, Porta Magma, Porta Linedoor, Porta Hi-Tech, Porta EURO, Porta Ecodoor, Porta DSE, Porta Double, Porta Crossplane, Porta Balística, Porta Interior.</p>
+    </div>
+
+    <div class="grupo">
+      <h4>Pavimentos e escadas <span class="o p">P</span> <small>6</small></h4>
+      <div class="cat">
+        <figure><img src="../assets/site-atual/portas-e-chao/pavimento-vinilico.jpeg" alt=""><figcaption>Pavimento Vinílico</figcaption></figure>
+        <figure><img src="../assets/site-atual/portas-e-chao/escadas-pavimento-vinilico.jpeg" alt=""><figcaption>Escadas Revestidas Pavimento Vinílico</figcaption></figure>
+        <figure><img src="../assets/site-atual/portas-e-chao/escada-corrimao-02.jpg" alt=""><figcaption>Escada e corrimão revestido a madeira</figcaption></figure>
+        <figure><img src="../assets/site-atual/portas-e-chao/escadaria-10.jpg" alt=""><figcaption>Escadaria</figcaption></figure>
+        <figure><img src="../assets/site-atual/portas-e-chao/prumos-escada.jpg" alt=""><figcaption>Prumos Para Escada</figcaption></figure>
+      </div>
+      <p class="nota" style="margin-top:12px">+ 1: Escadaria (03).</p>
+    </div>
+
+    <div class="grupo">
+      <h4>Ripados <span class="o p">P</span> <small>8</small></h4>
+      <div class="cat">
+        <figure><img src="../assets/site-atual/portas-e-chao/ripados.jpg" alt=""><figcaption>Ripados</figcaption></figure>
+        <figure><img src="../assets/site-atual/portas-e-chao/ripado-vao-de-escada.jpeg" alt=""><figcaption>Ripado Vão de Escada</figcaption></figure>
+        <figure><img src="../assets/site-atual/portas-e-chao/ripado-04.jpg" alt=""><figcaption>Ripado</figcaption></figure>
+        <figure><img src="../assets/site-atual/portas-e-chao/ripado-05.jpg" alt=""><figcaption>Ripado</figcaption></figure>
+        <figure><img src="../assets/site-atual/portas-e-chao/ripado-06.jpg" alt=""><figcaption>Ripado</figcaption></figure>
+      </div>
+    </div>
+  </div></div>
+  <p class="nota" style="margin-top:8px">Nomes dos modelos <span class="o s">S</span> (legendas do site, sem o "NN - Galerias Impacto -"). Nomes dos grupos, "Os nossos produtos" e os filtros <span class="o p">P</span>.</p>
+  <div class="pergunta"><strong>Pergunta:</strong> cada porta leva também o botão "Adicionar ao orçamento" (como os sofás), ou fica só a foto com o nome?</div>
+</section>
+
+<section class="bloco">
+  <h3>4. Solicite o seu orçamento</h3>
+  <p class="omit">Igual ao das cozinhas, com o 913 887 539 (Cozinhas, portas e chão) <span class="o s">S</span>. Sem testemunhos nem bloco de texto (o site não tem).</p>
+</section>
+
+</div>
+</body>
+</html>
