@@ -22,3 +22,6 @@ desktop.ini
 # Logs
 *.log
 npm-debug.log*
+
+# Fotos em bruto do cliente (1,6 GB): só entram no site as versões tratadas em src/assets
+Fotos/

@@ -1,0 +1,259 @@
+<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esboço 18 — Projetos</title>
+<link rel="stylesheet" href="../../node_modules/@fontsource/poppins/400.css"><link rel="stylesheet" href="../../node_modules/@fontsource/poppins/500.css"><link rel="stylesheet" href="../../node_modules/@fontsource/poppins/600.css"><link rel="stylesheet" href="../tokens.css">
+<style>
+  body { margin: 0; font: var(--corpo); color: var(--tinta); background: var(--linha); }
+  .doc { max-width: 1300px; margin: 0 auto; padding: var(--espaco-6) var(--espaco-4); display: grid; gap: var(--espaco-7); }
+  .doc > * { min-width: 0; }
+  .doc > header h1 { font: var(--titulo-2); margin: 0; }
+  .estado { font: var(--corpo-sm); color: var(--tinta-suave); margin: 6px 0 0; }
+  .pagina-titulo { font: var(--titulo-1); margin: 0; padding-top: var(--espaco-5); border-top: 4px solid var(--noite); }
+  .bloco > h3 { font: var(--titulo-3); margin: 0 0 4px; }
+  .nota { font: var(--corpo-sm); color: var(--tinta-suave); margin: 0 0 var(--espaco-3); max-width: 960px; }
+  .quadro { background: var(--fundo); box-shadow: var(--sombra-2); overflow: hidden; }
+  .contentor { max-width: var(--contentor); margin: 0 auto; padding: 0 var(--espaco-5); }
+  p { margin: 0; }
+  .o { font: 600 10px/1 var(--fonte); padding: 2px 5px; border-radius: 3px; vertical-align: middle; margin-left: 4px; }
+  .o.s { background: var(--sucesso-suave); color: var(--sucesso); }
+  .o.a { background: var(--info-suave); color: var(--info); }
+  .o.p { background: var(--laranja-suave); color: var(--laranja-texto); }
+  .legenda-origens { display: flex; gap: var(--espaco-4); flex-wrap: wrap; }
+  .traco { width: 48px; height: 3px; background: var(--laranja); margin-bottom: var(--espaco-3); }
+  .sobre { font: var(--sobretitulo); letter-spacing: .08em; text-transform: uppercase; color: var(--laranja-texto); margin-bottom: var(--espaco-2); }
+  .h2 { font: var(--titulo-1); margin: 0 0 var(--espaco-6); }
+  .sec { padding: var(--espaco-8) 0; }
+  .alt { background: var(--fundo-alt); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 var(--espaco-6); font: var(--botao); border: 2px solid currentColor; color: var(--indigo); }
+  .btn--laranja { background: var(--laranja); border-color: var(--laranja); color: var(--sobre-laranja); }
+  .btn--claro { color: var(--sobre-noite); }
+
+  .heroi { position: relative; min-height: 500px; display: flex; align-items: flex-end; color: var(--sobre-noite); }
+  .heroi img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .heroi::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, var(--veu) 0%, var(--veu) 40%, transparent 80%); }
+  .heroi .contentor { position: relative; z-index: 2; width: 100%; padding-bottom: var(--espaco-8); display: grid; gap: var(--espaco-3); }
+  .heroi .sub { font: var(--sobretitulo); letter-spacing: .08em; text-transform: uppercase; display: flex; gap: 12px; align-items: center; }
+  .heroi .sub::before { content: ""; width: 32px; height: 2px; background: var(--laranja); }
+  .heroi h2 { font: var(--display); margin: 0; }
+  .heroi p.txt { font: var(--corpo-lg); max-width: 600px; }
+  .botoes { display: flex; flex-wrap: wrap; gap: var(--espaco-3); margin-top: var(--espaco-3); }
+
+  .faixa { background: var(--fundo-alt); }
+  .faixa .contentor { padding-block: var(--espaco-6); display: flex; justify-content: space-between; align-items: center; gap: var(--espaco-5); flex-wrap: wrap; }
+  .faixa p { font: var(--titulo-4); max-width: 640px; }
+  .faixa ul { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--espaco-5); font: var(--corpo-sm); font-weight: 500; }
+  .faixa li::before { content: "✓"; color: var(--laranja); margin-right: 6px; font-weight: 700; }
+
+  .passos { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--espaco-4); list-style: none; margin: 0; padding: 0; }
+  .passos li { border: 1px solid var(--linha); padding: var(--espaco-5) var(--espaco-4); display: grid; gap: 6px; }
+  .passos li:first-child { border-color: var(--laranja); box-shadow: var(--sombra-2); transform: translateY(-8px); border-bottom: 4px solid var(--laranja); }
+  .passos b { font: var(--titulo-2); color: var(--laranja); } .passos strong { font: var(--titulo-4); } .passos span { color: var(--tinta-suave); }
+
+  .projetos { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--espaco-3); }
+  .projetos img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
+  .ver-mais { margin-top: var(--espaco-5); text-align: center; }
+
+  .grupo + .grupo { margin-top: var(--espaco-7); }
+  .grupo h4 { font: var(--titulo-3); margin: 0 0 var(--espaco-4); display: flex; align-items: baseline; gap: 12px; }
+  .grupo h4 small { font: var(--corpo-sm); color: var(--tinta-suave); }
+  .cat { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--espaco-4); }
+  .cat figure { margin: 0; background: var(--superficie); border: 1px solid var(--linha); }
+  .cat img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+  .cat figcaption { padding: var(--espaco-3); font: 600 16px/1.35 var(--fonte); }
+  .filtros { display: flex; gap: var(--espaco-2); margin-bottom: var(--espaco-6); flex-wrap: wrap; }
+  .chip { font: 500 16px/1 var(--fonte); padding: 14px 20px; border-radius: 999px; background: var(--indigo-suave); color: var(--indigo); }
+  .chip--on { background: var(--noite); color: var(--sobre-noite); }
+
+  .pedido { background: var(--noite); color: var(--sobre-noite); }
+  .pedido .contentor { display: grid; grid-template-columns: 1fr 1.2fr; gap: var(--espaco-8); padding-block: var(--espaco-8); }
+  .pedido h3 { font: var(--titulo-1); margin: 0 0 var(--espaco-4); }
+  .pedido .lado p { opacity: .9; } .pedido .lado p + p { margin-top: var(--espaco-3); }
+  .pedido .tel { font: 600 28px/1.2 var(--fonte); display: block; margin-top: var(--espaco-5); }
+  .pedido .tel small { display: block; font: var(--legenda); opacity: .8; margin-top: 4px; }
+  .form { background: var(--fundo); color: var(--tinta); padding: var(--espaco-6); display: grid; gap: var(--espaco-3); }
+  .form span.campo { display: block; border: 2px solid var(--linha-forte); min-height: 52px; padding: 14px; color: var(--tinta-suave); }
+  .form label { font-weight: 600; }
+
+  .pergunta { background: var(--laranja-suave); border-left: 4px solid var(--laranja); padding: var(--espaco-3) var(--espaco-4); font: var(--corpo-sm); }
+  .omit { font: var(--corpo-sm); color: var(--tinta-suave); padding: var(--espaco-4); border: 2px dashed var(--linha-forte); }
+</style>
+<style>
+  .heroi-curto { background: var(--noite); color: var(--sobre-noite); }
+  .heroi-curto .contentor { padding-block: var(--espaco-8); display:grid; gap: var(--espaco-3); }
+  .heroi-curto h2 { font: var(--display); margin:0; }
+  .heroi-curto p { font: var(--corpo-lg); max-width: 680px; }
+  .tels { display:grid; grid-template-columns:repeat(4,1fr); gap: var(--espaco-4); }
+  .tel-card { border:1px solid var(--linha); padding: var(--espaco-5); display:grid; gap:8px; align-content:start; background: var(--superficie); }
+  .tel-card small { color: var(--tinta-suave); font: var(--legenda); }
+  .tel-card strong { font: 600 26px/1.2 var(--fonte); color: var(--indigo); }
+  .tel-card .dep { font-weight:600; }
+  .extra { display:flex; gap: var(--espaco-6); margin-top: var(--espaco-5); flex-wrap:wrap; font-weight:500; }
+  .duas { display:grid; grid-template-columns: 1fr 1.2fr; gap: var(--espaco-8); align-items:start; }
+  .numeros { display:grid; grid-template-columns:repeat(4,1fr); gap: var(--espaco-4); text-align:center; }
+  .numeros b { display:block; font: 600 48px/1.1 var(--fonte); color: var(--laranja-texto); }
+  .serv { display:grid; grid-template-columns:repeat(4,1fr); gap: var(--espaco-4); }
+  .serv div { border-top: 3px solid var(--laranja); padding-top: var(--espaco-3); }
+  .serv h4 { font: var(--titulo-4); margin:0 0 6px; }
+  .serv p { color: var(--tinta-suave); font: var(--corpo-sm); }
+  .ph { background: var(--fundo-alt); border: 2px dashed var(--linha-forte); padding: var(--espaco-5); text-align:center; color: var(--tinta-suave); }
+  .heroi { min-height: 420px; }
+<style>
+  .heroi-f { position:relative; min-height:440px; color: var(--sobre-noite); background: var(--noite); }
+  .heroi-f img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.45; }
+  .heroi-f .contentor { position:relative; padding-block: var(--espaco-9, 96px); display:grid; gap: var(--espaco-3); max-width: 760px; margin-left: max(var(--espaco-5), calc((100% - var(--contentor))/2)); }
+  .heroi-f h2 { font: var(--display); margin:0; }
+  .heroi-f p { font: var(--corpo-lg); }
+  .botoes { display:flex; gap: var(--espaco-3); flex-wrap:wrap; margin-top: var(--espaco-3); }
+  .bl { display:grid; grid-template-columns: 64px 1fr; gap: var(--espaco-5); padding-block: var(--espaco-6); border-top:1px solid var(--linha); }
+  .bl:first-of-type { border-top:0; }
+  .bl .ic { width:64px; height:64px; border:2px solid var(--laranja); display:grid; place-items:center; font-size:28px; }
+  .bl h4 { font: var(--titulo-3); margin:0 0 4px; }
+  .bl .sub { color: var(--laranja-texto); font-weight:600; margin-bottom: 8px; display:block; }
+  .bl .ancora { font: var(--legenda); color: var(--tinta-suave); }
+  .faixa { display:flex; gap: var(--espaco-6); flex-wrap:wrap; justify-content:center; padding: var(--espaco-5); background: var(--superficie); font-weight:500; }
+  .grupo-faq { margin-top: var(--espaco-6); }
+  .grupo-faq h4 { font: var(--titulo-3); margin: 0 0 var(--espaco-3); }
+  details { border-top:1px solid var(--linha); padding: var(--espaco-4) 0; }
+  details:last-child { border-bottom:1px solid var(--linha); }
+  summary { font: 600 19px/1.4 var(--fonte); cursor:pointer; }
+  details p { margin-top: var(--espaco-3); max-width: 760px; color: var(--tinta-suave); }
+  .chips { display:flex; gap: var(--espaco-2); flex-wrap:wrap; }
+  .chip { font: 500 16px/1 var(--fonte); padding: 14px 20px; border-radius: 999px; background: var(--indigo-suave); color: var(--indigo); }
+  .ajuda { background: var(--noite); color: var(--sobre-noite); padding: var(--espaco-7) var(--espaco-5); display:grid; gap: var(--espaco-3); }
+  .ajuda .h2 { color: inherit; }
+
+
+  .gal { display:grid; grid-template-columns:repeat(6,1fr); gap:8px; }
+  .gal figure { margin:0; position:relative; }
+  .gal img { width:100%; aspect-ratio:3/4; object-fit:cover; display:block; }
+  .gal figcaption { font:var(--legenda); color:var(--tinta-suave); padding:4px 0 0; }
+  .gal .loja { outline:3px solid var(--info); }
+  .cont { font:var(--corpo-sm); color:var(--tinta-suave); margin:var(--espaco-5) 0 var(--espaco-3); font-weight:600; }
+  .conversa { background:var(--fundo-alt); padding:var(--espaco-7) var(--espaco-5); display:grid; grid-template-columns:1fr 1fr; gap:var(--espaco-7); align-items:center; }
+  .passos { display:grid; grid-template-columns:repeat(4,1fr); gap:var(--espaco-3); }
+  .passos div { border-top:3px solid var(--laranja); padding-top:8px; font-weight:600; }
+</style></head><body><div class="doc">
+<header><h1>Esboço 18 — Projetos</h1>
+<p class="estado">Para aprovação · 2026-12-14 · Página nova (no menu desde a D-008; resolve a P-16 para /projetos). O site atual não tem página de projetos: os textos são quase todos propostas. As fotos vêm da pasta <code>Fotos/</code> que o Celso deixou (montagens da loja de 2023 e 2026) e das 17 fotos de trabalhos da loja que já tínhamos guardado do site atual (contorno azul). <b>Nunca aparecem nomes de clientes</b> (as pastas têm nomes; no site os ficheiros ficam numerados).</p>
+<p class="estado legenda-origens" style="margin-top:12px"><span><span class="o s">S</span> texto do site atual</span><span><span class="o a">A</span> já aprovado</span><span><span class="o p">P</span> proposta nova, por aprovar</span></p></header>
+
+<section class="bloco"><h3>1. Herói curto (azul-noite, como Contactos e Perguntas frequentes)</h3>
+<div class="quadro heroi-curto"><div class="contentor">
+<span style="font:var(--corpo-sm)">Início › Projetos</span>
+<h2>Projetos <span class="o a">A</span></h2>
+<p>Alguns dos trabalhos que fizemos para os nossos clientes: roupeiros, cozinhas, portas e móveis por medida, montados pela nossa equipa. <span class="o p">P</span></p>
+</div></div></section>
+
+<section class="bloco"><h3>2. Galeria com filtros (ecrã inteiro com setas, como nas páginas por medida)</h3>
+<div class="quadro"><div class="contentor sec">
+<div class="chips" style="margin-bottom:var(--espaco-5)"><span class="chip" style="background:var(--noite);color:var(--sobre-noite)">Todos</span>
+<span class="chip">Roupeiros e closets</span>
+<span class="chip">Cozinhas</span>
+<span class="chip">Portas e ripados</span>
+<span class="chip">Móveis por medida</span>
+ <span class="o p">P</span></div>
+<p class="cont">Roupeiros e closets · 39 fotos</p><div class="gal">
+<figure><img src="18-projetos/roupeiros-m101.jpg" alt="" loading="lazy"><figcaption>roupeiros-m101</figcaption></figure>
+<figure><img src="18-projetos/roupeiros-m103.jpg" alt="" loading="lazy"><figcaption>roupeiros-m103</figcaption></figure>
+<figure><img src="18-projetos/roupeiros-m107.jpg" alt="" loading="lazy"><figcaption>roupeiros-m107</figcaption></figure>
+<figure><img src="18-projetos/roupeiros-m109.jpg" alt="" loading="lazy"><figcaption>roupeiros-m109</figcaption></figure>
+<figure><img src="18-projetos/roupeiros-m110.jpg" alt="" loading="lazy"><figcaption>roupeiros-m110</figcaption></figure>
+<figure><img src="18-projetos/roupeiros-m113.jpg" alt="" loading="lazy"><figcaption>roupeiros-m113</figcaption></figure>
+<figure><img src="18-projetos/roupeiros-m117.jpg" alt="" loading="lazy"><figcaption>roupeiros-m117</figcaption></figure>
+<figure><img src="18-projetos/roupeiros-m12.jpg" alt="" loading="lazy"><figcaption>roupeiros-m12</figcaption></figure>
+<figure><img src="18-projetos/roupeiros-m15.jpg" alt="" loading="lazy"><figcaption>roupeiros-m15</figcaption></figure>
+<figure><img src="18-projetos/roupeiros-m17.jpg" alt="" loading="lazy"><figcaption>roupeiros-m17</figcaption></figure>
+<figure><img src="18-projetos/roupeiros-m26.jpg" alt="" loading="lazy"><figcaption>roupeiros-m26</figcaption></figure>
+<figure><img src="18-projetos/roupeiros-m64.jpg" alt="" loading="lazy"><figcaption>roupeiros-m64</figcaption></figure>
+<figure><img src="18-projetos/roupeiros-m65.jpg" alt="" loading="lazy"><figcaption>roupeiros-m65</figcaption></figure>
+<figure><img src="18-projetos/roupeiros-m71.jpg" alt="" loading="lazy"><figcaption>roupeiros-m71</figcaption></figure>
+<figure><img src="18-projetos/roupeiros-m72.jpg" alt="" loading="lazy"><figcaption>roupeiros-m72</figcaption></figure>
+<figure><img src="18-projetos/roupeiros-m75.jpg" alt="" loading="lazy"><figcaption>roupeiros-m75</figcaption></figure>
+<figure><img src="18-projetos/roupeiros-m77.jpg" alt="" loading="lazy"><figcaption>roupeiros-m77</figcaption></figure>
+<figure><img src="18-projetos/roupeiros-m81.jpg" alt="" loading="lazy"><figcaption>roupeiros-m81</figcaption></figure>
+<figure><img src="18-projetos/roupeiros-m84.jpg" alt="" loading="lazy"><figcaption>roupeiros-m84</figcaption></figure>
+<figure><img src="18-projetos/roupeiros-m92.jpg" alt="" loading="lazy"><figcaption>roupeiros-m92</figcaption></figure>
+<figure><img src="18-projetos/roupeiros-m93.jpg" alt="" loading="lazy"><figcaption>roupeiros-m93</figcaption></figure>
+<figure><img src="18-projetos/roupeiros-m98.jpg" alt="" loading="lazy"><figcaption>roupeiros-m98</figcaption></figure>
+<figure><img src="18-projetos/roupeiros-r143.jpg" alt="" loading="lazy"><figcaption>roupeiros-r143</figcaption></figure>
+<figure><img src="18-projetos/roupeiros-r147.jpg" alt="" loading="lazy"><figcaption>roupeiros-r147</figcaption></figure>
+<figure><img src="18-projetos/roupeiros-r155.jpg" alt="" loading="lazy"><figcaption>roupeiros-r155</figcaption></figure>
+<figure><img src="18-projetos/roupeiros-r160.jpg" alt="" loading="lazy"><figcaption>roupeiros-r160</figcaption></figure>
+<figure><img src="18-projetos/roupeiros-r169.jpg" alt="" loading="lazy"><figcaption>roupeiros-r169</figcaption></figure>
+<figure><img src="18-projetos/roupeiros-r184.jpg" alt="" loading="lazy"><figcaption>roupeiros-r184</figcaption></figure>
+<figure><img src="18-projetos/roupeiros-r198.jpg" alt="" loading="lazy"><figcaption>roupeiros-r198</figcaption></figure>
+<figure><img src="18-projetos/roupeiros-r208.jpg" alt="" loading="lazy"><figcaption>roupeiros-r208</figcaption></figure>
+<figure><img src="18-projetos/roupeiros-r214.jpg" alt="" loading="lazy"><figcaption>roupeiros-r214</figcaption></figure>
+<figure><img src="18-projetos/roupeiros-r27.jpg" alt="" loading="lazy"><figcaption>roupeiros-r27</figcaption></figure>
+<figure><img src="18-projetos/roupeiros-r3.jpg" alt="" loading="lazy"><figcaption>roupeiros-r3</figcaption></figure>
+<figure><img src="18-projetos/roupeiros-r30.jpg" alt="" loading="lazy"><figcaption>roupeiros-r30</figcaption></figure>
+<figure><img src="18-projetos/roupeiros-r34.jpg" alt="" loading="lazy"><figcaption>roupeiros-r34</figcaption></figure>
+<figure><img src="18-projetos/roupeiros-r46.jpg" alt="" loading="lazy"><figcaption>roupeiros-r46</figcaption></figure>
+<figure><img src="18-projetos/roupeiros-r48.jpg" alt="" loading="lazy"><figcaption>roupeiros-r48</figcaption></figure>
+<figure><img src="18-projetos/roupeiros-r55.jpg" alt="" loading="lazy"><figcaption>roupeiros-r55</figcaption></figure>
+<figure><img src="18-projetos/roupeiros-r64.jpg" alt="" loading="lazy"><figcaption>roupeiros-r64</figcaption></figure>
+</div>
+<p class="cont">Cozinhas · 11 fotos</p><div class="gal">
+<figure><img src="18-projetos/cozinhas-m20.jpg" alt="" loading="lazy"><figcaption>cozinhas-m20</figcaption></figure>
+<figure><img src="18-projetos/cozinhas-m22.jpg" alt="" loading="lazy"><figcaption>cozinhas-m22</figcaption></figure>
+<figure><img src="18-projetos/cozinhas-m37.jpg" alt="" loading="lazy"><figcaption>cozinhas-m37</figcaption></figure>
+<figure><img src="18-projetos/cozinhas-m38.jpg" alt="" loading="lazy"><figcaption>cozinhas-m38</figcaption></figure>
+<figure><img src="18-projetos/cozinhas-m40.jpg" alt="" loading="lazy"><figcaption>cozinhas-m40</figcaption></figure>
+<figure><img src="18-projetos/cozinhas-m46.jpg" alt="" loading="lazy"><figcaption>cozinhas-m46</figcaption></figure>
+<figure><img src="18-projetos/cozinhas-m47.jpg" alt="" loading="lazy"><figcaption>cozinhas-m47</figcaption></figure>
+<figure><img src="18-projetos/cozinhas-m48.jpg" alt="" loading="lazy"><figcaption>cozinhas-m48</figcaption></figure>
+<figure><img src="18-projetos/cozinhas-m5.jpg" alt="" loading="lazy"><figcaption>cozinhas-m5</figcaption></figure>
+<figure><img src="18-projetos/cozinhas-m56.jpg" alt="" loading="lazy"><figcaption>cozinhas-m56</figcaption></figure>
+<figure><img src="18-projetos/cozinhas-r52.jpg" alt="" loading="lazy"><figcaption>cozinhas-r52</figcaption></figure>
+</div>
+<p class="cont">Portas e ripados · 10 fotos</p><div class="gal">
+<figure><img src="18-projetos/portas-m28.jpg" alt="" loading="lazy"><figcaption>portas-m28</figcaption></figure>
+<figure><img src="18-projetos/portas-m31.jpg" alt="" loading="lazy"><figcaption>portas-m31</figcaption></figure>
+<figure><img src="18-projetos/portas-m32.jpg" alt="" loading="lazy"><figcaption>portas-m32</figcaption></figure>
+<figure><img src="18-projetos/portas-m51.jpg" alt="" loading="lazy"><figcaption>portas-m51</figcaption></figure>
+<figure><img src="18-projetos/portas-m55.jpg" alt="" loading="lazy"><figcaption>portas-m55</figcaption></figure>
+<figure><img src="18-projetos/portas-m58.jpg" alt="" loading="lazy"><figcaption>portas-m58</figcaption></figure>
+<figure><img src="18-projetos/portas-m59.jpg" alt="" loading="lazy"><figcaption>portas-m59</figcaption></figure>
+<figure><img src="18-projetos/portas-m73.jpg" alt="" loading="lazy"><figcaption>portas-m73</figcaption></figure>
+<figure><img src="18-projetos/portas-m79.jpg" alt="" loading="lazy"><figcaption>portas-m79</figcaption></figure>
+<figure><img src="18-projetos/portas-r23.jpg" alt="" loading="lazy"><figcaption>portas-r23</figcaption></figure>
+</div>
+<p class="cont">Móveis por medida · 25 fotos</p><div class="gal">
+<figure><img src="18-projetos/moveis-m3.jpg" alt="" loading="lazy"><figcaption>moveis-m3</figcaption></figure>
+<figure><img src="18-projetos/moveis-m61.jpg" alt="" loading="lazy"><figcaption>moveis-m61</figcaption></figure>
+<figure><img src="18-projetos/moveis-m63.jpg" alt="" loading="lazy"><figcaption>moveis-m63</figcaption></figure>
+<figure><img src="18-projetos/moveis-m66.jpg" alt="" loading="lazy"><figcaption>moveis-m66</figcaption></figure>
+<figure><img src="18-projetos/moveis-m67.jpg" alt="" loading="lazy"><figcaption>moveis-m67</figcaption></figure>
+<figure><img src="18-projetos/moveis-m68.jpg" alt="" loading="lazy"><figcaption>moveis-m68</figcaption></figure>
+<figure><img src="18-projetos/moveis-r53.jpg" alt="" loading="lazy"><figcaption>moveis-r53</figcaption></figure>
+<figure><img src="18-projetos/moveis-r60.jpg" alt="" loading="lazy"><figcaption>moveis-r60</figcaption></figure>
+<figure><img class="loja" src="18-projetos/loja-1-galerias-impacto-aparador-base-de-tv.jpg" alt="" loading="lazy"><figcaption>loja-1-galerias-impacto-aparador-base-de-tv</figcaption></figure>
+<figure><img class="loja" src="18-projetos/loja-1-galerias-impacto-base-tv.jpg" alt="" loading="lazy"><figcaption>loja-1-galerias-impacto-base-tv</figcaption></figure>
+<figure><img class="loja" src="18-projetos/loja-1-galerias-impacto-comoda.jpg" alt="" loading="lazy"><figcaption>loja-1-galerias-impacto-comoda</figcaption></figure>
+<figure><img class="loja" src="18-projetos/loja-1-galerias-impacto-sapateira.jpg" alt="" loading="lazy"><figcaption>loja-1-galerias-impacto-sapateira</figcaption></figure>
+<figure><img class="loja" src="18-projetos/loja-2-galerias-impacto-aparador.jpg" alt="" loading="lazy"><figcaption>loja-2-galerias-impacto-aparador</figcaption></figure>
+<figure><img class="loja" src="18-projetos/loja-2-galerias-impacto-base-de-tv.jpg" alt="" loading="lazy"><figcaption>loja-2-galerias-impacto-base-de-tv</figcaption></figure>
+<figure><img class="loja" src="18-projetos/loja-2-galerias-impacto-comoda.jpg" alt="" loading="lazy"><figcaption>loja-2-galerias-impacto-comoda</figcaption></figure>
+<figure><img class="loja" src="18-projetos/loja-2-galerias-impacto-sapateira.jpg" alt="" loading="lazy"><figcaption>loja-2-galerias-impacto-sapateira</figcaption></figure>
+<figure><img class="loja" src="18-projetos/loja-3-galerias-impacto-aparador.jpg" alt="" loading="lazy"><figcaption>loja-3-galerias-impacto-aparador</figcaption></figure>
+<figure><img class="loja" src="18-projetos/loja-3-galerias-impacto-base-de-tv.jpg" alt="" loading="lazy"><figcaption>loja-3-galerias-impacto-base-de-tv</figcaption></figure>
+<figure><img class="loja" src="18-projetos/loja-3-galerias-impacto-estante-por-medida.jpg" alt="" loading="lazy"><figcaption>loja-3-galerias-impacto-estante-por-medida</figcaption></figure>
+<figure><img class="loja" src="18-projetos/loja-3-galerias-impacto-sapateira.jpg" alt="" loading="lazy"><figcaption>loja-3-galerias-impacto-sapateira</figcaption></figure>
+<figure><img class="loja" src="18-projetos/loja-4-galerias-impacto-aparador.jpg" alt="" loading="lazy"><figcaption>loja-4-galerias-impacto-aparador</figcaption></figure>
+<figure><img class="loja" src="18-projetos/loja-4-galerias-impacto-base-de-tv.jpg" alt="" loading="lazy"><figcaption>loja-4-galerias-impacto-base-de-tv</figcaption></figure>
+<figure><img class="loja" src="18-projetos/loja-5-galerias-impacto-aparador.jpg" alt="" loading="lazy"><figcaption>loja-5-galerias-impacto-aparador</figcaption></figure>
+<figure><img class="loja" src="18-projetos/loja-5-galerias-impacto-base-de-tv.jpg" alt="" loading="lazy"><figcaption>loja-5-galerias-impacto-base-de-tv</figcaption></figure>
+<figure><img class="loja" src="18-projetos/loja-6-galerias-impacto-aparador-por-medida.jpg" alt="" loading="lazy"><figcaption>loja-6-galerias-impacto-aparador-por-medida</figcaption></figure>
+</div>
+</div></div>
+<p class="nota" style="margin-top:8px">No site mostram-se 12 de início, com "Ver mais projetos" <span class="o a">A</span> (como nos Roupeiros). Ordem: as melhores primeiro, misturando categorias em "Todos". As fotos do telemóvel com marca no canto ("Shot on…", "Galaxy A55") são cortadas, e todas passam pelo tratamento habitual (nitidez, +4% brilho, +10% saturação, +5% contraste). Cada foto tem só a categoria como legenda no ecrã inteiro; não há páginas por projeto (/projetos/[projeto]) porque não temos texto de cada obra. Ficaram de fora: pormenores de montagem, obras por acabar, fotos de defeitos ("Antes") e repetidas.</p></section>
+
+<section class="bloco"><h3>3. Cada projeto começa por uma conversa</h3>
+<div class="quadro conversa"><div><div class="traco"></div><p class="h2" style="margin-bottom:12px">Cada projeto começa por uma conversa <span class="o p">P</span></p>
+<p>Marque a sua visita com um dos nossos especialistas para um atendimento mais personalizado! <span class="o s">S</span></p>
+<div class="botoes" style="margin-top:16px"><span class="btn btn--laranja">Marcar visita</span><span class="btn">Pedir orçamento</span></div></div>
+<div class="passos"><div>Visita à loja</div><div>Medição</div><div>Projeto e orçamento</div><div>Montagem</div></div></div>
+<p class="nota" style="margin-top:8px">Os 4 passos são os mesmos das páginas por medida <span class="o a">A</span> (ainda a confirmar pelo cliente, P-11). Depois: Testemunhos e "Visite-nos!".</p></section>
+
+<section class="bloco"><h3>Fica para depois</h3>
+<p class="omit">As fotos Movimar (renders de roupeiros e cozinhas) não entram aqui, porque não são obras da loja: vão para os heróis das páginas por medida (passo seguinte). As fotos Moher são produtos novos (passo a seguir).</p></section>
+</div></body></html>

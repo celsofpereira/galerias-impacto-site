@@ -5,6 +5,28 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-034 · 2026-12-14 · Página Projetos (esboço 18)
+**Decisão:** aprovado o [esboço 18](design/esbocos/18-projetos.html). A página /projetos entra na v1 (P-16, parte de /projetos).
+- **Fotos:**
+  - 84 fotos: 67 da pasta `Fotos/` que o Celso deixou (montagens da loja de 2023 e 2026) e as 17 fotos de trabalhos da loja guardadas do site atual, com o logótipo cortado. Saiu uma repetida do site atual: a base de TV, que é a mesma da foto 04.
+  - Ficheiros numerados `src/assets/projetos/projeto-NN.jpg`. **Nunca nomes de clientes**, que só existem nos nomes das pastas.
+  - Tratamento habitual. A marca do telemóvel foi cortada em 2 fotos.
+  - Ficaram de fora: pormenores de montagem, obras por acabar, fotos "Antes" (defeitos) e repetidas.
+- **Galeria:**
+  - Filtros Todos · Roupeiros e closets (39) · Cozinhas (11) · Portas e ripados (10) · Móveis por medida (24). Os nomes dos filtros são texto novo aprovado.
+  - Em "Todos" aparecem 12 fotos, escolhidas à mão entre as melhores, com "Ver mais projetos"; cada categoria mostra-se inteira.
+  - Ecrã inteiro com setas que só percorrem o que o filtro mostra, e a categoria como legenda.
+  - Os móveis muito compridos (aparadores, bases de TV) aparecem inteiros, sem corte.
+  - Sem páginas por projeto, porque não há texto de cada obra.
+  - Dados em `src/data/projetos.ts`.
+- **Textos novos aprovados:**
+  - Frase do herói: "Alguns dos trabalhos que fizemos para os nossos clientes: roupeiros, cozinhas, portas e móveis por medida, montados pela nossa equipa."
+  - "Cada projeto começa por uma conversa", com o texto do site para marcar visita, "Marcar visita" (laranja) e "Pedir orçamento", e os 4 passos das páginas por medida (P-11).
+- No fim, Testemunhos e "Visite-nos!".
+- **A pasta `Fotos/`** (1,6 GB) fica fora do git (`.gitignore`). As fotos Movimar (renders de roupeiros e cozinhas) ficam para as páginas por medida; as fotos Moher (cerca de 35 modelos de cadeirões relax e elevatórios e sofás) ficam para produtos novos.
+
+---
+
 ### D-033 · 2026-12-14 · Páginas Serviços e Perguntas frequentes (esboço 17)
 **Decisão:** aprovado o [esboço 17](design/esbocos/17-servicos-faq.html).
 - **/servicos** (substitui /transporte-montagem, 301 já configurado):

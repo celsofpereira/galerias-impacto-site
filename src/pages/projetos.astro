@@ -1,0 +1,435 @@
+---
+// Projetos — esboço 18 aprovado (D-034). Galeria das montagens da loja com filtros e ecrã inteiro.
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icone from '../components/Icone.astro';
+import Testemunhos from '../components/Testemunhos.astro';
+import VisiteNos from '../components/VisiteNos.astro';
+import { marcarVisita } from '../data/navegacao';
+import { categorias, projetos } from '../data/projetos';
+
+const ficheiros = import.meta.glob<{ default: ImageMetadata }>('../assets/projetos/*.jpg', { eager: true });
+const itens = projetos.map((p) => {
+  const img = ficheiros[`../assets/projetos/${p.foto}.jpg`].default;
+  const nome = categorias.find((c) => c.id === p.categoria)!.nome;
+  return { ...p, img, nome, largo: img.width / img.height > 1.45 };
+});
+const grandes = await Promise.all(itens.map((it) => getImage({ src: it.img, width: Math.min(it.img.width, 1400), format: 'webp' })));
+const MOSTRAR = 12;
+const contagem = (id: string) => itens.filter((it) => it.categoria === id).length;
+
+// Os 4 passos das páginas por medida (D-018/D-025; a confirmar pelo cliente, P-11).
+const passos = [
+  { titulo: 'Visita à loja', texto: 'Conhece os materiais e acabamentos em Corroios.' },
+  { titulo: 'Medição', texto: 'Vamos a sua casa medir o espaço.' },
+  { titulo: 'Projeto e orçamento', texto: 'Desenhamos a solução e apresentamos o orçamento gratuito.' },
+  { titulo: 'Montagem', texto: 'Os nossos técnicos montam tudo em sua casa.' },
+];
+---
+
+<Base
+  title="Projetos - Galerias Impacto - Seixal"
+  description="Roupeiros, cozinhas, portas e móveis por medida feitos e montados pela Galerias Impacto, em Corroios, Seixal. Veja alguns dos nossos trabalhos."
+>
+  <main>
+    <section class="heroi-curto">
+      <div class="contentor heroi-curto__in">
+        <nav class="migalhas" aria-label="Migalhas">
+          <a href="/">Início</a> <span aria-hidden="true">›</span> <span aria-current="page">Projetos</span>
+        </nav>
+        <h1 class="heroi-curto__titulo">Projetos</h1>
+        <p class="heroi-curto__texto">
+          Alguns dos trabalhos que fizemos para os nossos clientes: roupeiros, cozinhas, portas e móveis por medida, montados pela nossa equipa.
+        </p>
+      </div>
+    </section>
+
+    <section class="seccao" aria-label="Galeria de projetos" data-projetos>
+      <div class="contentor">
+        <div class="filtros" role="group" aria-label="Filtrar projetos">
+          <button type="button" aria-pressed="true" data-filtro="">Todos <span>{itens.length}</span></button>
+          {categorias.map((c) => (
+            <button type="button" aria-pressed="false" data-filtro={c.id}>{c.nome} <span>{contagem(c.id)}</span></button>
+          ))}
+        </div>
+
+        <ul class="galeria">
+          {itens.map((it, i) => (
+            <li data-cat={it.categoria} hidden={i >= MOSTRAR}>
+              <button type="button" class:list={{ largo: it.largo }} aria-label={`Ampliar: ${it.nome}`} data-abrir={i}>
+                <Image src={it.img} alt={it.nome} widths={[300, 450, 600]} sizes="(min-width: 900px) 285px, 50vw" loading={i < 4 ? 'eager' : 'lazy'} />
+              </button>
+            </li>
+          ))}
+        </ul>
+        <p class="ver-mais"><button class="botao botao--lg botao--contorno" type="button" data-mais>Ver mais projetos</button></p>
+      </div>
+
+      <dialog class="ecra" data-dialogo>
+        <img alt="" data-grande data-fontes={JSON.stringify(grandes.map((g) => g.src))} data-nomes={JSON.stringify(itens.map((it) => it.nome))} />
+        <p class="ecra__legenda" data-legenda></p>
+        <button class="ecra__seta ecra__seta--ant" type="button" aria-label="Projeto anterior" data-ant><Icone nome="chevron-esquerda" /></button>
+        <button class="ecra__seta ecra__seta--seg" type="button" aria-label="Projeto seguinte" data-seg><Icone nome="chevron-direita" /></button>
+        <form method="dialog"><button class="ecra__fechar" aria-label="Fechar"><Icone nome="fechar" /></button></form>
+      </dialog>
+    </section>
+
+    <section class="seccao fundo-alt" aria-labelledby="conversa-titulo">
+      <div class="contentor conversa">
+        <div data-entrada>
+          <span class="traco" aria-hidden="true"></span>
+          <h2 class="conversa__titulo" id="conversa-titulo">Cada projeto começa por uma conversa</h2>
+          <p class="conversa__texto">Marque a sua visita com um dos nossos especialistas para um atendimento mais personalizado!</p>
+          <div class="conversa__botoes">
+            <a class="botao botao--lg botao--primario" href={marcarVisita.href}>{marcarVisita.rotulo}</a>
+            <a class="botao botao--lg botao--contorno" href="/contactos?assunto=Pedir%20or%C3%A7amento#visita">Pedir orçamento</a>
+          </div>
+        </div>
+        <ol class="passos" data-entrada style="--atraso: 120ms">
+          {passos.map((p, i) => (
+            <li>
+              <span class="passos__n">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{p.titulo}</h3>
+              <p>{p.texto}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <Testemunhos />
+    <VisiteNos />
+  </main>
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-projetos]').forEach((sec) => {
+    const MOSTRAR = 12;
+    const itens = [...sec.querySelectorAll<HTMLLIElement>('.galeria li')];
+    const mais = sec.querySelector<HTMLElement>('[data-mais]')!.parentElement!;
+    const filtros = [...sec.querySelectorAll<HTMLButtonElement>('[data-filtro]')];
+    let filtro = '';
+    let expandido = false;
+
+    // "Todos" mostra 12 e o botão "Ver mais"; cada categoria mostra-se inteira.
+    const aplicar = () => {
+      itens.forEach((li, i) => {
+        li.hidden = filtro ? li.dataset.cat !== filtro : !expandido && i >= MOSTRAR;
+      });
+      mais.hidden = !!filtro || expandido;
+    };
+    filtros.forEach((f) =>
+      f.addEventListener('click', () => {
+        filtro = f.dataset.filtro ?? '';
+        filtros.forEach((o) => o.setAttribute('aria-pressed', String(o === f)));
+        aplicar();
+      }),
+    );
+    sec.querySelector('[data-mais]')!.addEventListener('click', () => {
+      expandido = true;
+      aplicar();
+      itens[MOSTRAR]?.querySelector('button')?.focus();
+    });
+
+    const dialogo = sec.querySelector<HTMLDialogElement>('[data-dialogo]')!;
+    const grande = dialogo.querySelector<HTMLImageElement>('[data-grande]')!;
+    const legenda = dialogo.querySelector<HTMLElement>('[data-legenda]')!;
+    const fontes: string[] = JSON.parse(grande.dataset.fontes!);
+    const nomes: string[] = JSON.parse(grande.dataset.nomes!);
+    const botoes = itens.map((li) => li.querySelector<HTMLButtonElement>('[data-abrir]')!);
+    // As setas percorrem só as fotos que o filtro deixa ver.
+    const ordem = () => botoes.filter((b) => !b.closest('li')!.hidden).map((b) => Number(b.dataset.abrir));
+    let atual = 0;
+    const mostrar = (i: number) => {
+      atual = i;
+      grande.src = fontes[i];
+      grande.alt = nomes[i];
+      legenda.textContent = nomes[i];
+    };
+    const passo = (d: number) => {
+      const o = ordem();
+      mostrar(o[(o.indexOf(atual) + d + o.length) % o.length]);
+    };
+    botoes.forEach((b) =>
+      b.addEventListener('click', () => {
+        mostrar(Number(b.dataset.abrir));
+        dialogo.showModal();
+      }),
+    );
+    dialogo.querySelector('[data-ant]')!.addEventListener('click', () => passo(-1));
+    dialogo.querySelector('[data-seg]')!.addEventListener('click', () => passo(1));
+    dialogo.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') passo(-1);
+      if (e.key === 'ArrowRight') passo(1);
+    });
+    dialogo.addEventListener('click', (e) => {
+      if (e.target === dialogo) dialogo.close();
+    });
+  });
+</script>
+
+<style>
+  .heroi-curto {
+    color: var(--sobre-noite);
+    background: var(--noite);
+  }
+
+  .heroi-curto__in {
+    display: grid;
+    gap: var(--espaco-3);
+    padding-block: var(--espaco-7);
+  }
+
+  .migalhas {
+    font: var(--corpo-sm);
+  }
+
+  .migalhas a {
+    color: inherit;
+  }
+
+  .heroi-curto__titulo {
+    font: var(--titulo-1);
+  }
+
+  .heroi-curto__texto {
+    max-width: 680px;
+    font: var(--corpo-lg);
+    opacity: 0.9;
+  }
+
+  .fundo-alt {
+    background: var(--fundo-alt);
+  }
+
+  .traco {
+    display: block;
+    width: 48px;
+    height: 3px;
+    margin-bottom: var(--espaco-4);
+    background: var(--laranja);
+  }
+
+  /* Filtros (iguais ao catálogo de Portas e chão) */
+  .filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-2);
+    margin-bottom: var(--espaco-6);
+  }
+
+  .filtros button {
+    min-height: 48px;
+    padding: 0 var(--espaco-3);
+    font: var(--botao);
+    font-size: 16px;
+    color: var(--tinta);
+    background: var(--superficie);
+    border: 2px solid var(--linha-forte);
+    cursor: pointer;
+  }
+
+  .filtros button span {
+    margin-left: 4px;
+    font-weight: 400;
+    color: var(--tinta-suave);
+  }
+
+  .filtros button:hover {
+    border-color: var(--indigo);
+  }
+
+  .filtros button[aria-pressed='true'] {
+    color: var(--sobre-noite);
+    background: var(--indigo);
+    border-color: var(--indigo);
+  }
+
+  .filtros button[aria-pressed='true'] span {
+    color: inherit;
+  }
+
+  .galeria {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--espaco-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .galeria li[hidden] {
+    display: none;
+  }
+
+  .galeria button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    overflow: hidden;
+    background: var(--fundo-alt);
+    border: 0;
+    cursor: zoom-in;
+  }
+
+  .galeria :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    transition: transform var(--duracao-entrada) var(--easing);
+  }
+
+  /* Móveis muito compridos (aparadores, bases de TV): inteiros, sem cortar. */
+  .galeria .largo :global(img) {
+    object-fit: contain;
+    padding: var(--espaco-3);
+  }
+
+  .galeria button:hover :global(img) {
+    transform: scale(1.03);
+  }
+
+  .ver-mais {
+    margin-top: var(--espaco-5);
+    text-align: center;
+  }
+
+  .ver-mais[hidden] {
+    display: none;
+  }
+
+  .ecra {
+    max-width: 95vw;
+    max-height: 95vh;
+    padding: 0;
+    overflow: visible;
+    background: var(--superficie);
+    border: 0;
+  }
+
+  .ecra::backdrop {
+    background: var(--veu);
+  }
+
+  .ecra img {
+    display: block;
+    max-width: 95vw;
+    max-height: 95vh;
+    object-fit: contain;
+  }
+
+  .ecra__legenda {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    padding: var(--espaco-2) var(--espaco-3);
+    font: var(--corpo);
+    font-weight: 600;
+    color: var(--tinta);
+    background: var(--superficie);
+  }
+
+  .ecra__seta,
+  .ecra__fechar {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: var(--altura-botao);
+    height: var(--altura-botao);
+    color: var(--tinta);
+    background: var(--superficie);
+    border: 0;
+    box-shadow: var(--sombra-1);
+    cursor: pointer;
+  }
+
+  .ecra__seta {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .ecra__seta--ant {
+    left: var(--espaco-2);
+  }
+
+  .ecra__seta--seg {
+    right: var(--espaco-2);
+  }
+
+  .ecra__fechar {
+    top: var(--espaco-2);
+    right: var(--espaco-2);
+  }
+
+  .conversa {
+    display: grid;
+    gap: var(--espaco-7);
+  }
+
+  .conversa__titulo {
+    font: var(--titulo-2);
+  }
+
+  .conversa__texto {
+    margin-top: var(--espaco-3);
+    font: var(--corpo-lg);
+  }
+
+  .conversa__botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-3);
+    margin-top: var(--espaco-5);
+  }
+
+  .passos {
+    display: grid;
+    gap: var(--espaco-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .passos li {
+    padding-top: var(--espaco-3);
+    border-top: 3px solid var(--laranja);
+  }
+
+  .passos__n {
+    font: var(--sobretitulo);
+    color: var(--laranja-texto);
+  }
+
+  .passos h3 {
+    margin: var(--espaco-1) 0 var(--espaco-2);
+    font: var(--titulo-4);
+  }
+
+  .passos p {
+    color: var(--tinta-suave);
+  }
+
+  @media (min-width: 600px) {
+    .passos {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .galeria {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .conversa {
+      grid-template-columns: 1fr 1.2fr;
+      gap: var(--espaco-8);
+      align-items: center;
+    }
+
+    .conversa__titulo {
+      font: var(--titulo-1);
+    }
+  }
+</style>
