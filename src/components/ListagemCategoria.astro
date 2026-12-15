@@ -4,7 +4,7 @@ import { Image } from 'astro:assets';
 import CartaoProduto from './CartaoProduto.astro';
 import { type Categoria, urlCategoria, urlSubcategoria, marcarVisita } from '../data/navegacao';
 import { produtosDaCategoria, fotosCategoria } from '../data/produtos';
-import { fotoProduto } from '../data/fotos';
+import { fotoProduto, fotoCartao } from '../data/fotos';
 
 interface Props {
   categoria: Categoria;
@@ -15,6 +15,7 @@ interface Props {
 const { categoria, subAtiva } = Astro.props;
 
 const foto = (nome: string) => fotoProduto(categoria.slug, nome);
+const cartao = (nome: string) => fotoCartao(categoria.slug, nome);
 
 // "Relevância": pela ordem dos filtros (subcategorias) e, dentro de cada uma, pela do site atual (ajustes finais, D-042).
 const posicaoSub = (slug: string) => categoria.subcategorias.findIndex((s) => s.slug === slug);
@@ -83,7 +84,7 @@ import { telefoneDaCategoria } from '../data/loja';
     <h2 class="sr-only">Produtos</h2>
     <div class="grelha" data-grelha data-sub-inicial={subAtiva ?? ''} data-ajuda-depois={AJUDA_DEPOIS}>
       {produtos.map((p, i) => (
-        <CartaoProduto produto={p} foto={foto(p.foto)} foto2={p.galeria?.[0] ? foto(p.galeria[0]) : undefined} subcategoria={rotuloSub[p.subcategoria]} ordem={i} />
+        <CartaoProduto produto={p} foto={cartao(p.foto)} foto2={p.galeria?.[0] ? cartao(p.galeria[0]) : undefined} subcategoria={rotuloSub[p.subcategoria]} ordem={i} />
       ))}
       <div class="ajuda" data-ajuda>
         <Image src={foto(fotosPagina.ajuda)} alt="" widths={[640, 1024, 1440]} sizes="(min-width: 1200px) 1168px, 100vw" loading="lazy" decoding="async" />

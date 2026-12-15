@@ -9,9 +9,10 @@ import Icone from '../components/Icone.astro';
 import { categorias, urlCategoria, marcarVisita } from '../data/navegacao';
 import { loja } from '../data/loja';
 import { resultadosCategorias, resultadosMedida, resultadosProdutos } from '../data/pesquisaIndice';
-import { fotoProduto } from '../data/fotos';
+import { fotoCartao } from '../data/fotos';
 
-const foto = fotoProduto;
+// Cartões com o recorte sem fundo quando existe (esboço 29, D-048)
+const foto = fotoCartao;
 const telefone = loja.telefones[2];
 const POR_PAGINA = 24;
 ---

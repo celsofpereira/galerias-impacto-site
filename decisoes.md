@@ -5,6 +5,24 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-053 · 2026-12-15 · Fundo índigo suave nas fotos de fundo branco (esboço 29)
+**Decisão:** aprovado o [esboço 29](design/esbocos/29-fundo-das-fotos.html), opção B, a pedido do Celso ("colchões e almofadas ficam perdidos naquele branco").
+- **Fotos de fundo branco** (moldura de 3 px ≥ 85% branca): o produto é recortado (rembg, modelo `isnet-general-use`) e mostrado sobre `--indigo-suave` nos cartões, na galeria da página de produto, nos relacionados e na pesquisa. As fotos de ambiente ficam como estão; o ecrã inteiro, o JSON-LD, a miniatura do orçamento e as sugestões da pesquisa usam a foto original.
+- **Ficheiros:** `src/assets/recortes/<sha1 da foto, 16 car.>.webp` (1600 px, WEBP 88; 308 recortes, 39 MB). A chave é a própria foto: vale para a lista local e para o Sanity e, se a foto mudar, o recorte antigo deixa de ser usado e a foto aparece com o fundo branco até se correr `npm run recortar`.
+- **Excluídas (21), ficam com fundo branco:** folhas de catálogo com cenário e várias peças, e recortes com partes transparentes (colchões Eternity, almofadas Brasilia e Allerban Kids, os três protetores, dois aparadores brancos, Base Wood 25 Sapateira, sofá Luna de canto). Lista em `scripts/recortar-fotos.py`.
+- **Medida ideal das fotos novas:** 1600 × 1200 px (4:3, deitada), com o produto inteiro e centrado; pedida à cliente em `pedidos-fotos-produtos.md`.
+- **Ambiente:** o rembg corre no Python do computador; o numpy fica na 2.2 (a 2.3+ é bloqueada pelo Controlo Inteligente de Aplicações do Windows). A Vercel não corre o script: os recortes vão no git.
+
+---
+
+### D-052 · 2026-12-15 · Alojamento na conta Vercel da Galerias Impacto
+**Decisão:** o site passa para a conta Vercel da Galerias Impacto (criada pelo Celso), plano **Hobby**, por transferência do projeto atual. Substitui a conta da D-027; a Vercel e o `vercel.json` mantêm-se.
+- **Repositório público** (`celsofpereira/galerias-impacto-site`, desde 2026-12-15): no Hobby, um repositório privado só publica commits do dono da conta, e os commits são do Celso. Verificado antes de abrir: sem segredos no histórico (só o `.env.example`). Ficam visíveis os documentos internos, os esboços, o manual de marca e o email dos commits; aceite pelo Celso.
+- **A ter em conta:** o plano Hobby é para uso não comercial. Se a Vercel o exigir, passa a Pro (20 $ por mês e por membro que publica) e o repositório pode voltar a privado.
+- **Segredos:** continuam fora do git (`.env`); as variáveis de ambiente vão com o projeto na transferência.
+
+---
+
 ### D-051 · 2026-12-15 · Projetos de Portas e chão por tipo
 **Decisão:** pedido do Celso ("ainda está tudo misturado"). Em /portas-e-chao, "Projetos realizados" ganha os filtros Todos (11) · Portas (7) · Ripados (4), com os nomes dos grupos do catálogo da página e o mesmo comportamento da D-049. Com 12 por omissão, as 11 aparecem todas. Não há montagens de pavimentos ou escadas, por isso esse tipo não entra.
 

@@ -7,7 +7,7 @@ import CartaoProduto from './CartaoProduto.astro';
 import CabecaSeccao from './CabecaSeccao.astro';
 import { type Categoria, urlCategoria, urlSubcategoria } from '../data/navegacao';
 import { type Produto, relacionados, urlProduto } from '../data/produtos';
-import { fotoProduto } from '../data/fotos';
+import { fotoProduto, fotoCartao, eRecorte } from '../data/fotos';
 import { loja, telefoneDaCategoria } from '../data/loja';
 
 interface Props {
@@ -19,7 +19,10 @@ const { produto, categoria } = Astro.props;
 const sub = categoria.subcategorias.find((s) => s.slug === produto.subcategoria)!;
 
 const foto = (nome: string) => fotoProduto(produto.categoria, nome);
-const galeria = [produto.foto, ...(produto.galeria ?? [])].map(foto);
+const nomesFotos = [produto.foto, ...(produto.galeria ?? [])];
+const galeria = nomesFotos.map(foto);
+// Na página, o recorte sem fundo quando existe (esboço 29, D-048); no ecrã inteiro e na partilha, a original
+const vista = nomesFotos.map((nome) => fotoCartao(produto.categoria, nome));
 // Versão grande para a vista em ecrã inteiro
 const grandes = await Promise.all(galeria.map((g) => getImage({ src: g, width: Math.min(g.width, 1600), format: 'webp' })));
 
@@ -61,10 +64,11 @@ import BarraOrcamento from './BarraOrcamento.astro';
     <div class="galeria" data-galeria aria-roledescription="galeria" aria-label={`Fotografias de ${produto.nome}`}>
       <div class="galeria__principal">
         <ul class="galeria__pista" data-pista>
-          {galeria.map((g, i) => (
+          {vista.map((g, i) => (
             <li class="galeria__item">
               <button class="galeria__ampliar" type="button" aria-label={`Ampliar foto ${i + 1} de ${galeria.length}`} data-ampliar={i}>
                 <Image
+                  class={eRecorte(g) ? 'recorte' : undefined}
                   src={g}
                   alt={i === 0 ? produto.nome : ''}
                   widths={[480, 720, 1000, 1400]}
@@ -86,9 +90,9 @@ import BarraOrcamento from './BarraOrcamento.astro';
       </div>
       {galeria.length > 1 && (
         <div class="miniaturas">
-          {galeria.map((g, i) => (
+          {vista.map((g, i) => (
             <button type="button" aria-label={`Ver foto ${i + 1}`} aria-current={i === 0 ? 'true' : undefined} data-miniatura={i}>
-              <Image src={g} alt="" widths={[160, 240]} sizes="120px" loading="lazy" />
+              <Image class={eRecorte(g) ? 'recorte' : undefined} src={g} alt="" widths={[160, 240]} sizes="120px" loading="lazy" />
             </button>
           ))}
         </div>
@@ -147,8 +151,8 @@ import BarraOrcamento from './BarraOrcamento.astro';
       {relacionados(produto, 3).map((r, i) => (
         <CartaoProduto
           produto={r}
-          foto={foto(r.foto)}
-          foto2={r.galeria?.[0] ? foto(r.galeria[0]) : undefined}
+          foto={fotoCartao(r.categoria, r.foto)}
+          foto2={r.galeria?.[0] ? fotoCartao(r.categoria, r.galeria[0]) : undefined}
           subcategoria={categoria.subcategorias.find((s) => s.slug === r.subcategoria)!.rotulo}
           ordem={i}
         />
@@ -278,6 +282,11 @@ import BarraOrcamento from './BarraOrcamento.astro';
     height: 100%;
     object-fit: cover;
     transition: transform var(--duracao-entrada) var(--easing);
+  }
+
+  /* Recorte sem fundo (esboço 29, D-048) */
+  .galeria :global(img.recorte) {
+    background: var(--indigo-suave);
   }
 
   @media (hover: hover) {

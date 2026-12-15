@@ -12,7 +12,8 @@
     "preview": "astro preview --port 4400",
     "check": "astro check && node scripts/regras.mjs",
     "verificar": "node scripts/verificar.mjs",
-    "migrar-sanity": "node scripts/migrar-para-sanity.mjs"
+    "migrar-sanity": "node scripts/migrar-para-sanity.mjs",
+    "recortar": "python scripts/recortar-fotos.py --rever"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",

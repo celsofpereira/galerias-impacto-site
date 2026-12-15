@@ -1,0 +1,73 @@
+<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esboço 29 — Fundo das fotos de produto</title>
+<link rel="stylesheet" href="esboco.css">
+<style>
+  .linha { display:grid; grid-template-columns: repeat(5, 1fr); gap: var(--espaco-4); }
+  .cartao { background: var(--superficie); border:1px solid var(--linha); }
+  .cartao .foto { aspect-ratio: 4/3; overflow:hidden; background: var(--fundo); }
+  .cartao img { width:100%; height:100%; object-fit:cover; display:block; }
+  .cartao p { margin:0; padding: var(--espaco-3); font: 500 15px/1.3 var(--fonte); }
+  .op-cinza .foto { background: var(--fundo-alt); }
+  .op-indigo .foto { background: var(--indigo-suave); }
+  .op-laranja .foto { background: var(--laranja-suave); }
+  .bloco h3 small { font: var(--corpo-sm); color: var(--tinta-suave); }
+  table { border-collapse: collapse; font: var(--corpo-sm); } td, th { border:1px solid var(--linha); padding: 6px 10px; text-align:left; vertical-align: top; }
+  @media (max-width: 900px) { .linha { grid-template-columns: repeat(2, 1fr); } }
+</style></head><body><div class="doc">
+<header><h1>Esboço 29 — Fundo das fotos de produto</h1>
+<p class="estado">Para aprovação · 2026-12-15. Os colchões, almofadas e bases são brancos ou cremes e perdem-se no fundo branco do cartão: nos Colchões o produto ocupa em média 18% da foto, contra 31% a 53% nas outras categorias. O enquadramento já está certo (o produto ocupa a largura); falta contraste. Proposta: tirar o fundo branco às fotos (o produto fica recortado) e pôr por trás um fundo claro da marca. Só sai o branco que toca nas margens da foto; o branco do próprio produto (topo do colchão, saco da almofada) fica branco e passa a destacar-se. Testei antes só com CSS (<code>mix-blend-mode</code>) e não serve: o branco do produto também mudava de cor. O recorte é automático (o fundo pára nos contornos do produto).</p></header>
+
+<section class="bloco"><h3>Hoje <small>fundo branco</small></h3>
+<div class="linha op-hoje">
+<div class="cartao"><div class="foto"><img src="../../src/assets/produtos/colchoes/colchao-essential-comfort.jpg" alt=""></div><p>Colchão Essential Comfort</p></div>
+<div class="cartao"><div class="foto"><img src="../../src/assets/produtos/colchoes/almofada-ecofiber.jpg" alt=""></div><p>Almofada Ecofiber</p></div>
+<div class="cartao"><div class="foto"><img src="../../src/assets/produtos/colchoes/base-wood-25.jpg" alt=""></div><p>Base Wood 25</p></div>
+<div class="cartao"><div class="foto"><img src="../../src/assets/produtos/sofas/cadeirao-relax-capri.jpg" alt=""></div><p>Cadeirão relax Capri</p></div>
+<div class="cartao"><div class="foto"><img src="../../src/assets/produtos/salas-de-jantar/cadeira-bona.jpg" alt=""></div><p>Cadeira Bona</p></div>
+</div></section>
+
+<section class="bloco"><h3>A — Cinza claro <small>--fundo-alt, o fundo das secções alternadas do site</small></h3>
+<div class="linha op-cinza">
+<div class="cartao"><div class="foto"><img src="29-fundo-das-fotos/colchao-essential-comfort.png" alt=""></div><p>Colchão Essential Comfort</p></div>
+<div class="cartao"><div class="foto"><img src="29-fundo-das-fotos/almofada-ecofiber.png" alt=""></div><p>Almofada Ecofiber</p></div>
+<div class="cartao"><div class="foto"><img src="29-fundo-das-fotos/base-wood-25.png" alt=""></div><p>Base Wood 25</p></div>
+<div class="cartao"><div class="foto"><img src="29-fundo-das-fotos/cadeirao-relax-capri.png" alt=""></div><p>Cadeirão relax Capri</p></div>
+<div class="cartao"><div class="foto"><img src="29-fundo-das-fotos/cadeira-bona.png" alt=""></div><p>Cadeira Bona</p></div>
+</div></section>
+
+<section class="bloco"><h3>B — Índigo suave <small>--indigo-suave, o tom dos chips de filtro</small></h3>
+<div class="linha op-indigo">
+<div class="cartao"><div class="foto"><img src="29-fundo-das-fotos/colchao-essential-comfort.png" alt=""></div><p>Colchão Essential Comfort</p></div>
+<div class="cartao"><div class="foto"><img src="29-fundo-das-fotos/almofada-ecofiber.png" alt=""></div><p>Almofada Ecofiber</p></div>
+<div class="cartao"><div class="foto"><img src="29-fundo-das-fotos/base-wood-25.png" alt=""></div><p>Base Wood 25</p></div>
+<div class="cartao"><div class="foto"><img src="29-fundo-das-fotos/cadeirao-relax-capri.png" alt=""></div><p>Cadeirão relax Capri</p></div>
+<div class="cartao"><div class="foto"><img src="29-fundo-das-fotos/cadeira-bona.png" alt=""></div><p>Cadeira Bona</p></div>
+</div></section>
+
+<section class="bloco"><h3>C — Laranja suave <small>--laranja-suave, tom quente</small></h3>
+<div class="linha op-laranja">
+<div class="cartao"><div class="foto"><img src="29-fundo-das-fotos/colchao-essential-comfort.png" alt=""></div><p>Colchão Essential Comfort</p></div>
+<div class="cartao"><div class="foto"><img src="29-fundo-das-fotos/almofada-ecofiber.png" alt=""></div><p>Almofada Ecofiber</p></div>
+<div class="cartao"><div class="foto"><img src="29-fundo-das-fotos/base-wood-25.png" alt=""></div><p>Base Wood 25</p></div>
+<div class="cartao"><div class="foto"><img src="29-fundo-das-fotos/cadeirao-relax-capri.png" alt=""></div><p>Cadeirão relax Capri</p></div>
+<div class="cartao"><div class="foto"><img src="29-fundo-das-fotos/cadeira-bona.png" alt=""></div><p>Cadeira Bona</p></div>
+</div></section>
+
+<section class="bloco"><h3>Limites do recorte automático <small>fundo B, produtos brancos e moles</small></h3>
+<div class="linha op-indigo">
+<div class="cartao"><div class="foto"><img src="29-fundo-das-fotos/base-wood-25.png" alt=""></div><p>Base Wood 25: o interior da tampa sai com o fundo (vê-se nas linhas A a C)</p></div>
+<div class="cartao"><div class="foto"><img src="29-fundo-das-fotos/base-wood-25-sapateira.png" alt=""></div><p>Base Wood 25 Sapateira: a tampa fica com falhas</p></div>
+<div class="cartao"><div class="foto"><img src="29-fundo-das-fotos/topper-duo.png" alt=""></div><p>Topper Duo: o contorno fica rasgado</p></div>
+<div class="cartao"><div class="foto"><img src="29-fundo-das-fotos/protetor-tencel-essential.png" alt=""></div><p>Protetor Tencel Essential: bordas do saco irregulares</p></div>
+</div>
+<p class="nota">Nestes casos a foto fica com fundo branco (dentro do quadro de cor), ou corrige-se à mão, ou usa-se um recorte por IA (rembg), que exige instalar uma ferramenta no computador.</p></section>
+
+<section class="bloco"><h3>Como se aplica</h3>
+<table>
+<tr><th>Que fotos</th><td>Só as de fundo branco (331 ficheiros, detetados pelas margens). As fotos de ambiente (salas e quartos montados) ficam como estão.</td></tr>
+<tr><th>Onde</th><td>Cartões de produto (listagens, pesquisa, produtos relacionados) e galeria da página de produto.</td></tr>
+<tr><th>Ficheiros</th><td>As fotos de fundo branco passam a PNG com fundo transparente em <code>src/assets/produtos/</code>; o site publica-as em WebP, que também tem transparência. A cor de fundo vem do token, por isso pode mudar-se num só sítio. Revejo todas numa folha de contacto antes de publicar: onde o produto branco toca na margem da foto, o recorte pode comer um bocado, e essas ficam com fundo branco.</td></tr>
+<tr><th>Fotos novas (Sanity)</th><td>O build faz o mesmo recorte às fotos que a cliente carregar no painel, se tiverem fundo branco.</td></tr>
+<tr><th>Medida ideal das fotos</th><td><b>1600 × 1200 px</b> (proporção 4:3, a dos cartões), JPG, fundo branco liso, produto inteiro e centrado, com uma pequena margem à volta. No pedido à cliente estava só “pelo menos 1500 px de largura”; passa a dizer esta medida. <span class="o p">P</span></td></tr>
+</table></section>
+</div></body></html>
