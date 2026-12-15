@@ -16,7 +16,9 @@ const { categoria, subAtiva } = Astro.props;
 const fotos = import.meta.glob<{ default: ImageMetadata }>('../assets/produtos/*/*.jpg', { eager: true });
 const foto = (nome: string) => fotos[`../assets/produtos/${categoria.slug}/${nome}.jpg`].default;
 
-const produtos = produtosDaCategoria(categoria.slug);
+// "Relevância": pela ordem dos filtros (subcategorias) e, dentro de cada uma, pela do site atual (ajustes finais, D-042).
+const posicaoSub = (slug: string) => categoria.subcategorias.findIndex((s) => s.slug === slug);
+const produtos = [...produtosDaCategoria(categoria.slug)].sort((a, b) => posicaoSub(a.subcategoria) - posicaoSub(b.subcategoria));
 // Só as subcategorias do catálogo (ex.: "Roupeiros" em Quartos liga para fora e fica de fora)
 const subs = categoria.subcategorias
   .filter((s) => !s.href)

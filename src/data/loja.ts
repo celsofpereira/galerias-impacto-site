@@ -18,7 +18,8 @@ const DESTINO_MAPA = 'Galerias Impacto, Rua Cidade de Lourenço Marques 9, 2855-
 
 export const loja = {
   nome: 'Galerias Impacto',
-  morada: ['Rua Cidade Lourenço Marques, nº 9', 'Quinta de São Nicolau', '2855-134 Corroios, Seixal'],
+  // nº e 9 com espaço que não parte, para não ficarem em linhas diferentes
+  morada: ['Rua Cidade Lourenço Marques, nº\u00a09', 'Quinta de São Nicolau', '2855-134 Corroios, Seixal'],
   gps: { lat: 38.642084, lng: -9.158079, texto: 'GPS: 38.642084, -9.158079' },
   referencia: 'junto à pastelaria Santa Isabel e parque infantil',
   situacao: 'Estamos situados na Quinta de São Nicolau, em Corroios, junto à pastelaria Santa Isabel e parque infantil',

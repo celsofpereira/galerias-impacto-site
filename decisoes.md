@@ -5,6 +5,15 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-042 · 2026-12-15 · Ajustes finais (1.ª e 2.ª rondas)
+**Decisão:** correções da revisão geral, aprovadas pelo Celso.
+- **Heróis das páginas por medida** com véu mais escuro (cor `--noite`), para o texto branco se ler sobre fotos claras.
+- **Ordem "Relevância" nas categorias:** segue a ordem dos filtros (em Sofás: sofás de 3 e 2 lugares, sofás-cama, chaiselongs e cantos, cadeirões, cadeirões relax); dentro de cada subcategoria fica a ordem do site atual.
+- **SEO:** h1 em `/orcamento`; descrições de produto até 160 caracteres; a Estante (ref. E03001), repetida em Entrada e arrumação, aponta a canónica para a de Salas de estar.
+- **Morada:** "nº 9" com espaço que não parte, para o número não ficar sozinho noutra linha.
+
+---
+
 ### D-041 · 2026-12-14 · Roupeiros por medida: Inspiração por tipos, com renders Movimar (esboço 25)
 **Decisão:** aprovado o [esboço 25](design/esbocos/25-roupeiros-movimar.html). A página Roupeiros por medida ganha a secção "Inspiração" no mesmo lugar e com o mesmo título da de Cozinhas (D-040).
 - **4 separadores (propostas aprovadas):** Portas de correr (3 fotos), Portas de abrir (4), Closets (6) e Estrutura à vista (6), cada um com uma frase curta.
