@@ -5,6 +5,12 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-055 · 2026-12-15 · O alerta dos pedidos sai do Gmail da Galerias (altera D-054)
+**Decisão do Celso:** o email de alerta deixa de sair do Gmail da LT (OAuth, que caiu no primeiro teste e expira se a app OAuth estiver em modo Testing). Passa a sair de **galeriasimpacto1@gmail.com para ela própria**, pelo nó Send Email (SMTP, `smtp.gmail.com`, palavra-passe de aplicação da Google). Assim não depende da conta da LT e os dados dos clientes da loja não ficam na caixa da LT.
+- No fluxo n8n, a lead é criada no Go Data **antes** do email: se o email falhar, o pedido fica no CRM e o site mostra o aviso com o telefone.
+
+---
+
 ### D-054 · 2026-12-15 · Pedidos do site: LT Go Data + email da loja, pelo n8n (esboço 31; resolve P-42)
 **Decisão do Celso:** os formulários do site vão para o CRM e a loja recebe um email de alerta. O CRM é o **LT Go Data** (projeto da Galerias), não a LT Equipa. A **Patrícia** (agente de WhatsApp) é só para os anúncios e não escreve a quem pede pelo site.
 - **Caminho:** formulário → `api/contacto.js` (função da Vercel, modelo do site Compasso: bilhete assinado com 3 s mínimos, campo isco, origem permitida, limite de 5 envios por IP em 10 min) → fluxo n8n "[Site Galerias Impacto] Pedidos do site" (cabeçalho `X-Galerias-Token`) → email para galeriasimpacto1@gmail.com (Gmail da LT, "Responder" vai para a pessoa) + lead no Go Data (`leads-webhook`, origem "Site", campanha "Site · formulário", produto quando se sabe).

@@ -22,6 +22,7 @@ O que falta decidir, receber ou fazer. Quando um ponto fica resolvido, regista-s
 ### Conteúdos (cliente)
 | # | Pendente | Notas |
 |---|---|---|
+| P-52 | **Email de alerta dos pedidos do site** (D-055) | Cliente + LT | À espera da cliente: palavra-passe de aplicação do Gmail galeriasimpacto1@gmail.com (com verificação em dois passos). Depois: credencial SMTP `SMTP Gmail Galerias Impacto` no n8n (smtp.gmail.com, 465, SSL), escolhê-la no nó "Email para a loja", **Publish** do fluxo "[Site Galerias Impacto] Pedidos do site" e pedido de teste (lead "TESTE site – apagar" no Go Data). Até lá a versão publicada usa o Gmail da LT, que está desligado: os formulários mostram o aviso de erro com o telefone. |
 | P-06 | **Fotografias em alta resolução** do catálogo | A Ana vai enviar fotos para o site e criar uma Drive com todos os documentos e fotos pedidas. As atuais vêm do Wix. Prioridade (D-030): os quartos e as salas de jantar com foto de catálogo digitalizada (Invicto, Invicto II, Swatch, Guess, Nobre, R. N. Faixa Vertical, Jordânia, Oceano, Mango, Boleada, "Sala de Jantar"…). |
 | P-07 | **Fotos da loja, fachada e equipa** | Há uma fachada provisória em `design/assets/loja/fachada.webp`. |
 | P-10 | **Projetos realizados:** fotos, localidade e tipo | Para `/projetos` e para a homepage. As localidades estão como marcador. |
