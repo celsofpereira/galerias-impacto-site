@@ -1,0 +1,76 @@
+---
+// Página não encontrada — esboço 26 aprovado (D-043). Título e frase: propostas aprovadas.
+// A Vercel serve o 404.html com o código 404 em qualquer endereço que não exista.
+import Base from '../layouts/Base.astro';
+import HeroiCurto from '../components/HeroiCurto.astro';
+import CampoPesquisa from '../components/CampoPesquisa.astro';
+import { categorias, porMedida, urlCategoria } from '../data/navegacao';
+
+const divisoes = [...categorias.map((c) => ({ rotulo: c.rotulo, href: urlCategoria(c) })), ...porMedida];
+---
+
+<Base title="Página não encontrada - Galerias Impacto - Seixal" description="A página que procura não existe ou mudou de endereço." noindex>
+  <main>
+    <HeroiCurto
+      titulo="Página não encontrada"
+      texto="A página que procura não existe ou mudou de endereço. Procure o que precisa ou comece por uma das nossas divisões."
+    >
+      <CampoPesquisa id="pesquisa-404" />
+    </HeroiCurto>
+
+    <section class="seccao" aria-labelledby="divisoes-titulo">
+      <div class="contentor">
+        <h2 class="titulo" id="divisoes-titulo">Descobrir por divisão</h2>
+        <nav class="divisoes" aria-labelledby="divisoes-titulo">
+          {divisoes.map((d) => <a href={d.href}>{d.rotulo}</a>)}
+        </nav>
+        <div class="botoes">
+          <a class="botao botao--lg botao--primario" href="/orcamento">Pedir orçamento</a>
+          <a class="botao botao--lg botao--contorno" href="/contactos">Contactos</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .titulo {
+    margin-bottom: var(--espaco-4);
+    font: var(--titulo-3);
+  }
+
+  .divisoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-2);
+    margin-bottom: var(--espaco-6);
+  }
+
+  .divisoes a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 var(--espaco-4);
+    font: var(--botao);
+    font-size: 16px;
+    color: var(--tinta);
+    text-decoration: none;
+    border: 2px solid var(--linha-forte);
+  }
+
+  .divisoes a:hover {
+    border-color: var(--indigo);
+  }
+
+  .botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-3);
+  }
+
+  @media (max-width: 559px) {
+    .botoes .botao {
+      width: 100%;
+    }
+  }
+</style>

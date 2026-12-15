@@ -5,6 +5,14 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-043 · 2026-12-15 · Página 404 (esboço 26) e título das subcategorias
+**Decisão:** aprovado o [esboço 26](design/esbocos/26-pagina-404.html) e o novo título das subcategorias.
+- **Página não encontrada** (`src/pages/404.astro`): herói curto com "Página não encontrada" e "A página que procura não existe ou mudou de endereço. Procure o que precisa ou comece por uma das nossas divisões." (propostas aprovadas), pesquisa, "Descobrir por divisão" com as categorias e as páginas por medida, "Pedir orçamento" e "Contactos". Sem índice no Google. Substitui a página genérica da Vercel, em inglês.
+- **Campo de pesquisa** passa a componente (`CampoPesquisa.astro`), partilhado pela Pesquisa e pela 404.
+- **Subcategorias:** o h1 passa a ser a subcategoria (ex.: "Sofás de 3 e 2 lugares"), com a categoria em sobretítulo. Ao trocar de filtro, mudam o h1, o sobretítulo e o título do separador.
+
+---
+
 ### D-042 · 2026-12-15 · Ajustes finais (1.ª e 2.ª rondas)
 **Decisão:** correções da revisão geral, aprovadas pelo Celso.
 - **Heróis das páginas por medida** com véu mais escuro (cor `--noite`), para o texto branco se ler sobre fotos claras.

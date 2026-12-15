@@ -1,0 +1,41 @@
+<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esboço 26 — Página não encontrada (404)</title>
+<link rel="stylesheet" href="esboco.css">
+<style>
+  .heroi { background: var(--noite); color: var(--sobre-noite); padding: var(--espaco-7) var(--espaco-6); }
+  .heroi h2 { font: var(--titulo-1); margin: 6px 0 10px; color: inherit; }
+  .heroi p { margin: 0 0 var(--espaco-4); max-width: 56ch; }
+  .mig { font: var(--corpo-sm); opacity: .85; }
+  .campo { display:flex; max-width: 520px; background: var(--superficie); }
+  .campo span { flex:1; padding: 12px 14px; color: var(--tinta-suave); font: var(--corpo); }
+  .campo b { padding: 12px 18px; background: var(--indigo); color: var(--sobre-noite); font: var(--botao); font-size: 15px; }
+  .corpo { padding: var(--espaco-6); background: var(--superficie); }
+  .corpo h3 { margin: 0 0 var(--espaco-3); }
+  .cats { display:flex; flex-wrap:wrap; gap: 8px; margin-bottom: var(--espaco-5); }
+  .cats span { padding: 10px 14px; border: 2px solid var(--linha-forte); font: var(--botao); font-size: 15px; }
+  .botoes { display:flex; gap: 10px; flex-wrap: wrap; }
+  .b1 { padding: 12px 20px; background: var(--laranja); color: var(--tinta); font: var(--botao); font-size: 15px; }
+  .b2 { padding: 10px 18px; border: 2px solid var(--indigo); color: var(--indigo); font: var(--botao); font-size: 15px; }
+</style></head><body><div class="doc">
+<header><h1>Esboço 26 — Página não encontrada (404)</h1>
+<p class="estado">Para aprovação · 2026-12-15 · Ajustes finais. Hoje, um endereço errado mostra a página genérica da Vercel, em inglês ("The page could not be found"). Proponho uma página própria. O site atual (Wix) não tem texto para isto, por isso os textos são propostas.</p>
+<p class="estado legenda-origens" style="margin-top:12px"><span><span class="o s">S</span> texto do site atual</span><span><span class="o a">A</span> já aprovado</span><span><span class="o p">P</span> proposta nova, por aprovar</span></p></header>
+
+<section class="bloco"><h3>1. A página</h3>
+<div class="quadro">
+<div class="heroi">
+<div class="mig">Início › Página não encontrada</div>
+<h2>Página não encontrada <span class="o p">P</span></h2>
+<p>A página que procura não existe ou mudou de endereço. Procure o que precisa ou comece por uma das nossas divisões. <span class="o p">P</span></p>
+<div class="campo"><span>Procurar móveis…</span><b>Procurar</b></div>
+</div>
+<div class="corpo">
+<h3>Descobrir por divisão <span class="o a">A</span></h3>
+<div class="cats"><span>Quartos</span><span>Colchões</span><span>Salas de estar</span><span>Salas de jantar</span><span>Sofás</span><span>Entrada e arrumação</span><span>Roupeiros por medida</span><span>Cozinhas por medida</span><span>Portas e chão</span></div>
+<div class="botoes"><span class="b1">Pedir orçamento</span><span class="b2">Contactos</span></div>
+</div></div>
+<p class="nota" style="margin-top:8px">Reaproveita o herói curto das páginas interiores (Contactos, Pesquisa), com a pesquisa que já existe (D-037). "Descobrir por divisão" é o título da página inicial. As divisões vêm do menu (<code>src/data/navegacao.ts</code>). Um só botão laranja ("Pedir orçamento"); "Contactos" em contorno.</p></section>
+
+<section class="bloco"><h3>2. Técnica</h3>
+<p class="nota"><code>src/pages/404.astro</code>: o Astro gera <code>404.html</code> e a Vercel serve-o com o código 404 em qualquer endereço que não exista. Fica fora do Google (noindex) e do mapa do site. Os 301 dos endereços antigos (vercel.json) continuam a funcionar antes de chegar aqui.</p></section>
+</div></body></html>

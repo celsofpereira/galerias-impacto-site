@@ -26,6 +26,7 @@ const subs = categoria.subcategorias
 const rotuloSub = Object.fromEntries(subs.map((s) => [s.slug, s.rotulo]));
 const visiveis = subAtiva ? produtos.filter((p) => p.subcategoria === subAtiva) : produtos;
 const subAtual = subs.find((s) => s.slug === subAtiva);
+const tituloCat = categoria.titulo ?? categoria.rotulo;
 const fotosPagina = fotosCategoria[categoria.slug];
 const AJUDA_DEPOIS = 6;
 import BarraOrcamento from './BarraOrcamento.astro';
@@ -47,7 +48,9 @@ import { telefoneDaCategoria } from '../data/loja';
         </>
       )}
     </nav>
-    <h1 class="heroi-cat__titulo">{categoria.titulo ?? categoria.rotulo}</h1>
+    {/* Na subcategoria, o h1 é a subcategoria e a categoria passa a sobretítulo (D-043); os filtros trocam ambos. */}
+    <p class="heroi-cat__sobre" data-sobre hidden={!subAtual}>{categoria.rotulo}</p>
+    <h1 class="heroi-cat__titulo" data-titulo>{subAtual?.rotulo ?? tituloCat}</h1>
     <p class="heroi-cat__contagem" aria-live="polite"><span data-total>{visiveis.length}</span> produtos</p>
   </div>
 </section>
@@ -55,11 +58,11 @@ import { telefoneDaCategoria } from '../data/loja';
 <div class="barra" data-listagem-barra>
   <div class="contentor barra__in">
     <nav class="chips" aria-label="Subcategorias">
-      <a class="chip" href={urlCategoria(categoria)} data-chip="" aria-current={!subAtiva ? 'page' : undefined}>
+      <a class="chip" href={urlCategoria(categoria)} data-chip="" data-titulo-chip={tituloCat} data-pagina={`${tituloCat} - Galerias Impacto - Seixal`} aria-current={!subAtiva ? 'page' : undefined}>
         Todos <small>{produtos.length}</small>
       </a>
       {subs.map((s) => (
-        <a class="chip" href={urlSubcategoria(categoria, s)} data-chip={s.slug} aria-current={s.slug === subAtiva ? 'page' : undefined}>
+        <a class="chip" href={urlSubcategoria(categoria, s)} data-chip={s.slug} data-titulo-chip={s.rotulo} data-pagina={`${s.rotulo} - ${categoria.rotulo} - Galerias Impacto - Seixal`} aria-current={s.slug === subAtiva ? 'page' : undefined}>
           {s.rotulo} <small>{s.total}</small>
         </a>
       ))}
@@ -134,6 +137,9 @@ import { telefoneDaCategoria } from '../data/loja';
       sub = chip.dataset.chip!;
       chips.forEach((c) => (c === chip ? c.setAttribute('aria-current', 'page') : c.removeAttribute('aria-current')));
       history.pushState({ sub }, '', chip.href);
+      document.querySelector('[data-titulo]')!.textContent = chip.dataset.tituloChip!;
+      document.querySelector<HTMLElement>('[data-sobre]')!.hidden = !sub;
+      document.title = chip.dataset.pagina!;
       aplicar();
     }),
   );
@@ -192,6 +198,26 @@ import { telefoneDaCategoria } from '../data/loja';
 
   .heroi-cat__titulo {
     font: var(--titulo-1);
+  }
+
+  .heroi-cat__sobre {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-3);
+    font: var(--sobretitulo);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .heroi-cat__sobre::before {
+    content: '';
+    flex: 0 0 32px;
+    height: 2px;
+    background: var(--laranja);
+  }
+
+  .heroi-cat__sobre[hidden] {
+    display: none;
   }
 
   .heroi-cat__contagem {

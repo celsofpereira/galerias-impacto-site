@@ -1,0 +1,65 @@
+---
+// Campo de pesquisa grande, para os heróis azul-noite (Pesquisa, D-037; página 404, esboço 26).
+// Envia para /pesquisa?q=…; o atributo data-campo deixa a página de pesquisa preencher e ouvir o campo.
+import Icone from './Icone.astro';
+
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+---
+
+<form class="campo" action="/pesquisa" method="get" role="search">
+  <label class="sr-only" for={id}>Procurar móveis</label>
+  <input id={id} name="q" type="search" placeholder="Procurar móveis…" autocomplete="off" data-campo />
+  <button class="campo__botao" type="submit"><Icone nome="pesquisa" tamanho={20} /> Procurar</button>
+</form>
+
+<style>
+  .campo {
+    display: flex;
+    max-width: 760px;
+    background: var(--superficie);
+  }
+
+  .campo:focus-within {
+    outline: 2px solid var(--foco);
+    outline-offset: 2px;
+  }
+
+  .campo input {
+    flex: 1;
+    min-width: 0;
+    min-height: 60px;
+    padding-inline: var(--espaco-4);
+    font: var(--corpo-lg);
+    color: var(--tinta);
+    background: none;
+    border: 0;
+    outline: none;
+  }
+
+  .campo__botao {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espaco-2);
+    margin: 4px;
+    padding-inline: var(--espaco-5);
+    font: var(--botao);
+    color: var(--sobre-noite);
+    background: var(--indigo);
+    border: 0;
+    cursor: pointer;
+  }
+
+  .campo__botao:hover {
+    background: var(--noite);
+  }
+
+  @media (max-width: 559px) {
+    .campo__botao {
+      padding-inline: var(--espaco-4);
+    }
+  }
+</style>
