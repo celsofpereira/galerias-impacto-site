@@ -38,5 +38,5 @@ Decisão D-010 em `decisoes.md`.
 
 ## Comandos
 `package.json` tem a lista. O que não se vê lá:
-- `npm run build` corre primeiro o `check` (tipos + `scripts/regras.mjs`: cores e cantos fora dos tokens, dados da loja escritos à mão). A Vercel usa o mesmo comando, por isso um erro bloqueia a publicação. Exceção numa linha: `/* permitido: motivo */`.
+- `npm run build` corre primeiro `scripts/sincronizar-sanity.mjs` (com `PUBLIC_SANITY_PROJECT_ID`, descarrega do Sanity os produtos, projetos e testemunhos para `src/data/sanity/` e `src/assets/sanity/`, fora do git; sem ele, usa as listas locais) e depois o `check` (tipos + `scripts/regras.mjs`: cores e cantos fora dos tokens, dados da loja escritos à mão). A Vercel usa o mesmo comando, por isso um erro bloqueia a publicação. Exceção numa linha: `/* permitido: motivo */`.
 - `npm run verificar -- inspiracao "pesquisa?q=relax"`: teste de transbordo a 390px e capturas (computador e telemóvel) de cada rota. Precisa do build e do `npm run preview` (porta 4400). As cópias de teste ficam em `dist/x-verificar/` e o build seguinte apaga-as.

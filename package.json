@@ -5,10 +5,11 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "npm run check && astro build",
+    "build": "node scripts/sincronizar-sanity.mjs && npm run check && astro build",
     "preview": "astro preview --port 4400",
     "check": "astro check && node scripts/regras.mjs",
-    "verificar": "node scripts/verificar.mjs"
+    "verificar": "node scripts/verificar.mjs",
+    "migrar-sanity": "node scripts/migrar-para-sanity.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",
@@ -30,6 +31,7 @@
     "@astrojs/check": "^0.9.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "lexorank": "^1.0.5",
     "typescript": "^6.0.3"
   }
 }

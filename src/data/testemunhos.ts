@@ -11,7 +11,7 @@ export interface Testemunho {
   contexto?: string;
 }
 
-export const testemunhos: Testemunho[] = [
+export const testemunhosLocais: Testemunho[] = [
   {
     texto:
       'Excelente trabalho. Acabamentos e materiais de ótima qualidade. Fiquei muito satisfeita com o meu roupeiro. Muito obrigada a toda a equipa, que para além de excelentes profissionais, são prestáveis e muito simpáticos.',
@@ -70,3 +70,7 @@ export const testemunhos: Testemunho[] = [
     contexto: 'Roupeiros por medida',
   },
 ];
+
+/** Do Sanity quando o build o sincronizou (scripts/sincronizar-sanity.mjs, D-045); senão, a lista local acima. */
+const doSanity = import.meta.glob<Testemunho[]>('./sanity/testemunhos.json', { eager: true, import: 'default' });
+export const testemunhos: Testemunho[] = doSanity['./sanity/testemunhos.json'] ?? testemunhosLocais;

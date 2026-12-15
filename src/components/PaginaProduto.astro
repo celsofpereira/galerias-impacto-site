@@ -7,6 +7,7 @@ import CartaoProduto from './CartaoProduto.astro';
 import CabecaSeccao from './CabecaSeccao.astro';
 import { type Categoria, urlCategoria, urlSubcategoria } from '../data/navegacao';
 import { type Produto, relacionados, urlProduto } from '../data/produtos';
+import { fotoProduto } from '../data/fotos';
 import { loja, telefoneDaCategoria } from '../data/loja';
 
 interface Props {
@@ -17,8 +18,7 @@ interface Props {
 const { produto, categoria } = Astro.props;
 const sub = categoria.subcategorias.find((s) => s.slug === produto.subcategoria)!;
 
-const ficheiros = import.meta.glob<{ default: ImageMetadata }>('../assets/produtos/*/*.jpg', { eager: true });
-const foto = (nome: string) => ficheiros[`../assets/produtos/${produto.categoria}/${nome}.jpg`].default;
+const foto = (nome: string) => fotoProduto(produto.categoria, nome);
 const galeria = [produto.foto, ...(produto.galeria ?? [])].map(foto);
 // Versão grande para a vista em ecrã inteiro
 const grandes = await Promise.all(galeria.map((g) => getImage({ src: g, width: Math.min(g.width, 1600), format: 'webp' })));

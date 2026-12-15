@@ -11,7 +11,7 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 - **Endereço:** `galeriasimpacto.com/admin`, em português de Portugal, sem índice no Google (cabeçalho na `vercel.json`, fica depois do lançamento) e fora do sitemap.
 - **Fase 1:** Produtos (por categoria e subcategoria, foto principal, mais fotos, características, etiqueta "Novidade"), Projetos realizados (foto e tipo) e Testemunhos (texto, nome, contexto). Ordem por arrastar em todos. Os textos das páginas ficam para a fase 2.
 - **Código:** esquemas em `sanity/`, configuração em `sanity.config.ts`. A ligação no `astro.config.mjs` só entra quando `PUBLIC_SANITY_PROJECT_ID` estiver definido, para o build não depender do Sanity antes de o projeto existir.
-- **Falta:** criar o projeto, migrar o conteúdo atual (344 produtos, 84 projetos, 13 testemunhos), passar o site a ler do Sanity no build e reconstruir na Vercel a cada "Publicar".
+- **Falta:** criar o projeto, migrar o conteúdo atual (344 produtos, 84 projetos, 12 testemunhos), passar o site a ler do Sanity no build e reconstruir na Vercel a cada "Publicar".
 
 ---
 

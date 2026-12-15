@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import CartaoProduto from './CartaoProduto.astro';
 import { type Categoria, urlCategoria, urlSubcategoria, marcarVisita } from '../data/navegacao';
 import { produtosDaCategoria, fotosCategoria } from '../data/produtos';
+import { fotoProduto } from '../data/fotos';
 
 interface Props {
   categoria: Categoria;
@@ -13,8 +14,7 @@ interface Props {
 
 const { categoria, subAtiva } = Astro.props;
 
-const fotos = import.meta.glob<{ default: ImageMetadata }>('../assets/produtos/*/*.jpg', { eager: true });
-const foto = (nome: string) => fotos[`../assets/produtos/${categoria.slug}/${nome}.jpg`].default;
+const foto = (nome: string) => fotoProduto(categoria.slug, nome);
 
 // "Relevância": pela ordem dos filtros (subcategorias) e, dentro de cada uma, pela do site atual (ajustes finais, D-042).
 const posicaoSub = (slug: string) => categoria.subcategorias.findIndex((s) => s.slug === slug);

@@ -6,6 +6,7 @@ import CabecaSeccao from './CabecaSeccao.astro';
 import type { SolucaoMedida } from '../data/medida';
 import { loja } from '../data/loja';
 import { testemunhos } from '../data/testemunhos';
+import { fotoProjeto } from '../data/fotos';
 
 interface Props {
   solucao: SolucaoMedida;
@@ -14,7 +15,8 @@ interface Props {
 const { solucao: s } = Astro.props;
 const ficheiros = import.meta.glob<{ default: ImageMetadata }>('../assets/*/*.jpg', { eager: true });
 // "projetos/projeto-NN" usa as fotos partilhadas com /projetos (D-035); o resto vem da pasta da página.
-const foto = (nome: string) => ficheiros[nome.includes('/') ? `../assets/${nome}.jpg` : `../assets/${s.pasta}/${nome}.jpg`].default;
+const foto = (nome: string) =>
+  nome.startsWith('projetos/') ? fotoProjeto(nome.slice('projetos/'.length)) : ficheiros[nome.includes('/') ? `../assets/${nome}.jpg` : `../assets/${s.pasta}/${nome}.jpg`].default;
 const projetos = s.projetos.map(foto);
 const grandes = await Promise.all(projetos.map((p) => getImage({ src: p, width: Math.min(p.width, 1200), format: 'webp' })));
 const MOSTRAR = 8;

@@ -9,9 +9,9 @@ import Icone from '../components/Icone.astro';
 import { categorias, urlCategoria, marcarVisita } from '../data/navegacao';
 import { loja } from '../data/loja';
 import { resultadosCategorias, resultadosMedida, resultadosProdutos } from '../data/pesquisaIndice';
+import { fotoProduto } from '../data/fotos';
 
-const fotos = import.meta.glob<{ default: ImageMetadata }>('../assets/produtos/*/*.jpg', { eager: true });
-const foto = (categoria: string, nome: string) => fotos[`../assets/produtos/${categoria}/${nome}.jpg`].default;
+const foto = fotoProduto;
 const telefone = loja.telefones[2];
 const POR_PAGINA = 24;
 ---

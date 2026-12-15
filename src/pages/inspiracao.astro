@@ -7,10 +7,10 @@ import Inspiracao from '../components/Inspiracao.astro';
 import Icone from '../components/Icone.astro';
 import { ambientes } from '../data/ambientes';
 import { projetos } from '../data/projetos';
+import { fotoProjeto } from '../data/fotos';
 import FechoContacto from '../components/FechoContacto.astro';
 
-const ficheiros = import.meta.glob<{ default: ImageMetadata }>('../assets/projetos/*.jpg', { eager: true });
-const faixa = projetos.slice(0, 6).map((p) => ficheiros[`../assets/projetos/${p.foto}.jpg`].default);
+const faixa = projetos.slice(0, 6).map((p) => fotoProjeto(p.foto));
 ---
 
 <Base

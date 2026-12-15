@@ -13,7 +13,12 @@ export const categorias = [
 
 export type Categoria = (typeof categorias)[number]['id'];
 
-export const projetos: { foto: string; categoria: Categoria }[] = [
+export interface Projeto {
+  foto: string;
+  categoria: Categoria;
+}
+
+export const projetosLocais: Projeto[] = [
   { foto: 'projeto-31', categoria: 'roupeiros' },
   { foto: 'projeto-44', categoria: 'cozinhas' },
   { foto: 'projeto-23', categoria: 'roupeiros' },
@@ -99,3 +104,7 @@ export const projetos: { foto: string; categoria: Categoria }[] = [
   { foto: 'projeto-83', categoria: 'moveis' },
   { foto: 'projeto-84', categoria: 'moveis' },
 ];
+
+/** Do Sanity quando o build o sincronizou (scripts/sincronizar-sanity.mjs, D-045); senão, a lista local acima. */
+const doSanity = import.meta.glob<Projeto[]>('./sanity/projetos.json', { eager: true, import: 'default' });
+export const projetos: Projeto[] = doSanity['./sanity/projetos.json'] ?? projetosLocais;

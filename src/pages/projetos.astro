@@ -8,10 +8,10 @@ import Testemunhos from '../components/Testemunhos.astro';
 import VisiteNos from '../components/VisiteNos.astro';
 import { marcarVisita } from '../data/navegacao';
 import { categorias, projetos } from '../data/projetos';
+import { fotoProjeto } from '../data/fotos';
 
-const ficheiros = import.meta.glob<{ default: ImageMetadata }>('../assets/projetos/*.jpg', { eager: true });
 const itens = projetos.map((p) => {
-  const img = ficheiros[`../assets/projetos/${p.foto}.jpg`].default;
+  const img = fotoProjeto(p.foto);
   const nome = categorias.find((c) => c.id === p.categoria)!.nome;
   return { ...p, img, nome, largo: img.width / img.height > 1.45 };
 });

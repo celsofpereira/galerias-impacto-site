@@ -1,5 +1,5 @@
 /*
- * Catálogo — provisório até o CMS (Sanity) estar ligado (P-24). Mesma forma que o CMS terá.
+ * Catálogo. A lista local é o conteúdo de partida, migrado para o Sanity (D-045); com o Sanity ligado, o build usa o que lá estiver.
  * Produtos e fotos da galeria do site atual (D-022). A subcategoria de cada produto foi
  * atribuída pelo nome e pela foto; o cliente confirma ao carregar o catálogo (P-04).
  */
@@ -57,7 +57,7 @@ const CADEIROES = 'cadeiroes-poltronas-e-pufes';
 const CANTO = 'chaiselongs-e-sofas-de-canto';
 const RELAX = 'cadeiroes-relax-e-elevatorios';
 
-export const produtos: Produto[] = [
+export const produtosLocais: Produto[] = [
   sofa('cadeirao-trade', 'Cadeirão Trade', CADEIROES),
   sofa('cadeirao-times', 'Cadeirão Times', CADEIROES),
   sofa('cadeirao-neptuno', 'Cadeirão Neptuno', CADEIROES),
@@ -425,6 +425,10 @@ export const produtos: Produto[] = [
   colchao('topper', 'Topper', 'almofadas-protetores-e-toppers'),
   colchao('protetor-tencel-essential', 'Protetor Tencel Essential', 'almofadas-protetores-e-toppers'),
 ];
+
+/** Do Sanity quando o build o sincronizou (scripts/sincronizar-sanity.mjs, D-045); senão, a lista local acima. */
+const doSanity = import.meta.glob<Produto[]>('./sanity/produtos.json', { eager: true, import: 'default' });
+export const produtos: Produto[] = doSanity['./sanity/produtos.json'] ?? produtosLocais;
 
 export const produtosDaCategoria = (categoria: string) => produtos.filter((p) => p.categoria === categoria);
 
