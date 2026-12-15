@@ -5,6 +5,7 @@ import CabecaSeccao from '../../components/CabecaSeccao.astro';
 import Icone from '../../components/Icone.astro';
 import { categorias, porMedida, urlCategoria } from '../../data/navegacao';
 import { loja } from '../../data/loja';
+import ErroEnvio from '../../components/ErroEnvio.astro';
 
 const telefone = loja.telefones[2];
 const atalhos = [
@@ -66,10 +67,9 @@ const atalhos = [
       <form
         class="formulario"
         name="orcamento"
-        method="POST"
-        action="/orcamento/enviado"
-        data-netlify="true"
-        netlify-honeypot="campo-isco"
+        method="post"
+        action="/api/contacto"
+        data-enviar="/orcamento/enviado"
         aria-labelledby="dados-titulo"
         data-formulario
       >
@@ -121,6 +121,7 @@ const atalhos = [
           <span>Li e concordo com a <a href="/privacidade">política de privacidade</a>.</span>
         </label>
 
+        <ErroEnvio telefone={telefone} />
         <button class="botao botao--lg botao--primario" type="submit">Enviar pedido de orçamento</button>
         <p class="formulario__nota">Orçamento gratuito e sem compromisso.</p>
       </form>
@@ -141,6 +142,9 @@ const atalhos = [
 
 <script>
   import { lerOrcamento, removerDoOrcamento } from '../../scripts/orcamento';
+  import { ligarFormularios } from '../../scripts/formularios';
+
+  ligarFormularios();
 
   const lista = document.querySelector<HTMLUListElement>('[data-lista]')!;
   const vazio = document.querySelector<HTMLElement>('[data-vazio]')!;

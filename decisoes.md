@@ -5,6 +5,15 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-054 · 2026-12-15 · Pedidos do site: LT Go Data + email da loja, pelo n8n (esboço 31; resolve P-42)
+**Decisão do Celso:** os formulários do site vão para o CRM e a loja recebe um email de alerta. O CRM é o **LT Go Data** (projeto da Galerias), não a LT Equipa. A **Patrícia** (agente de WhatsApp) é só para os anúncios e não escreve a quem pede pelo site.
+- **Caminho:** formulário → `api/contacto.js` (função da Vercel, modelo do site Compasso: bilhete assinado com 3 s mínimos, campo isco, origem permitida, limite de 5 envios por IP em 10 min) → fluxo n8n "[Site Galerias Impacto] Pedidos do site" (cabeçalho `X-Galerias-Token`) → email para galeriasimpacto1@gmail.com (Gmail da LT, "Responder" vai para a pessoa) + lead no Go Data (`leads-webhook`, origem "Site", campanha "Site · formulário", produto quando se sabe).
+- **Sem `form_answers` no Go Data:** é por elas que a Patrícia apanha as leads novas; o pedido completo vai no email.
+- **Os quatro formulários** (orçamento, pedido de orçamento, contactos, landings por medida) usam `src/scripts/formularios.ts` e `data-enviar` (página de sucesso). Saíram os atributos da Netlify. Se o envio falhar, aparece "Não foi possível enviar o pedido. Tente outra vez ou ligue-nos para o <telefone>." [A] (`ErroEnvio.astro`).
+- **Variáveis na Vercel da Galerias:** `WEBHOOK_CONTACTO`, `SEGREDO_CONTACTO`, `TOKEN_WEBHOOK_CONTACTO`. A chave do Go Data e o email ficam só no n8n.
+
+---
+
 ### D-053 · 2026-12-15 · Fundo índigo suave nas fotos de fundo branco (esboço 29)
 **Decisão:** aprovado o [esboço 29](design/esbocos/29-fundo-das-fotos.html), opção B, a pedido do Celso ("colchões e almofadas ficam perdidos naquele branco").
 - **Fotos de fundo branco** (moldura de 3 px ≥ 85% branca): o produto é recortado (rembg, modelo `isnet-general-use`) e mostrado sobre `--indigo-suave` nos cartões, na galeria da página de produto, nos relacionados e na pesquisa. As fotos de ambiente ficam como estão; o ecrã inteiro, o JSON-LD, a miniatura do orçamento e as sugestões da pesquisa usam a foto original.

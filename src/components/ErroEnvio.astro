@@ -1,0 +1,36 @@
+---
+// Aviso que aparece por cima do botão quando o envio de um formulário falha (D-054, esboço 31).
+import { loja } from '../data/loja';
+
+interface Props {
+  /** Telefone a sugerir; por omissão, o da loja de roupeiros, colchões e mobiliário. */
+  telefone?: (typeof loja.telefones)[number];
+}
+const { telefone = loja.telefones[2] } = Astro.props;
+---
+
+<p class="erro-envio" role="alert" data-erro-envio hidden>
+  Não foi possível enviar o pedido. Tente outra vez ou ligue-nos para o{' '}
+  <a href={`tel:${telefone.tel}`}>{telefone.numero}</a>.
+</p>
+
+<style>
+  .erro-envio {
+    margin: 0;
+    padding: var(--espaco-3) var(--espaco-4);
+    border-left: 3px solid var(--erro);
+    background: var(--erro-suave);
+    font: var(--corpo-sm);
+    color: var(--tinta);
+  }
+
+  .erro-envio[hidden] {
+    display: none;
+  }
+
+  .erro-envio a {
+    font-weight: 600;
+    color: inherit;
+    white-space: nowrap;
+  }
+</style>

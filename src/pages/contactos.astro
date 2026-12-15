@@ -5,6 +5,7 @@ import Base from '../layouts/Base.astro';
 import HeroiCurto from '../components/HeroiCurto.astro';
 import VisiteNos from '../components/VisiteNos.astro';
 import { loja } from '../data/loja';
+import ErroEnvio from '../components/ErroEnvio.astro';
 
 const assuntos = ['Marcar visita', 'Pedir orçamento', 'Outra questão'];
 ---
@@ -48,7 +49,7 @@ const assuntos = ['Marcar visita', 'Pedir orçamento', 'Outra questão'];
           <p class="contacto__nota">{loja.horario.notaOrcamentos}</p>
         </div>
 
-        <form class="form" name="contacto" method="POST" action="/orcamento/enviado" data-netlify="true" netlify-honeypot="campo-isco" data-entrada data-contacto style="--atraso: 120ms">
+        <form class="form" name="contacto" method="post" action="/api/contacto" data-enviar="/orcamento/enviado" data-entrada data-contacto style="--atraso: 120ms">
           <input type="hidden" name="form-name" value="contacto" />
           <input type="hidden" name="origem" value="Contactos" />
           <p class="isco" aria-hidden="true"><label>Não preencher <input name="campo-isco" tabindex="-1" autocomplete="off" /></label></p>
@@ -68,6 +69,7 @@ const assuntos = ['Marcar visita', 'Pedir orçamento', 'Outra questão'];
             <input type="checkbox" name="consentimento" value="Sim" required />
             <span>Li e concordo com a <a href="/privacidade">política de privacidade</a>.</span>
           </label>
+          <ErroEnvio telefone={loja.telefones[0]} />
           <button class="botao botao--lg botao--primario" type="submit">Enviar mensagem</button>
         </form>
       </div>
@@ -78,6 +80,8 @@ const assuntos = ['Marcar visita', 'Pedir orçamento', 'Outra questão'];
 </Base>
 
 <script>
+  import { ligarFormularios } from '../scripts/formularios';
+  ligarFormularios();
   // O campo "Dia preferido" só aparece quando o assunto é "Marcar visita" (o assunto por omissão).
   document.querySelectorAll<HTMLFormElement>('[data-contacto]').forEach((form) => {
     const assunto = form.querySelector<HTMLSelectElement>('[data-assunto]')!;

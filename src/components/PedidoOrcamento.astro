@@ -3,6 +3,7 @@
 // O formulário fica à vista (pedido da cliente). Envio: P-42 (ainda com os atributos da Netlify Forms).
 import { categorias, porMedida } from '../data/navegacao';
 import { loja, servicos } from '../data/loja';
+import ErroEnvio from './ErroEnvio.astro';
 
 const geral = loja.telefones[0];
 const opcoes = [...porMedida.map((l) => l.rotulo), ...categorias.map((c) => c.rotulo), 'Outro'];
@@ -25,7 +26,7 @@ const opcoes = [...porMedida.map((l) => l.rotulo), ...categorias.map((c) => c.ro
       </a>
     </div>
 
-    <form class="form" name="orcamento" method="POST" action="/orcamento/enviado" data-netlify="true" netlify-honeypot="campo-isco" data-entrada style="--atraso: 120ms">
+    <form class="form" name="orcamento" method="post" action="/api/contacto" data-enviar="/orcamento/enviado" data-entrada style="--atraso: 120ms">
       <input type="hidden" name="form-name" value="orcamento" />
       <input type="hidden" name="origem" value="Página inicial" />
       <p class="isco" aria-hidden="true"><label>Não preencher <input name="campo-isco" tabindex="-1" autocomplete="off" /></label></p>
@@ -45,6 +46,7 @@ const opcoes = [...porMedida.map((l) => l.rotulo), ...categorias.map((c) => c.ro
         <input type="checkbox" name="consentimento" value="Sim" required />
         <span>Li e concordo com a <a href="/privacidade">política de privacidade</a>.</span>
       </label>
+      <ErroEnvio />
       <button class="botao botao--lg botao--primario" type="submit">Enviar pedido de orçamento</button>
       <p class="form__nota">Orçamento gratuito e sem compromisso.</p>
     </form>
@@ -213,3 +215,8 @@ const opcoes = [...porMedida.map((l) => l.rotulo), ...categorias.map((c) => c.ro
     }
   }
 </style>
+
+<script>
+  import { ligarFormularios } from '../scripts/formularios';
+  ligarFormularios();
+</script>

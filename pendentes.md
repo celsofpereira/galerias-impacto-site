@@ -15,7 +15,6 @@ O que falta decidir, receber ou fazer. Quando um ponto fica resolvido, regista-s
 | P-04 | **Catálogo:** quantos produtos e categorias? Há exportação ou ficheiro? | Cliente | Define o modelo de dados e o esforço de migração. |
 | P-05 | **Domínio:** está nas Páginas Amarelas | Cliente | A Ana dá ao Celso os dados das Páginas Amarelas para passar o domínio para as Galerias Impacto. Resolver a situação com as Páginas Amarelas. O alojamento já está decidido (Netlify, D-010). |
 | P-37 | **Backoffice com login (Sanity Studio)** para o cliente gerir o site | LT | D-045: Sanity grátis na conta da LT, todos administradores, em `/admin`; fase 1 com produtos, projetos e testemunhos (esquemas, migração e leitura no build feitos: `npm run migrar-sanity`, `scripts/sincronizar-sanity.mjs`). **Falta:** criar o projeto Sanity e enviar o Project ID, correr a migração, pôr o Project ID na Vercel, reconstrução automática a cada "Publicar" (deploy hook + webhook), convidar o cliente e guia de uso. **Fase 2:** textos das páginas, blog (P-38), fotos do herói, promoções. |
-| P-42 | **Formulários na Vercel** (fica para o fim, Celso 2026-12-14) | LT | A Netlify Forms não funciona na Vercel: os formulários de orçamento ainda não enviam. Hipótese: o modelo do site Compasso (função `/api/contacto` na Vercel → n8n, com bilhete assinado e campo isco); qual n8n usar fica para depois (Celso, 2026-11-23). Escolher a alternativa (função da Vercel que envia email, ou serviço como Formspree/Web3Forms) (o email de destino já está escolhido, P-14). **Site atual (visto a 2026-12-15):** só tem o formulário de Contactos do Wix (Nome, Email, Telefone, Morada, Mensagem e consentimento); os "Solicite o seu orçamento" não abrem formulário. Os pedidos ficam no painel Wix com aviso por email. O Celso vai ver como estão configurados antes de escolher o serviço. |
 | P-38 | **Blog** (novo, pedido pelo Celso a 2026-11-03) | Celso + LT | Não está na navegação aprovada (D-011) nem na spec. Decidir onde fica no menu (dentro de "Inspiração" ou item "Blog" próprio), fazer o esboço da lista de artigos e da página de artigo, e acrescentar o tipo "Artigo" ao backoffice (P-37). |
 
 ## 🟠 Necessários antes do lançamento
@@ -35,7 +34,6 @@ O que falta decidir, receber ou fazer. Quando um ponto fica resolvido, regista-s
 | # | Pendente | Responsável | Notas |
 |---|---|---|---|
 | P-39 | **API para proposta de automatização** | Cliente + LT | Aguarda-se a API para preparar a proposta. |
-| P-14 | **Formulários:** para onde vão os pedidos (email, CRM)? Que anti-spam? | Cliente + LT | **Destino escolhido** (Celso, 2026-12-15): galeriasimpacto1@gmail.com. Anti-spam e CRM dependem do serviço da P-42. |
 | P-26 | **Marcas:** com que marcas trabalha a loja (por exemplo, Molaflex)? | Cliente | Para o filtro "Marca" nos colchões (navegacao.md Q6). |
 | P-27 | **"Em exposição na loja":** a loja consegue manter esta etiqueta atualizada? | Cliente | Se não conseguir, a etiqueta e o filtro saem (navegacao.md Q7). |
 | P-50 | **Dados legais em falta:** nome legal da empresa e NIPC (Termos e Condições); entidade de resolução alternativa de litígios (RAL, Lei 144/2015); confirmar que a secção "Decisões automatizadas" pode sair da Política de Privacidade; validação jurídica das 3 páginas. | Cliente | As páginas já existem (D-038), com "[… a confirmar]" no lugar dos dados. Alterar em `src/data/legal.ts`. |
@@ -75,6 +73,8 @@ Notas que não bloqueiam a construção. Resolvem-se todas no fim, numa só rond
 
 | # | Pendente | Decisão |
 |---|---|---|
+| P-42 | Formulários na Vercel | D-054: função `api/contacto.js` → fluxo n8n → email da loja + LT Go Data (sem a Patrícia). |
+| P-14 | Formulários: para onde vão os pedidos e anti-spam | D-054: galeriasimpacto1@gmail.com e LT Go Data; anti-spam com bilhete assinado, campo isco e limite por IP. |
 | P-16 | Página `/inspiracao` | D-039: feita com os 5 ambientes já aprovados (D-019), um por baixo do outro. |
 | P-18 | Textos legais: termos, privacidade e cookies | D-038: Privacidade com o texto do site atual (corrigido); Termos e Cookies propostos e aprovados; sem barra de cookies. Dados em falta na P-50. |
 | P-28 | Perguntas frequentes: lista de perguntas e respostas | D-033: 11 perguntas aprovadas pelo Celso, feitas com factos do site; 2 respostas a confirmar com o cliente (P-46). |

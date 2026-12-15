@@ -1,0 +1,43 @@
+<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esboço 31 — Para onde vão os pedidos do site</title>
+<link rel="stylesheet" href="esboco.css">
+<style>
+  .fluxo { display:flex; flex-wrap:wrap; align-items:center; gap: var(--espaco-2); margin: var(--espaco-4) 0; }
+  .fluxo span { border:1px solid var(--linha); background: var(--superficie); padding: 6px 12px; font: 500 15px/1.3 var(--fonte); }
+  .fluxo b { color: var(--tinta-suave); font-weight: 400; }
+  .zap { max-width: 420px; background: var(--indigo-suave); padding: var(--espaco-4); font: var(--corpo-sm); white-space: pre-line; border-left: 3px solid var(--indigo); }
+  .mail { max-width: 560px; border:1px solid var(--linha); background: var(--superficie); padding: var(--espaco-4); font: var(--corpo-sm); }
+  .mail dl { display:grid; grid-template-columns: 11em 1fr; gap: 2px 12px; margin: var(--espaco-2) 0; } .mail dt { color: var(--tinta-suave); }
+  table { border-collapse: collapse; width:100%; font: var(--corpo-sm); } th, td { border:1px solid var(--linha); padding: 6px 8px; text-align:left; vertical-align: top; }
+</style></head><body><div class="doc">
+<header><h1>Esboço 31 — Para onde vão os pedidos do site</h1>
+<p class="estado">Aprovado · 2026-12-15 (D-054). O Celso simplificou: a Patrícia é só para os anúncios; os pedidos do site vão para o CRM (LT Go Data) e para o email da loja, por um fluxo no n8n.</p></header>
+
+<section class="bloco"><h2>O caminho de um pedido</h2>
+<div class="fluxo"><span>Formulário do site</span><b>→</b><span>/api/contacto (Vercel da Galerias)</span><b>→</b><span>n8n da LT</span><b>→</b><span>email para galeriasimpacto1@gmail.com</span><b>+</b><span>lead no LT Go Data (origem Site)</span></div>
+<ul>
+<li>Na página, quem envia vê o mesmo de hoje: a página "Obrigado! Recebemos o seu pedido." [A]. Se o envio falhar, aparece por cima do botão: <i>"Não foi possível enviar o pedido. Tente outra vez ou ligue-nos para o número da loja."</i> [P] (o número vem de loja.ts).</li>
+<li>No CRM, a lead fica com origem <b>Site</b> e campanha <b>Site · nome do formulário</b> (tabela abaixo); as respostas todas ficam nas respostas do formulário.</li>
+<li>A lead vai sem respostas de formulário (<code>form_answers</code>): é por elas que a Patrícia apanha as leads dos anúncios, e assim não escreve a quem pediu pelo site. O pedido completo vai no email.</li>
+</ul></section>
+
+<section class="bloco"><h2>Os quatro formulários</h2>
+<table><tr><th>Formulário (onde está)</th><th>Campanha no CRM</th><th>Produto (para escolher o comercial)</th></tr>
+<tr><td>Pedir orçamento (/orcamento, com a lista de produtos)</td><td>Site · Pedir orçamento</td><td>pelas categorias dos produtos da lista</td></tr>
+<tr><td>Pedido de orçamento (página inicial e categorias)</td><td>Site · Página inicial / nome da página</td><td>"O que procura"</td></tr>
+<tr><td>Contactos</td><td>Site · Contactos</td><td>— (assunto: Marcar visita, Pedir orçamento ou Outra questão)</td></tr>
+<tr><td>Landings por medida (roupeiros, cozinhas, …)</td><td>Site · título da landing</td><td>pela landing</td></tr>
+</table></section>
+
+<section class="bloco"><h2>Patrícia</h2><p>Fica de fora: não escreve a quem pede pelo site (decisão do Celso). As três versões da mensagem propostas neste esboço foram postas de parte.</p></section>
+
+<section class="bloco"><h2>Email de alerta [P]</h2>
+<div class="mail"><p><b>Assunto:</b> Novo pedido no site: Pedir orçamento · Ana Silva</p>
+<p>Chegou um pedido pelo site das Galerias Impacto.</p>
+<dl><dt>Formulário</dt><dd>Pedir orçamento</dd><dt>Nome</dt><dd>Ana Silva</dd><dt>Telefone</dt><dd>912 345 678</dd><dt>Email</dt><dd>ana@exemplo.pt</dd><dt>Produtos</dt><dd>Roupeiro Lyon (2 portas)</dd><dt>Localidade</dt><dd>Seixal</dd><dt>Prefere contacto por</dt><dd>WhatsApp</dd><dt>Medidas</dt><dd>3,20 m × 2,60 m</dd><dt>Mensagem</dt><dd>…</dd></dl>
+<p>Ver no CRM →</p></div>
+<p>Sai da conta Gmail da LT que já está ligada ao n8n, com "Responder" a ir para o email da pessoa. Só aparecem as linhas que a pessoa preencheu. [A]</p>
+</section>
+
+<section class="bloco"><h3>Origem dos textos</h3><p>[S] site atual · [A] aprovado · [P] proposta. O email e o aviso de erro foram aprovados a 2026-12-15.</p></section>
+</div></body></html>
