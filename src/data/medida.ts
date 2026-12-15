@@ -87,7 +87,7 @@ export const solucoes: SolucaoMedida[] = [
     // As que não eram roupeiros passaram para /projetos (186, 197, 179, 188 e a 49); a 192 (pormenor) saiu.
     tiposProjetos: [
       { nome: 'Portas de correr', numeros: '23 71 61 01 03 05 09 19 25 27 39 41 43 45 47 63 65 66 67 73 196 194 184 183 178'.split(' ') },
-      { nome: 'Portas de abrir', numeros: '11 13 15 07 17 21 33 53 55 57 70 189 193 180'.split(' ') },
+      { nome: 'Portas de abrir', numeros: '11 07 17 21 33 53 55 57 70 189 193 180'.split(' ') },
       { nome: 'Closets', numeros: '31 37 29 35 51 59 69 182'.split(' ') },
     ],
     descricao:

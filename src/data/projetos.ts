@@ -42,9 +42,8 @@ export const projetosLocais: Projeto[] = [
   { foto: 'projeto-09', categoria: 'roupeiros' },
   { foto: 'projeto-10', categoria: 'moveis' },
   { foto: 'projeto-12', categoria: 'portas' },
-  { foto: 'projeto-13', categoria: 'roupeiros' },
   { foto: 'projeto-14', categoria: 'cozinhas' },
-  { foto: 'projeto-15', categoria: 'roupeiros' },
+  { foto: 'projeto-15', categoria: 'moveis' }, // móvel à volta da porta da varanda; a 13 era a mesma obra fechada e saiu
   { foto: 'projeto-17', categoria: 'roupeiros' },
   { foto: 'projeto-18', categoria: 'portas' },
   { foto: 'projeto-19', categoria: 'roupeiros' },

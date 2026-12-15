@@ -5,6 +5,11 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-050 · 2026-12-15 · Fotos 13 e 15 dos projetos
+**Decisão:** pedido do Celso ("não são roupeiros e está repetido"). As fotos 13 e 15 eram a mesma obra, um móvel à volta da porta da varanda (fechado e aberto). Fica só a 15, que mostra o interior, em Móveis por medida; sai dos roupeiros. A 13 sai do site. Completa a D-049: os roupeiros passam a 45 (Portas de abrir 12) e /projetos a 87.
+
+---
+
 ### D-049 · 2026-12-15 · Projetos dos roupeiros por tipo (esboço 30)
 **Decisão:** aprovado o [esboço 30](design/esbocos/30-projetos-roupeiros-por-tipo.html), a pedido do Celso.
 - **/roupeiros-por-medida:** "Projetos realizados" ganha filtros com os nomes dos separadores da Inspiração: Todos (47) · Portas de correr (25) · Portas de abrir (14) · Closets (8). "Todos" mostra 12 e "Ver mais projetos"; cada tipo mostra-se inteiro; o ecrã inteiro só percorre o filtro e mostra o tipo como legenda. Os closets incluem os interiores sem portas. "Estrutura à vista" não entra (não há montagens da loja desse tipo).
