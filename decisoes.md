@@ -5,13 +5,24 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-046 · 2026-12-15 · Produtos do site atual que faltavam (esboço 28)
+**Decisão:** aprovado o [esboço 28](design/esbocos/28-produtos-em-falta.html). Comparados os 381 produtos da loja do site atual (todas as páginas) com o catálogo novo, faltavam 42, quase todos de Sofás: as subpáginas e as páginas 2 e 3 não tinham entrado quando a categoria foi feita (D-022). Entram 41; o catálogo passa de 344 para **385** (a D-036 diz "400", mas eram 344).
+- **Sofás (+38, passa a 91):** 7 em Sofás de 3 e 2 lugares, 5 em Sofás-cama, 17 em Chaiselongs e sofás de canto, 7 cadeirões e o Pufe Mou em Cadeirões, poltronas e pufes, e o Cadeirão Fredy em Cadeirões relax e elevatórios (as fotos mostram a versão elevatória).
+- **Quartos:** Cama de casal Cherry. **Salas de jantar:** 2 salas completas (cadeiras de costas abertas; Fly com 6 cadeiras estofadas).
+- **De fora:** Cadeirões Flor, Onda e Amazonas, porque a única foto é uma folha de catálogo com texto (pedido de fotos em `pedidos-ao-cliente.md`).
+- **Nomes:** acertados como nos outros produtos ("Lug" → "lugares", "c/" → "com", "Poufs" → "pufes", "Chaíse" → "chaise"). **Características** do site atual, uma por linha, em AO90.
+- **Fotos:** as 109 do site atual, sem o logótipo da loja (canto pintado de branco nas fotos de fundo branco, faixa de baixo cortada nas de ambiente), até 1600 px e tratamento habitual.
+- **As pastas do Drive** (`Fotos/`) foram revistas de novo: tudo o que servia já está no site; "Recortes Roupeiro" são pormenores de obra e não entram.
+
+---
+
 ### D-045 · 2026-12-15 · Backoffice Sanity (esboço 27)
 **Decisão:** aprovado o [esboço 27](design/esbocos/27-backoffice-sanity.html). Resolve a P-24 (conta Sanity) e começa a P-37.
 - **Conta e plano:** projeto Sanity na conta da **LT Marketing Digital**, plano **grátis**. O papel "Editor" só existe no plano pago (15 $ por lugar e mês), por isso **todos os utilizadores são administradores** (até 20 no plano grátis).
 - **Endereço:** `galeriasimpacto.com/admin`, em português de Portugal, sem índice no Google (cabeçalho na `vercel.json`, fica depois do lançamento) e fora do sitemap.
 - **Fase 1:** Produtos (por categoria e subcategoria, foto principal, mais fotos, características, etiqueta "Novidade"), Projetos realizados (foto e tipo) e Testemunhos (texto, nome, contexto). Ordem por arrastar em todos. Os textos das páginas ficam para a fase 2.
 - **Código:** esquemas em `sanity/`, configuração em `sanity.config.ts`. A ligação no `astro.config.mjs` só entra quando `PUBLIC_SANITY_PROJECT_ID` estiver definido, para o build não depender do Sanity antes de o projeto existir.
-- **Falta:** criar o projeto, migrar o conteúdo atual (344 produtos, 84 projetos, 12 testemunhos), passar o site a ler do Sanity no build e reconstruir na Vercel a cada "Publicar".
+- **Falta:** criar o projeto, migrar o conteúdo atual (385 produtos depois da D-046, 84 projetos, 12 testemunhos), passar o site a ler do Sanity no build e reconstruir na Vercel a cada "Publicar".
 
 ---
 

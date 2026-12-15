@@ -59,6 +59,7 @@ Pode responder diretamente neste documento ou por email, e enviar as fotos e os 
 - O logótipo em vetor (ficheiro SVG, AI, EPS ou PDF). Hoje só temos uma imagem pequena.
 - **Cadeirão Trade e Cadeirão Home:** no site atual têm a mesma foto. São dois cadeirões diferentes? Se sim, envie a foto de cada um.
 - **Cadeirão e sofá Chicago (Moher):** só temos desenhos com medidas. Se os quiser no site, envie fotos.
+- **Cadeirões Flor, Onda e Amazonas:** no site atual só há uma folha de catálogo pequena, com texto. Se os quiser no site, envie fotos.
 
 **Projetos realizados**
 - Para cada trabalho na página Projetos: localidade (por exemplo, "Seixal") e tipo (roupeiro, cozinha, porta…). Nunca pomos o nome do cliente.
