@@ -55,6 +55,8 @@ let filtroCategoria = '';
 let pesquisa = '';
 let selecionado: Produto | null = null;
 let filtroTipo = '';
+/** Ecrã de mudar a palavra-passe (fora das secções de conteúdo). */
+let ecraSenha = false;
 
 const esc = (s: unknown) =>
   String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
@@ -593,11 +595,35 @@ function ligarTextos() {
 
 // ---------- Geral ----------
 
+function desenharSenha() {
+  $('[data-vista]').innerHTML = `
+    <form class="adm-cartao" style="max-width:420px" data-form-senha>
+      <h2 class="adm-titulo">Mudar a palavra-passe</h2>
+      <label>Palavra-passe atual <input type="password" name="atual" autocomplete="current-password" required /></label>
+      <label>Nova palavra-passe <span class="adm-ajuda">(pelo menos 12 caracteres)</span><input type="password" name="nova" autocomplete="new-password" minlength="12" required /></label>
+      <label>Repetir a nova <input type="password" name="repetir" autocomplete="new-password" minlength="12" required /></label>
+      <p class="adm-ajuda">As sessões abertas noutros computadores terminam.</p>
+      <button type="submit" class="adm-btn adm-btn--pri">Mudar</button>
+    </form>`;
+  const form = $<HTMLFormElement>('[data-form-senha]');
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    if (d.get('nova') !== d.get('repetir')) return aviso('A nova palavra-passe e a repetição não são iguais.', 'erro');
+    const r = await api('senha', { atual: d.get('atual'), nova: d.get('nova') });
+    if (r.estado === 401) return mostrarEntrar();
+    if (!r.ok) return aviso(r.dados.erro ?? 'Não foi possível mudar a palavra-passe.', 'erro');
+    form.reset();
+    aviso('Palavra-passe mudada.', 'ok');
+  };
+}
+
 function desenhar() {
   document.querySelectorAll<HTMLButtonElement>('[data-secao]').forEach((b) => {
-    if (b.dataset.secao === secao) b.setAttribute('aria-current', 'page');
+    if (!ecraSenha && b.dataset.secao === secao) b.setAttribute('aria-current', 'page');
     else b.removeAttribute('aria-current');
   });
+  if (ecraSenha) return desenharSenha();
   if (secao === 'produtos') (desenharProdutos(), ligarProdutos());
   if (secao === 'projetos') (desenharProjetos(), ligarProjetos());
   if (secao === 'testemunhos') (desenharTestemunhos(), ligarTestemunhos());
@@ -651,11 +677,17 @@ export function iniciarPainel() {
   document.querySelectorAll<HTMLButtonElement>('[data-secao]').forEach((b) => {
     b.onclick = () => {
       secao = b.dataset.secao as Secao;
+      ecraSenha = false;
       aviso('');
       desenhar();
     };
   });
   $<HTMLButtonElement>('[data-publicar]').onclick = publicar;
+  $<HTMLButtonElement>('[data-mudar-senha]').onclick = () => {
+    ecraSenha = true;
+    aviso('');
+    desenhar();
+  };
   $<HTMLButtonElement>('[data-descartar]').onclick = () => {
     if (confirm('Descartar todas as alterações por publicar?')) carregar();
   };

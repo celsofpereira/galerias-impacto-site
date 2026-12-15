@@ -4,10 +4,9 @@ import { CAMINHOS, PASTA_PRODUTOS, PASTA_PROJETOS, REPO, categorias, estadoAtual
 
 export default async function handler(req, res) {
   if (req.method !== 'GET') return responder(res, 405, { erro: 'Método não permitido' });
-  const email = sessao(req);
-  if (!email) return responder(res, 401, { erro: 'Sessão terminada. Entre outra vez.' });
-
   try {
+    const email = await sessao(req);
+    if (!email) return responder(res, 401, { erro: 'Sessão terminada. Entre outra vez.' });
     const { commit, ficheiros } = await estadoAtual();
     const dados = {};
     await Promise.all(

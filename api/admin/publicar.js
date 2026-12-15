@@ -9,9 +9,6 @@ const NOMES = { produtos: 'produtos', projetos: 'projetos', testemunhos: 'testem
 export default async function handler(req, res) {
   if (req.method !== 'POST') return responder(res, 405, { erro: 'Método não permitido' });
   if (!origemValida(req)) return responder(res, 403, { erro: 'Origem não permitida' });
-  const email = sessao(req);
-  if (!email) return responder(res, 401, { erro: 'Sessão terminada. Entre outra vez.' });
-
   const { versao, alteracoes = {}, fotos = [] } = corpo(req);
   const nomes = Object.keys(alteracoes);
   if (!SHA.test(String(versao)) || !nomes.length || nomes.some((n) => !CAMINHOS[n])) {
@@ -20,6 +17,7 @@ export default async function handler(req, res) {
   if (!Array.isArray(fotos) || fotos.length > 80) return responder(res, 400, { erro: 'Demasiadas fotos num só envio.' });
 
   try {
+    if (!(await sessao(req))) return responder(res, 401, { erro: 'Sessão terminada. Entre outra vez.' });
     const atual = await estadoAtual();
 
     // Alguém publicou entretanto? Só é problema se mexeu nos mesmos ficheiros.
@@ -63,7 +61,7 @@ export default async function handler(req, res) {
     const resumo = nomes.map((n) => NOMES[n]).join(', ');
     const commit = await github('/git/commits', {
       method: 'POST',
-      body: JSON.stringify({ message: `Painel: ${resumo} (${email})`, tree: arvore.sha, parents: [atual.commit] }),
+      body: JSON.stringify({ message: `Painel: ${resumo}`, tree: arvore.sha, parents: [atual.commit] }),
     });
     try {
       await github(`/git/refs/heads/${RAMO}`, { method: 'PATCH', body: JSON.stringify({ sha: commit.sha, force: false }) });

@@ -5,6 +5,14 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-059 · 2026-12-15 · Painel: cada pessoa muda a própria palavra-passe
+**Decisão do Celso:** no painel, cada pessoa pode mudar a sua palavra-passe ("Palavra-passe", no topo). Criar e retirar contas continua com a LT (`npm run criar-utilizador` e a variável `ADMIN_UTILIZADORES` na Vercel).
+- A palavra-passe nova fica em `painel/contas.enc`, no repositório, **cifrada** (AES-256-GCM com o `ADMIN_SEGREDO`), porque o repositório é público; só guarda o hash. Uma conta retirada da variável deixa de entrar, mesmo que esteja no ficheiro.
+- Ao mudar a palavra-passe, as sessões abertas noutros computadores terminam.
+- As mensagens dos commits do painel deixam de ter o email de quem publicou (repositório público).
+
+---
+
 ### D-058 · 2026-12-15 · Painel: ajustes à D-057
 **Decisão do Celso:** o topo das páginas de categoria não fica editável. Não tem frase, só o nome da categoria, que vem do menu e fica com a LT. No painel, a cliente edita o topo da homepage (sobretítulo, título, frase) e o horário.
 - **Publicar:** um só botão no topo junta todas as alterações num commit (uma reconstrução do site), em vez de um botão por produto como no esboço 32.

@@ -8,8 +8,6 @@ const MAXIMO = 3 * 1024 * 1024;
 export default async function handler(req, res) {
   if (req.method !== 'POST') return responder(res, 405, { erro: 'Método não permitido' });
   if (!origemValida(req)) return responder(res, 403, { erro: 'Origem não permitida' });
-  if (!sessao(req)) return responder(res, 401, { erro: 'Sessão terminada. Entre outra vez.' });
-
   const { dados } = corpo(req);
   const bytes = Buffer.from(String(dados || ''), 'base64');
   const jpeg = bytes.length > 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
@@ -17,6 +15,7 @@ export default async function handler(req, res) {
   if (bytes.length > MAXIMO) return responder(res, 413, { erro: 'Foto demasiado grande.' });
 
   try {
+    if (!(await sessao(req))) return responder(res, 401, { erro: 'Sessão terminada. Entre outra vez.' });
     const blob = await github('/git/blobs', { method: 'POST', body: JSON.stringify({ content: bytes.toString('base64'), encoding: 'base64' }) });
     return responder(res, 200, { blob: blob.sha });
   } catch (e) {

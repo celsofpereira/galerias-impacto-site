@@ -23,10 +23,15 @@ export default async function handler(req, res) {
   if (chaves.some(bloqueado)) {
     return responder(res, 429, { erro: 'Demasiadas tentativas. Tente outra vez daqui a 15 minutos.' });
   }
-  if (!verificarConta(email, senha)) {
-    chaves.forEach(registarFalha);
-    return responder(res, 401, { erro: 'Email ou palavra-passe errados.' });
+  try {
+    if (!(await verificarConta(email, senha))) {
+      chaves.forEach(registarFalha);
+      return responder(res, 401, { erro: 'Email ou palavra-passe errados.' });
+    }
+    await abrirSessao(res, String(email).trim());
+    return responder(res, 200, { ok: true });
+  } catch (e) {
+    console.error(e);
+    return responder(res, 502, { erro: 'Não foi possível entrar agora. Tente outra vez dentro de momentos.' });
   }
-  abrirSessao(res, String(email).trim());
-  return responder(res, 200, { ok: true });
 }

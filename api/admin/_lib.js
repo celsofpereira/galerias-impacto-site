@@ -2,7 +2,9 @@
 //
 // Variáveis de ambiente (Vercel, só Production):
 //   ADMIN_SEGREDO       chave para assinar a sessão (npm run criar-utilizador -- --segredo)
-//   ADMIN_UTILIZADORES  contas: "email:sal:hash;email:sal:hash" (npm run criar-utilizador -- email)
+//   ADMIN_UTILIZADORES  contas: "email:sal:hash;email:sal:hash" (npm run criar-utilizador -- email).
+//                       Só a LT cria e retira contas; quem muda a própria palavra-passe no painel
+//                       fica com ela em painel/contas.enc (cifrado com ADMIN_SEGREDO, D-059).
 //   GITHUB_TOKEN        chave fine-grained com "Contents: read and write" só neste repositório
 //   GITHUB_REPO         "dono/repositório"
 //   GITHUB_RAMO         ramo publicado (por omissão: main)
@@ -57,13 +59,52 @@ export const configurado = () => Boolean(SEGREDO && process.env.ADMIN_UTILIZADOR
 
 const COOKIE = 'gi_admin';
 const DURACAO = 7 * 24 * 60 * 60; // 7 dias, em segundos
+export const FICHEIRO_CONTAS = 'painel/contas.enc';
 
-function utilizadores() {
+/** Contas criadas pela LT (variável da Vercel): email → { sal, hash }. */
+function contasDaLT() {
   const mapa = new Map();
   for (const linha of String(process.env.ADMIN_UTILIZADORES || '').split(';')) {
     const [email, sal, hash] = linha.trim().split(':');
     if (email && sal && hash) mapa.set(email.toLowerCase(), { sal, hash });
   }
+  return mapa;
+}
+
+// Palavras-passe mudadas no painel: ficheiro no repositório (público), por isso cifrado (AES-256-GCM).
+const chave = () => crypto.createHash('sha256').update(`${SEGREDO}:contas`).digest();
+function cifrar(objeto) {
+  const iv = crypto.randomBytes(12);
+  const c = crypto.createCipheriv('aes-256-gcm', chave(), iv);
+  const dados = Buffer.concat([c.update(JSON.stringify(objeto)), c.final()]);
+  return Buffer.concat([iv, c.getAuthTag(), dados]).toString('base64');
+}
+function decifrar(texto) {
+  const b = Buffer.from(texto, 'base64');
+  const d = crypto.createDecipheriv('aes-256-gcm', chave(), b.subarray(0, 12));
+  d.setAuthTag(b.subarray(12, 28));
+  return JSON.parse(Buffer.concat([d.update(b.subarray(28)), d.final()]).toString());
+}
+
+let cacheMudadas = { ate: 0, contas: {}, sha: null };
+/** Palavras-passe mudadas no painel ({ email: { sal, hash } }) e o sha do ficheiro; 30 s em cache. */
+async function lerMudadas(fresco = false) {
+  if (!fresco && Date.now() < cacheMudadas.ate) return cacheMudadas;
+  try {
+    const f = await github(`/contents/${FICHEIRO_CONTAS}?ref=${RAMO}`);
+    cacheMudadas = { ate: Date.now() + 30000, contas: decifrar(f.content.replace(/\s/g, '')), sha: f.sha };
+  } catch (e) {
+    if (e.estado !== 404) throw e;
+    cacheMudadas = { ate: Date.now() + 30000, contas: {}, sha: null };
+  }
+  return cacheMudadas;
+}
+
+/** Contas em vigor: as da LT, com a palavra-passe mudada no painel quando existir. */
+async function contas() {
+  const mapa = contasDaLT();
+  const { contas: mudadas } = await lerMudadas();
+  for (const [email, c] of Object.entries(mudadas)) if (mapa.has(email)) mapa.set(email, c);
   return mapa;
 }
 
@@ -73,19 +114,37 @@ export const derivar = (senha, sal) =>
 const SAL_FALSO = crypto.randomBytes(16).toString('base64url');
 
 /** Verifica email e palavra-passe; demora o mesmo quer a conta exista quer não. */
-export function verificarConta(email, senha) {
-  const conta = utilizadores().get(String(email || '').trim().toLowerCase());
+export async function verificarConta(email, senha) {
+  const conta = (await contas()).get(String(email || '').trim().toLowerCase());
   const calculado = Buffer.from(derivar(senha || '', conta ? conta.sal : SAL_FALSO));
   if (!conta) return false;
   const guardado = Buffer.from(conta.hash);
   return guardado.length === calculado.length && crypto.timingSafeEqual(guardado, calculado);
 }
 
-const assinar = (texto) => crypto.createHmac('sha256', SEGREDO).update(texto).digest('base64url');
+/** Grava a nova palavra-passe da conta (um commit em painel/contas.enc). */
+export async function mudarSenha(email, nova) {
+  const atual = await lerMudadas(true);
+  const sal = crypto.randomBytes(16).toString('base64url');
+  const novas = { ...atual.contas, [email]: { sal, hash: derivar(nova, sal) } };
+  for (const e of Object.keys(novas)) if (!contasDaLT().has(e)) delete novas[e]; // contas retiradas pela LT
+  await github(`/contents/${FICHEIRO_CONTAS}`, {
+    method: 'PUT',
+    body: JSON.stringify({ message: 'Painel: palavra-passe alterada', content: cifrar(novas), branch: RAMO, ...(atual.sha ? { sha: atual.sha } : {}) }),
+  });
+  cacheMudadas = { ate: 0, contas: {}, sha: null };
+  return novas[email].hash;
+}
 
-export function abrirSessao(res, email) {
+const assinar = (texto) => crypto.createHmac('sha256', SEGREDO).update(texto).digest('base64url');
+// A sessão leva uma marca da palavra-passe: ao mudá-la, as sessões abertas noutros sítios terminam.
+const marca = (hash) => hash.slice(0, 12);
+
+export async function abrirSessao(res, email, hash) {
+  email = email.toLowerCase();
+  hash ??= (await contas()).get(email).hash;
   const fim = Math.floor(Date.now() / 1000) + DURACAO;
-  const valor = `${Buffer.from(email.toLowerCase()).toString('base64url')}.${fim}`;
+  const valor = `${Buffer.from(email).toString('base64url')}.${fim}.${marca(hash)}`;
   const seguro = process.env.VERCEL ? '; Secure' : '';
   res.setHeader('Set-Cookie', `${COOKIE}=${valor}.${assinar(valor)}; Path=/api/admin; HttpOnly; SameSite=Strict; Max-Age=${DURACAO}${seguro}`);
 }
@@ -95,18 +154,19 @@ export function fecharSessao(res) {
   res.setHeader('Set-Cookie', `${COOKIE}=; Path=/api/admin; HttpOnly; SameSite=Strict; Max-Age=0${seguro}`);
 }
 
-/** Email da sessão válida, ou null. A conta tem de continuar a existir. */
-export function sessao(req) {
+/** Email da sessão válida, ou null. A conta tem de existir e a palavra-passe ser a mesma. */
+export async function sessao(req) {
   const m = String(req.headers.cookie || '').match(/(?:^|;\s*)gi_admin=([^;]+)/);
   if (!m || !SEGREDO) return null;
-  const [emailB64, fim, assinatura] = m[1].split('.');
-  if (!emailB64 || !fim || !assinatura) return null;
-  const esperada = Buffer.from(assinar(`${emailB64}.${fim}`));
+  const [emailB64, fim, marcaSessao, assinatura] = m[1].split('.');
+  if (!emailB64 || !fim || !marcaSessao || !assinatura) return null;
+  const esperada = Buffer.from(assinar(`${emailB64}.${fim}.${marcaSessao}`));
   const recebida = Buffer.from(assinatura);
   if (esperada.length !== recebida.length || !crypto.timingSafeEqual(esperada, recebida)) return null;
   if (Number(fim) < Date.now() / 1000) return null;
   const email = Buffer.from(emailB64, 'base64url').toString();
-  return utilizadores().has(email) ? email : null;
+  const conta = (await contas()).get(email);
+  return conta && marca(conta.hash) === marcaSessao ? email : null;
 }
 
 // ---------- GitHub ----------
