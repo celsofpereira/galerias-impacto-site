@@ -1,0 +1,124 @@
+---
+/*
+ * Painel da loja (D-057, esboço 32). Página estática: o conteúdo vem de /api/admin/conteudo
+ * depois de entrar, e "Publicar" grava no GitHub por /api/admin/publicar. Fora do sitemap e sem índice.
+ */
+import '../styles/global.css';
+import { categorias } from '../data/navegacao';
+import { categorias as tiposProjeto } from '../data/projetos';
+
+const catalogo = {
+  categorias: categorias.map((c) => ({
+    slug: c.slug,
+    rotulo: c.rotulo,
+    subcategorias: c.subcategorias.filter((s) => !s.href).map((s) => ({ slug: s.slug, rotulo: s.rotulo })),
+  })),
+  tiposProjeto: tiposProjeto.map((t) => ({ id: t.id, nome: t.nome })),
+};
+---
+
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Painel · Galerias Impacto</title>
+  </head>
+  <body class="adm">
+    <script type="application/json" id="catalogo" set:html={JSON.stringify(catalogo)} />
+
+    <header class="adm-topo" hidden data-topo>
+      <strong class="adm-marca">Galerias Impacto · Painel</strong>
+      <nav class="adm-nav" aria-label="Secções">
+        <button type="button" data-secao="produtos" aria-current="page">Produtos</button>
+        <button type="button" data-secao="projetos">Projetos realizados</button>
+        <button type="button" data-secao="testemunhos">Testemunhos</button>
+        <button type="button" data-secao="textos">Textos do site</button>
+      </nav>
+      <div class="adm-publicar">
+        <span class="adm-pendente" data-pendente aria-live="polite"></span>
+        <button type="button" class="adm-btn adm-btn--sec" data-descartar hidden>Descartar</button>
+        <button type="button" class="adm-btn adm-btn--pri" data-publicar disabled>Publicar</button>
+        <button type="button" class="adm-ligacao" data-sair>Sair</button>
+      </div>
+    </header>
+
+    <p class="adm-aviso" data-aviso role="status" hidden></p>
+
+    <main class="adm-vista" data-vista>
+      <form class="adm-entrar" data-entrar>
+        <h1>Galerias Impacto · Painel</h1>
+        <label>Email <input type="email" name="email" autocomplete="username" required /></label>
+        <label>Palavra-passe <input type="password" name="senha" autocomplete="current-password" required /></label>
+        <p class="adm-erro" data-erro-entrar role="alert" hidden></p>
+        <button type="submit" class="adm-btn adm-btn--pri">Entrar</button>
+      </form>
+    </main>
+
+    <script>
+      import { iniciarPainel } from '../scripts/admin';
+      iniciarPainel();
+    </script>
+
+    <style is:global>
+      .adm { background: var(--fundo-alt); color: var(--tinta); font: var(--corpo-sm); min-height: 100vh; }
+      .adm button { font: inherit; cursor: pointer; }
+      .adm input, .adm select, .adm textarea { font: inherit; color: inherit; border: 1px solid var(--linha-forte); background: var(--superficie); padding: 8px 10px; width: 100%; }
+      .adm textarea { resize: vertical; min-height: 90px; }
+      .adm label { display: block; font-weight: 600; margin-bottom: var(--espaco-3); }
+      .adm label > input, .adm label > select, .adm label > textarea { margin-top: 4px; font-weight: 400; }
+      .adm :focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+
+      .adm-btn { border: 1px solid var(--indigo); padding: 8px 16px; font: var(--botao); font-size: 14px; }
+      .adm-btn--pri { background: var(--indigo); color: var(--sobre-noite); }
+      .adm-btn--pri:disabled { opacity: 0.45; cursor: default; }
+      .adm-btn--sec { background: var(--superficie); color: var(--indigo); }
+      .adm-btn--perigo { background: var(--superficie); color: var(--erro); border-color: var(--erro); }
+      .adm-ligacao { background: none; border: 0; color: var(--indigo); text-decoration: underline; padding: 4px; }
+      .adm-mini { background: var(--superficie); border: 1px solid var(--linha-forte); padding: 2px 8px; min-width: 30px; }
+
+      .adm-topo { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: var(--espaco-3) var(--espaco-5); align-items: center; padding: var(--espaco-3) var(--espaco-5); background: var(--superficie); border-bottom: 1px solid var(--linha); }
+      .adm-marca { font: var(--titulo-4); font-size: 16px; }
+      .adm-nav { display: flex; flex-wrap: wrap; gap: 2px; }
+      .adm-nav button { background: none; border: 0; padding: 8px 12px; color: var(--tinta-suave); }
+      .adm-nav button[aria-current='page'] { background: var(--indigo-suave); color: var(--tinta); font-weight: 600; }
+      .adm-publicar { margin-left: auto; display: flex; gap: var(--espaco-2); align-items: center; }
+      .adm-pendente { color: var(--laranja-texto); font-weight: 600; }
+
+      .adm-aviso { margin: var(--espaco-3) var(--espaco-5) 0; padding: 10px 14px; border-left: 3px solid var(--info); background: var(--info-suave); white-space: pre-line; }
+      .adm-aviso[data-tipo='erro'] { border-color: var(--erro); background: var(--erro-suave); }
+      .adm-aviso[data-tipo='ok'] { border-color: var(--sucesso); background: var(--sucesso-suave); }
+      .adm-erro { color: var(--erro); }
+
+      .adm-vista { padding: var(--espaco-5); max-width: 1280px; margin: 0 auto; }
+      .adm-entrar { max-width: 360px; margin: 10vh auto; background: var(--superficie); border: 1px solid var(--linha); padding: var(--espaco-6); }
+      .adm-entrar h1 { font: var(--titulo-3); margin: 0 0 var(--espaco-5); }
+
+      .adm-cols { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: var(--espaco-5); align-items: start; }
+      @media (max-width: 800px) { .adm-cols { grid-template-columns: 1fr; } }
+      .adm-caixa { background: var(--superficie); border: 1px solid var(--linha); padding: var(--espaco-4); }
+      .adm-filtros { display: grid; gap: var(--espaco-2); margin-bottom: var(--espaco-3); }
+      .adm-lista { list-style: none; margin: 0; padding: 0; max-height: 65vh; overflow: auto; border-top: 1px solid var(--linha); }
+      .adm-lista button { display: block; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--linha); padding: 8px; }
+      .adm-lista button[aria-current='true'] { background: var(--indigo-suave); font-weight: 600; }
+      .adm-lista small { display: block; color: var(--tinta-suave); font-weight: 400; }
+      .adm-titulo { font: var(--titulo-4); margin: 0 0 var(--espaco-4); }
+      .adm-ajuda { color: var(--tinta-suave); margin: 0 0 var(--espaco-3); }
+      .adm-linha { display: flex; flex-wrap: wrap; gap: var(--espaco-2); align-items: center; }
+      .adm-dois { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-3); }
+
+      .adm-fotos { display: flex; flex-wrap: wrap; gap: var(--espaco-2); margin: 4px 0 var(--espaco-3); }
+      .adm-foto { width: 132px; background: var(--fundo-alt); border: 1px solid var(--linha); }
+      .adm-foto img { display: block; width: 100%; height: 100px; object-fit: contain; background: var(--superficie); }
+      .adm-foto div { display: flex; justify-content: space-between; padding: 4px; gap: 2px; }
+      .adm-foto em { display: block; font-style: normal; font-size: 12px; padding: 2px 4px; color: var(--tinta-suave); }
+      .adm-grelha { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: var(--espaco-3); }
+      .adm-grelha .adm-foto { width: auto; }
+      .adm-grelha .adm-foto img { height: 140px; object-fit: cover; }
+      .adm-grelha select { padding: 4px; }
+      .adm-cartao { background: var(--superficie); border: 1px solid var(--linha); padding: var(--espaco-4); margin-bottom: var(--espaco-3); }
+      .adm-acoes { display: flex; flex-wrap: wrap; gap: var(--espaco-2); margin-top: var(--espaco-4); }
+    </style>
+  </body>
+</html>

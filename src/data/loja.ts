@@ -1,7 +1,9 @@
 /*
  * Dados da loja — copy do site atual com as revisões aprovadas (D-012),
  * espelho da spec §7.3. Não reescrever noutros ficheiros: importar daqui.
+ * O horário edita-se no painel /admin (D-057): vem de src/conteudo/textos.json.
  */
+import textos from '../conteudo/textos.json';
 
 export interface Telefone {
   numero: string;
@@ -25,13 +27,8 @@ export const loja = {
   situacao: 'Estamos situados na Quinta de São Nicolau, em Corroios, junto à pastelaria Santa Isabel e parque infantil',
   horario: {
     titulo: 'Horário de funcionamento',
-    linhas: [
-      'Segunda a sábado, das 09h às 13h e das 15h às 19h.',
-      'Domingos e feriados: encerrado.',
-      'Em julho e agosto, ao sábado, encerramos às 13h.',
-    ],
-    notaOrcamentos:
-      'Para orçamentos de roupeiros e/ou cozinhas, pedimos que chegue sempre com o mínimo de 1h de antecedência em relação aos horários de fecho!',
+    linhas: textos.horario.linhas,
+    notaOrcamentos: textos.horario.notaOrcamentos,
   },
   telefones: [
     { numero: '212 588 975', tel: '+351212588975', departamentos: ['Assistente de direção'], aviso: FIXA },

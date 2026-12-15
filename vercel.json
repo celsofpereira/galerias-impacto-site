@@ -3,6 +3,9 @@
   "framework": "astro",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "functions": {
+    "api/admin/*.js": { "includeFiles": "src/data/{navegacao,projetos}.ts" }
+  },
   "redirects": [
     {
       "source": "/quartos-camas",

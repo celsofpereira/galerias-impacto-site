@@ -12,6 +12,7 @@
     "preview": "astro preview --port 4400",
     "check": "astro check && node scripts/regras.mjs",
     "verificar": "node scripts/verificar.mjs",
+    "criar-utilizador": "node scripts/criar-utilizador.mjs",
     "recortar": "python scripts/recortar-fotos.py --rever"
   },
   "dependencies": {

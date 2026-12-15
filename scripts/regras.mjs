@@ -36,6 +36,19 @@ for (const f of ficheiros('src')) {
     });
 }
 
+// O painel /admin (D-057) valida as categorias lendo o texto de navegacao.ts e projetos.ts;
+// se alguém mudar o formato desses ficheiros, a leitura tem de continuar a bater certo.
+const painel = await import('../api/admin/_lib.js');
+const { categorias: menu } = await import('../src/data/navegacao.ts');
+const esperado = Object.fromEntries(menu.map((c) => [c.slug, c.subcategorias.filter((s) => !s.href).map((s) => s.slug)]));
+if (JSON.stringify(painel.categorias().catalogo) !== JSON.stringify(esperado)) {
+  erros.push('api/admin/_lib.js  O painel não lê bem as categorias de src/data/navegacao.ts (ajustar lerCategoriasCatalogo)');
+}
+const textoProjetos = readFileSync('src/data/projetos.ts', 'utf8');
+if (!painel.categorias().projetos.length || painel.categorias().projetos.some((id) => !textoProjetos.includes(`id: '${id}'`))) {
+  erros.push('api/admin/_lib.js  O painel não lê bem os tipos de projeto de src/data/projetos.ts');
+}
+
 if (erros.length) {
   console.error(`Regras do projeto: ${erros.length} problema(s)\n\n${erros.join('\n')}`);
   process.exit(1);

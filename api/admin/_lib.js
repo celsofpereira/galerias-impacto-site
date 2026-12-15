@@ -1,0 +1,302 @@
+// Biblioteca comum do painel /admin (D-057, esboço 32). Ficheiros com "_" não são rotas na Vercel.
+//
+// Variáveis de ambiente (Vercel, só Production):
+//   ADMIN_SEGREDO       chave para assinar a sessão (npm run criar-utilizador -- --segredo)
+//   ADMIN_UTILIZADORES  contas: "email:sal:hash;email:sal:hash" (npm run criar-utilizador -- email)
+//   GITHUB_TOKEN        chave fine-grained com "Contents: read and write" só neste repositório
+//   GITHUB_REPO         "dono/repositório"
+//   GITHUB_RAMO         ramo publicado (por omissão: main)
+
+import crypto from 'node:crypto';
+import { readFileSync } from 'node:fs';
+
+export const REPO = process.env.GITHUB_REPO;
+export const RAMO = process.env.GITHUB_RAMO || 'main';
+const SEGREDO = process.env.ADMIN_SEGREDO;
+
+export const CAMINHOS = {
+  produtos: 'src/conteudo/produtos.json',
+  projetos: 'src/conteudo/projetos.json',
+  testemunhos: 'src/conteudo/testemunhos.json',
+  textos: 'src/conteudo/textos.json',
+};
+export const PASTA_PRODUTOS = 'src/assets/produtos/';
+export const PASTA_PROJETOS = 'src/assets/projetos/';
+
+// ---------- Pedido e resposta ----------
+
+const ORIGENS = ['https://galeriasimpacto.com', 'https://www.galeriasimpacto.com'];
+for (const v of ['VERCEL_URL', 'VERCEL_BRANCH_URL', 'VERCEL_PROJECT_PRODUCTION_URL']) {
+  if (process.env[v]) ORIGENS.push('https://' + process.env[v]);
+}
+if (!process.env.VERCEL) ORIGENS.push('http://localhost:4321', 'http://localhost:4400');
+
+/** Os pedidos que mudam algo têm de vir do próprio site (além do cookie SameSite=Strict). */
+export const origemValida = (req) => ORIGENS.includes(req.headers.origin);
+
+export const ip = (req) => String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'desconhecido';
+
+export function corpo(req) {
+  const b = req.body;
+  if (b && typeof b === 'object') return b;
+  try {
+    return JSON.parse(b || '{}');
+  } catch {
+    return {};
+  }
+}
+
+export const responder = (res, estado, dados) => {
+  res.setHeader('Cache-Control', 'no-store');
+  return res.status(estado).json(dados);
+};
+
+export const configurado = () => Boolean(SEGREDO && process.env.ADMIN_UTILIZADORES && process.env.GITHUB_TOKEN && REPO);
+
+// ---------- Contas e sessão ----------
+
+const COOKIE = 'gi_admin';
+const DURACAO = 7 * 24 * 60 * 60; // 7 dias, em segundos
+
+function utilizadores() {
+  const mapa = new Map();
+  for (const linha of String(process.env.ADMIN_UTILIZADORES || '').split(';')) {
+    const [email, sal, hash] = linha.trim().split(':');
+    if (email && sal && hash) mapa.set(email.toLowerCase(), { sal, hash });
+  }
+  return mapa;
+}
+
+export const derivar = (senha, sal) =>
+  crypto.scryptSync(String(senha), Buffer.from(sal, 'base64url'), 32, { N: 16384, r: 8, p: 1 }).toString('base64url');
+
+const SAL_FALSO = crypto.randomBytes(16).toString('base64url');
+
+/** Verifica email e palavra-passe; demora o mesmo quer a conta exista quer não. */
+export function verificarConta(email, senha) {
+  const conta = utilizadores().get(String(email || '').trim().toLowerCase());
+  const calculado = Buffer.from(derivar(senha || '', conta ? conta.sal : SAL_FALSO));
+  if (!conta) return false;
+  const guardado = Buffer.from(conta.hash);
+  return guardado.length === calculado.length && crypto.timingSafeEqual(guardado, calculado);
+}
+
+const assinar = (texto) => crypto.createHmac('sha256', SEGREDO).update(texto).digest('base64url');
+
+export function abrirSessao(res, email) {
+  const fim = Math.floor(Date.now() / 1000) + DURACAO;
+  const valor = `${Buffer.from(email.toLowerCase()).toString('base64url')}.${fim}`;
+  const seguro = process.env.VERCEL ? '; Secure' : '';
+  res.setHeader('Set-Cookie', `${COOKIE}=${valor}.${assinar(valor)}; Path=/api/admin; HttpOnly; SameSite=Strict; Max-Age=${DURACAO}${seguro}`);
+}
+
+export function fecharSessao(res) {
+  const seguro = process.env.VERCEL ? '; Secure' : '';
+  res.setHeader('Set-Cookie', `${COOKIE}=; Path=/api/admin; HttpOnly; SameSite=Strict; Max-Age=0${seguro}`);
+}
+
+/** Email da sessão válida, ou null. A conta tem de continuar a existir. */
+export function sessao(req) {
+  const m = String(req.headers.cookie || '').match(/(?:^|;\s*)gi_admin=([^;]+)/);
+  if (!m || !SEGREDO) return null;
+  const [emailB64, fim, assinatura] = m[1].split('.');
+  if (!emailB64 || !fim || !assinatura) return null;
+  const esperada = Buffer.from(assinar(`${emailB64}.${fim}`));
+  const recebida = Buffer.from(assinatura);
+  if (esperada.length !== recebida.length || !crypto.timingSafeEqual(esperada, recebida)) return null;
+  if (Number(fim) < Date.now() / 1000) return null;
+  const email = Buffer.from(emailB64, 'base64url').toString();
+  return utilizadores().has(email) ? email : null;
+}
+
+// ---------- GitHub ----------
+
+export async function github(caminho, opcoes = {}) {
+  const r = await fetch(`https://api.github.com/repos/${REPO}${caminho}`, {
+    ...opcoes,
+    headers: {
+      Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
+      Accept: 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+      'User-Agent': 'painel-galerias-impacto',
+      ...(opcoes.body ? { 'Content-Type': 'application/json' } : {}),
+    },
+    signal: AbortSignal.timeout(15000),
+  });
+  const dados = await r.json().catch(() => ({}));
+  if (!r.ok) {
+    const erro = new Error(`GitHub ${r.status} em ${caminho}: ${dados.message || ''}`);
+    erro.estado = r.status;
+    throw erro;
+  }
+  return dados;
+}
+
+/** Último commit do ramo e a lista de ficheiros (caminho → sha do conteúdo). */
+export async function estadoAtual() {
+  const ref = await github(`/git/ref/heads/${RAMO}`);
+  const commit = ref.object.sha;
+  return { commit, ficheiros: await ficheirosDe(commit) };
+}
+
+export async function ficheirosDe(commit) {
+  const c = await github(`/git/commits/${commit}`);
+  const arvore = await github(`/git/trees/${c.tree.sha}?recursive=1`);
+  if (arvore.truncated) throw new Error('Árvore do repositório truncada pelo GitHub');
+  const ficheiros = new Map();
+  for (const e of arvore.tree) if (e.type === 'blob') ficheiros.set(e.path, e.sha);
+  return ficheiros;
+}
+
+export async function lerJson(sha) {
+  const b = await github(`/git/blobs/${sha}`);
+  return JSON.parse(Buffer.from(b.content, 'base64').toString('utf8'));
+}
+
+// ---------- Categorias (lidas dos ficheiros de navegação, a fonte única) ----------
+
+/**
+ * Pares categoria → subcategorias de produto, a partir do texto de src/data/navegacao.ts
+ * (ficam de fora as subcategorias com href, que ligam para fora do catálogo).
+ * O `check` confirma que esta leitura bate certo com o próprio navegacao.ts (scripts/regras.mjs).
+ */
+export function lerCategoriasCatalogo(texto) {
+  const bloco = texto.slice(texto.indexOf('export const categorias'), texto.indexOf('export const porMedida'));
+  const mapa = {};
+  let atual = null;
+  for (const linha of bloco.split(/\r?\n/)) {
+    const cat = linha.match(/^ {4}slug: '([a-z0-9-]+)',/);
+    if (cat) {
+      atual = cat[1];
+      mapa[atual] = [];
+      continue;
+    }
+    const sub = linha.match(/^ {6}\{ rotulo: '[^']*', slug: '([a-z0-9-]+)'( \}|, href)/);
+    if (sub && atual && sub[2] === ' }') mapa[atual].push(sub[1]);
+  }
+  return mapa;
+}
+
+/** Tipos de projeto, a partir do texto de src/data/projetos.ts. */
+export const lerCategoriasProjetos = (texto) => [...texto.matchAll(/\{ id: '([a-z0-9-]+)', nome: '/g)].map((m) => m[1]);
+
+let cache;
+export function categorias() {
+  cache ??= {
+    catalogo: lerCategoriasCatalogo(readFileSync(new URL('../../src/data/navegacao.ts', import.meta.url), 'utf8')),
+    projetos: lerCategoriasProjetos(readFileSync(new URL('../../src/data/projetos.ts', import.meta.url), 'utf8')),
+  };
+  return cache;
+}
+
+// ---------- Validação ----------
+
+const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const NOME_FOTO = /^[a-z0-9]+(?:-[a-z0-9]+)*$/; // sem "_" no início: _heroi e _ajuda são da LT
+
+function texto(v, campo, min, max, erros) {
+  if (typeof v !== 'string') return erros.push(`${campo}: em falta`), '';
+  const t = v.replace(/\s+/g, ' ').trim();
+  if (t.length < min) erros.push(`${campo}: demasiado curto`);
+  if (t.length > max) erros.push(`${campo}: demasiado longo (máx. ${max})`);
+  if (/[<>]/.test(t)) erros.push(`${campo}: não pode ter os sinais < ou >`);
+  return t;
+}
+
+function lista(v, campo, max, erros) {
+  if (!Array.isArray(v)) return erros.push(`${campo}: tem de ser uma lista`), [];
+  if (v.length > max) erros.push(`${campo}: demasiados (máx. ${max})`);
+  return v.slice(0, max);
+}
+
+/**
+ * Valida e normaliza cada ficheiro de conteúdo. `existe(caminho)` diz se uma foto existe
+ * (no repositório ou nas fotos novas deste envio). Devolve { dados, erros }.
+ */
+export const validar = {
+  produtos(v, existe) {
+    const erros = [];
+    const { catalogo } = categorias();
+    const slugs = new Set();
+    const dados = lista(v, 'Produtos', 3000, erros).map((p, i) => {
+      const onde = `Produto ${i + 1}`;
+      if (!p || typeof p !== 'object') return erros.push(`${onde}: inválido`), null;
+      const nome = texto(p.nome, `${onde} (nome)`, 2, 120, erros);
+      const o = { slug: String(p.slug || ''), nome, categoria: String(p.categoria || ''), subcategoria: String(p.subcategoria || '') };
+      if (!SLUG.test(o.slug) || o.slug.length > 90) erros.push(`${nome || onde}: endereço inválido`);
+      if (slugs.has(o.slug)) erros.push(`${nome}: endereço repetido (${o.slug})`);
+      slugs.add(o.slug);
+      if (!catalogo[o.categoria]?.includes(o.subcategoria)) erros.push(`${nome}: categoria ou subcategoria inválida`);
+      const fotos = [p.foto, ...lista(p.galeria ?? [], `${nome} (galeria)`, 40, erros)];
+      for (const f of fotos) {
+        if (typeof f !== 'string' || !NOME_FOTO.test(f)) erros.push(`${nome}: nome de foto inválido`);
+        else if (!existe(`${PASTA_PRODUTOS}${o.categoria}/${f}.jpg`)) erros.push(`${nome}: foto em falta (${f})`);
+      }
+      o.foto = p.foto;
+      if (p.etiqueta !== undefined) {
+        if (p.etiqueta !== 'Novidade') erros.push(`${nome}: etiqueta inválida`);
+        o.etiqueta = 'Novidade';
+      }
+      if (p.galeria?.length) o.galeria = p.galeria;
+      if (p.caracteristicas?.length) {
+        o.caracteristicas = lista(p.caracteristicas, `${nome} (características)`, 40, erros).map((c, j) =>
+          texto(c, `${nome} (característica ${j + 1})`, 1, 300, erros),
+        );
+      }
+      return o;
+    });
+    return { dados, erros };
+  },
+
+  projetos(v, existe) {
+    const erros = [];
+    const tipos = categorias().projetos;
+    const dados = lista(v, 'Projetos', 1000, erros).map((p, i) => {
+      const onde = `Projeto ${i + 1}`;
+      if (!p || typeof p !== 'object') return erros.push(`${onde}: inválido`), null;
+      if (typeof p.foto !== 'string' || !/^projeto-\d+$/.test(p.foto)) erros.push(`${onde}: nome de foto inválido`);
+      else if (!existe(`${PASTA_PROJETOS}${p.foto}.jpg`)) erros.push(`${onde}: foto em falta (${p.foto})`);
+      if (!tipos.includes(p.categoria)) erros.push(`${onde}: tipo inválido`);
+      return { foto: p.foto, categoria: p.categoria };
+    });
+    return { dados, erros };
+  },
+
+  testemunhos(v) {
+    const erros = [];
+    const dados = lista(v, 'Testemunhos', 100, erros).map((t, i) => {
+      const onde = `Testemunho ${i + 1}`;
+      if (!t || typeof t !== 'object') return erros.push(`${onde}: inválido`), null;
+      const o = { texto: texto(t.texto, `${onde} (texto)`, 10, 1500, erros), autor: texto(t.autor, `${onde} (nome)`, 2, 80, erros) };
+      if (t.contexto) o.contexto = texto(t.contexto, `${onde} (o que comprou)`, 2, 80, erros);
+      return o;
+    });
+    return { dados, erros };
+  },
+
+  textos(v) {
+    const erros = [];
+    if (!v || typeof v !== 'object' || !v.inicio || !v.horario) return { dados: null, erros: ['Textos: inválidos'] };
+    const dados = {
+      inicio: {
+        sobretitulo: texto(v.inicio.sobretitulo, 'Topo da página inicial (sobretítulo)', 2, 60, erros),
+        titulo: texto(v.inicio.titulo, 'Topo da página inicial (título)', 2, 60, erros),
+        apoio: texto(v.inicio.apoio, 'Topo da página inicial (frase)', 2, 160, erros),
+      },
+      horario: {
+        linhas: lista(v.horario.linhas, 'Horário', 5, erros).map((l, j) => texto(l, `Horário (linha ${j + 1})`, 2, 120, erros)),
+        notaOrcamentos: texto(v.horario.notaOrcamentos, 'Horário (nota dos orçamentos)', 2, 300, erros),
+      },
+    };
+    if (!dados.horario.linhas.length) erros.push('Horário: pelo menos uma linha');
+    return { dados, erros };
+  },
+};
+
+/** Caminhos permitidos para fotos novas. */
+export function caminhoFotoValido(caminho) {
+  const m = String(caminho).match(/^src\/assets\/(?:produtos\/([a-z0-9-]+)\/([a-z0-9-]+)|projetos\/(projeto-\d+))\.jpg$/);
+  if (!m) return false;
+  if (m[1]) return Boolean(categorias().catalogo[m[1]]) && NOME_FOTO.test(m[2]);
+  return true;
+}

@@ -5,6 +5,14 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-058 · 2026-12-15 · Painel: ajustes à D-057
+**Decisão do Celso:** o topo das páginas de categoria não fica editável. Não tem frase, só o nome da categoria, que vem do menu e fica com a LT. No painel, a cliente edita o topo da homepage (sobretítulo, título, frase) e o horário.
+- **Publicar:** um só botão no topo junta todas as alterações num commit (uma reconstrução do site), em vez de um botão por produto como no esboço 32.
+- **Ordem:** muda-se com botões (subir/descer, ◀ ▶), não arrastando.
+- **Categoria de um produto:** fixa depois de ter fotos (as fotos ficam na pasta da categoria); para mudar, cria-se o produto de novo.
+
+---
+
 ### D-057 · 2026-12-15 · Backoffice próprio em vez do Sanity (esboço 32; substitui D-045)
 **Decisão do Celso:** aprovado o [esboço 32](design/esbocos/32-backoffice-proprio.html). O painel da cliente é nosso, para não depender de mais um serviço externo; comparado com o Sanity, o WordPress e o Wix.
 - **Como funciona:** `/admin` no próprio site; ao "Publicar", uma função da Vercel grava no GitHub e a Vercel reconstrói o site (~1,5 min). Sem base de dados: produtos, projetos, testemunhos e textos passam para ficheiros de dados no projeto. O histórico do git permite desfazer qualquer alteração.
