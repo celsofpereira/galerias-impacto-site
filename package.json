@@ -8,34 +8,19 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/sincronizar-sanity.mjs && npm run check && astro build",
+    "build": "npm run check && astro build",
     "preview": "astro preview --port 4400",
     "check": "astro check && node scripts/regras.mjs",
     "verificar": "node scripts/verificar.mjs",
-    "migrar-sanity": "node scripts/migrar-para-sanity.mjs",
     "recortar": "python scripts/recortar-fotos.py --rever"
   },
   "dependencies": {
-    "@astrojs/react": "^7.1.10",
     "@astrojs/sitemap": "^3.7.4",
     "@fontsource/poppins": "^5.3.0",
-    "@sanity/astro": "^4.1.2",
-    "@sanity/client": "^8.18.0",
-    "@sanity/image-url": "^2.2.0",
-    "@sanity/locale-pt-pt": "^1.1.39",
-    "@sanity/orderable-document-list": "^3.0.2",
-    "astro": "^7.4.4",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "react-is": "^19.3.1",
-    "sanity": "^7.0.0",
-    "styled-components": "^6.7.0"
+    "astro": "^7.4.4"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@types/react": "^19.3.4",
-    "@types/react-dom": "^19.3.0",
-    "lexorank": "^1.0.5",
     "typescript": "^6.0.3"
   }
 }

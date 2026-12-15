@@ -25,7 +25,3 @@ npm-debug.log*
 
 # Fotos em bruto do cliente (1,6 GB): só entram no site as versões tratadas em src/assets
 Fotos/
-
-# Conteúdo descarregado do Sanity no build (scripts/sincronizar-sanity.mjs, D-045)
-src/data/sanity/
-src/assets/sanity/

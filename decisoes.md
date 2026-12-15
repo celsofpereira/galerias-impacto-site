@@ -5,6 +5,17 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-057 · 2026-12-15 · Backoffice próprio em vez do Sanity (esboço 32; substitui D-045)
+**Decisão do Celso:** aprovado o [esboço 32](design/esbocos/32-backoffice-proprio.html). O painel da cliente é nosso, para não depender de mais um serviço externo; comparado com o Sanity, o WordPress e o Wix.
+- **Como funciona:** `/admin` no próprio site; ao "Publicar", uma função da Vercel grava no GitHub e a Vercel reconstrói o site (~1,5 min). Sem base de dados: produtos, projetos, testemunhos e textos passam para ficheiros de dados no projeto. O histórico do git permite desfazer qualquer alteração.
+- **Entrada:** email e palavra-passe, uma conta por pessoa (1 da loja + 1 da LT), palavras-passe cifradas nas variáveis da Vercel, bloqueio de 15 min após 5 tentativas, sessão de 7 dias.
+- **A cliente gere:** produtos (nome, categoria, subcategoria, fotos, características, "Novidade", ordem, retirar), projetos (foto, tipo, ordem), testemunhos, e os textos do topo da homepage e das páginas de categoria e o horário da loja. Categorias, menu e restantes textos ficam com a LT.
+- **Fotos:** reduzidas a 1600 px no browser antes do envio. O recorte (D-053) não corre na Vercel: a foto nova entra com fundo branco e o recorte faz-se depois (`npm run recortar`).
+- **Segurança:** chave do GitHub só na Vercel, com escrita apenas neste repositório; o painel só grava nos ficheiros de conteúdo e nas pastas de fotos e valida cada campo.
+- **Sai o Sanity:** esquemas, scripts, pacotes e a ligação no `astro.config.mjs`.
+
+---
+
 ### D-056 · 2026-12-15 · Sem blog (resolve P-38)
 **Decisão do Celso:** o site não tem blog. O site atual também não tem (o sitemap não tem artigos e `/blog` dá 404); a página `/artigos-descanso` é uma categoria de colchões vazia da loja Wix, não um blog, e fica sem 301 (no lançamento dá 404).
 

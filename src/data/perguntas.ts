@@ -1,7 +1,7 @@
 /*
  * Perguntas frequentes — esboço 17 aprovado (D-033). O site atual não tem FAQ (P-28):
  * perguntas e redação aprovadas pelo Celso; as respostas usam só factos do site.
- * Morada e horário vêm de loja.ts. Passa para o Sanity com o resto (P-37).
+ * Morada e horário vêm de loja.ts.
  */
 import { loja } from './loja';
 

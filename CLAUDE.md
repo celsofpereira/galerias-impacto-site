@@ -29,7 +29,7 @@ Site para **Galerias Impacto** (projeto Compasso).
 ## Stack
 Decisão D-010 em `decisoes.md`.
 - **Astro** (site estático) — páginas em `src/pages/`, layouts em `src/layouts/`, componentes em `src/components/`.
-- **Sanity** como CMS (D-045): painel em `/admin`, esquemas em `sanity/`, ligação só ativa com `PUBLIC_SANITY_PROJECT_ID`; por ligar ao conteúdo (P-37). Variáveis em `.env` (modelo em `.env.example`).
+- **Backoffice próprio** (D-057, substitui o Sanity): painel em `/admin` que grava no GitHub pelas funções da Vercel; a Vercel reconstrói o site. Produtos, projetos e testemunhos vivem em `src/conteudo/*.json` (o painel escreve lá; à mão, só com o mesmo formato). Variáveis em `.env` (modelo em `.env.example`).
 - **Vercel** (D-027, substitui a Netlify) — configuração em `vercel.json`: 301 dos URLs antigos (lista em `memory.md`) e `X-Robots-Tag: noindex` enquanto o site está em testes. Formulários (D-054): `api/contacto.js` (função da Vercel; variáveis `WEBHOOK_CONTACTO`, `SEGREDO_CONTACTO`, `TOKEN_WEBHOOK_CONTACTO`) → fluxo n8n "[Site Galerias Impacto] Pedidos do site" → email da loja + LT Go Data; no browser, `src/scripts/formularios.ts` com `<form data-enviar>`.
 - **Plausible** — carregado no `Base.astro` só se `PUBLIC_PLAUSIBLE_DOMAIN` estiver definido.
 - **Estilos:** `src/styles/global.css` importa `design/tokens.css` (fonte única) e a Poppins via `@fontsource` (sem Google Fonts). CSS com âmbito nos componentes `.astro`; sem framework de CSS.
@@ -38,6 +38,6 @@ Decisão D-010 em `decisoes.md`.
 
 ## Comandos
 `package.json` tem a lista. O que não se vê lá:
-- `npm run build` corre primeiro `scripts/sincronizar-sanity.mjs` (com `PUBLIC_SANITY_PROJECT_ID`, descarrega do Sanity os produtos, projetos e testemunhos para `src/data/sanity/` e `src/assets/sanity/`, fora do git; sem ele, usa as listas locais) e depois o `check` (tipos + `scripts/regras.mjs`: cores e cantos fora dos tokens, dados da loja escritos à mão). A Vercel usa o mesmo comando, por isso um erro bloqueia a publicação. Exceção numa linha: `/* permitido: motivo */`.
+- `npm run build` corre primeiro o `check` (tipos + `scripts/regras.mjs`: cores e cantos fora dos tokens, dados da loja escritos à mão). A Vercel usa o mesmo comando, por isso um erro bloqueia a publicação. Exceção numa linha: `/* permitido: motivo */`.
 - `npm run verificar -- inspiracao "pesquisa?q=relax"`: teste de transbordo a 390px e capturas (computador e telemóvel) de cada rota. Precisa do build e do `npm run preview` (porta 4400). As cópias de teste ficam em `dist/x-verificar/` e o build seguinte apaga-as.
 - `npm run recortar`: recorta com o rembg (Python) as fotos de produto de fundo branco novas para `src/assets/recortes/` e gera folhas de contacto em %TEMP% para rever; os que falham vão para `EXCLUIDAS` no script (D-053). Precisa de `pip install "rembg[cpu]" "numpy<2.3"`: o numpy 2.3+ é bloqueado pelo Controlo Inteligente de Aplicações do Windows, que fica ligado.

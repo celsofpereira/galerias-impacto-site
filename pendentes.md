@@ -14,7 +14,7 @@ O que falta decidir, receber ou fazer. Quando um ponto fica resolvido, regista-s
 | P-02 | **Aprovação da mockup da homepage** (v2) | Cliente | Registar a data e as alterações pedidas. |
 | P-04 | **Catálogo:** quantos produtos e categorias? Há exportação ou ficheiro? | Cliente | Define o modelo de dados e o esforço de migração. |
 | P-05 | **Domínio:** está nas Páginas Amarelas | Cliente | A Ana dá ao Celso os dados das Páginas Amarelas para passar o domínio para as Galerias Impacto. Resolver a situação com as Páginas Amarelas. O alojamento já está decidido (Netlify, D-010). |
-| P-37 | **Backoffice com login (Sanity Studio)** para o cliente gerir o site | LT | D-045: Sanity grátis na conta da LT, todos administradores, em `/admin`; fase 1 com produtos, projetos e testemunhos (esquemas, migração e leitura no build feitos: `npm run migrar-sanity`, `scripts/sincronizar-sanity.mjs`). **Falta:** criar o projeto Sanity e enviar o Project ID, correr a migração, pôr o Project ID na Vercel, reconstrução automática a cada "Publicar" (deploy hook + webhook), convidar o cliente e guia de uso. **Fase 2:** textos das páginas, blog (P-38), fotos do herói, promoções. |
+| P-37 | **Backoffice próprio** para o cliente gerir o site (D-057, esboço 32; substitui o Sanity da D-045) | LT | Em construção: conteúdo em ficheiros de dados, painel em `/admin`, funções da Vercel (entrar, gravar no GitHub, fotos). **Falta do Celso:** chave do GitHub e variáveis na Vercel (passo a passo meu). |
 
 ## 🟠 Necessários antes do lançamento
 

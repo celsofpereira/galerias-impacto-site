@@ -1,0 +1,3285 @@
+[
+  {
+    "slug": "cadeirao-trade",
+    "nome": "Cadeirão Trade",
+    "categoria": "sofas",
+    "subcategoria": "cadeiroes-poltronas-e-pufes",
+    "foto": "cadeirao-trade",
+    "galeria": [
+      "cadeirao-trade-2",
+      "cadeirao-trade-3",
+      "cadeirao-trade-4",
+      "cadeirao-trade-5",
+      "cadeirao-trade-6",
+      "cadeirao-trade-7",
+      "cadeirao-trade-8",
+      "cadeirao-trade-9",
+      "cadeirao-trade-10",
+      "cadeirao-trade-11",
+      "cadeirao-trade-12",
+      "cadeirao-trade-13",
+      "cadeirao-trade-14"
+    ]
+  },
+  {
+    "slug": "cadeirao-times",
+    "nome": "Cadeirão Times",
+    "categoria": "sofas",
+    "subcategoria": "cadeiroes-poltronas-e-pufes",
+    "foto": "cadeirao-times",
+    "galeria": [
+      "cadeirao-times-2",
+      "cadeirao-times-3",
+      "cadeirao-times-4",
+      "cadeirao-times-5"
+    ]
+  },
+  {
+    "slug": "cadeirao-neptuno",
+    "nome": "Cadeirão Neptuno",
+    "categoria": "sofas",
+    "subcategoria": "cadeiroes-poltronas-e-pufes",
+    "foto": "cadeirao-neptuno",
+    "galeria": [
+      "cadeirao-neptuno-2",
+      "cadeirao-neptuno-3",
+      "cadeirao-neptuno-4",
+      "cadeirao-neptuno-5",
+      "cadeirao-neptuno-6",
+      "cadeirao-neptuno-7"
+    ]
+  },
+  {
+    "slug": "cadeirao-home",
+    "nome": "Cadeirão Home",
+    "categoria": "sofas",
+    "subcategoria": "cadeiroes-poltronas-e-pufes",
+    "foto": "cadeirao-home",
+    "galeria": [
+      "cadeirao-home-2",
+      "cadeirao-home-3",
+      "cadeirao-home-4",
+      "cadeirao-home-5",
+      "cadeirao-home-6",
+      "cadeirao-home-7",
+      "cadeirao-home-8",
+      "cadeirao-home-9",
+      "cadeirao-home-10",
+      "cadeirao-home-11",
+      "cadeirao-home-12"
+    ]
+  },
+  {
+    "slug": "cadeirao-vienna",
+    "nome": "Cadeirão Vienna",
+    "categoria": "sofas",
+    "subcategoria": "cadeiroes-poltronas-e-pufes",
+    "foto": "cadeirao-vienna",
+    "galeria": [
+      "cadeirao-vienna-2",
+      "cadeirao-vienna-3"
+    ]
+  },
+  {
+    "slug": "sofa-zeller",
+    "nome": "Sofá Zeller",
+    "categoria": "sofas",
+    "subcategoria": "chaiselongs-e-sofas-de-canto",
+    "foto": "sofa-zeller",
+    "galeria": [
+      "sofa-zeller-2"
+    ]
+  },
+  {
+    "slug": "sofa-trevor",
+    "nome": "Sofá Trevor",
+    "categoria": "sofas",
+    "subcategoria": "sofas-cama",
+    "foto": "sofa-trevor",
+    "galeria": [
+      "sofa-trevor-2"
+    ]
+  },
+  {
+    "slug": "sofa-stuart",
+    "nome": "Sofá Stuart",
+    "categoria": "sofas",
+    "subcategoria": "chaiselongs-e-sofas-de-canto",
+    "foto": "sofa-stuart"
+  },
+  {
+    "slug": "sofa-argo",
+    "nome": "Sofá Argo 3 lugares com 2 pufes",
+    "categoria": "sofas",
+    "subcategoria": "sofas-3-e-2-lugares",
+    "foto": "sofa-argo",
+    "galeria": [
+      "sofa-argo-2",
+      "sofa-argo-3"
+    ]
+  },
+  {
+    "slug": "sofa-robson",
+    "nome": "Sofá Robson",
+    "categoria": "sofas",
+    "subcategoria": "chaiselongs-e-sofas-de-canto",
+    "foto": "sofa-robson",
+    "galeria": [
+      "sofa-robson-2"
+    ]
+  },
+  {
+    "slug": "sofa-canto-marli",
+    "nome": "Sofá de canto Marli com terminal",
+    "categoria": "sofas",
+    "subcategoria": "chaiselongs-e-sofas-de-canto",
+    "foto": "sofa-canto-marli",
+    "galeria": [
+      "sofa-canto-marli-2"
+    ]
+  },
+  {
+    "slug": "cadeirao-lion",
+    "nome": "Cadeirão Lion",
+    "categoria": "sofas",
+    "subcategoria": "cadeiroes-poltronas-e-pufes",
+    "foto": "cadeirao-lion"
+  },
+  {
+    "slug": "sofa-luna",
+    "nome": "Sofá Luna 3+2 lugares + chaise com 2 pufes",
+    "categoria": "sofas",
+    "subcategoria": "chaiselongs-e-sofas-de-canto",
+    "foto": "sofa-luna",
+    "galeria": [
+      "sofa-luna-2",
+      "sofa-luna-3"
+    ],
+    "caracteristicas": [
+      "Costas reclináveis",
+      "Assento deslizante",
+      "Baú integrado no modelo chaise",
+      "2 almofadas decorativas incluídas no mod. chaise",
+      "Várias cores, tecidos e sintéticos"
+    ]
+  },
+  {
+    "slug": "sofa-dennis",
+    "nome": "Sofá Dennis 3+2 + canto",
+    "categoria": "sofas",
+    "subcategoria": "chaiselongs-e-sofas-de-canto",
+    "foto": "sofa-dennis",
+    "galeria": [
+      "sofa-dennis-2",
+      "sofa-dennis-3",
+      "sofa-dennis-4"
+    ]
+  },
+  {
+    "slug": "sofa-sirio",
+    "nome": "Sofá Sírio 3+2+1 lugares + canto",
+    "categoria": "sofas",
+    "subcategoria": "chaiselongs-e-sofas-de-canto",
+    "foto": "sofa-sirio",
+    "galeria": [
+      "sofa-sirio-2",
+      "sofa-sirio-3",
+      "sofa-sirio-4",
+      "sofa-sirio-5"
+    ]
+  },
+  {
+    "slug": "sofa-karol",
+    "nome": "Sofá Karol – canto modular XXL + chaise + 3+2 lugares + terminal",
+    "categoria": "sofas",
+    "subcategoria": "chaiselongs-e-sofas-de-canto",
+    "foto": "sofa-karol",
+    "galeria": [
+      "sofa-karol-2",
+      "sofa-karol-3",
+      "sofa-karol-4",
+      "sofa-karol-5",
+      "sofa-karol-6",
+      "sofa-karol-7",
+      "sofa-karol-8"
+    ],
+    "etiqueta": "Novidade",
+    "caracteristicas": [
+      "Almofadas decorativas incluídas",
+      "Várias cores, tecidos e sintéticos"
+    ]
+  },
+  {
+    "slug": "cadeirao-cupido",
+    "nome": "Cadeirão Cupido",
+    "categoria": "sofas",
+    "subcategoria": "cadeiroes-poltronas-e-pufes",
+    "foto": "cadeirao-cupido"
+  },
+  {
+    "slug": "cadeirao-connor",
+    "nome": "Cadeirão Connor",
+    "categoria": "sofas",
+    "subcategoria": "cadeiroes-poltronas-e-pufes",
+    "foto": "cadeirao-connor",
+    "galeria": [
+      "cadeirao-connor-2"
+    ]
+  },
+  {
+    "slug": "cadeirao-relax-alma",
+    "nome": "Cadeirão relax Alma",
+    "categoria": "sofas",
+    "subcategoria": "cadeiroes-relax-e-elevatorios",
+    "foto": "cadeirao-relax-alma"
+  },
+  {
+    "slug": "cadeirao-relax-bali",
+    "nome": "Cadeirão relax Bali",
+    "categoria": "sofas",
+    "subcategoria": "cadeiroes-relax-e-elevatorios",
+    "foto": "cadeirao-relax-bali",
+    "galeria": [
+      "cadeirao-relax-bali-2",
+      "cadeirao-relax-bali-3",
+      "cadeirao-relax-bali-4",
+      "cadeirao-relax-bali-5",
+      "cadeirao-relax-bali-6",
+      "cadeirao-relax-bali-7",
+      "cadeirao-relax-bali-8"
+    ]
+  },
+  {
+    "slug": "cadeirao-relax-baltic",
+    "nome": "Cadeirão relax Baltic",
+    "categoria": "sofas",
+    "subcategoria": "cadeiroes-relax-e-elevatorios",
+    "foto": "cadeirao-relax-baltic"
+  },
+  {
+    "slug": "cadeirao-relax-bilbao",
+    "nome": "Cadeirão relax Bilbao",
+    "categoria": "sofas",
+    "subcategoria": "cadeiroes-relax-e-elevatorios",
+    "foto": "cadeirao-relax-bilbao",
+    "galeria": [
+      "cadeirao-relax-bilbao-2",
+      "cadeirao-relax-bilbao-3"
+    ]
+  },
+  {
+    "slug": "cadeirao-relax-boston",
+    "nome": "Cadeirão relax Boston",
+    "categoria": "sofas",
+    "subcategoria": "cadeiroes-relax-e-elevatorios",
+    "foto": "cadeirao-relax-boston",
+    "galeria": [
+      "cadeirao-relax-boston-2",
+      "cadeirao-relax-boston-3",
+      "cadeirao-relax-boston-4",
+      "cadeirao-relax-boston-5",
+      "cadeirao-relax-boston-6",
+      "cadeirao-relax-boston-7",
+      "cadeirao-relax-boston-8"
+    ]
+  },
+  {
+    "slug": "cadeirao-relax-capri",
+    "nome": "Cadeirão relax Capri",
+    "categoria": "sofas",
+    "subcategoria": "cadeiroes-relax-e-elevatorios",
+    "foto": "cadeirao-relax-capri",
+    "galeria": [
+      "cadeirao-relax-capri-2"
+    ]
+  },
+  {
+    "slug": "cadeirao-relax-cielo",
+    "nome": "Cadeirão relax Cielo",
+    "categoria": "sofas",
+    "subcategoria": "cadeiroes-relax-e-elevatorios",
+    "foto": "cadeirao-relax-cielo"
+  },
+  {
+    "slug": "cadeirao-relax-cordoba",
+    "nome": "Cadeirão relax Córdoba",
+    "categoria": "sofas",
+    "subcategoria": "cadeiroes-relax-e-elevatorios",
+    "foto": "cadeirao-relax-cordoba",
+    "galeria": [
+      "cadeirao-relax-cordoba-2",
+      "cadeirao-relax-cordoba-3",
+      "cadeirao-relax-cordoba-4",
+      "cadeirao-relax-cordoba-5",
+      "cadeirao-relax-cordoba-6",
+      "cadeirao-relax-cordoba-7"
+    ]
+  },
+  {
+    "slug": "cadeirao-relax-diana",
+    "nome": "Cadeirão relax Diana",
+    "categoria": "sofas",
+    "subcategoria": "cadeiroes-relax-e-elevatorios",
+    "foto": "cadeirao-relax-diana"
+  },
+  {
+    "slug": "cadeirao-relax-goya",
+    "nome": "Cadeirão relax Goya",
+    "categoria": "sofas",
+    "subcategoria": "cadeiroes-relax-e-elevatorios",
+    "foto": "cadeirao-relax-goya",
+    "galeria": [
+      "cadeirao-relax-goya-2",
+      "cadeirao-relax-goya-3",
+      "cadeirao-relax-goya-4",
+      "cadeirao-relax-goya-5",
+      "cadeirao-relax-goya-6",
+      "cadeirao-relax-goya-7"
+    ]
+  },
+  {
+    "slug": "cadeirao-relax-hercules",
+    "nome": "Cadeirão relax Hércules",
+    "categoria": "sofas",
+    "subcategoria": "cadeiroes-relax-e-elevatorios",
+    "foto": "cadeirao-relax-hercules",
+    "galeria": [
+      "cadeirao-relax-hercules-2",
+      "cadeirao-relax-hercules-3",
+      "cadeirao-relax-hercules-4",
+      "cadeirao-relax-hercules-5",
+      "cadeirao-relax-hercules-6",
+      "cadeirao-relax-hercules-7",
+      "cadeirao-relax-hercules-8"
+    ]
+  },
+  {
+    "slug": "cadeirao-relax-iris",
+    "nome": "Cadeirão relax Iris",
+    "categoria": "sofas",
+    "subcategoria": "cadeiroes-relax-e-elevatorios",
+    "foto": "cadeirao-relax-iris",
+    "galeria": [
+      "cadeirao-relax-iris-2",
+      "cadeirao-relax-iris-3",
+      "cadeirao-relax-iris-4",
+      "cadeirao-relax-iris-5",
+      "cadeirao-relax-iris-6",
+      "cadeirao-relax-iris-7",
+      "cadeirao-relax-iris-8"
+    ]
+  },
+  {
+    "slug": "cadeirao-relax-jupiter",
+    "nome": "Cadeirão relax Júpiter",
+    "categoria": "sofas",
+    "subcategoria": "cadeiroes-relax-e-elevatorios",
+    "foto": "cadeirao-relax-jupiter",
+    "galeria": [
+      "cadeirao-relax-jupiter-2",
+      "cadeirao-relax-jupiter-3",
+      "cadeirao-relax-jupiter-4",
+      "cadeirao-relax-jupiter-5",
+      "cadeirao-relax-jupiter-6",
+      "cadeirao-relax-jupiter-7",
+      "cadeirao-relax-jupiter-8"
+    ]
+  },
+  {
+    "slug": "cadeirao-relax-lara",
+    "nome": "Cadeirão relax Lara",
+    "categoria": "sofas",
+    "subcategoria": "cadeiroes-relax-e-elevatorios",
+    "foto": "cadeirao-relax-lara",
+    "galeria": [
+      "cadeirao-relax-lara-2",
+      "cadeirao-relax-lara-3",
+      "cadeirao-relax-lara-4",
+      "cadeirao-relax-lara-5"
+    ]
+  },
+  {
+    "slug": "cadeirao-relax-leonardo",
+    "nome": "Cadeirão relax Leonardo",
+    "categoria": "sofas",
+    "subcategoria": "cadeiroes-relax-e-elevatorios",
+    "foto": "cadeirao-relax-leonardo",
+    "galeria": [
+      "cadeirao-relax-leonardo-2",
+      "cadeirao-relax-leonardo-3",
+      "cadeirao-relax-leonardo-4"
+    ]
+  },
+  {
+    "slug": "cadeirao-relax-lisboa",
+    "nome": "Cadeirão relax Lisboa",
+    "categoria": "sofas",
+    "subcategoria": "cadeiroes-relax-e-elevatorios",
+    "foto": "cadeirao-relax-lisboa",
+    "galeria": [
+      "cadeirao-relax-lisboa-2",
+      "cadeirao-relax-lisboa-3",
+      "cadeirao-relax-lisboa-4",
+      "cadeirao-relax-lisboa-5",
+      "cadeirao-relax-lisboa-6",
+      "cadeirao-relax-lisboa-7"
+    ]
+  },
+  {
+    "slug": "cadeirao-relax-luxor",
+    "nome": "Cadeirão relax Lúxor",
+    "categoria": "sofas",
+    "subcategoria": "cadeiroes-relax-e-elevatorios",
+    "foto": "cadeirao-relax-luxor",
+    "galeria": [
+      "cadeirao-relax-luxor-2",
+      "cadeirao-relax-luxor-3",
+      "cadeirao-relax-luxor-4",
+      "cadeirao-relax-luxor-5",
+      "cadeirao-relax-luxor-6"
+    ]
+  },
+  {
+    "slug": "cadeirao-relax-monaco",
+    "nome": "Cadeirão relax Mónaco",
+    "categoria": "sofas",
+    "subcategoria": "cadeiroes-relax-e-elevatorios",
+    "foto": "cadeirao-relax-monaco",
+    "galeria": [
+      "cadeirao-relax-monaco-2"
+    ]
+  },
+  {
+    "slug": "cadeirao-relax-neo",
+    "nome": "Cadeirão relax Neo",
+    "categoria": "sofas",
+    "subcategoria": "cadeiroes-relax-e-elevatorios",
+    "foto": "cadeirao-relax-neo",
+    "galeria": [
+      "cadeirao-relax-neo-2",
+      "cadeirao-relax-neo-3",
+      "cadeirao-relax-neo-4",
+      "cadeirao-relax-neo-5",
+      "cadeirao-relax-neo-6",
+      "cadeirao-relax-neo-7",
+      "cadeirao-relax-neo-8"
+    ]
+  },
+  {
+    "slug": "cadeirao-relax-new-grecia",
+    "nome": "Cadeirão relax New Grecia",
+    "categoria": "sofas",
+    "subcategoria": "cadeiroes-relax-e-elevatorios",
+    "foto": "cadeirao-relax-new-grecia",
+    "galeria": [
+      "cadeirao-relax-new-grecia-2",
+      "cadeirao-relax-new-grecia-3",
+      "cadeirao-relax-new-grecia-4",
+      "cadeirao-relax-new-grecia-5"
+    ]
+  },
+  {
+    "slug": "cadeirao-relax-nordic",
+    "nome": "Cadeirão relax Nordic",
+    "categoria": "sofas",
+    "subcategoria": "cadeiroes-relax-e-elevatorios",
+    "foto": "cadeirao-relax-nordic",
+    "galeria": [
+      "cadeirao-relax-nordic-2",
+      "cadeirao-relax-nordic-3",
+      "cadeirao-relax-nordic-4",
+      "cadeirao-relax-nordic-5",
+      "cadeirao-relax-nordic-6",
+      "cadeirao-relax-nordic-7",
+      "cadeirao-relax-nordic-8"
+    ]
+  },
+  {
+    "slug": "cadeirao-relax-picasso",
+    "nome": "Cadeirão relax Picasso",
+    "categoria": "sofas",
+    "subcategoria": "cadeiroes-relax-e-elevatorios",
+    "foto": "cadeirao-relax-picasso",
+    "galeria": [
+      "cadeirao-relax-picasso-2",
+      "cadeirao-relax-picasso-3",
+      "cadeirao-relax-picasso-4",
+      "cadeirao-relax-picasso-5"
+    ]
+  },
+  {
+    "slug": "cadeirao-relax-toledo-xl",
+    "nome": "Cadeirão relax Toledo XL",
+    "categoria": "sofas",
+    "subcategoria": "cadeiroes-relax-e-elevatorios",
+    "foto": "cadeirao-relax-toledo-xl",
+    "galeria": [
+      "cadeirao-relax-toledo-xl-2",
+      "cadeirao-relax-toledo-xl-3",
+      "cadeirao-relax-toledo-xl-4"
+    ]
+  },
+  {
+    "slug": "cadeirao-relax-venecia",
+    "nome": "Cadeirão relax Venecia",
+    "categoria": "sofas",
+    "subcategoria": "cadeiroes-relax-e-elevatorios",
+    "foto": "cadeirao-relax-venecia",
+    "galeria": [
+      "cadeirao-relax-venecia-2",
+      "cadeirao-relax-venecia-3",
+      "cadeirao-relax-venecia-4",
+      "cadeirao-relax-venecia-5",
+      "cadeirao-relax-venecia-6",
+      "cadeirao-relax-venecia-7"
+    ]
+  },
+  {
+    "slug": "cadeirao-relax-venus",
+    "nome": "Cadeirão relax Vénus",
+    "categoria": "sofas",
+    "subcategoria": "cadeiroes-relax-e-elevatorios",
+    "foto": "cadeirao-relax-venus",
+    "galeria": [
+      "cadeirao-relax-venus-2",
+      "cadeirao-relax-venus-3",
+      "cadeirao-relax-venus-4",
+      "cadeirao-relax-venus-5",
+      "cadeirao-relax-venus-6",
+      "cadeirao-relax-venus-7"
+    ]
+  },
+  {
+    "slug": "cadeirao-dakota",
+    "nome": "Cadeirão Dakota",
+    "categoria": "sofas",
+    "subcategoria": "cadeiroes-poltronas-e-pufes",
+    "foto": "cadeirao-dakota",
+    "galeria": [
+      "cadeirao-dakota-2",
+      "cadeirao-dakota-3"
+    ]
+  },
+  {
+    "slug": "cadeirao-montana",
+    "nome": "Cadeirão Montana",
+    "categoria": "sofas",
+    "subcategoria": "cadeiroes-poltronas-e-pufes",
+    "foto": "cadeirao-montana",
+    "galeria": [
+      "cadeirao-montana-2",
+      "cadeirao-montana-3",
+      "cadeirao-montana-4"
+    ]
+  },
+  {
+    "slug": "sofa-aura",
+    "nome": "Sofá Aura",
+    "categoria": "sofas",
+    "subcategoria": "sofas-3-e-2-lugares",
+    "foto": "sofa-aura",
+    "galeria": [
+      "sofa-aura-2",
+      "sofa-aura-3",
+      "sofa-aura-4"
+    ]
+  },
+  {
+    "slug": "sofa-pure",
+    "nome": "Sofá Pure",
+    "categoria": "sofas",
+    "subcategoria": "sofas-3-e-2-lugares",
+    "foto": "sofa-pure"
+  },
+  {
+    "slug": "sofa-vita",
+    "nome": "Sofá Vita",
+    "categoria": "sofas",
+    "subcategoria": "sofas-3-e-2-lugares",
+    "foto": "sofa-vita",
+    "galeria": [
+      "sofa-vita-2",
+      "sofa-vita-3",
+      "sofa-vita-4"
+    ]
+  },
+  {
+    "slug": "sofa-zen",
+    "nome": "Sofá Zen",
+    "categoria": "sofas",
+    "subcategoria": "sofas-3-e-2-lugares",
+    "foto": "sofa-zen"
+  },
+  {
+    "slug": "sofa-toledo",
+    "nome": "Sofá Toledo",
+    "categoria": "sofas",
+    "subcategoria": "sofas-3-e-2-lugares",
+    "foto": "sofa-toledo"
+  },
+  {
+    "slug": "sofa-cama-fantasy",
+    "nome": "Sofá-cama Fantasy",
+    "categoria": "sofas",
+    "subcategoria": "sofas-cama",
+    "foto": "sofa-cama-fantasy",
+    "galeria": [
+      "sofa-cama-fantasy-2",
+      "sofa-cama-fantasy-3",
+      "sofa-cama-fantasy-4"
+    ]
+  },
+  {
+    "slug": "sofa-cama-fenix",
+    "nome": "Sofá-cama Fénix",
+    "categoria": "sofas",
+    "subcategoria": "sofas-cama",
+    "foto": "sofa-cama-fenix",
+    "galeria": [
+      "sofa-cama-fenix-2",
+      "sofa-cama-fenix-3",
+      "sofa-cama-fenix-4",
+      "sofa-cama-fenix-5",
+      "sofa-cama-fenix-6"
+    ]
+  },
+  {
+    "slug": "pufes-e-mesa-de-apoio",
+    "nome": "Pufes e mesa de apoio",
+    "categoria": "sofas",
+    "subcategoria": "cadeiroes-poltronas-e-pufes",
+    "foto": "pufes-e-mesa-de-apoio",
+    "galeria": [
+      "pufes-e-mesa-de-apoio-2",
+      "pufes-e-mesa-de-apoio-3",
+      "pufes-e-mesa-de-apoio-4"
+    ]
+  },
+  {
+    "slug": "pufe-mou",
+    "nome": "Pufe Mou",
+    "categoria": "sofas",
+    "subcategoria": "cadeiroes-poltronas-e-pufes",
+    "foto": "pufe-mou",
+    "galeria": [
+      "pufe-mou-2"
+    ]
+  },
+  {
+    "slug": "cadeirao-stick",
+    "nome": "Cadeirão Stick",
+    "categoria": "sofas",
+    "subcategoria": "cadeiroes-poltronas-e-pufes",
+    "foto": "cadeirao-stick",
+    "caracteristicas": [
+      "Várias cores, tecidos e sintéticos"
+    ]
+  },
+  {
+    "slug": "cadeirao-star",
+    "nome": "Cadeirão Star",
+    "categoria": "sofas",
+    "subcategoria": "cadeiroes-poltronas-e-pufes",
+    "foto": "cadeirao-star",
+    "caracteristicas": [
+      "Várias cores, tecidos e sintéticos"
+    ]
+  },
+  {
+    "slug": "cadeirao-loyd",
+    "nome": "Cadeirão Loyd",
+    "categoria": "sofas",
+    "subcategoria": "cadeiroes-poltronas-e-pufes",
+    "foto": "cadeirao-loyd",
+    "caracteristicas": [
+      "Várias cores, tecidos e sintéticos"
+    ]
+  },
+  {
+    "slug": "cadeirao-kent",
+    "nome": "Cadeirão Kent",
+    "categoria": "sofas",
+    "subcategoria": "cadeiroes-poltronas-e-pufes",
+    "foto": "cadeirao-kent",
+    "caracteristicas": [
+      "Várias cores, tecidos e sintéticos"
+    ]
+  },
+  {
+    "slug": "cadeirao-giro",
+    "nome": "Cadeirão Giro",
+    "categoria": "sofas",
+    "subcategoria": "cadeiroes-poltronas-e-pufes",
+    "foto": "cadeirao-giro",
+    "caracteristicas": [
+      "Várias cores, tecidos e sintéticos"
+    ]
+  },
+  {
+    "slug": "cadeirao-fredy",
+    "nome": "Cadeirão Fredy",
+    "categoria": "sofas",
+    "subcategoria": "cadeiroes-relax-e-elevatorios",
+    "foto": "cadeirao-fredy",
+    "galeria": [
+      "cadeirao-fredy-2"
+    ],
+    "caracteristicas": [
+      "Opções: relax manual, elétrico ou sénior",
+      "Várias cores, tecidos e sintéticos"
+    ]
+  },
+  {
+    "slug": "cadeirao-dover",
+    "nome": "Cadeirão Dover",
+    "categoria": "sofas",
+    "subcategoria": "cadeiroes-poltronas-e-pufes",
+    "foto": "cadeirao-dover",
+    "caracteristicas": [
+      "Várias cores, tecidos e sintéticos"
+    ]
+  },
+  {
+    "slug": "cadeirao-bent",
+    "nome": "Cadeirão Bent",
+    "categoria": "sofas",
+    "subcategoria": "cadeiroes-poltronas-e-pufes",
+    "foto": "cadeirao-bent",
+    "galeria": [
+      "cadeirao-bent-2"
+    ],
+    "caracteristicas": [
+      "Várias cores, tecidos e sintéticos"
+    ]
+  },
+  {
+    "slug": "sofa-oxford-3-lugares",
+    "nome": "Sofá Oxford 3 lugares",
+    "categoria": "sofas",
+    "subcategoria": "sofas-3-e-2-lugares",
+    "foto": "sofa-oxford-3-lugares",
+    "galeria": [
+      "sofa-oxford-3-lugares-2",
+      "sofa-oxford-3-lugares-3"
+    ],
+    "caracteristicas": [
+      "Várias cores"
+    ]
+  },
+  {
+    "slug": "sofa-luna-canto-3-lugares-banqueta",
+    "nome": "Sofá Luna canto + 3 lugares + banqueta",
+    "categoria": "sofas",
+    "subcategoria": "chaiselongs-e-sofas-de-canto",
+    "foto": "sofa-luna-canto-3-lugares-banqueta",
+    "galeria": [
+      "sofa-luna-canto-3-lugares-banqueta-2",
+      "sofa-luna-canto-3-lugares-banqueta-3",
+      "sofa-luna-canto-3-lugares-banqueta-4",
+      "sofa-luna-canto-3-lugares-banqueta-5",
+      "sofa-luna-canto-3-lugares-banqueta-6"
+    ],
+    "caracteristicas": [
+      "Várias cores e tecidos"
+    ]
+  },
+  {
+    "slug": "sofa-vidal-3-2-lugares-com-terminal",
+    "nome": "Sofá Vidal 3+2 lugares com terminal",
+    "categoria": "sofas",
+    "subcategoria": "sofas-3-e-2-lugares",
+    "foto": "sofa-vidal-3-2-lugares-com-terminal",
+    "galeria": [
+      "sofa-vidal-3-2-lugares-com-terminal-2",
+      "sofa-vidal-3-2-lugares-com-terminal-3"
+    ],
+    "caracteristicas": [
+      "Várias cores, tecidos e sintéticos"
+    ]
+  },
+  {
+    "slug": "sofa-uno-hotel",
+    "nome": "Sofá Uno Hotel",
+    "categoria": "sofas",
+    "subcategoria": "sofas-cama",
+    "foto": "sofa-uno-hotel",
+    "galeria": [
+      "sofa-uno-hotel-2",
+      "sofa-uno-hotel-3",
+      "sofa-uno-hotel-4"
+    ],
+    "caracteristicas": [
+      "Standard: 1 colchão 1,95 x 1,40",
+      "Single: 1 colchão 1,95 x 0,70 / 0,80 / 0,90",
+      "Double: 2 colchões 1,95 x 0,70 / 0,80 / 0,90",
+      "Colchão de espuma de 11 cm",
+      "Várias cores, tecidos e sintéticos"
+    ]
+  },
+  {
+    "slug": "sofa-robbie-3-2-1-lugares",
+    "nome": "Sofá Robbie 3+2+1 lugares",
+    "categoria": "sofas",
+    "subcategoria": "sofas-3-e-2-lugares",
+    "foto": "sofa-robbie-3-2-1-lugares",
+    "caracteristicas": [
+      "Várias cores, tecidos e sintéticos"
+    ]
+  },
+  {
+    "slug": "sofa-riga-3-2-lugares-chaise",
+    "nome": "Sofá Riga 3+2 lugares + chaise",
+    "categoria": "sofas",
+    "subcategoria": "chaiselongs-e-sofas-de-canto",
+    "foto": "sofa-riga-3-2-lugares-chaise",
+    "galeria": [
+      "sofa-riga-3-2-lugares-chaise-2",
+      "sofa-riga-3-2-lugares-chaise-3",
+      "sofa-riga-3-2-lugares-chaise-4",
+      "sofa-riga-3-2-lugares-chaise-5",
+      "sofa-riga-3-2-lugares-chaise-6"
+    ],
+    "caracteristicas": [
+      "Cama elevatória no modelo chaise e no de 3 lugares",
+      "Chaise reversível",
+      "Baú integrado no modelo chaise",
+      "Várias cores, tecidos e sintéticos"
+    ]
+  },
+  {
+    "slug": "sofa-philip",
+    "nome": "Sofá Philip",
+    "categoria": "sofas",
+    "subcategoria": "sofas-cama",
+    "foto": "sofa-philip",
+    "galeria": [
+      "sofa-philip-2"
+    ],
+    "caracteristicas": [
+      "Costas reclináveis",
+      "Colchão de espuma de 1,95 x 1,40 com 11 cm de altura",
+      "Várias cores, tecidos e sintéticos"
+    ]
+  },
+  {
+    "slug": "sofa-ozil",
+    "nome": "Sofá Ozil",
+    "categoria": "sofas",
+    "subcategoria": "sofas-cama",
+    "foto": "sofa-ozil",
+    "galeria": [
+      "sofa-ozil-2"
+    ],
+    "caracteristicas": [
+      "Cama elevatória",
+      "Várias cores, tecidos e sintéticos"
+    ]
+  },
+  {
+    "slug": "sofa-orly-3-2-lugares-chaise",
+    "nome": "Sofá Orly 3+2 lugares + chaise",
+    "categoria": "sofas",
+    "subcategoria": "chaiselongs-e-sofas-de-canto",
+    "foto": "sofa-orly-3-2-lugares-chaise",
+    "galeria": [
+      "sofa-orly-3-2-lugares-chaise-2",
+      "sofa-orly-3-2-lugares-chaise-3"
+    ],
+    "caracteristicas": [
+      "Costas reclináveis",
+      "Várias cores, tecidos e sintéticos"
+    ]
+  },
+  {
+    "slug": "sofa-monika-3-2-lugares",
+    "nome": "Sofá Monika 3+2 lugares",
+    "categoria": "sofas",
+    "subcategoria": "sofas-3-e-2-lugares",
+    "foto": "sofa-monika-3-2-lugares",
+    "caracteristicas": [
+      "Várias cores, tecidos e sintéticos"
+    ]
+  },
+  {
+    "slug": "sofa-mistik-3-2-1-lugares",
+    "nome": "Sofá Mistik 3+2+1 lugares",
+    "categoria": "sofas",
+    "subcategoria": "sofas-3-e-2-lugares",
+    "foto": "sofa-mistik-3-2-1-lugares",
+    "galeria": [
+      "sofa-mistik-3-2-1-lugares-2",
+      "sofa-mistik-3-2-1-lugares-3",
+      "sofa-mistik-3-2-1-lugares-4"
+    ],
+    "caracteristicas": [
+      "Várias cores, tecidos e sintéticos"
+    ]
+  },
+  {
+    "slug": "sofa-megan-3-2-1-lugares-chaise",
+    "nome": "Sofá Megan 3+2+1 lugares + chaise",
+    "categoria": "sofas",
+    "subcategoria": "chaiselongs-e-sofas-de-canto",
+    "foto": "sofa-megan-3-2-1-lugares-chaise",
+    "galeria": [
+      "sofa-megan-3-2-1-lugares-chaise-2",
+      "sofa-megan-3-2-1-lugares-chaise-3",
+      "sofa-megan-3-2-1-lugares-chaise-4",
+      "sofa-megan-3-2-1-lugares-chaise-5"
+    ],
+    "caracteristicas": [
+      "Várias cores, tecidos e sintéticos"
+    ]
+  },
+  {
+    "slug": "sofa-lord",
+    "nome": "Sofá Lord",
+    "categoria": "sofas",
+    "subcategoria": "sofas-cama",
+    "foto": "sofa-lord",
+    "galeria": [
+      "sofa-lord-2",
+      "sofa-lord-3"
+    ],
+    "caracteristicas": [
+      "Braços amovíveis",
+      "Cama elevatória",
+      "Colchão de espuma com 12 cm de altura",
+      "Várias cores, tecidos e sintéticos"
+    ]
+  },
+  {
+    "slug": "sofa-livia",
+    "nome": "Sofá Livia",
+    "categoria": "sofas",
+    "subcategoria": "sofas-3-e-2-lugares",
+    "foto": "sofa-livia",
+    "galeria": [
+      "sofa-livia-2"
+    ],
+    "caracteristicas": [
+      "Várias cores, tecidos e sintéticos"
+    ]
+  },
+  {
+    "slug": "sofa-kleber-3-2-lugares-chaise",
+    "nome": "Sofá Kleber 3+2 lugares + chaise",
+    "categoria": "sofas",
+    "subcategoria": "chaiselongs-e-sofas-de-canto",
+    "foto": "sofa-kleber-3-2-lugares-chaise",
+    "galeria": [
+      "sofa-kleber-3-2-lugares-chaise-2",
+      "sofa-kleber-3-2-lugares-chaise-3",
+      "sofa-kleber-3-2-lugares-chaise-4"
+    ],
+    "caracteristicas": [
+      "Costas reclináveis",
+      "Assento deslizante",
+      "Várias cores, tecidos e sintéticos"
+    ]
+  },
+  {
+    "slug": "sofa-kenzo",
+    "nome": "Sofá Kenzo",
+    "categoria": "sofas",
+    "subcategoria": "sofas-cama",
+    "foto": "sofa-kenzo",
+    "galeria": [
+      "sofa-kenzo-2"
+    ],
+    "caracteristicas": [
+      "Colchão de espuma de 1,95 x 1,40 com 11 cm de altura",
+      "Várias cores, tecidos e sintéticos"
+    ]
+  },
+  {
+    "slug": "sofa-george-3-2-lugares-chaise-canto",
+    "nome": "Sofá George 3+2 lugares + chaise + canto",
+    "categoria": "sofas",
+    "subcategoria": "chaiselongs-e-sofas-de-canto",
+    "foto": "sofa-george-3-2-lugares-chaise-canto",
+    "galeria": [
+      "sofa-george-3-2-lugares-chaise-canto-2",
+      "sofa-george-3-2-lugares-chaise-canto-3",
+      "sofa-george-3-2-lugares-chaise-canto-4",
+      "sofa-george-3-2-lugares-chaise-canto-5",
+      "sofa-george-3-2-lugares-chaise-canto-6"
+    ],
+    "caracteristicas": [
+      "Baú integrado no modelo chaise",
+      "Chaise reversível",
+      "Cama elevatória chaise",
+      "Modelo canto cama opcional",
+      "Várias cores, tecidos e sintéticos"
+    ]
+  },
+  {
+    "slug": "sofa-flash-3-2-lugares-com-terminal",
+    "nome": "Sofá Flash 3+2 lugares com terminal",
+    "categoria": "sofas",
+    "subcategoria": "chaiselongs-e-sofas-de-canto",
+    "foto": "sofa-flash-3-2-lugares-com-terminal",
+    "galeria": [
+      "sofa-flash-3-2-lugares-com-terminal-2",
+      "sofa-flash-3-2-lugares-com-terminal-3",
+      "sofa-flash-3-2-lugares-com-terminal-4"
+    ],
+    "caracteristicas": [
+      "Várias cores, tecidos e sintéticos"
+    ]
+  },
+  {
+    "slug": "sofa-chaise-eros",
+    "nome": "Sofá chaise Eros",
+    "categoria": "sofas",
+    "subcategoria": "chaiselongs-e-sofas-de-canto",
+    "foto": "sofa-chaise-eros",
+    "galeria": [
+      "sofa-chaise-eros-2"
+    ],
+    "caracteristicas": [
+      "Costas reclináveis",
+      "Baú integrado",
+      "Cama elevatória",
+      "Várias cores, tecidos e sintéticos"
+    ]
+  },
+  {
+    "slug": "sofa-deryl-3-lugares-chaise-canto",
+    "nome": "Sofá Deryl 3 lugares + chaise + canto",
+    "categoria": "sofas",
+    "subcategoria": "chaiselongs-e-sofas-de-canto",
+    "foto": "sofa-deryl-3-lugares-chaise-canto",
+    "galeria": [
+      "sofa-deryl-3-lugares-chaise-canto-2",
+      "sofa-deryl-3-lugares-chaise-canto-3",
+      "sofa-deryl-3-lugares-chaise-canto-4",
+      "sofa-deryl-3-lugares-chaise-canto-5"
+    ],
+    "caracteristicas": [
+      "Mecanismo relax elétrico",
+      "Baú integrado nos 2 braços",
+      "Várias cores, tecidos e sintéticos"
+    ]
+  },
+  {
+    "slug": "sofa-daytona-chaise-canto",
+    "nome": "Sofá Daytona chaise + canto",
+    "categoria": "sofas",
+    "subcategoria": "chaiselongs-e-sofas-de-canto",
+    "foto": "sofa-daytona-chaise-canto",
+    "galeria": [
+      "sofa-daytona-chaise-canto-2",
+      "sofa-daytona-chaise-canto-3",
+      "sofa-daytona-chaise-canto-4"
+    ],
+    "caracteristicas": [
+      "Costas reclináveis",
+      "Baú integrado",
+      "Várias cores, tecidos e sintéticos"
+    ]
+  },
+  {
+    "slug": "sofa-damon-3-2-lugares-chaise",
+    "nome": "Sofá Damon 3+2 lugares + chaise",
+    "categoria": "sofas",
+    "subcategoria": "chaiselongs-e-sofas-de-canto",
+    "foto": "sofa-damon-3-2-lugares-chaise",
+    "galeria": [
+      "sofa-damon-3-2-lugares-chaise-2",
+      "sofa-damon-3-2-lugares-chaise-3",
+      "sofa-damon-3-2-lugares-chaise-4"
+    ],
+    "caracteristicas": [
+      "Pés cónicos de madeira",
+      "Várias cores, tecidos e sintéticos"
+    ]
+  },
+  {
+    "slug": "sofa-calvin-com-chaise-e-2-pufes",
+    "nome": "Sofá Calvin com chaise e 2 pufes",
+    "categoria": "sofas",
+    "subcategoria": "chaiselongs-e-sofas-de-canto",
+    "foto": "sofa-calvin-com-chaise-e-2-pufes",
+    "galeria": [
+      "sofa-calvin-com-chaise-e-2-pufes-2"
+    ],
+    "caracteristicas": [
+      "Chaise reversível",
+      "Baú integrado",
+      "Cama elevatória",
+      "Várias cores, tecidos e sintéticos"
+    ]
+  },
+  {
+    "slug": "sofa-de-canto-bobby",
+    "nome": "Sofá de canto Bobby",
+    "categoria": "sofas",
+    "subcategoria": "chaiselongs-e-sofas-de-canto",
+    "foto": "sofa-de-canto-bobby",
+    "galeria": [
+      "sofa-de-canto-bobby-2",
+      "sofa-de-canto-bobby-3"
+    ],
+    "caracteristicas": [
+      "Gaveta de arrumação e cama elevatória",
+      "Várias cores, tecidos e sintéticos"
+    ]
+  },
+  {
+    "slug": "sofa-army-3-2-lugares-chaise",
+    "nome": "Sofá Army 3+2 lugares + chaise",
+    "categoria": "sofas",
+    "subcategoria": "chaiselongs-e-sofas-de-canto",
+    "foto": "sofa-army-3-2-lugares-chaise",
+    "galeria": [
+      "sofa-army-3-2-lugares-chaise-2"
+    ],
+    "caracteristicas": [
+      "Várias cores, tecidos e sintéticos"
+    ]
+  },
+  {
+    "slug": "sofa-amazonia-3-2-lugares-chaise-canto",
+    "nome": "Sofá Amazónia 3+2 lugares + chaise + canto",
+    "categoria": "sofas",
+    "subcategoria": "chaiselongs-e-sofas-de-canto",
+    "foto": "sofa-amazonia-3-2-lugares-chaise-canto",
+    "galeria": [
+      "sofa-amazonia-3-2-lugares-chaise-canto-2",
+      "sofa-amazonia-3-2-lugares-chaise-canto-3",
+      "sofa-amazonia-3-2-lugares-chaise-canto-4"
+    ],
+    "caracteristicas": [
+      "Costas reclináveis",
+      "Baú integrado no modelo chaise",
+      "Várias cores, tecidos e sintéticos"
+    ]
+  },
+  {
+    "slug": "sofa-alvin-3-2-lugares-chaiselong",
+    "nome": "Sofá Alvin 3+2 lugares + chaiselong",
+    "categoria": "sofas",
+    "subcategoria": "chaiselongs-e-sofas-de-canto",
+    "foto": "sofa-alvin-3-2-lugares-chaiselong",
+    "galeria": [
+      "sofa-alvin-3-2-lugares-chaiselong-2",
+      "sofa-alvin-3-2-lugares-chaiselong-3",
+      "sofa-alvin-3-2-lugares-chaiselong-4"
+    ],
+    "caracteristicas": [
+      "Costas reclináveis",
+      "Mecanismo relax elétrico no 3+2",
+      "Várias cores, tecidos e sintéticos"
+    ]
+  },
+  {
+    "slug": "sofa-alice-3-2-lugares",
+    "nome": "Sofá Alice 3+2 lugares",
+    "categoria": "sofas",
+    "subcategoria": "sofas-3-e-2-lugares",
+    "foto": "sofa-alice-3-2-lugares",
+    "caracteristicas": [
+      "Várias cores, tecidos e sintéticos"
+    ]
+  },
+  {
+    "slug": "sofa-cadmus-3-lugares",
+    "nome": "Sofá Cadmus 3 lugares",
+    "categoria": "sofas",
+    "subcategoria": "chaiselongs-e-sofas-de-canto",
+    "foto": "sofa-cadmus-3-lugares",
+    "galeria": [
+      "sofa-cadmus-3-lugares-2"
+    ],
+    "caracteristicas": [
+      "Costas reclináveis",
+      "Assento e braço deslizantes",
+      "Modular",
+      "Várias cores, tecidos e sintéticos"
+    ]
+  },
+  {
+    "slug": "quarto-venus",
+    "nome": "Quarto Vénus",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-venus"
+  },
+  {
+    "slug": "quarto-de-casal-viena-faia",
+    "nome": "Quarto de Casal Viena Faia",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-de-casal-viena-faia"
+  },
+  {
+    "slug": "quarto-de-casal-viena-cinza-branco",
+    "nome": "Quarto de Casal Viena Cinza Branco",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-de-casal-viena-cinza-branco"
+  },
+  {
+    "slug": "quarto-de-casal-madrid-nogal-branco",
+    "nome": "Quarto de Casal Madrid - Nogal/Branco",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-de-casal-madrid-nogal-branco"
+  },
+  {
+    "slug": "quarto-casal-florenca-branco",
+    "nome": "Quarto de Casal Florença Branco",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-casal-florenca-branco"
+  },
+  {
+    "slug": "quarto-de-casal-premium-02-cama-02",
+    "nome": "Quarto de Casal Premium 02 - Cama 02",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-de-casal-premium-02-cama-02"
+  },
+  {
+    "slug": "quarto-de-casal-premium-01-cama-01",
+    "nome": "Quarto de Casal Premium 01 - Cama 01",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-de-casal-premium-01-cama-01"
+  },
+  {
+    "slug": "quarto-de-casal-osiris-1-cama-2",
+    "nome": "Quarto de Casal Osíris 1 Cama 2",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-de-casal-osiris-1-cama-2"
+  },
+  {
+    "slug": "quarto-de-casal-osiris-1-cama-3",
+    "nome": "Quarto de Casal Osíris 1 - Cama 3",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-de-casal-osiris-1-cama-3"
+  },
+  {
+    "slug": "quarto-de-casal-faro-2",
+    "nome": "Quarto de Casal Faro 2",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-de-casal-faro-2"
+  },
+  {
+    "slug": "quarto-de-casal-avantgard-av01lm",
+    "nome": "Quarto de Casal Avantgard AV01LM",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-de-casal-avantgard-av01lm"
+  },
+  {
+    "slug": "quarto-casal-skyline-3",
+    "nome": "Quarto de Casal Skyline 3",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-casal-skyline-3"
+  },
+  {
+    "slug": "quarto-casal-paris",
+    "nome": "Quarto de Casal Paris",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-casal-paris",
+    "galeria": [
+      "quarto-casal-paris-2"
+    ]
+  },
+  {
+    "slug": "quarto-casal-kiko-01-c-gavetoes",
+    "nome": "Quarto de Casal Kiko 01 c/ gavetões",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-casal-kiko-01-c-gavetoes"
+  },
+  {
+    "slug": "quarto-casal-kelly-cama-01-com-camiseiros",
+    "nome": "Quarto de Casal Kelly Cama 01 com Camiseiros",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-casal-kelly-cama-01-com-camiseiros"
+  },
+  {
+    "slug": "quarto-casal-dubai",
+    "nome": "Quarto de Casal Dubai",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-casal-dubai",
+    "galeria": [
+      "quarto-casal-dubai-2"
+    ]
+  },
+  {
+    "slug": "casal-fly-01-cama-estofada",
+    "nome": "Casal Fly 01 Cama Estofada",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "casal-fly-01-cama-estofada"
+  },
+  {
+    "slug": "quarto-casal-chiado",
+    "nome": "Quarto de Casal Chiado",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-casal-chiado"
+  },
+  {
+    "slug": "quarto-casal-genova-ii",
+    "nome": "Quarto de Casal Génova II",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-casal-genova-ii",
+    "galeria": [
+      "quarto-casal-genova-ii-2"
+    ]
+  },
+  {
+    "slug": "quarto-de-casal-duarte",
+    "nome": "Quarto de Casal Duarte",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-de-casal-duarte"
+  },
+  {
+    "slug": "quarto-de-casal-toronto",
+    "nome": "Quarto de Casal Toronto",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-de-casal-toronto"
+  },
+  {
+    "slug": "quarto-casal-milao",
+    "nome": "Quarto de Casal Milão",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-casal-milao"
+  },
+  {
+    "slug": "quarto-casal-boston",
+    "nome": "Quarto de Casal Boston",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-casal-boston"
+  },
+  {
+    "slug": "quarto-casal-noruega",
+    "nome": "Quarto de Casal Noruega",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-casal-noruega"
+  },
+  {
+    "slug": "quarto-casal-kiko-01-s-gv",
+    "nome": "Quarto de Casal Kiko 01 S GV",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-casal-kiko-01-s-gv"
+  },
+  {
+    "slug": "quarto-de-casal-veneza",
+    "nome": "Quarto de Casal Veneza",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-de-casal-veneza",
+    "galeria": [
+      "quarto-de-casal-veneza-2"
+    ]
+  },
+  {
+    "slug": "quarto-de-casal-rubi",
+    "nome": "Quarto de Casal Rubi",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-de-casal-rubi"
+  },
+  {
+    "slug": "quarto-de-casal-premium-02-1-cama-03",
+    "nome": "Quarto de Casal Premium 02.1 - Cama 03",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-de-casal-premium-02-1-cama-03"
+  },
+  {
+    "slug": "quarto-de-casal-osiris-5",
+    "nome": "Quarto de Casal Osíris 5",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-de-casal-osiris-5"
+  },
+  {
+    "slug": "quarto-de-casal-omera",
+    "nome": "Quarto de Casal Omera",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-de-casal-omera"
+  },
+  {
+    "slug": "quarto-de-casal-martina-02",
+    "nome": "Quarto de Casal Martina 02",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-de-casal-martina-02"
+  },
+  {
+    "slug": "quarto-de-casal-monaco",
+    "nome": "Quarto de Casal Mónaco",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-de-casal-monaco"
+  },
+  {
+    "slug": "quarto-de-casal-life-02",
+    "nome": "Quarto de Casal Life 02",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-de-casal-life-02"
+  },
+  {
+    "slug": "quarto-casal-viana",
+    "nome": "Quarto de Casal Viana",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-casal-viana"
+  },
+  {
+    "slug": "quarto-casal-viena",
+    "nome": "Quarto de Casal Viena",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-casal-viena"
+  },
+  {
+    "slug": "quarto-casal-abu-dhabi",
+    "nome": "Quarto de Casal Abu Dhabi",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-casal-abu-dhabi"
+  },
+  {
+    "slug": "quarto-nobre",
+    "nome": "Quarto Nobre",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-nobre"
+  },
+  {
+    "slug": "quarto-r-n-faixa-vertical",
+    "nome": "Quarto R. N. Faixa Vertical",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-r-n-faixa-vertical"
+  },
+  {
+    "slug": "quarto-casal-verona",
+    "nome": "Quarto de Casal Verona",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-casal-verona"
+  },
+  {
+    "slug": "quarto-casal-2031-r-3717",
+    "nome": "Quarto de Casal 2031 -R.3717",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-casal-2031-r-3717"
+  },
+  {
+    "slug": "quarto-swatch",
+    "nome": "Quarto Swatch",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-swatch"
+  },
+  {
+    "slug": "quarto-guess-com-estofo",
+    "nome": "Quarto Guess com Estofo",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-guess-com-estofo"
+  },
+  {
+    "slug": "quarto-invicto",
+    "nome": "Quarto Invicto",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-invicto"
+  },
+  {
+    "slug": "quarto-invicto-ii",
+    "nome": "Quarto Invicto II",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-invicto-ii"
+  },
+  {
+    "slug": "quarto-saturno",
+    "nome": "Quarto Saturno",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-saturno"
+  },
+  {
+    "slug": "quarto-toronto",
+    "nome": "Quarto Toronto",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-toronto"
+  },
+  {
+    "slug": "quarto-de-casal-premium-01-cama-02-c-leds",
+    "nome": "Quarto de Casal Premium 01 - Cama 02 c Leds",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-de-casal-premium-01-cama-02-c-leds"
+  },
+  {
+    "slug": "quarto-de-casal-kiko-02-s-gv",
+    "nome": "Quarto de Casal Kiko 02 S GV",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-de-casal-kiko-02-s-gv"
+  },
+  {
+    "slug": "quarto-de-casal-madrid-branco-stone",
+    "nome": "Quarto de Casal Madrid Branco Stone",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-de-casal-madrid-branco-stone"
+  },
+  {
+    "slug": "quarto-de-casal-fly-cama-02-branco",
+    "nome": "Quarto de Casal Fly Cama 02 Branco",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-de-casal-fly-cama-02-branco"
+  },
+  {
+    "slug": "quarto-de-casal-faro-1",
+    "nome": "Quarto de Casal Faro 1",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-de-casal-faro-1"
+  },
+  {
+    "slug": "quarto-casal-lure-02-pe-em-x",
+    "nome": "Quarto de Casal Lure 02 pé em X",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-casal-lure-02-pe-em-x"
+  },
+  {
+    "slug": "quarto-de-casal-boleado",
+    "nome": "Quarto de Casal Boleado",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-de-casal-boleado"
+  },
+  {
+    "slug": "quarto-de-casal-avantgarde-av01st",
+    "nome": "Quarto de Casal Avantgarde AV01ST",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-de-casal-avantgarde-av01st"
+  },
+  {
+    "slug": "quarto-de-casal-avantgard-av01sm",
+    "nome": "Quarto de Casal Avantgard AV01SM",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-de-casal-avantgard-av01sm"
+  },
+  {
+    "slug": "quarto-casal-stratum-2-decape",
+    "nome": "Quarto de Casal Stratum 2 decapé",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-casal-stratum-2-decape"
+  },
+  {
+    "slug": "quarto-de-casal-avantgarde-av01lt",
+    "nome": "Quarto de Casal Avantgarde AV01LT",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-de-casal-avantgarde-av01lt"
+  },
+  {
+    "slug": "quarto-casal-prisma",
+    "nome": "Quarto de Casal Prisma",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-casal-prisma"
+  },
+  {
+    "slug": "quarto-casal-safira-pe-x-cama-fly-01",
+    "nome": "Quarto de Casal Safira pé x cama Fly 01",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-casal-safira-pe-x-cama-fly-01"
+  },
+  {
+    "slug": "quarto-casal-safira-pe-x-cama-4",
+    "nome": "Quarto de Casal Safira pé X cama 4",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-casal-safira-pe-x-cama-4"
+  },
+  {
+    "slug": "quarto-casal-onda",
+    "nome": "Quarto de Casal Onda",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-casal-onda"
+  },
+  {
+    "slug": "quarto-casal-kiko-02-c-gavetoes",
+    "nome": "Quarto de Casal Kiko 02 c/ gavetões",
+    "categoria": "quartos",
+    "subcategoria": "quartos-completos",
+    "foto": "quarto-casal-kiko-02-c-gavetoes"
+  },
+  {
+    "slug": "cama-taylor",
+    "nome": "Cama Taylor",
+    "categoria": "quartos",
+    "subcategoria": "camas",
+    "foto": "cama-taylor"
+  },
+  {
+    "slug": "cama-toronto",
+    "nome": "Cama Toronto",
+    "categoria": "quartos",
+    "subcategoria": "camas",
+    "foto": "cama-toronto"
+  },
+  {
+    "slug": "cama-sophie",
+    "nome": "Cama Sophie",
+    "categoria": "quartos",
+    "subcategoria": "camas",
+    "foto": "cama-sophie"
+  },
+  {
+    "slug": "cama-melissa",
+    "nome": "Cama Melissa",
+    "categoria": "quartos",
+    "subcategoria": "camas",
+    "foto": "cama-melissa"
+  },
+  {
+    "slug": "cama-majestic",
+    "nome": "Cama Majestic",
+    "categoria": "quartos",
+    "subcategoria": "camas",
+    "foto": "cama-majestic"
+  },
+  {
+    "slug": "cabeceira-estofada-myra",
+    "nome": "Cabeceira estofada Myra",
+    "categoria": "quartos",
+    "subcategoria": "camas",
+    "foto": "cabeceira-estofada-myra"
+  },
+  {
+    "slug": "cabeceira-vitoria",
+    "nome": "Cabeceira Vitória",
+    "categoria": "quartos",
+    "subcategoria": "camas",
+    "foto": "cabeceira-vitoria"
+  },
+  {
+    "slug": "cabeceira-deco",
+    "nome": "Cabeceira Deco",
+    "categoria": "quartos",
+    "subcategoria": "camas",
+    "foto": "cabeceira-deco"
+  },
+  {
+    "slug": "cabeceira-lisa",
+    "nome": "Cabeceira Lisa",
+    "categoria": "quartos",
+    "subcategoria": "camas",
+    "foto": "cabeceira-lisa"
+  },
+  {
+    "slug": "cabeceira-elite",
+    "nome": "Cabeceira Elite",
+    "categoria": "quartos",
+    "subcategoria": "camas",
+    "foto": "cabeceira-elite"
+  },
+  {
+    "slug": "mesa-de-cabeceira-toronto",
+    "nome": "Mesa de Cabeceira Toronto",
+    "categoria": "quartos",
+    "subcategoria": "mesas-de-cabeceira",
+    "foto": "mesa-de-cabeceira-toronto"
+  },
+  {
+    "slug": "comoda-toronto",
+    "nome": "Cómoda Toronto",
+    "categoria": "quartos",
+    "subcategoria": "comodas",
+    "foto": "comoda-toronto"
+  },
+  {
+    "slug": "comoda-e-moldura-veneza",
+    "nome": "Cómoda e Moldura Veneza",
+    "categoria": "quartos",
+    "subcategoria": "comodas",
+    "foto": "comoda-e-moldura-veneza"
+  },
+  {
+    "slug": "cama-de-casal-cherry",
+    "nome": "Cama de casal Cherry",
+    "categoria": "quartos",
+    "subcategoria": "camas",
+    "foto": "cama-de-casal-cherry"
+  },
+  {
+    "slug": "sala-de-jantar-faro-2",
+    "nome": "Sala de Jantar Faro 2",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "salas-de-jantar-completas",
+    "foto": "sala-de-jantar-faro-2"
+  },
+  {
+    "slug": "sala-de-jantar-odessa",
+    "nome": "Sala de Jantar Odessa",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "salas-de-jantar-completas",
+    "foto": "sala-de-jantar-odessa"
+  },
+  {
+    "slug": "sala-de-jantar-pe-de-metal",
+    "nome": "Sala de Jantar Pé de Metal",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "salas-de-jantar-completas",
+    "foto": "sala-de-jantar-pe-de-metal"
+  },
+  {
+    "slug": "sala-de-jantar-milao-pe-madeira",
+    "nome": "Sala de Jantar Milão Pé Madeira",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "salas-de-jantar-completas",
+    "foto": "sala-de-jantar-milao-pe-madeira"
+  },
+  {
+    "slug": "sala-de-jantar-toronto",
+    "nome": "Sala de Jantar Toronto",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "salas-de-jantar-completas",
+    "foto": "sala-de-jantar-toronto",
+    "galeria": [
+      "sala-de-jantar-toronto-2"
+    ]
+  },
+  {
+    "slug": "sala-de-jantar-oceano",
+    "nome": "Sala de Jantar Oceano",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "salas-de-jantar-completas",
+    "foto": "sala-de-jantar-oceano"
+  },
+  {
+    "slug": "sala-de-jantar-invicto",
+    "nome": "Sala de Jantar Invicto",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "salas-de-jantar-completas",
+    "foto": "sala-de-jantar-invicto"
+  },
+  {
+    "slug": "sala-de-jantar-94",
+    "nome": "Sala de Jantar 94",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "salas-de-jantar-completas",
+    "foto": "sala-de-jantar-94"
+  },
+  {
+    "slug": "sala-de-jantar-boleada",
+    "nome": "Sala de Jantar Boleada",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "salas-de-jantar-completas",
+    "foto": "sala-de-jantar-boleada"
+  },
+  {
+    "slug": "sala-de-jantar-mango",
+    "nome": "Sala de Jantar Mango",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "salas-de-jantar-completas",
+    "foto": "sala-de-jantar-mango"
+  },
+  {
+    "slug": "sala-de-jantar",
+    "nome": "Sala de Jantar",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "salas-de-jantar-completas",
+    "foto": "sala-de-jantar"
+  },
+  {
+    "slug": "sala-de-jantar-88",
+    "nome": "Sala de Jantar 88",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "salas-de-jantar-completas",
+    "foto": "sala-de-jantar-88"
+  },
+  {
+    "slug": "sala-de-jantar-elipse-jupiter",
+    "nome": "Sala de Jantar Elipse (Júpiter)",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "salas-de-jantar-completas",
+    "foto": "sala-de-jantar-elipse-jupiter"
+  },
+  {
+    "slug": "sala-de-jantar-elipse-urano",
+    "nome": "Sala de Jantar Elipse (Urano)",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "salas-de-jantar-completas",
+    "foto": "sala-de-jantar-elipse-urano"
+  },
+  {
+    "slug": "sala-de-jantar-viena-cinza-branco",
+    "nome": "Sala de Jantar Viena Cinza Branco",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "salas-de-jantar-completas",
+    "foto": "sala-de-jantar-viena-cinza-branco",
+    "galeria": [
+      "sala-de-jantar-viena-cinza-branco-2"
+    ]
+  },
+  {
+    "slug": "sala-de-jantar-madrid-nogueira",
+    "nome": "Sala de Jantar Madrid Nogueira",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "salas-de-jantar-completas",
+    "foto": "sala-de-jantar-madrid-nogueira"
+  },
+  {
+    "slug": "sala-de-jantar-madrid-carvalho",
+    "nome": "Sala de Jantar Madrid Carvalho",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "salas-de-jantar-completas",
+    "foto": "sala-de-jantar-madrid-carvalho"
+  },
+  {
+    "slug": "sala-de-jantar-florenca-branco",
+    "nome": "Sala de Jantar Florença Branco",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "salas-de-jantar-completas",
+    "foto": "sala-de-jantar-florenca-branco"
+  },
+  {
+    "slug": "sala-de-jantar-avantgard-av104-d",
+    "nome": "Sala de jantar Avantgard AV104 D",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "salas-de-jantar-completas",
+    "foto": "sala-de-jantar-avantgard-av104-d"
+  },
+  {
+    "slug": "sala-de-jantar-prisma",
+    "nome": "Sala de Jantar Prisma",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "salas-de-jantar-completas",
+    "foto": "sala-de-jantar-prisma"
+  },
+  {
+    "slug": "sala-de-jantar-omera",
+    "nome": "Sala de Jantar Omera",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "salas-de-jantar-completas",
+    "foto": "sala-de-jantar-omera"
+  },
+  {
+    "slug": "sala-de-jantar-viana",
+    "nome": "Sala de Jantar Viana",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "salas-de-jantar-completas",
+    "foto": "sala-de-jantar-viana"
+  },
+  {
+    "slug": "sala-de-jantar-jordania",
+    "nome": "Sala de Jantar Jordânia",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "salas-de-jantar-completas",
+    "foto": "sala-de-jantar-jordania"
+  },
+  {
+    "slug": "aparador-melbourne",
+    "nome": "Aparador Melbourne",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "aparadores",
+    "foto": "aparador-melbourne"
+  },
+  {
+    "slug": "sala-de-jantar-aparador-leds",
+    "nome": "Sala de Jantar Aparador Leds",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "aparadores",
+    "foto": "sala-de-jantar-aparador-leds"
+  },
+  {
+    "slug": "aparador-odessa",
+    "nome": "Aparador Odessa",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "aparadores",
+    "foto": "aparador-odessa"
+  },
+  {
+    "slug": "aparador-brise",
+    "nome": "Aparador Brise",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "aparadores",
+    "foto": "aparador-brise"
+  },
+  {
+    "slug": "aparador-toronto",
+    "nome": "Aparador Toronto",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "aparadores",
+    "foto": "aparador-toronto"
+  },
+  {
+    "slug": "aparador-102",
+    "nome": "Aparador 102",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "aparadores",
+    "foto": "aparador-102"
+  },
+  {
+    "slug": "aparador-101",
+    "nome": "Aparador 101",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "aparadores",
+    "foto": "aparador-101"
+  },
+  {
+    "slug": "aparador-100",
+    "nome": "Aparador 100",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "aparadores",
+    "foto": "aparador-100"
+  },
+  {
+    "slug": "aparador-led-4-portas",
+    "nome": "Aparador Led 4 portas",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "aparadores",
+    "foto": "aparador-led-4-portas"
+  },
+  {
+    "slug": "aparador-elipse-star",
+    "nome": "Aparador Elipse Star",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "aparadores",
+    "foto": "aparador-elipse-star"
+  },
+  {
+    "slug": "mesa-extensivel-toronto",
+    "nome": "Mesa Extensível Toronto",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "mesas-de-refeicao",
+    "foto": "mesa-extensivel-toronto"
+  },
+  {
+    "slug": "mesa-de-refeicao-89",
+    "nome": "Mesa de Refeição 89",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "mesas-de-refeicao",
+    "foto": "mesa-de-refeicao-89"
+  },
+  {
+    "slug": "mesa-de-jantar-r-541891r-e",
+    "nome": "Mesa de Jantar - R_541891R_E",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "mesas-de-refeicao",
+    "foto": "mesa-de-jantar-r-541891r-e"
+  },
+  {
+    "slug": "mesa-chiado-aberta-branco",
+    "nome": "Mesa Chiado Aberta Branco",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "mesas-de-refeicao",
+    "foto": "mesa-chiado-aberta-branco"
+  },
+  {
+    "slug": "cadeira-vintage",
+    "nome": "Cadeira Vintage",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "cadeiras",
+    "foto": "cadeira-vintage"
+  },
+  {
+    "slug": "cadeira-bona",
+    "nome": "Cadeira Bona",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "cadeiras",
+    "foto": "cadeira-bona"
+  },
+  {
+    "slug": "cadeira-ancora",
+    "nome": "Cadeira Âncora",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "cadeiras",
+    "foto": "cadeira-ancora"
+  },
+  {
+    "slug": "cadeira-perola",
+    "nome": "Cadeira Pérola",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "cadeiras",
+    "foto": "cadeira-perola"
+  },
+  {
+    "slug": "cadeira-paris",
+    "nome": "Cadeira Paris",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "cadeiras",
+    "foto": "cadeira-paris"
+  },
+  {
+    "slug": "cadeira-rio",
+    "nome": "Cadeira Rio",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "cadeiras",
+    "foto": "cadeira-rio"
+  },
+  {
+    "slug": "cadeira-roma",
+    "nome": "Cadeira Roma",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "cadeiras",
+    "foto": "cadeira-roma"
+  },
+  {
+    "slug": "cadeira-florenca",
+    "nome": "Cadeira Florença",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "cadeiras",
+    "foto": "cadeira-florenca"
+  },
+  {
+    "slug": "cadeira-moon",
+    "nome": "Cadeira Moon",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "cadeiras",
+    "foto": "cadeira-moon"
+  },
+  {
+    "slug": "cadeira-elena",
+    "nome": "Cadeira Elena",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "cadeiras",
+    "foto": "cadeira-elena"
+  },
+  {
+    "slug": "cadeira-madrid",
+    "nome": "Cadeira Madrid",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "cadeiras",
+    "foto": "cadeira-madrid"
+  },
+  {
+    "slug": "cadeira-serpa",
+    "nome": "Cadeira Serpa",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "cadeiras",
+    "foto": "cadeira-serpa"
+  },
+  {
+    "slug": "cadeira-utopia",
+    "nome": "Cadeira Utopia",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "cadeiras",
+    "foto": "cadeira-utopia"
+  },
+  {
+    "slug": "cadeira-saturno",
+    "nome": "Cadeira Saturno",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "cadeiras",
+    "foto": "cadeira-saturno"
+  },
+  {
+    "slug": "cadeira-sagres",
+    "nome": "Cadeira Sagres",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "cadeiras",
+    "foto": "cadeira-sagres"
+  },
+  {
+    "slug": "cadeira-stella",
+    "nome": "Cadeira Stella",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "cadeiras",
+    "foto": "cadeira-stella"
+  },
+  {
+    "slug": "cadeirao-milao",
+    "nome": "Cadeirão Milão",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "cadeiras",
+    "foto": "cadeirao-milao"
+  },
+  {
+    "slug": "movel-bar-toronto",
+    "nome": "Móvel Bar Toronto",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "vitrines",
+    "foto": "movel-bar-toronto"
+  },
+  {
+    "slug": "vitrine-toronto",
+    "nome": "Vitrine Toronto",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "vitrines",
+    "foto": "vitrine-toronto"
+  },
+  {
+    "slug": "licoreiro-elipse",
+    "nome": "Licoreiro Elipse",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "vitrines",
+    "foto": "licoreiro-elipse"
+  },
+  {
+    "slug": "vitrine-oval-elipse",
+    "nome": "Vitrine Oval Elipse",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "vitrines",
+    "foto": "vitrine-oval-elipse"
+  },
+  {
+    "slug": "aparador-ref-r-580688r-e",
+    "nome": "Aparador (ref. R_580688R_E)",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "aparadores",
+    "foto": "aparador-ref-r-580688r-e"
+  },
+  {
+    "slug": "aparador-ref-r-571385-e",
+    "nome": "Aparador (ref. R_571385_E)",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "aparadores",
+    "foto": "aparador-ref-r-571385-e"
+  },
+  {
+    "slug": "aparador-ref-r-570927m-e",
+    "nome": "Aparador (ref. R_570927M_E)",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "aparadores",
+    "foto": "aparador-ref-r-570927m-e"
+  },
+  {
+    "slug": "aparador-ref-r-541884m-v2-e",
+    "nome": "Aparador (ref. R_541884M_V2_E)",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "aparadores",
+    "foto": "aparador-ref-r-541884m-v2-e"
+  },
+  {
+    "slug": "aparador-ref-r-541824m-e",
+    "nome": "Aparador (ref. R_541824M_E)",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "aparadores",
+    "foto": "aparador-ref-r-541824m-e"
+  },
+  {
+    "slug": "aparador-ref-r-541814r-e",
+    "nome": "Aparador (ref. R_541814R_E)",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "aparadores",
+    "foto": "aparador-ref-r-541814r-e"
+  },
+  {
+    "slug": "aparador-ref-r-541810z-e",
+    "nome": "Aparador (ref. R_541810Z_E)",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "aparadores",
+    "foto": "aparador-ref-r-541810z-e"
+  },
+  {
+    "slug": "aparador-ref-r-541383m-e",
+    "nome": "Aparador (ref. R_541383M_E)",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "aparadores",
+    "foto": "aparador-ref-r-541383m-e"
+  },
+  {
+    "slug": "vitrine-ref-r-570996-e",
+    "nome": "Vitrine (ref. R_570996_E)",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "vitrines",
+    "foto": "vitrine-ref-r-570996-e"
+  },
+  {
+    "slug": "vitrine-ref-r-570692r-e",
+    "nome": "Vitrine (ref. R_570692R_E)",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "vitrines",
+    "foto": "vitrine-ref-r-570692r-e"
+  },
+  {
+    "slug": "vitrine-ref-r-570690m-v2-e",
+    "nome": "Vitrine (ref. R_570690M_V2_E)",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "vitrines",
+    "foto": "vitrine-ref-r-570690m-v2-e"
+  },
+  {
+    "slug": "sala-de-jantar-com-cadeiras-de-costas-abertas",
+    "nome": "Sala de jantar com cadeiras de costas abertas",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "salas-de-jantar-completas",
+    "foto": "sala-de-jantar-com-cadeiras-de-costas-abertas"
+  },
+  {
+    "slug": "sala-de-jantar-fly-com-6-cadeiras-estofadas",
+    "nome": "Sala de jantar Fly com 6 cadeiras estofadas",
+    "categoria": "salas-de-jantar",
+    "subcategoria": "salas-de-jantar-completas",
+    "foto": "sala-de-jantar-fly-com-6-cadeiras-estofadas"
+  },
+  {
+    "slug": "sala-de-estar-odessa",
+    "nome": "Sala de Estar Odessa",
+    "categoria": "salas-de-estar",
+    "subcategoria": "salas-de-estar-completas",
+    "foto": "sala-de-estar-odessa"
+  },
+  {
+    "slug": "sala-de-estar-milao",
+    "nome": "Sala de Estar Milão",
+    "categoria": "salas-de-estar",
+    "subcategoria": "salas-de-estar-completas",
+    "foto": "sala-de-estar-milao"
+  },
+  {
+    "slug": "sala-de-estar-toronto",
+    "nome": "Sala de Estar Toronto",
+    "categoria": "salas-de-estar",
+    "subcategoria": "salas-de-estar-completas",
+    "foto": "sala-de-estar-toronto",
+    "galeria": [
+      "sala-de-estar-toronto-2"
+    ]
+  },
+  {
+    "slug": "sala-de-estar-92",
+    "nome": "Sala de Estar 92",
+    "categoria": "salas-de-estar",
+    "subcategoria": "salas-de-estar-completas",
+    "foto": "sala-de-estar-92"
+  },
+  {
+    "slug": "sala-de-estar-87",
+    "nome": "Sala de Estar 87",
+    "categoria": "salas-de-estar",
+    "subcategoria": "salas-de-estar-completas",
+    "foto": "sala-de-estar-87"
+  },
+  {
+    "slug": "sala-de-estar-oriental",
+    "nome": "Sala de Estar Oriental",
+    "categoria": "salas-de-estar",
+    "subcategoria": "salas-de-estar-completas",
+    "foto": "sala-de-estar-oriental"
+  },
+  {
+    "slug": "sala-de-estar-elipse-marte",
+    "nome": "Sala de Estar Elipse (Marte)",
+    "categoria": "salas-de-estar",
+    "subcategoria": "salas-de-estar-completas",
+    "foto": "sala-de-estar-elipse-marte"
+  },
+  {
+    "slug": "sala-de-estar-elipse-neptuno",
+    "nome": "Sala de Estar Elipse (Neptuno)",
+    "categoria": "salas-de-estar",
+    "subcategoria": "salas-de-estar-completas",
+    "foto": "sala-de-estar-elipse-neptuno"
+  },
+  {
+    "slug": "sala-de-estar-elipse-plutao",
+    "nome": "Sala de Estar Elipse (Plutão)",
+    "categoria": "salas-de-estar",
+    "subcategoria": "salas-de-estar-completas",
+    "foto": "sala-de-estar-elipse-plutao"
+  },
+  {
+    "slug": "sala-de-estar-elipse-saturno",
+    "nome": "Sala de Estar Elipse (Saturno)",
+    "categoria": "salas-de-estar",
+    "subcategoria": "salas-de-estar-completas",
+    "foto": "sala-de-estar-elipse-saturno"
+  },
+  {
+    "slug": "sala-de-estar-viena-cinza-branco",
+    "nome": "Sala de Estar Viena Cinza Branco",
+    "categoria": "salas-de-estar",
+    "subcategoria": "salas-de-estar-completas",
+    "foto": "sala-de-estar-viena-cinza-branco"
+  },
+  {
+    "slug": "sala-de-estar-madrid-nogueira",
+    "nome": "Sala de Estar Madrid Nogueira",
+    "categoria": "salas-de-estar",
+    "subcategoria": "salas-de-estar-completas",
+    "foto": "sala-de-estar-madrid-nogueira"
+  },
+  {
+    "slug": "sala-de-estar-madrid-carvalho",
+    "nome": "Sala de Estar Madrid Carvalho",
+    "categoria": "salas-de-estar",
+    "subcategoria": "salas-de-estar-completas",
+    "foto": "sala-de-estar-madrid-carvalho"
+  },
+  {
+    "slug": "sala-de-estar-chiado-branca",
+    "nome": "Sala de Estar Chiado Branca",
+    "categoria": "salas-de-estar",
+    "subcategoria": "salas-de-estar-completas",
+    "foto": "sala-de-estar-chiado-branca"
+  },
+  {
+    "slug": "sala-de-estar-florenca-branca",
+    "nome": "Sala de Estar Florença Branca",
+    "categoria": "salas-de-estar",
+    "subcategoria": "salas-de-estar-completas",
+    "foto": "sala-de-estar-florenca-branca"
+  },
+  {
+    "slug": "base-tv-toronto",
+    "nome": "Base TV Toronto",
+    "categoria": "salas-de-estar",
+    "subcategoria": "bases-de-tv",
+    "foto": "base-tv-toronto"
+  },
+  {
+    "slug": "base-tv-led",
+    "nome": "Base TV Led",
+    "categoria": "salas-de-estar",
+    "subcategoria": "bases-de-tv",
+    "foto": "base-tv-led"
+  },
+  {
+    "slug": "mesa-de-centro-toronto",
+    "nome": "Mesa de Centro Toronto",
+    "categoria": "salas-de-estar",
+    "subcategoria": "mesas-de-centro",
+    "foto": "mesa-de-centro-toronto"
+  },
+  {
+    "slug": "estante-toronto",
+    "nome": "Estante Toronto",
+    "categoria": "salas-de-estar",
+    "subcategoria": "estantes",
+    "foto": "estante-toronto"
+  },
+  {
+    "slug": "estante-milao",
+    "nome": "Estante Milão",
+    "categoria": "salas-de-estar",
+    "subcategoria": "estantes",
+    "foto": "estante-milao"
+  },
+  {
+    "slug": "estante-mares",
+    "nome": "Estante Marés",
+    "categoria": "salas-de-estar",
+    "subcategoria": "estantes",
+    "foto": "estante-mares"
+  },
+  {
+    "slug": "estante-veneza",
+    "nome": "Estante Veneza",
+    "categoria": "salas-de-estar",
+    "subcategoria": "estantes",
+    "foto": "estante-veneza"
+  },
+  {
+    "slug": "estante-viana",
+    "nome": "Estante Viana",
+    "categoria": "salas-de-estar",
+    "subcategoria": "estantes",
+    "foto": "estante-viana"
+  },
+  {
+    "slug": "estante-invicto-iii",
+    "nome": "Estante Invicto III",
+    "categoria": "salas-de-estar",
+    "subcategoria": "estantes",
+    "foto": "estante-invicto-iii"
+  },
+  {
+    "slug": "estante-invicto",
+    "nome": "Estante Invicto",
+    "categoria": "salas-de-estar",
+    "subcategoria": "estantes",
+    "foto": "estante-invicto"
+  },
+  {
+    "slug": "estante-saturno-ii",
+    "nome": "Estante Saturno II",
+    "categoria": "salas-de-estar",
+    "subcategoria": "estantes",
+    "foto": "estante-saturno-ii"
+  },
+  {
+    "slug": "estante-ref-e03001",
+    "nome": "Estante (ref. E03001)",
+    "categoria": "salas-de-estar",
+    "subcategoria": "estantes",
+    "foto": "estante-ref-e03001"
+  },
+  {
+    "slug": "consola-odessa",
+    "nome": "Consola Odessa",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "consolas",
+    "foto": "consola-odessa"
+  },
+  {
+    "slug": "consola-caravela",
+    "nome": "Consola Caravela",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "consolas",
+    "foto": "consola-caravela"
+  },
+  {
+    "slug": "consola-53",
+    "nome": "Consola 53",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "consolas",
+    "foto": "consola-53"
+  },
+  {
+    "slug": "consola-51",
+    "nome": "Consola 51",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "consolas",
+    "foto": "consola-51"
+  },
+  {
+    "slug": "consola-50",
+    "nome": "Consola 50",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "consolas",
+    "foto": "consola-50"
+  },
+  {
+    "slug": "consola-49",
+    "nome": "Consola 49",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "consolas",
+    "foto": "consola-49"
+  },
+  {
+    "slug": "consola-48",
+    "nome": "Consola 48",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "consolas",
+    "foto": "consola-48"
+  },
+  {
+    "slug": "consola-43",
+    "nome": "Consola 43",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "consolas",
+    "foto": "consola-43"
+  },
+  {
+    "slug": "consola-42",
+    "nome": "Consola 42",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "consolas",
+    "foto": "consola-42"
+  },
+  {
+    "slug": "consola-38",
+    "nome": "Consola 38",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "consolas",
+    "foto": "consola-38"
+  },
+  {
+    "slug": "consolas-37",
+    "nome": "Consolas 37",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "consolas",
+    "foto": "consolas-37"
+  },
+  {
+    "slug": "consola-36",
+    "nome": "Consola 36",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "consolas",
+    "foto": "consola-36"
+  },
+  {
+    "slug": "consolas-33",
+    "nome": "Consolas 33",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "consolas",
+    "foto": "consolas-33"
+  },
+  {
+    "slug": "consola-32",
+    "nome": "Consola 32",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "consolas",
+    "foto": "consola-32"
+  },
+  {
+    "slug": "consola-31",
+    "nome": "Consola 31",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "consolas",
+    "foto": "consola-31"
+  },
+  {
+    "slug": "consola-30",
+    "nome": "Consola 30",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "consolas",
+    "foto": "consola-30"
+  },
+  {
+    "slug": "consola-25",
+    "nome": "Consola 25",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "consolas",
+    "foto": "consola-25"
+  },
+  {
+    "slug": "consolas-23",
+    "nome": "Consolas 23",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "consolas",
+    "foto": "consolas-23"
+  },
+  {
+    "slug": "consola-elipse",
+    "nome": "Consola Elipse",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "consolas",
+    "foto": "consola-elipse"
+  },
+  {
+    "slug": "consola-elegance-harpa-lego",
+    "nome": "Consola Elegance/Harpa/Lego",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "consolas",
+    "foto": "consola-elegance-harpa-lego"
+  },
+  {
+    "slug": "consolas-pe-torto-z-com-gav-3-degraus-contemporanea-grande",
+    "nome": "Consolas: Pé Torto/Z com Gav /3 Degraus/Contemporânea Grande",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "consolas",
+    "foto": "consolas-pe-torto-z-com-gav-3-degraus-contemporanea-grande"
+  },
+  {
+    "slug": "consola-infinity-inox-mp-dani-porta-lacada",
+    "nome": "Consola Infinity/Inox MP/Dani Porta Lacada",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "consolas",
+    "foto": "consola-infinity-inox-mp-dani-porta-lacada"
+  },
+  {
+    "slug": "consolas-ondas-lake-obelix-mate",
+    "nome": "Consolas: Ondas/Lake/Obelix mate",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "consolas",
+    "foto": "consolas-ondas-lake-obelix-mate"
+  },
+  {
+    "slug": "consolas-c-gav-inox-victory-arcos-gotica",
+    "nome": "Consolas: C/ gav. Inox/Victory/Arcos/Gótica",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "consolas",
+    "foto": "consolas-c-gav-inox-victory-arcos-gotica"
+  },
+  {
+    "slug": "consolas-s-2-gavetas-pe-torto",
+    "nome": "Consolas: S 2 gavetas / Pé Torto",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "consolas",
+    "foto": "consolas-s-2-gavetas-pe-torto"
+  },
+  {
+    "slug": "consola-laco-moldura-laco",
+    "nome": "Consola Laço/Moldura Laço",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "consolas",
+    "foto": "consola-laco-moldura-laco"
+  },
+  {
+    "slug": "consola-e-moldura-oceano-consola-e-moldura-invicta",
+    "nome": "Consola e Moldura Oceano/ Consola e Moldura Invicta",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "consolas",
+    "foto": "consola-e-moldura-oceano-consola-e-moldura-invicta"
+  },
+  {
+    "slug": "consola-moldura-nilo-cabide-snoker-lacado-tentador",
+    "nome": "Consola / Moldura Nilo/ Cabide Snoker Lacado/Tentador",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "consolas",
+    "foto": "consola-moldura-nilo-cabide-snoker-lacado-tentador"
+  },
+  {
+    "slug": "consola-ref-1765-904-1975-1880-1872-moldura-ref-2876",
+    "nome": "Consola Ref. 1765/904/1975/1880/1872 Moldura Ref. 2876",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "consolas",
+    "foto": "consola-ref-1765-904-1975-1880-1872-moldura-ref-2876"
+  },
+  {
+    "slug": "sapateira-toronto",
+    "nome": "Sapateira Toronto",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "sapateiras",
+    "foto": "sapateira-toronto"
+  },
+  {
+    "slug": "sapateira-2-portas-c-leds-moldura-harpa-moldura-elegance",
+    "nome": "Sapateira 2 portas c/ Leds/Moldura Harpa/Moldura Elegance",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "sapateiras",
+    "foto": "sapateira-2-portas-c-leds-moldura-harpa-moldura-elegance"
+  },
+  {
+    "slug": "movel-hall",
+    "nome": "Móvel Hall",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "moveis-de-entrada",
+    "foto": "movel-hall"
+  },
+  {
+    "slug": "estante-ref-e03001-2",
+    "nome": "Estante (ref. E03001)",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "moveis-de-entrada",
+    "foto": "estante-ref-e03001-2"
+  },
+  {
+    "slug": "movel-66",
+    "nome": "Móvel 66",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "moveis-de-entrada",
+    "foto": "movel-66"
+  },
+  {
+    "slug": "movel-65",
+    "nome": "Móvel 65",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "moveis-de-entrada",
+    "foto": "movel-65"
+  },
+  {
+    "slug": "movel-64",
+    "nome": "Móvel 64",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "moveis-de-entrada",
+    "foto": "movel-64"
+  },
+  {
+    "slug": "movel-63",
+    "nome": "Móvel 63",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "moveis-de-entrada",
+    "foto": "movel-63"
+  },
+  {
+    "slug": "movel-62",
+    "nome": "Móvel 62",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "moveis-de-entrada",
+    "foto": "movel-62"
+  },
+  {
+    "slug": "moveis-61",
+    "nome": "Móveis 61",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "moveis-de-entrada",
+    "foto": "moveis-61"
+  },
+  {
+    "slug": "movel-60",
+    "nome": "Móvel 60",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "moveis-de-entrada",
+    "foto": "movel-60"
+  },
+  {
+    "slug": "movel-59",
+    "nome": "Móvel 59",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "moveis-de-entrada",
+    "foto": "movel-59"
+  },
+  {
+    "slug": "movel-58",
+    "nome": "Móvel 58",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "moveis-de-entrada",
+    "foto": "movel-58"
+  },
+  {
+    "slug": "movel-57",
+    "nome": "Móvel 57",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "moveis-de-entrada",
+    "foto": "movel-57"
+  },
+  {
+    "slug": "movel-56",
+    "nome": "Móvel 56",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "moveis-de-entrada",
+    "foto": "movel-56"
+  },
+  {
+    "slug": "movel-55",
+    "nome": "Móvel 55",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "moveis-de-entrada",
+    "foto": "movel-55"
+  },
+  {
+    "slug": "movel-54",
+    "nome": "Móvel 54",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "moveis-de-entrada",
+    "foto": "movel-54"
+  },
+  {
+    "slug": "movel-52",
+    "nome": "Móvel 52",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "moveis-de-entrada",
+    "foto": "movel-52"
+  },
+  {
+    "slug": "moveis-41",
+    "nome": "Móveis 41",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "moveis-de-entrada",
+    "foto": "moveis-41"
+  },
+  {
+    "slug": "movel-26",
+    "nome": "Móvel 26",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "moveis-de-entrada",
+    "foto": "movel-26"
+  },
+  {
+    "slug": "movel-24",
+    "nome": "Móvel 24",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "moveis-de-entrada",
+    "foto": "movel-24"
+  },
+  {
+    "slug": "movel-19",
+    "nome": "Móvel 19",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "moveis-de-entrada",
+    "foto": "movel-19"
+  },
+  {
+    "slug": "movel-18",
+    "nome": "Móvel 18",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "moveis-de-entrada",
+    "foto": "movel-18"
+  },
+  {
+    "slug": "movel-15",
+    "nome": "Móvel 15",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "moveis-de-entrada",
+    "foto": "movel-15"
+  },
+  {
+    "slug": "movel-12",
+    "nome": "Móvel 12",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "moveis-de-entrada",
+    "foto": "movel-12"
+  },
+  {
+    "slug": "movel-11",
+    "nome": "Móvel 11",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "moveis-de-entrada",
+    "foto": "movel-11"
+  },
+  {
+    "slug": "movel-de-entrada-viena-faia",
+    "nome": "Móvel de Entrada Viena Faia",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "moveis-de-entrada",
+    "foto": "movel-de-entrada-viena-faia"
+  },
+  {
+    "slug": "movel-de-entrada-viena-cinza-branco",
+    "nome": "Móvel de Entrada Viena Cinza Branco",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "moveis-de-entrada",
+    "foto": "movel-de-entrada-viena-cinza-branco"
+  },
+  {
+    "slug": "movel-de-entrada-madrid-nogueira",
+    "nome": "Móvel de Entrada Madrid Nogueira",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "moveis-de-entrada",
+    "foto": "movel-de-entrada-madrid-nogueira"
+  },
+  {
+    "slug": "madrid-hall-carvalho",
+    "nome": "Madrid Hall Carvalho",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "moveis-de-entrada",
+    "foto": "madrid-hall-carvalho"
+  },
+  {
+    "slug": "chiado-hall-branco",
+    "nome": "Chiado Hall Branco",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "moveis-de-entrada",
+    "foto": "chiado-hall-branco",
+    "galeria": [
+      "chiado-hall-branco-2",
+      "chiado-hall-branco-3"
+    ]
+  },
+  {
+    "slug": "bar-mango",
+    "nome": "Bar Mango",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "moveis-de-entrada",
+    "foto": "bar-mango"
+  },
+  {
+    "slug": "moveis-diversos",
+    "nome": "Móveis Diversos",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "moveis-de-entrada",
+    "foto": "moveis-diversos"
+  },
+  {
+    "slug": "cabides-varios",
+    "nome": "Cabides Vários",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "bengaleiros-e-cabides",
+    "foto": "cabides-varios"
+  },
+  {
+    "slug": "cabides-34",
+    "nome": "Cabides 34",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "bengaleiros-e-cabides",
+    "foto": "cabides-34"
+  },
+  {
+    "slug": "cabide-joe-moldura-reta-brilhante",
+    "nome": "Cabide Joe /Moldura Reta Brilhante",
+    "categoria": "entrada-e-arrumacao",
+    "subcategoria": "bengaleiros-e-cabides",
+    "foto": "cabide-joe-moldura-reta-brilhante"
+  },
+  {
+    "slug": "selection-art",
+    "nome": "Selection Art",
+    "categoria": "colchoes",
+    "subcategoria": "colchoes",
+    "foto": "selection-art"
+  },
+  {
+    "slug": "young-inf",
+    "nome": "Young Inf",
+    "categoria": "colchoes",
+    "subcategoria": "colchoes",
+    "foto": "young-inf"
+  },
+  {
+    "slug": "young",
+    "nome": "Young",
+    "categoria": "colchoes",
+    "subcategoria": "colchoes",
+    "foto": "young"
+  },
+  {
+    "slug": "selection-multielastic",
+    "nome": "Selection Multielástic",
+    "categoria": "colchoes",
+    "subcategoria": "colchoes",
+    "foto": "selection-multielastic"
+  },
+  {
+    "slug": "selection-airvex",
+    "nome": "Selection Airvex",
+    "categoria": "colchoes",
+    "subcategoria": "colchoes",
+    "foto": "selection-airvex"
+  },
+  {
+    "slug": "selection-pocket",
+    "nome": "Selection Pocket",
+    "categoria": "colchoes",
+    "subcategoria": "colchoes",
+    "foto": "selection-pocket"
+  },
+  {
+    "slug": "match-hydra",
+    "nome": "Match Hydra",
+    "categoria": "colchoes",
+    "subcategoria": "colchoes",
+    "foto": "match-hydra"
+  },
+  {
+    "slug": "match-mira",
+    "nome": "Match Mira",
+    "categoria": "colchoes",
+    "subcategoria": "colchoes",
+    "foto": "match-mira"
+  },
+  {
+    "slug": "match-moon",
+    "nome": "Match Moon",
+    "categoria": "colchoes",
+    "subcategoria": "colchoes",
+    "foto": "match-moon"
+  },
+  {
+    "slug": "match-orion",
+    "nome": "Match Orion",
+    "categoria": "colchoes",
+    "subcategoria": "colchoes",
+    "foto": "match-orion"
+  },
+  {
+    "slug": "colchao-eternity-pocket",
+    "nome": "Colchão Eternity Pocket",
+    "categoria": "colchoes",
+    "subcategoria": "colchoes",
+    "foto": "colchao-eternity-pocket"
+  },
+  {
+    "slug": "colchao-infinity-pocket-f-s",
+    "nome": "Colchão Infinity Pocket F.S.",
+    "categoria": "colchoes",
+    "subcategoria": "colchoes",
+    "foto": "colchao-infinity-pocket-f-s"
+  },
+  {
+    "slug": "colchao-eternity-multi",
+    "nome": "Colchão Eternity Multi",
+    "categoria": "colchoes",
+    "subcategoria": "colchoes",
+    "foto": "colchao-eternity-multi"
+  },
+  {
+    "slug": "colchao-gravity-pocket",
+    "nome": "Colchão Gravity Pocket",
+    "categoria": "colchoes",
+    "subcategoria": "colchoes",
+    "foto": "colchao-gravity-pocket"
+  },
+  {
+    "slug": "colchao-mystic-multi",
+    "nome": "Colchão Mystic Multi",
+    "categoria": "colchoes",
+    "subcategoria": "colchoes",
+    "foto": "colchao-mystic-multi"
+  },
+  {
+    "slug": "colchao-levity-airvex",
+    "nome": "Colchão Levity Airvex",
+    "categoria": "colchoes",
+    "subcategoria": "colchoes",
+    "foto": "colchao-levity-airvex"
+  },
+  {
+    "slug": "colchao-wbx-steel",
+    "nome": "Colchão WBX Steel",
+    "categoria": "colchoes",
+    "subcategoria": "colchoes",
+    "foto": "colchao-wbx-steel"
+  },
+  {
+    "slug": "colchao-wbx-body",
+    "nome": "Colchão WBX Body",
+    "categoria": "colchoes",
+    "subcategoria": "colchoes",
+    "foto": "colchao-wbx-body"
+  },
+  {
+    "slug": "colchao-wbx-air",
+    "nome": "Colchão WBX Air",
+    "categoria": "colchoes",
+    "subcategoria": "colchoes",
+    "foto": "colchao-wbx-air"
+  },
+  {
+    "slug": "colchao-vital-pocket",
+    "nome": "Colchão Vital Pocket",
+    "categoria": "colchoes",
+    "subcategoria": "colchoes",
+    "foto": "colchao-vital-pocket"
+  },
+  {
+    "slug": "colchao-vital-multi",
+    "nome": "Colchão Vital Multi",
+    "categoria": "colchoes",
+    "subcategoria": "colchoes",
+    "foto": "colchao-vital-multi"
+  },
+  {
+    "slug": "colchao-vital-articulado",
+    "nome": "Colchão Vital Articulado",
+    "categoria": "colchoes",
+    "subcategoria": "colchoes",
+    "foto": "colchao-vital-articulado"
+  },
+  {
+    "slug": "colchao-vital-airvex",
+    "nome": "Colchão Vital Airvex",
+    "categoria": "colchoes",
+    "subcategoria": "colchoes",
+    "foto": "colchao-vital-airvex"
+  },
+  {
+    "slug": "colchao-orion",
+    "nome": "Colchão Orion",
+    "categoria": "colchoes",
+    "subcategoria": "colchoes",
+    "foto": "colchao-orion"
+  },
+  {
+    "slug": "colchao-moon",
+    "nome": "Colchão Moon",
+    "categoria": "colchoes",
+    "subcategoria": "colchoes",
+    "foto": "colchao-moon"
+  },
+  {
+    "slug": "colchao-mira",
+    "nome": "Colchão Mira",
+    "categoria": "colchoes",
+    "subcategoria": "colchoes",
+    "foto": "colchao-mira"
+  },
+  {
+    "slug": "colchao-hydra",
+    "nome": "Colchão Hydra",
+    "categoria": "colchoes",
+    "subcategoria": "colchoes",
+    "foto": "colchao-hydra"
+  },
+  {
+    "slug": "colchao-essential-firm",
+    "nome": "Colchão Essential Firm",
+    "categoria": "colchoes",
+    "subcategoria": "colchoes",
+    "foto": "colchao-essential-firm"
+  },
+  {
+    "slug": "colchao-essential-adapt",
+    "nome": "Colchão Essential Adapt",
+    "categoria": "colchoes",
+    "subcategoria": "colchoes",
+    "foto": "colchao-essential-adapt"
+  },
+  {
+    "slug": "colchao-essential-comfort",
+    "nome": "Colchão Essential Comfort",
+    "categoria": "colchoes",
+    "subcategoria": "colchoes",
+    "foto": "colchao-essential-comfort"
+  },
+  {
+    "slug": "sommier-wood-lateral",
+    "nome": "Sommier Wood Lateral",
+    "categoria": "colchoes",
+    "subcategoria": "bases-e-estrados",
+    "foto": "sommier-wood-lateral"
+  },
+  {
+    "slug": "base-wood-19",
+    "nome": "Base Wood 19",
+    "categoria": "colchoes",
+    "subcategoria": "bases-e-estrados",
+    "foto": "base-wood-19"
+  },
+  {
+    "slug": "base-wood-25",
+    "nome": "Base Wood 25",
+    "categoria": "colchoes",
+    "subcategoria": "bases-e-estrados",
+    "foto": "base-wood-25"
+  },
+  {
+    "slug": "base-wood-25-sapateira",
+    "nome": "Base Wood 25 Sapateira",
+    "categoria": "colchoes",
+    "subcategoria": "bases-e-estrados",
+    "foto": "base-wood-25-sapateira"
+  },
+  {
+    "slug": "base-living",
+    "nome": "Base Living",
+    "categoria": "colchoes",
+    "subcategoria": "bases-e-estrados",
+    "foto": "base-living"
+  },
+  {
+    "slug": "base-f2-duplo",
+    "nome": "Base F2 Duplo",
+    "categoria": "colchoes",
+    "subcategoria": "bases-e-estrados",
+    "foto": "base-f2-duplo"
+  },
+  {
+    "slug": "base-laminex",
+    "nome": "Base Laminex",
+    "categoria": "colchoes",
+    "subcategoria": "bases-e-estrados",
+    "foto": "base-laminex"
+  },
+  {
+    "slug": "base-articulado-somiflex",
+    "nome": "Base Articulado Somiflex",
+    "categoria": "colchoes",
+    "subcategoria": "bases-e-estrados",
+    "foto": "base-articulado-somiflex"
+  },
+  {
+    "slug": "almofada-allerban-kids",
+    "nome": "Almofada Allerban Kids",
+    "categoria": "colchoes",
+    "subcategoria": "almofadas-protetores-e-toppers",
+    "foto": "almofada-allerban-kids"
+  },
+  {
+    "slug": "almofada-ecofiber",
+    "nome": "Almofada Ecofiber",
+    "categoria": "colchoes",
+    "subcategoria": "almofadas-protetores-e-toppers",
+    "foto": "almofada-ecofiber"
+  },
+  {
+    "slug": "almofada-visco-prata",
+    "nome": "Almofada Visco Prata",
+    "categoria": "colchoes",
+    "subcategoria": "almofadas-protetores-e-toppers",
+    "foto": "almofada-visco-prata"
+  },
+  {
+    "slug": "almofada-natur",
+    "nome": "Almofada Natur",
+    "categoria": "colchoes",
+    "subcategoria": "almofadas-protetores-e-toppers",
+    "foto": "almofada-natur"
+  },
+  {
+    "slug": "almofada-brasilia",
+    "nome": "Almofada Brasília",
+    "categoria": "colchoes",
+    "subcategoria": "almofadas-protetores-e-toppers",
+    "foto": "almofada-brasilia"
+  },
+  {
+    "slug": "almofada-soft",
+    "nome": "Almofada Soft",
+    "categoria": "colchoes",
+    "subcategoria": "almofadas-protetores-e-toppers",
+    "foto": "almofada-soft"
+  },
+  {
+    "slug": "almofada-thai",
+    "nome": "Almofada Thai",
+    "categoria": "colchoes",
+    "subcategoria": "almofadas-protetores-e-toppers",
+    "foto": "almofada-thai"
+  },
+  {
+    "slug": "almofada-pluma",
+    "nome": "Almofada Pluma",
+    "categoria": "colchoes",
+    "subcategoria": "almofadas-protetores-e-toppers",
+    "foto": "almofada-pluma"
+  },
+  {
+    "slug": "capa-para-almofada",
+    "nome": "Capa Para Almofada",
+    "categoria": "colchoes",
+    "subcategoria": "almofadas-protetores-e-toppers",
+    "foto": "capa-para-almofada"
+  },
+  {
+    "slug": "protetor-comfort",
+    "nome": "Protetor Comfort",
+    "categoria": "colchoes",
+    "subcategoria": "almofadas-protetores-e-toppers",
+    "foto": "protetor-comfort"
+  },
+  {
+    "slug": "protetor-tencel-kids",
+    "nome": "Protetor Tencel Kids",
+    "categoria": "colchoes",
+    "subcategoria": "almofadas-protetores-e-toppers",
+    "foto": "protetor-tencel-kids"
+  },
+  {
+    "slug": "edredao-eco-anti-acaros",
+    "nome": "Edredão Eco Anti-ácaros",
+    "categoria": "colchoes",
+    "subcategoria": "almofadas-protetores-e-toppers",
+    "foto": "edredao-eco-anti-acaros"
+  },
+  {
+    "slug": "topper-visco-acticarbon",
+    "nome": "Topper Visco Acticarbon",
+    "categoria": "colchoes",
+    "subcategoria": "almofadas-protetores-e-toppers",
+    "foto": "topper-visco-acticarbon"
+  },
+  {
+    "slug": "topper-duo",
+    "nome": "Topper Duo",
+    "categoria": "colchoes",
+    "subcategoria": "almofadas-protetores-e-toppers",
+    "foto": "topper-duo"
+  },
+  {
+    "slug": "topper-visco",
+    "nome": "Topper Visco",
+    "categoria": "colchoes",
+    "subcategoria": "almofadas-protetores-e-toppers",
+    "foto": "topper-visco"
+  },
+  {
+    "slug": "topper",
+    "nome": "Topper",
+    "categoria": "colchoes",
+    "subcategoria": "almofadas-protetores-e-toppers",
+    "foto": "topper"
+  },
+  {
+    "slug": "protetor-tencel-essential",
+    "nome": "Protetor Tencel Essential",
+    "categoria": "colchoes",
+    "subcategoria": "almofadas-protetores-e-toppers",
+    "foto": "protetor-tencel-essential"
+  }
+]

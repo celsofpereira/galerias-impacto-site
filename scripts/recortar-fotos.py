@@ -4,7 +4,7 @@ Recorte das fotos de produto com fundo branco (esboço 29, D-048).
 Tira o fundo branco às fotos de produto com o rembg (modelo isnet-general-use) e grava o
 recorte em src/assets/recortes/<impressão>.webp, com fundo transparente. A <impressão> são os
 primeiros 16 caracteres do SHA-1 do JPG original: o site (src/data/fotos.ts) só usa o recorte
-enquanto a foto original for a mesma, venha ela de src/assets/produtos/ ou do Sanity.
+enquanto a foto original for a mesma (src/assets/produtos/).
 
 Só corre neste computador (a Vercel não o executa): `npm run recortar`.
 Precisa de Python com rembg[cpu], Pillow e numpy < 2.3 (o numpy 2.3+ é bloqueado pelo
@@ -63,7 +63,6 @@ def fundo_branco(im):
 def main():
     rever = '--rever' in sys.argv
     fontes = sorted(glob.glob(os.path.join(RAIZ, 'src', 'assets', 'produtos', '*', '*.jpg')))
-    fontes += sorted(glob.glob(os.path.join(RAIZ, 'src', 'assets', 'sanity', '*.jpg')))
     fontes = [f for f in fontes if not os.path.basename(f).startswith('_')]
     os.makedirs(DESTINO, exist_ok=True)
 

@@ -1,11 +1,10 @@
 /*
- * Fotos dos produtos e dos projetos (D-045). Procura primeiro nas fotos vindas do Sanity
- * (src/assets/sanity/, criadas no build por scripts/sincronizar-sanity.mjs, fora do git) e depois
- * nas fotos locais (src/assets/produtos/<categoria>/ e src/assets/projetos/).
+ * Fotos dos produtos e dos projetos: src/assets/produtos/<categoria>/ e src/assets/projetos/
+ * (o painel /admin grava lá as fotos novas, D-057).
  *
  * Recortes (esboço 29, D-048): as fotos de produto com fundo branco têm uma versão sem fundo em
  * src/assets/recortes/<impressão>.webp, feita por scripts/recortar-fotos.py. A <impressão> são os
- * 16 primeiros caracteres do SHA-1 da foto original: se a foto mudar (no Sanity ou aqui), o recorte
+ * 16 primeiros caracteres do SHA-1 da foto original: se a foto mudar (no painel ou aqui), o recorte
  * antigo deixa de servir e o cartão volta à foto original até se correr o script outra vez.
  */
 import { createHash } from 'node:crypto';
@@ -14,7 +13,6 @@ import { join } from 'node:path';
 
 type Ficheiros = Record<string, { default: ImageMetadata }>;
 
-const sanity: Ficheiros = import.meta.glob('../assets/sanity/*.jpg', { eager: true });
 const produtos: Ficheiros = import.meta.glob('../assets/produtos/*/*.jpg', { eager: true });
 const projetos: Ficheiros = import.meta.glob('../assets/projetos/*.jpg', { eager: true });
 const recortes: Ficheiros = import.meta.glob('../assets/recortes/*.webp', { eager: true });
@@ -24,11 +22,10 @@ const encontrar = (caminhos: [Ficheiros, string][]) => {
   throw new Error(`Foto em falta: ${caminhos.map(([, c]) => c).join(' ou ')}`);
 };
 
-const todas: Ficheiros = { ...sanity, ...produtos, ...projetos };
+const todas: Ficheiros = { ...produtos, ...projetos };
 
 const caminhoProduto = (categoria: string, nome: string) =>
   encontrar([
-    [sanity, `../assets/sanity/${nome}.jpg`],
     [produtos, `../assets/produtos/${categoria}/${nome}.jpg`],
   ]);
 
@@ -39,7 +36,6 @@ export const fotoProduto = (categoria: string, nome: string) => todas[caminhoPro
 export const fotoProjeto = (nome: string) =>
   todas[
     encontrar([
-      [sanity, `../assets/sanity/${nome}.jpg`],
       [projetos, `../assets/projetos/${nome}.jpg`],
     ])
   ].default;
