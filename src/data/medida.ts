@@ -121,6 +121,11 @@ export const solucoes: SolucaoMedida[] = [
     testemunhos: 'Porta',
     telefone: 3,
     projetos: novas('portas'),
+    // Filtros por tipo com os nomes dos grupos do catálogo (aprovado como o esboço 30, D-051).
+    tiposProjetos: [
+      { nome: 'Portas', numeros: '06 12 18 24 30 36 60'.split(' ') },
+      { nome: 'Ripados', numeros: '42 48 54 88'.split(' ') },
+    ],
     catalogo: {
       sobretitulo: 'Portas e chão',
       titulo: 'Os nossos produtos', // proposta aprovada (esboço 13), tal como os nomes dos grupos

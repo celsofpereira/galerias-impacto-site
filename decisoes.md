@@ -5,6 +5,11 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-051 · 2026-12-15 · Projetos de Portas e chão por tipo
+**Decisão:** pedido do Celso ("ainda está tudo misturado"). Em /portas-e-chao, "Projetos realizados" ganha os filtros Todos (11) · Portas (7) · Ripados (4), com os nomes dos grupos do catálogo da página e o mesmo comportamento da D-049. Com 12 por omissão, as 11 aparecem todas. Não há montagens de pavimentos ou escadas, por isso esse tipo não entra.
+
+---
+
 ### D-050 · 2026-12-15 · Fotos 13 e 15 dos projetos
 **Decisão:** pedido do Celso ("não são roupeiros e está repetido"). As fotos 13 e 15 eram a mesma obra, um móvel à volta da porta da varanda (fechado e aberto). Fica só a 15, que mostra o interior, em Móveis por medida; sai dos roupeiros. A 13 sai do site. Completa a D-049: os roupeiros passam a 45 (Portas de abrir 12) e /projetos a 87.
 
