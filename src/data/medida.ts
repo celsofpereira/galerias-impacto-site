@@ -43,6 +43,8 @@ export interface SolucaoMedida {
   telefone: number;
   /** Fotos dos projetos, pela ordem da galeria do site (vazio = sem secção). */
   projetos: string[];
+  /** Tipos dos projetos, com filtros (Roupeiros, esboço 30): números dos ficheiros projeto-NN. Cada projeto tem de ter um tipo. */
+  tiposProjetos?: { nome: string; numeros: string[] }[];
   /** Catálogo de modelos com nome, por grupo, com filtros e "Adicionar ao orçamento" (Portas e chão). */
   catalogo?: { sobretitulo: string; titulo: string; grupos: { nome: string; itens: ItemCatalogo[] }[] };
   descricao: string;
@@ -79,7 +81,14 @@ export const solucoes: SolucaoMedida[] = [
     // Montagens novas primeiro; do site saem 185, 190 e 191 (repetidas em /projetos ou não são roupeiros).
     projetos: [
       ...novas('roupeiros'),
-      ...['197', '196', '194', '193', '192', '189', '188', '186', '184', '183', '182', '180', '179', '178'].map((n) => `projeto-${n}`),
+      ...['196', '194', '193', '189', '184', '183', '182', '180', '178'].map((n) => `projeto-${n}`),
+    ],
+    // Esboço 30: filtros por tipo, com os nomes dos separadores da Inspiração. Cada foto tem um tipo (número do ficheiro).
+    // As que não eram roupeiros passaram para /projetos (186, 197, 179, 188 e a 49); a 192 (pormenor) saiu.
+    tiposProjetos: [
+      { nome: 'Portas de correr', numeros: '23 71 61 01 03 05 09 19 25 27 39 41 43 45 47 63 65 66 67 73 196 194 184 183 178'.split(' ') },
+      { nome: 'Portas de abrir', numeros: '11 13 15 07 17 21 33 53 55 57 70 189 193 180'.split(' ') },
+      { nome: 'Closets', numeros: '31 37 29 35 51 59 69 182'.split(' ') },
     ],
     descricao:
       'Roupeiros e closets por medida em Corroios, Seixal. Na Galerias Impacto realizamos roupeiros por medida, à sua medida. Orçamento gratuito.',

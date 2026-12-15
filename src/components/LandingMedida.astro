@@ -19,7 +19,14 @@ const foto = (nome: string) =>
   nome.startsWith('projetos/') ? fotoProjeto(nome.slice('projetos/'.length)) : ficheiros[nome.includes('/') ? `../assets/${nome}.jpg` : `../assets/${s.pasta}/${nome}.jpg`].default;
 const projetos = s.projetos.map(foto);
 const grandes = await Promise.all(projetos.map((p) => getImage({ src: p, width: Math.min(p.width, 1200), format: 'webp' })));
-const MOSTRAR = 8;
+/** Tipo de cada projeto (esboço 30): com tipos, filtros e 12 fotos em "Todos", como em /projetos. */
+const tipos = s.tiposProjetos ?? [];
+const tiposProj = s.projetos.map((nome) => {
+  const t = tipos.find((t) => t.numeros.includes(nome.replace(/^.*projeto-/, '')));
+  if (tipos.length && !t) throw new Error(`Projeto sem tipo em ${s.slug}: ${nome}`);
+  return t?.nome ?? '';
+});
+const MOSTRAR = tipos.length ? 12 : 8;
 /** Inspiração (esboços 24 e 25): grupos de fotos de fornecedor; com mais de um, separadores. Índice corrido para o ecrã inteiro. */
 let k = 0;
 const gruposInsp = (s.inspiracao ?? []).map((g, j) => ({ ...g, id: `insp-${j}`, fotos: g.fotos.map((f) => ({ img: foto(f), i: k++ })) }));
@@ -183,12 +190,20 @@ import BarraOrcamento from './BarraOrcamento.astro';
 )}
 
 {projetos.length > 0 && (
-<section class="seccao fundo-alt" id="projetos" aria-labelledby="projetos-titulo" data-galeria>
+<section class="seccao fundo-alt" id="projetos" aria-labelledby="projetos-titulo" data-galeria data-mostrar={MOSTRAR}>
   <div class="contentor">
     <CabecaSeccao id="projetos-titulo" sobretitulo="Projetos" titulo="Projetos realizados" />
+    {tipos.length > 0 && (
+      <div class="filtros" role="group" aria-label="Filtrar projetos">
+        <button type="button" aria-pressed="true" data-filtro="">Todos <span>{projetos.length}</span></button>
+        {tipos.map((t) => (
+          <button type="button" aria-pressed="false" data-filtro={t.nome}>{t.nome} <span>{tiposProj.filter((n) => n === t.nome).length}</span></button>
+        ))}
+      </div>
+    )}
     <ul class="projetos">
       {projetos.map((p, i) => (
-        <li hidden={i >= MOSTRAR}>
+        <li hidden={i >= MOSTRAR} data-tipo={tiposProj[i] || undefined}>
           <button type="button" aria-label={`Ampliar projeto ${i + 1} de ${projetos.length}`} data-abrir={i}>
             <Image src={p} alt="" widths={[300, 450, 600]} sizes="(min-width: 900px) 285px, 50vw" loading="lazy" />
           </button>
@@ -200,7 +215,8 @@ import BarraOrcamento from './BarraOrcamento.astro';
     )}
   </div>
   <dialog class="ecra" data-dialogo>
-    <img alt="" data-grande data-fontes={JSON.stringify(grandes.map((g) => g.src))} />
+    <img alt="" data-grande data-fontes={JSON.stringify(grandes.map((g) => g.src))} data-nomes={JSON.stringify(tiposProj)} />
+    {tipos.length > 0 && <p class="ecra__legenda" data-legenda></p>}
     <button class="ecra__seta ecra__seta--ant" type="button" aria-label="Projeto anterior" data-ant><Icone nome="chevron-esquerda" /></button>
     <button class="ecra__seta ecra__seta--seg" type="button" aria-label="Projeto seguinte" data-seg><Icone nome="chevron-direita" /></button>
     <form method="dialog"><button class="ecra__fechar" aria-label="Fechar"><Icone nome="fechar" /></button></form>
@@ -351,11 +367,20 @@ import BarraOrcamento from './BarraOrcamento.astro';
   // Galerias (projetos e catálogo): "Ver mais", filtros, ecrã inteiro com setas e orçamento.
   document.querySelectorAll<HTMLElement>('[data-galeria]').forEach((sec) => {
     ligarBotoesOrcamento(sec);
+    // Projetos: "Todos" mostra as primeiras e "Ver mais"; um tipo mostra-se inteiro (esboço 30).
     const itens = [...sec.querySelectorAll<HTMLLIElement>('.projetos li')];
-    sec.querySelector('[data-mais]')?.addEventListener('click', (e) => {
-      itens.forEach((li) => (li.hidden = false));
-      (e.currentTarget as HTMLElement).parentElement!.remove();
-      itens[8]?.querySelector('button')?.focus();
+    const mostrarN = Number(sec.dataset.mostrar ?? 8);
+    const mais = sec.querySelector<HTMLElement>('[data-mais]')?.parentElement;
+    let filtro = '';
+    let expandido = false;
+    const aplicar = () => {
+      itens.forEach((li, i) => (li.hidden = filtro ? li.dataset.tipo !== filtro : !expandido && i >= mostrarN));
+      if (mais) mais.hidden = !!filtro || expandido;
+    };
+    sec.querySelector('[data-mais]')?.addEventListener('click', () => {
+      expandido = true;
+      aplicar();
+      itens[mostrarN]?.querySelector('button')?.focus();
     });
 
     const dialogo = sec.querySelector<HTMLDialogElement>('[data-dialogo]')!;
@@ -365,7 +390,7 @@ import BarraOrcamento from './BarraOrcamento.astro';
     const nomes: string[] = JSON.parse(grande.dataset.nomes ?? '[]');
     const botoes = [...sec.querySelectorAll<HTMLButtonElement>('[data-abrir]')];
     // As setas percorrem só o que o filtro deixa ver.
-    const ordem = () => botoes.filter((b) => !b.closest('[data-grupo][hidden]')).map((b) => Number(b.dataset.abrir));
+    const ordem = () => botoes.filter((b) => !b.closest('[data-grupo][hidden], li[hidden]')).map((b) => Number(b.dataset.abrir));
     let atual = 0;
     const mostrar = (i: number) => {
       atual = i;
@@ -385,6 +410,8 @@ import BarraOrcamento from './BarraOrcamento.astro';
         sec.querySelectorAll<HTMLElement>('[data-grupo]').forEach((g) => {
           g.hidden = !!f.dataset.filtro && g.dataset.grupo !== f.dataset.filtro;
         });
+        filtro = f.dataset.filtro ?? '';
+        if (itens.length) aplicar();
       }),
     );
     botoes.forEach((b) =>

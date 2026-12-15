@@ -5,6 +5,14 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-049 · 2026-12-15 · Projetos dos roupeiros por tipo (esboço 30)
+**Decisão:** aprovado o [esboço 30](design/esbocos/30-projetos-roupeiros-por-tipo.html), a pedido do Celso.
+- **/roupeiros-por-medida:** "Projetos realizados" ganha filtros com os nomes dos separadores da Inspiração: Todos (47) · Portas de correr (25) · Portas de abrir (14) · Closets (8). "Todos" mostra 12 e "Ver mais projetos"; cada tipo mostra-se inteiro; o ecrã inteiro só percorre o filtro e mostra o tipo como legenda. Os closets incluem os interiores sem portas. "Estrutura à vista" não entra (não há montagens da loja desse tipo).
+- **Tipos em `src/data/medida.ts`** (`tiposProjetos`, pelo número do ficheiro); o build falha se uma foto ficar sem tipo.
+- **Fotos que não eram roupeiros** (vinham da página de roupeiros do site atual): as estantes 186 e 49, o móvel de nichos 197 e o painel de entrada 179 passam a Móveis por medida em /projetos (projeto-85, 86, 87 e a 49); o ripado 188 passa a Portas e ripados (projeto-88, aparece também em Portas e chão). Sai o pormenor de porta 192. /projetos passa a 88 fotos.
+
+---
+
 ### D-048 · 2026-12-15 · Nomes dos produtos: acentos e "Quarto de Casal"
 **Decisão:** aprovado pelo Celso. Corrigidos 33 nomes em `src/data/produtos.ts`; muda só o nome mostrado, os slugs e URLs ficam (sem 301).
 - **Acentos:** Vénus, Génova, Mónaco, Júpiter, Âncora, Gótica, Osíris; KIKO passa a Kiko.

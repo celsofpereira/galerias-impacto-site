@@ -71,7 +71,7 @@ export const projetosLocais: Projeto[] = [
   { foto: 'projeto-46', categoria: 'moveis' },
   { foto: 'projeto-47', categoria: 'roupeiros' },
   { foto: 'projeto-48', categoria: 'portas' },
-  { foto: 'projeto-49', categoria: 'roupeiros' },
+  { foto: 'projeto-49', categoria: 'moveis' }, // estante; saiu dos roupeiros (esboço 30)
   { foto: 'projeto-50', categoria: 'cozinhas' },
   { foto: 'projeto-51', categoria: 'roupeiros' },
   { foto: 'projeto-52', categoria: 'moveis' },
@@ -103,6 +103,11 @@ export const projetosLocais: Projeto[] = [
   { foto: 'projeto-82', categoria: 'moveis' },
   { foto: 'projeto-83', categoria: 'moveis' },
   { foto: 'projeto-84', categoria: 'moveis' },
+  // Vindas da página de roupeiros do site atual (eram roupeiros/projeto-186, 197, 179 e 188; esboço 30).
+  { foto: 'projeto-85', categoria: 'moveis' },
+  { foto: 'projeto-86', categoria: 'moveis' },
+  { foto: 'projeto-87', categoria: 'moveis' },
+  { foto: 'projeto-88', categoria: 'portas' },
 ];
 
 /** Do Sanity quando o build o sincronizou (scripts/sincronizar-sanity.mjs, D-045); senão, a lista local acima. */
