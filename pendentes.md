@@ -15,7 +15,6 @@ O que falta decidir, receber ou fazer. Quando um ponto fica resolvido, regista-s
 | P-04 | **Catálogo:** quantos produtos e categorias? Há exportação ou ficheiro? | Cliente | Define o modelo de dados e o esforço de migração. |
 | P-05 | **Domínio:** está nas Páginas Amarelas | Cliente | A Ana dá ao Celso os dados das Páginas Amarelas para passar o domínio para as Galerias Impacto. Resolver a situação com as Páginas Amarelas. O alojamento já está decidido (Netlify, D-010). |
 | P-37 | **Backoffice com login (Sanity Studio)** para o cliente gerir o site | LT | D-045: Sanity grátis na conta da LT, todos administradores, em `/admin`; fase 1 com produtos, projetos e testemunhos (esquemas, migração e leitura no build feitos: `npm run migrar-sanity`, `scripts/sincronizar-sanity.mjs`). **Falta:** criar o projeto Sanity e enviar o Project ID, correr a migração, pôr o Project ID na Vercel, reconstrução automática a cada "Publicar" (deploy hook + webhook), convidar o cliente e guia de uso. **Fase 2:** textos das páginas, blog (P-38), fotos do herói, promoções. |
-| P-38 | **Blog** (novo, pedido pelo Celso a 2026-11-03) | Celso + LT | Não está na navegação aprovada (D-011) nem na spec. Decidir onde fica no menu (dentro de "Inspiração" ou item "Blog" próprio), fazer o esboço da lista de artigos e da página de artigo, e acrescentar o tipo "Artigo" ao backoffice (P-37). |
 
 ## 🟠 Necessários antes do lançamento
 
@@ -74,6 +73,7 @@ Notas que não bloqueiam a construção. Resolvem-se todas no fim, numa só rond
 
 | # | Pendente | Decisão |
 |---|---|---|
+| P-38 | Blog | D-056: sem blog (o site atual também não tem). |
 | P-42 | Formulários na Vercel | D-054: função `api/contacto.js` → fluxo n8n → email da loja + LT Go Data (sem a Patrícia). |
 | P-14 | Formulários: para onde vão os pedidos e anti-spam | D-054: galeriasimpacto1@gmail.com e LT Go Data; anti-spam com bilhete assinado, campo isco e limite por IP. |
 | P-16 | Página `/inspiracao` | D-039: feita com os 5 ambientes já aprovados (D-019), um por baixo do outro. |

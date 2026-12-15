@@ -5,6 +5,11 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-056 · 2026-12-15 · Sem blog (resolve P-38)
+**Decisão do Celso:** o site não tem blog. O site atual também não tem (o sitemap não tem artigos e `/blog` dá 404); a página `/artigos-descanso` é uma categoria de colchões vazia da loja Wix, não um blog, e fica sem 301 (no lançamento dá 404).
+
+---
+
 ### D-055 · 2026-12-15 · O alerta dos pedidos sai do Gmail da Galerias (altera D-054)
 **Decisão do Celso:** o email de alerta deixa de sair do Gmail da LT (OAuth, que caiu no primeiro teste e expira se a app OAuth estiver em modo Testing). Passa a sair de **galeriasimpacto1@gmail.com para ela própria**, pelo nó Send Email (SMTP, `smtp.gmail.com`, palavra-passe de aplicação da Google). Assim não depende da conta da LT e os dados dos clientes da loja não ficam na caixa da LT.
 - No fluxo n8n, a lead é criada no Go Data **antes** do email: se o email falhar, o pedido fica no CRM e o site mostra o aviso com o telefone.
