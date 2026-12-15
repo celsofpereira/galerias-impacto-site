@@ -1,10 +1,12 @@
-# Fotos dos produtos a substituir
+# O que precisamos para o catálogo
+
+Este documento tem três partes: fotos a substituir (97 produtos), características em falta e nomes a confirmar (103 produtos).
 
 Revimos as fotos dos 385 produtos do site novo. A maior parte já ficou bem: tirámos o logótipo, centrámos os produtos e, nos sofás, usámos as fotos originais em tamanho grande.
 
 Nestes **97 produtos** não conseguimos resolver sem fotos novas, porque a foto que existe é demasiado pequena (fica desfocada) ou é uma página de catálogo com texto, referências ou várias peças juntas.
 
-**O que pedimos:** para cada produto, 1 a 3 fotos do fornecedor, de preferência com fundo branco ou num ambiente, com pelo menos 1500 px de largura, sem texto por cima. Se um produto já não se vende, diga-nos e retiramo-lo do site.
+**O que pedimos:** para cada produto, 1 a 3 fotos do fornecedor em JPG, de preferência com fundo branco liso ou num ambiente, com 1600 × 1200 px (formato 4:3, deitado), com o produto inteiro e centrado, uma pequena margem à volta e sem texto por cima. Se um produto já não se vende, diga-nos e retiramo-lo do site.
 
 Pode abrir cada produto no site de testes pelo link.
 
