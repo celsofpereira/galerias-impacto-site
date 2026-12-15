@@ -146,7 +146,7 @@ const fotosMedida: Record<string, string | undefined> = {
       </form>
       <a class="icone-botao so-mobile pesquisa-icone" href="/pesquisa" aria-label="Pesquisar"><Icone nome="pesquisa" /></a>
       <a class="icone-botao so-mobile" href={`tel:${geral.tel}`} aria-label={`Ligar ${geral.numero}`}><Icone nome="telefone" /></a>
-      <a class="lista-orcamento" href={orcamento.href}>
+      <a class="lista-orcamento" href={orcamento.href} aria-label={orcamento.rotulo}>
         <Icone nome="orcamento" />
         <span class="lista-orcamento__rotulo">{orcamento.rotulo}</span>
         <span class="lista-orcamento__contador" data-contador-orcamento hidden>0</span>

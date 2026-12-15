@@ -80,6 +80,7 @@ import { telefoneDaCategoria } from '../data/loja';
 
 <section class="lista" data-listagem>
   <div class="contentor">
+    <h2 class="sr-only">Produtos</h2>
     <div class="grelha" data-grelha data-sub-inicial={subAtiva ?? ''} data-ajuda-depois={AJUDA_DEPOIS}>
       {produtos.map((p, i) => (
         <CartaoProduto produto={p} foto={foto(p.foto)} foto2={p.galeria?.[0] ? foto(p.galeria[0]) : undefined} subcategoria={rotuloSub[p.subcategoria]} ordem={i} />

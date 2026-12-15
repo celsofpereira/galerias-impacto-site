@@ -18,9 +18,9 @@ const iniciais = (nome: string) =>
     <CabecaSeccao id="testemunhos-titulo" sobretitulo="Testemunhos" titulo="O que dizem os nossos clientes" />
 
     <div class="carrossel" role="region" aria-roledescription="carrossel" aria-label="Testemunhos de clientes" data-carrossel data-entrada>
-      <ul class="carrossel__pista" data-pista tabindex="0">
+      <div class="carrossel__pista" data-pista tabindex="0">
         {testemunhos.map((t, i) => (
-          <li class="testemunho" role="group" aria-roledescription="testemunho" aria-label={`${i + 1} de ${testemunhos.length}`}>
+          <div class="testemunho" role="group" aria-roledescription="testemunho" aria-label={`${i + 1} de ${testemunhos.length}`}>
             <blockquote class="testemunho__citacao">
               <p>{t.texto}</p>
             </blockquote>
@@ -31,9 +31,9 @@ const iniciais = (nome: string) =>
                 {t.contexto && <span class="autor__contexto">{t.contexto}</span>}
               </span>
             </div>
-          </li>
+          </div>
         ))}
-      </ul>
+      </div>
 
       <div class="carrossel__controlos">
         <button class="carrossel__seta" type="button" aria-label="Testemunho anterior" data-anterior>
