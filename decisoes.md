@@ -5,6 +5,16 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-044 · 2026-12-15 · Desempenho e acessibilidade (Lighthouse)
+**Decisão:** correções da medição com o Lighthouse (telemóvel, no site da Vercel), aprovadas pelo Celso.
+- **Favicon:** o símbolo laranja do logótipo (`public/favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`). Antes não havia, e o pedido a `/favicon.ico` dava erro em todas as páginas.
+- **Herói da página inicial:** as fotos 2 a 6 entram uma a uma, ~2,5 s antes da sua vez, e o tamanho máximo baixa para 1920 px. Com "reduzir movimento" só se pede a 1.ª. Desempenho da página inicial: de 79 para 95–98; bloqueio de ~740 ms para 44–194 ms.
+- **Cabeçalho transparente** (página inicial) com degradê escuro em cima, para a barra de topo se ler sobre fotos claras.
+- **Acessibilidade:** nome no ícone "Orçamento" do cabeçalho; testemunhos sem papéis ARIA inválidos; título "Produtos" invisível nas listagens (ordem dos títulos).
+- **Resultado:** desempenho 95–100 e acessibilidade, boas práticas 100 nas 5 páginas medidas. O SEO fica em 66 só por causa do `noindex` de testes (P-43).
+
+---
+
 ### D-043 · 2026-12-15 · Página 404 (esboço 26) e título das subcategorias
 **Decisão:** aprovado o [esboço 26](design/esbocos/26-pagina-404.html) e o novo título das subcategorias.
 - **Página não encontrada** (`src/pages/404.astro`): herói curto com "Página não encontrada" e "A página que procura não existe ou mudou de endereço. Procure o que precisa ou comece por uma das nossas divisões." (propostas aprovadas), pesquisa, "Descobrir por divisão" com as categorias e as páginas por medida, "Pedir orçamento" e "Contactos". Sem índice no Google. Substitui a página genérica da Vercel, em inglês.

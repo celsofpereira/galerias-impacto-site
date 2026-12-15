@@ -422,7 +422,8 @@ const fotosMedida: Record<string, string | undefined> = {
   .cabecalho--transparente {
     position: fixed;
     inset: 0 0 auto;
-    background: transparent;
+    /* Degradê escuro para a barra de topo e o menu se lerem sobre o teto claro das fotos (D-044) */
+    background: linear-gradient(180deg, color-mix(in srgb, var(--noite) 80%, transparent) 0%, transparent 100%);
   }
 
   .cabecalho--transparente:hover,
