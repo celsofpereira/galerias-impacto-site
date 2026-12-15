@@ -153,7 +153,10 @@ const duracao = fotos.length * SEGUNDOS;
   }
 
   .heroi__veu {
-    background: linear-gradient(0deg, var(--veu) 0%, var(--veu) 45%, transparent 85%);
+    /* Em cima, escuro para a barra de topo e o menu (cabeçalho transparente) se lerem sobre tetos claros (D-044) */
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--noite) 80%, transparent) 0, transparent 180px),
+      linear-gradient(0deg, var(--veu) 0%, var(--veu) 45%, transparent 85%);
   }
 
   .heroi__conteudo {
@@ -231,7 +234,9 @@ const duracao = fotos.length * SEGUNDOS;
     }
 
     .heroi__veu {
-      background: linear-gradient(90deg, var(--veu) 0%, var(--veu) 40%, transparent 80%);
+      background:
+        linear-gradient(180deg, color-mix(in srgb, var(--noite) 80%, transparent) 0, transparent 180px),
+        linear-gradient(90deg, var(--veu) 0%, var(--veu) 40%, transparent 80%);
     }
 
     .heroi__conteudo {

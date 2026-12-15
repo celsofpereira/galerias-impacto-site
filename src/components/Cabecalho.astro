@@ -422,8 +422,9 @@ const fotosMedida: Record<string, string | undefined> = {
   .cabecalho--transparente {
     position: fixed;
     inset: 0 0 auto;
-    /* Degradê escuro para a barra de topo e o menu se lerem sobre o teto claro das fotos (D-044) */
-    background: linear-gradient(180deg, color-mix(in srgb, var(--noite) 80%, transparent) 0%, transparent 100%);
+    /* O escuro por baixo da barra de topo vem do véu do herói (D-044): um degradê aqui, fixo por cima
+       das fotos animadas, obrigava a recompor a imagem em cada fotograma. */
+    background: transparent;
   }
 
   .cabecalho--transparente:hover,

@@ -9,7 +9,7 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 **Decisão:** correções da medição com o Lighthouse (telemóvel, no site da Vercel), aprovadas pelo Celso.
 - **Favicon:** o símbolo laranja do logótipo (`public/favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`). Antes não havia, e o pedido a `/favicon.ico` dava erro em todas as páginas.
 - **Herói da página inicial:** as fotos 2 a 6 entram uma a uma, ~2,5 s antes da sua vez, e o tamanho máximo baixa para 1920 px. Com "reduzir movimento" só se pede a 1.ª. Desempenho da página inicial: de 79 para 95–98; bloqueio de ~740 ms para 44–194 ms.
-- **Cabeçalho transparente** (página inicial) com degradê escuro em cima, para a barra de topo se ler sobre fotos claras.
+- **Barra de topo legível na página inicial:** o véu do herói escurece os 180 px de cima, para a barra de topo e o menu (cabeçalho transparente) se lerem sobre tetos claros. Primeiro pôs-se o degradê no próprio cabeçalho, mas, fixo por cima das fotos animadas, fazia o bloqueio subir para 700–1500 ms.
 - **Acessibilidade:** nome no ícone "Orçamento" do cabeçalho; testemunhos sem papéis ARIA inválidos; título "Produtos" invisível nas listagens (ordem dos títulos).
 - **Resultado:** desempenho 95–100 e acessibilidade, boas práticas 100 nas 5 páginas medidas. O SEO fica em 66 só por causa do `noindex` de testes (P-43).
 
