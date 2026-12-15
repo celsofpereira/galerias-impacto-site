@@ -58,20 +58,20 @@ const CANTO = 'chaiselongs-e-sofas-de-canto';
 const RELAX = 'cadeiroes-relax-e-elevatorios';
 
 export const produtosLocais: Produto[] = [
-  sofa('cadeirao-trade', 'Cadeirão Trade', CADEIROES),
-  sofa('cadeirao-times', 'Cadeirão Times', CADEIROES),
-  sofa('cadeirao-neptuno', 'Cadeirão Neptuno', CADEIROES),
-  sofa('cadeirao-home', 'Cadeirão Home', CADEIROES),
-  sofa('cadeirao-vienna', 'Cadeirão Vienna', CADEIROES),
-  sofa('sofa-zeller', 'Sofá Zeller', CANTO),
-  sofa('sofa-trevor', 'Sofá Trevor', 'sofas-cama'),
+  sofa('cadeirao-trade', 'Cadeirão Trade', CADEIROES, { galeria: ['cadeirao-trade-2', 'cadeirao-trade-3', 'cadeirao-trade-4', 'cadeirao-trade-5', 'cadeirao-trade-6', 'cadeirao-trade-7', 'cadeirao-trade-8', 'cadeirao-trade-9', 'cadeirao-trade-10', 'cadeirao-trade-11', 'cadeirao-trade-12', 'cadeirao-trade-13', 'cadeirao-trade-14'] }),
+  sofa('cadeirao-times', 'Cadeirão Times', CADEIROES, { galeria: ['cadeirao-times-2', 'cadeirao-times-3', 'cadeirao-times-4', 'cadeirao-times-5'] }),
+  sofa('cadeirao-neptuno', 'Cadeirão Neptuno', CADEIROES, { galeria: ['cadeirao-neptuno-2', 'cadeirao-neptuno-3', 'cadeirao-neptuno-4', 'cadeirao-neptuno-5', 'cadeirao-neptuno-6', 'cadeirao-neptuno-7'] }),
+  sofa('cadeirao-home', 'Cadeirão Home', CADEIROES, { galeria: ['cadeirao-home-2', 'cadeirao-home-3', 'cadeirao-home-4', 'cadeirao-home-5', 'cadeirao-home-6', 'cadeirao-home-7', 'cadeirao-home-8', 'cadeirao-home-9', 'cadeirao-home-10', 'cadeirao-home-11', 'cadeirao-home-12'] }),
+  sofa('cadeirao-vienna', 'Cadeirão Vienna', CADEIROES, { galeria: ['cadeirao-vienna-2', 'cadeirao-vienna-3'] }),
+  sofa('sofa-zeller', 'Sofá Zeller', CANTO, { galeria: ['sofa-zeller-2'] }),
+  sofa('sofa-trevor', 'Sofá Trevor', 'sofas-cama', { galeria: ['sofa-trevor-2'] }),
   sofa('sofa-stuart', 'Sofá Stuart', CANTO),
-  sofa('sofa-argo', 'Sofá Argo 3 lugares com 2 pufes', 'sofas-3-e-2-lugares'),
-  sofa('sofa-robson', 'Sofá Robson', CANTO),
-  sofa('sofa-canto-marli', 'Sofá de canto Marli com terminal', CANTO),
+  sofa('sofa-argo', 'Sofá Argo 3 lugares com 2 pufes', 'sofas-3-e-2-lugares', { galeria: ['sofa-argo-2', 'sofa-argo-3'] }),
+  sofa('sofa-robson', 'Sofá Robson', CANTO, { galeria: ['sofa-robson-2'] }),
+  sofa('sofa-canto-marli', 'Sofá de canto Marli com terminal', CANTO, { galeria: ['sofa-canto-marli-2'] }),
   sofa('cadeirao-lion', 'Cadeirão Lion', CADEIROES),
   sofa('sofa-luna', 'Sofá Luna 3+2 lugares + chaise com 2 pufes', CANTO, {
-    galeria: ['luna-2', 'luna-3'],
+    galeria: ['sofa-luna-2', 'sofa-luna-3'],
     caracteristicas: [
       'Costas reclináveis',
       'Assento deslizante',
@@ -80,14 +80,14 @@ export const produtosLocais: Produto[] = [
       'Várias cores, tecidos e sintéticos',
     ],
   }),
-  sofa('sofa-dennis', 'Sofá Dennis 3+2 + canto', CANTO),
-  sofa('sofa-sirio', 'Sofá Sírio 3+2+1 lugares + canto', CANTO),
-  sofa('sofa-karol', 'Sofá Karol – canto modular XXL + chaise + 3+2 lugares + terminal', CANTO, {
+  sofa('sofa-dennis', 'Sofá Dennis 3+2 + canto', CANTO, { galeria: ['sofa-dennis-2', 'sofa-dennis-3', 'sofa-dennis-4'] }),
+  sofa('sofa-sirio', 'Sofá Sírio 3+2+1 lugares + canto', CANTO, { galeria: ['sofa-sirio-2', 'sofa-sirio-3', 'sofa-sirio-4', 'sofa-sirio-5'] }),
+  sofa('sofa-karol', 'Sofá Karol – canto modular XXL + chaise + 3+2 lugares + terminal', CANTO, { galeria: ['sofa-karol-2', 'sofa-karol-3', 'sofa-karol-4', 'sofa-karol-5', 'sofa-karol-6', 'sofa-karol-7', 'sofa-karol-8'],
     etiqueta: 'Novidade',
     caracteristicas: ['Almofadas decorativas incluídas', 'Várias cores, tecidos e sintéticos'],
   }),
   sofa('cadeirao-cupido', 'Cadeirão Cupido', CADEIROES),
-  sofa('cadeirao-connor', 'Cadeirão Connor', CADEIROES),
+  sofa('cadeirao-connor', 'Cadeirão Connor', CADEIROES, { galeria: ['cadeirao-connor-2'] }),
 
   // Fornecedor Moher (esboço 20, D-036): nomes do modelo com o tipo à frente; sem características
   // até o cliente as enviar. Fotos do fornecedor (P-47). A 1.ª foto é a do cartão; as outras vão para a galeria.

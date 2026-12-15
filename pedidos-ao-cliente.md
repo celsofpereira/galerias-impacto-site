@@ -52,6 +52,8 @@ Pode responder diretamente neste documento ou por email, e enviar as fotos e os 
 
 ## 3. Fotos e informação dos produtos
 
+- **Fotos e descrições dos produtos:** a lista completa, produto a produto, está em [pedidos-fotos-produtos.md](pedidos-fotos-produtos.md) (97 produtos com foto a substituir e as características em falta).
+
 **Fotos**
 - Fotos em boa qualidade do catálogo, sobretudo dos quartos e das salas de jantar que hoje só têm uma foto de catálogo digitalizada (Invicto, Invicto II, Swatch, Guess, Nobre, R. N. Faixa Vertical, Jordânia, Oceano, Mango, Boleada…).
 - Fotos maiores das páginas de sofás, colchões e salas de jantar, e as fotos originais sem marca de água das cozinhas, dos ripados e dos sofás.

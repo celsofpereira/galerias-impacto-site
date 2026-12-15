@@ -5,6 +5,15 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-047 · 2026-12-15 · Fotos dos produtos: correções e pedido à cliente
+**Decisão:** pedido do Celso ("fotos desfocadas, cortadas, com espaços em branco"). Revistas as fotos dos 385 produtos.
+- **Fundo branco (≈300 fotos, principais e de galeria):** o produto é recortado e centrado numa tela 4:3 com 8% de margem, na cor do fundo. Acaba com os cortes nos cartões (cadeiras, aparadores e vitrines altos, cabeceiras, colchões) e com as margens desiguais.
+- **18 sofás e cadeirões antigos** (Trade, Times, Neptuno, Home, Vienna, Zeller, Trevor, Stuart, Robson, Lion, Dennis, Cupido, Connor, Luna, Argo, Marli, Karol, Sírio) estavam a 800–880 px: passam às fotos originais da loja do site atual (1600 px, sem o logótipo) e ganham as outras fotos do produto na galeria.
+- **Cómoda e Moldura Veneza:** cortada a etiqueta de catálogo.
+- **97 produtos** ficam com foto a substituir (pequena demais ou folha de catálogo com texto e várias peças); 53 são de Entrada e arrumação. Lista para a cliente em `pedidos-fotos-produtos.md`, com as características em falta (346 produtos sem características).
+
+---
+
 ### D-046 · 2026-12-15 · Produtos do site atual que faltavam (esboço 28)
 **Decisão:** aprovado o [esboço 28](design/esbocos/28-produtos-em-falta.html). Comparados os 381 produtos da loja do site atual (todas as páginas) com o catálogo novo, faltavam 42, quase todos de Sofás: as subpáginas e as páginas 2 e 3 não tinham entrado quando a categoria foi feita (D-022). Entram 41; o catálogo passa de 344 para **385** (a D-036 diz "400", mas eram 344).
 - **Sofás (+38, passa a 91):** 7 em Sofás de 3 e 2 lugares, 5 em Sofás-cama, 17 em Chaiselongs e sofás de canto, 7 cadeirões e o Pufe Mou em Cadeirões, poltronas e pufes, e o Cadeirão Fredy em Cadeirões relax e elevatórios (as fotos mostram a versão elevatória).
