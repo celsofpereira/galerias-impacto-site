@@ -5,6 +5,16 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-045 · 2026-12-15 · Backoffice Sanity (esboço 27)
+**Decisão:** aprovado o [esboço 27](design/esbocos/27-backoffice-sanity.html). Resolve a P-24 (conta Sanity) e começa a P-37.
+- **Conta e plano:** projeto Sanity na conta da **LT Marketing Digital**, plano **grátis**. O papel "Editor" só existe no plano pago (15 $ por lugar e mês), por isso **todos os utilizadores são administradores** (até 20 no plano grátis).
+- **Endereço:** `galeriasimpacto.com/admin`, em português de Portugal, sem índice no Google (cabeçalho na `vercel.json`, fica depois do lançamento) e fora do sitemap.
+- **Fase 1:** Produtos (por categoria e subcategoria, foto principal, mais fotos, características, etiqueta "Novidade"), Projetos realizados (foto e tipo) e Testemunhos (texto, nome, contexto). Ordem por arrastar em todos. Os textos das páginas ficam para a fase 2.
+- **Código:** esquemas em `sanity/`, configuração em `sanity.config.ts`. A ligação no `astro.config.mjs` só entra quando `PUBLIC_SANITY_PROJECT_ID` estiver definido, para o build não depender do Sanity antes de o projeto existir.
+- **Falta:** criar o projeto, migrar o conteúdo atual (344 produtos, 84 projetos, 13 testemunhos), passar o site a ler do Sanity no build e reconstruir na Vercel a cada "Publicar".
+
+---
+
 ### D-044 · 2026-12-15 · Desempenho e acessibilidade (Lighthouse)
 **Decisão:** correções da medição com o Lighthouse (telemóvel, no site da Vercel), aprovadas pelo Celso.
 - **Favicon:** o símbolo laranja do logótipo (`public/favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`). Antes não havia, e o pedido a `/favicon.ico` dava erro em todas as páginas.

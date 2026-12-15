@@ -1,0 +1,60 @@
+<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esboço 27 — Backoffice (Sanity)</title>
+<link rel="stylesheet" href="esboco.css">
+<style>
+  .painel { display:grid; grid-template-columns: 200px 260px 1fr; min-height: 380px; border:1px solid var(--linha-forte); background: var(--superficie); font: var(--corpo-sm); }
+  .painel > div { border-right:1px solid var(--linha); padding: 12px; }
+  .painel h4 { margin: 0 0 10px; font: var(--titulo-4); font-size: 15px; }
+  .painel li { list-style:none; padding: 7px 8px; } .painel ul { margin:0; padding:0; }
+  .painel .sel { background: var(--fundo-alt); font-weight:600; }
+  .campo { margin-bottom: 12px; } .campo b { display:block; font-size: 13px; margin-bottom: 4px; }
+  .campo span { display:block; border:1px solid var(--linha-forte); padding: 8px; color: var(--tinta-suave); }
+  .foto { display:flex; gap:6px; } .foto i { width:70px; height:54px; background: var(--fundo-alt); border:1px solid var(--linha-forte); display:block; }
+  .pub { display:inline-block; margin-top: 8px; padding: 9px 16px; background: var(--indigo); color: var(--sobre-noite); font: var(--botao); font-size: 14px; }
+  table { border-collapse: collapse; width: 100%; font: var(--corpo-sm); } td, th { border:1px solid var(--linha); padding: 6px 8px; text-align:left; vertical-align: top; }
+  ol.passos li { margin-bottom: 6px; }
+</style></head><body><div class="doc">
+<header><h1>Esboço 27 — Backoffice para a cliente (Sanity, 1.ª fase)</h1>
+<p class="estado">Para aprovação · 2026-12-15 · P-37, P-24. Decidido: Sanity no plano grátis, conta da LT, todos os utilizadores como administradores (até 20). Painel em <code>galeriasimpacto.com/admin</code>. Na 1.ª fase a cliente gere <b>produtos</b>, <b>projetos</b> e <b>testemunhos</b>. Os textos das páginas ficam para a 2.ª fase.</p></header>
+
+<section class="bloco"><h3>1. O que a cliente vê em /admin</h3>
+<div class="painel">
+<div><h4>Conteúdo</h4><ul><li class="sel">Produtos</li><li>Projetos realizados</li><li>Testemunhos</li></ul></div>
+<div><h4>Produtos · Sofás</h4><ul><li>Sofá Argo 3 lugares com 2 pufes</li><li class="sel">Sofá Aura</li><li>Sofá Pure</li><li>Sofá Vita</li><li>…</li></ul><p class="nota">Arrastar para mudar a ordem no site. Lista por categoria.</p></div>
+<div><h4>Sofá Aura</h4>
+<div class="campo"><b>Nome</b><span>Sofá Aura</span></div>
+<div class="campo"><b>Categoria e subcategoria</b><span>Sofás › Sofás de 3 e 2 lugares (escolher da lista)</span></div>
+<div class="campo"><b>Foto principal e galeria</b><div class="foto"><i></i><i></i><i></i></div></div>
+<div class="campo"><b>Características</b><span>Uma por linha (ex.: "costas reclináveis")</span></div>
+<div class="campo"><b>Etiqueta "Novidade"</b><span>Sim / Não</span></div>
+<span class="pub">Publicar</span>
+</div></div>
+<p class="nota" style="margin-top:8px">Desenho do próprio Sanity (não é o nosso). O painel fica em português de Portugal (pacote oficial <code>@sanity/locale-pt-pt</code>), tal como os nomes dos campos e as ajudas. O endereço da página do produto cria-se sozinho a partir do nome e não muda depois de publicado (para não partir links).</p></section>
+
+<section class="bloco"><h3>2. Campos</h3>
+<table>
+<tr><th>Tipo</th><th>Campos</th><th>Hoje no site</th></tr>
+<tr><td>Produto</td><td>Nome · endereço (automático) · categoria · subcategoria · foto principal · galeria · características · "Novidade" · ordem (arrastar)</td><td>344 produtos</td></tr>
+<tr><td>Projeto realizado</td><td>Foto · tipo (Roupeiros e closets, Cozinhas, Portas e ripados, Móveis por medida) · ordem. Sem nome de cliente.</td><td>84 fotos</td></tr>
+<tr><td>Testemunho</td><td>Texto · nome do cliente · o que comprou (opcional, ex.: "Roupeiro por medida")</td><td>13</td></tr>
+</table>
+<p class="nota" style="margin-top:8px">As categorias e subcategorias continuam a vir do menu (<code>src/data/navegacao.ts</code>): a cliente escolhe de uma lista, não cria categorias novas (isso mexe no menu e fica para a LT).</p></section>
+
+<section class="bloco"><h3>3. Como funciona</h3>
+<ol class="passos">
+<li>A cliente entra em <code>/admin</code> com o email ou a conta Google (convite enviado pela LT).</li>
+<li>Muda, junta ou apaga e carrega em <b>Publicar</b>.</li>
+<li>O Sanity avisa a Vercel e o site atualiza-se sozinho em 1 a 2 minutos.</li>
+<li>As fotos ficam no Sanity, que as otimiza; o site continua estático e rápido.</li>
+</ol></section>
+
+<section class="bloco"><h3>4. Como faço (LT)</h3>
+<ol class="passos">
+<li><b>Tu:</b> criar o projeto no Sanity com a conta da LT (sanity.io/manage), dataset "production", e passar-me o <i>Project ID</i> e um token de escrita (só para a migração, apaga-se depois). Eu preparo um passo a passo.</li>
+<li><b>Eu:</b> o painel em <code>/admin</code> com os 3 tipos e os campos acima.</li>
+<li><b>Eu:</b> um script que passa os 344 produtos, as 84 fotos de projetos e os 13 testemunhos para o Sanity, com as fotos já tratadas.</li>
+<li><b>Eu:</b> o site passa a ler do Sanity ao construir. Se o Sanity falhar, o build pára (não publica um site vazio).</li>
+<li><b>Tu:</b> criar o "deploy hook" na Vercel e o webhook no Sanity (passo a passo meu), e convidar a cliente.</li>
+</ol>
+<p class="nota">Plano grátis: até 20 utilizadores, todos administradores (podem também convidar ou tirar pessoas). Se mais tarde quiserem separar Administrador e Editor, muda-se para o plano Growth sem refazer nada.</p></section>
+</div></body></html>

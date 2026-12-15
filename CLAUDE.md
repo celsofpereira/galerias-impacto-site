@@ -29,7 +29,7 @@ Site para **Galerias Impacto** (projeto Compasso).
 ## Stack
 Decisão D-010 em `decisoes.md`.
 - **Astro** (site estático) — páginas em `src/pages/`, layouts em `src/layouts/`, componentes em `src/components/`.
-- **Sanity** como CMS — por ligar (P-24). Variáveis em `.env` (modelo em `.env.example`).
+- **Sanity** como CMS (D-045): painel em `/admin`, esquemas em `sanity/`, ligação só ativa com `PUBLIC_SANITY_PROJECT_ID`; por ligar ao conteúdo (P-37). Variáveis em `.env` (modelo em `.env.example`).
 - **Vercel** (D-027, substitui a Netlify) — configuração em `vercel.json`: 301 dos URLs antigos (lista em `memory.md`) e `X-Robots-Tag: noindex` enquanto o site está em testes. Formulários: por definir (P-42); o código ainda tem os atributos da Netlify Forms.
 - **Plausible** — carregado no `Base.astro` só se `PUBLIC_PLAUSIBLE_DOMAIN` estiver definido.
 - **Estilos:** `src/styles/global.css` importa `design/tokens.css` (fonte única) e a Poppins via `@fontsource` (sem Google Fonts). CSS com âmbito nos componentes `.astro`; sem framework de CSS.
