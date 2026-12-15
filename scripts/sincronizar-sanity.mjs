@@ -10,7 +10,6 @@ import { loadEnv } from 'vite';
 import { existsSync } from 'node:fs';
 import { copyFile, mkdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { categorias } from '../src/data/navegacao.ts';
 
 const env = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), '');
 const projectId = env.PUBLIC_SANITY_PROJECT_ID;
@@ -26,6 +25,9 @@ if (!projectId) {
   console.log('[sanity] Sem PUBLIC_SANITY_PROJECT_ID: o site usa as listas locais.');
   process.exit(0);
 }
+
+// Importado só aqui: o Node lê o .ts diretamente (Node 24, "engines" no package.json).
+const { categorias } = await import('../src/data/navegacao.ts');
 
 const cliente = createClient({
   projectId,
