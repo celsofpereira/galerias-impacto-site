@@ -1,6 +1,6 @@
 # O que precisamos para o catálogo
 
-Este documento tem três partes: fotos a substituir (97 produtos), características em falta e nomes a confirmar (103 produtos).
+Este documento tem três partes: fotos a substituir (97 produtos), características em falta e nomes a confirmar (104 produtos).
 
 Revimos as fotos dos 385 produtos do site novo. A maior parte já ficou bem: tirámos o logótipo, centrámos os produtos e, nos sofás, usámos as fotos originais em tamanho grande.
 
@@ -14,20 +14,20 @@ Pode abrir cada produto no site de testes pelo link.
 
 | Produto | O problema |
 |---|---|
-| [Quarto Venus](https://galerias-impacto-site.vercel.app/quartos/quartos-completos/quarto-venus) | foto pequena (1303×409 px) |
-| [Quarto Casal Paris](https://galerias-impacto-site.vercel.app/quartos/quartos-completos/quarto-casal-paris) | foto pequena (960×409 px) |
+| [Quarto Vénus](https://galerias-impacto-site.vercel.app/quartos/quartos-completos/quarto-venus) | foto pequena (1303×409 px) |
+| [Quarto de Casal Paris](https://galerias-impacto-site.vercel.app/quartos/quartos-completos/quarto-casal-paris) | foto pequena (960×409 px) |
 | [Quarto de Casal Veneza](https://galerias-impacto-site.vercel.app/quartos/quartos-completos/quarto-de-casal-veneza) | foto pequena (900×410 px) |
-| [Quarto casal Viana](https://galerias-impacto-site.vercel.app/quartos/quartos-completos/quarto-casal-viana) | folha de catálogo (texto, referências ou várias peças); foto pequena (700×413 px) |
-| [Quarto Casal Abu Dhabi](https://galerias-impacto-site.vercel.app/quartos/quartos-completos/quarto-casal-abu-dhabi) | folha de catálogo (texto, referências ou várias peças) |
+| [Quarto de Casal Viana](https://galerias-impacto-site.vercel.app/quartos/quartos-completos/quarto-casal-viana) | folha de catálogo (texto, referências ou várias peças); foto pequena (700×413 px) |
+| [Quarto de Casal Abu Dhabi](https://galerias-impacto-site.vercel.app/quartos/quartos-completos/quarto-casal-abu-dhabi) | folha de catálogo (texto, referências ou várias peças) |
 | [Quarto Nobre](https://galerias-impacto-site.vercel.app/quartos/quartos-completos/quarto-nobre) | foto pequena (600×224 px) |
 | [Quarto R. N. Faixa Vertical](https://galerias-impacto-site.vercel.app/quartos/quartos-completos/quarto-r-n-faixa-vertical) | foto pequena (600×223 px) |
-| [Quarto Casal Verona](https://galerias-impacto-site.vercel.app/quartos/quartos-completos/quarto-casal-verona) | folha de catálogo (texto, referências ou várias peças) |
-| [Quarto Casal 2031 -R.3717](https://galerias-impacto-site.vercel.app/quartos/quartos-completos/quarto-casal-2031-r-3717) | foto pequena (600×326 px) |
+| [Quarto de Casal Verona](https://galerias-impacto-site.vercel.app/quartos/quartos-completos/quarto-casal-verona) | folha de catálogo (texto, referências ou várias peças) |
+| [Quarto de Casal 2031 -R.3717](https://galerias-impacto-site.vercel.app/quartos/quartos-completos/quarto-casal-2031-r-3717) | foto pequena (600×326 px) |
 | [Quarto Swatch](https://galerias-impacto-site.vercel.app/quartos/quartos-completos/quarto-swatch) | foto pequena (600×197 px) |
 | [Quarto Guess com Estofo](https://galerias-impacto-site.vercel.app/quartos/quartos-completos/quarto-guess-com-estofo) | foto pequena (600×236 px) |
 | [Quarto Invicto](https://galerias-impacto-site.vercel.app/quartos/quartos-completos/quarto-invicto) | foto pequena (495×232 px) |
 | [Quarto Invicto II](https://galerias-impacto-site.vercel.app/quartos/quartos-completos/quarto-invicto-ii) | foto pequena (504×306 px) |
-| [Quarto Casal Lure 02 pé em X](https://galerias-impacto-site.vercel.app/quartos/quartos-completos/quarto-casal-lure-02-pe-em-x) | foto pequena (993×415 px) |
+| [Quarto de Casal Lure 02 pé em X](https://galerias-impacto-site.vercel.app/quartos/quartos-completos/quarto-casal-lure-02-pe-em-x) | foto pequena (993×415 px) |
 | [Cómoda e Moldura Veneza](https://galerias-impacto-site.vercel.app/quartos/comodas/comoda-e-moldura-veneza) | folha de catálogo (texto, referências ou várias peças); foto pequena (352×424 px) |
 
 ## Colchões (4)
@@ -64,7 +64,7 @@ Pode abrir cada produto no site de testes pelo link.
 | [Sala de Jantar Mango](https://galerias-impacto-site.vercel.app/salas-de-jantar/salas-de-jantar-completas/sala-de-jantar-mango) | folha de catálogo (texto, referências ou várias peças) |
 | [Sala de Jantar](https://galerias-impacto-site.vercel.app/salas-de-jantar/salas-de-jantar-completas/sala-de-jantar) | foto pequena (540×195 px) |
 | [Sala de Jantar 88](https://galerias-impacto-site.vercel.app/salas-de-jantar/salas-de-jantar-completas/sala-de-jantar-88) | foto pequena (600×364 px) |
-| [Sala de Jantar Elipse (Jupiter)](https://galerias-impacto-site.vercel.app/salas-de-jantar/salas-de-jantar-completas/sala-de-jantar-elipse-jupiter) | foto pequena (1303×411 px) |
+| [Sala de Jantar Elipse (Júpiter)](https://galerias-impacto-site.vercel.app/salas-de-jantar/salas-de-jantar-completas/sala-de-jantar-elipse-jupiter) | foto pequena (1303×411 px) |
 | [Sala de Jantar Elipse (Urano)](https://galerias-impacto-site.vercel.app/salas-de-jantar/salas-de-jantar-completas/sala-de-jantar-elipse-urano) | foto pequena (1301×410 px) |
 | [Sala de jantar Avantgard AV104 D](https://galerias-impacto-site.vercel.app/salas-de-jantar/salas-de-jantar-completas/sala-de-jantar-avantgard-av104-d) | folha de catálogo (texto, referências ou várias peças) |
 | [Sala de Jantar Viana](https://galerias-impacto-site.vercel.app/salas-de-jantar/salas-de-jantar-completas/sala-de-jantar-viana) | folha de catálogo (texto, referências ou várias peças) |
@@ -99,7 +99,7 @@ Pode abrir cada produto no site de testes pelo link.
 | [Consolas: Pé Torto/Z com Gav /3 Degraus/Contemporânea Grande](https://galerias-impacto-site.vercel.app/entrada-e-arrumacao/consolas/consolas-pe-torto-z-com-gav-3-degraus-contemporanea-grande) | folha de catálogo (texto, referências ou várias peças); foto pequena (600×210 px) |
 | [Consola Infinity/Inox MP/Dani Porta Lacada](https://galerias-impacto-site.vercel.app/entrada-e-arrumacao/consolas/consola-infinity-inox-mp-dani-porta-lacada) | folha de catálogo (texto, referências ou várias peças) |
 | [Consolas: Ondas/Lake/Obelix mate](https://galerias-impacto-site.vercel.app/entrada-e-arrumacao/consolas/consolas-ondas-lake-obelix-mate) | folha de catálogo (texto, referências ou várias peças); foto pequena (700×415 px) |
-| [Consolas: C/ gav. Inox/Victory/Arcos/Gotica](https://galerias-impacto-site.vercel.app/entrada-e-arrumacao/consolas/consolas-c-gav-inox-victory-arcos-gotica) | folha de catálogo (texto, referências ou várias peças); foto pequena (700×413 px) |
+| [Consolas: C/ gav. Inox/Victory/Arcos/Gótica](https://galerias-impacto-site.vercel.app/entrada-e-arrumacao/consolas/consolas-c-gav-inox-victory-arcos-gotica) | folha de catálogo (texto, referências ou várias peças); foto pequena (700×413 px) |
 | [Consolas: S 2 gavetas / Pé Torto](https://galerias-impacto-site.vercel.app/entrada-e-arrumacao/consolas/consolas-s-2-gavetas-pe-torto) | folha de catálogo (texto, referências ou várias peças); foto pequena (700×342 px) |
 | [Consola Laço/Moldura Laço](https://galerias-impacto-site.vercel.app/entrada-e-arrumacao/consolas/consola-laco-moldura-laco) | folha de catálogo (texto, referências ou várias peças); foto pequena (700×413 px) |
 | [Consola e Moldura Oceano/ Consola e Moldura Invicta](https://galerias-impacto-site.vercel.app/entrada-e-arrumacao/consolas/consola-e-moldura-oceano-consola-e-moldura-invicta) | folha de catálogo (texto, referências ou várias peças) |
@@ -147,7 +147,7 @@ Pode abrir cada produto no site de testes pelo link.
 
 Sugestão: comece pelos produtos que vende mais. Se tiver os catálogos ou fichas dos fornecedores em PDF, basta enviá-los e nós passamos a informação para o site.
 
-## Nomes a confirmar (103)
+## Nomes a confirmar (104)
 
 Estes nomes vêm do site atual, mas são referências do fornecedor, números de catálogo, códigos internos, ou juntam várias peças num só produto. Os clientes não os reconhecem nem os pesquisam assim. Diga-nos o nome a mostrar no site; se não souber, mantemos o atual.
 
@@ -156,16 +156,16 @@ Estes nomes vêm do site atual, mas são referências do fornecedor, números de
 | [Pufes e mesa de apoio](https://galerias-impacto-site.vercel.app/sofas/cadeiroes-poltronas-e-pufes/pufes-e-mesa-de-apoio) | nome genérico, sem modelo | nome do modelo |
 | [Quarto de Casal Premium 02 - Cama 02](https://galerias-impacto-site.vercel.app/quartos/quartos-completos/quarto-de-casal-premium-02-cama-02) | tem códigos internos | o nome a mostrar no site |
 | [Quarto de Casal Premium 01 - Cama 01](https://galerias-impacto-site.vercel.app/quartos/quartos-completos/quarto-de-casal-premium-01-cama-01) | tem códigos internos | o nome a mostrar no site |
-| [Quarto de Casal Osiris 1 Cama 2](https://galerias-impacto-site.vercel.app/quartos/quartos-completos/quarto-de-casal-osiris-1-cama-2) | tem códigos internos | o nome a mostrar no site |
-| [Quarto de casal Osiris 1 - Cama 3](https://galerias-impacto-site.vercel.app/quartos/quartos-completos/quarto-de-casal-osiris-1-cama-3) | tem códigos internos | o nome a mostrar no site |
+| [Quarto de Casal Osíris 1 Cama 2](https://galerias-impacto-site.vercel.app/quartos/quartos-completos/quarto-de-casal-osiris-1-cama-2) | tem códigos internos | o nome a mostrar no site |
+| [Quarto de Casal Osíris 1 - Cama 3](https://galerias-impacto-site.vercel.app/quartos/quartos-completos/quarto-de-casal-osiris-1-cama-3) | tem códigos internos | o nome a mostrar no site |
 | [Quarto de Casal Avantgard AV01LM](https://galerias-impacto-site.vercel.app/quartos/quartos-completos/quarto-de-casal-avantgard-av01lm) | tem códigos internos | o nome a mostrar no site |
-| [Quarto casal Kelly Cama 01 com Camiseiros](https://galerias-impacto-site.vercel.app/quartos/quartos-completos/quarto-casal-kelly-cama-01-com-camiseiros) | tem códigos internos | o nome a mostrar no site |
-| [Quarto Casal Kiko 01 S GV](https://galerias-impacto-site.vercel.app/quartos/quartos-completos/quarto-casal-kiko-01-s-gv) | tem códigos internos | o nome a mostrar no site |
+| [Quarto de Casal Kelly Cama 01 com Camiseiros](https://galerias-impacto-site.vercel.app/quartos/quartos-completos/quarto-casal-kelly-cama-01-com-camiseiros) | tem códigos internos | o nome a mostrar no site |
+| [Quarto de Casal Kiko 01 S GV](https://galerias-impacto-site.vercel.app/quartos/quartos-completos/quarto-casal-kiko-01-s-gv) | tem códigos internos | o nome a mostrar no site |
 | [Quarto de Casal Premium 02.1 - Cama 03](https://galerias-impacto-site.vercel.app/quartos/quartos-completos/quarto-de-casal-premium-02-1-cama-03) | tem códigos internos | o nome a mostrar no site |
 | [Quarto R. N. Faixa Vertical](https://galerias-impacto-site.vercel.app/quartos/quartos-completos/quarto-r-n-faixa-vertical) | tem códigos internos | o nome a mostrar no site |
-| [Quarto Casal 2031 -R.3717](https://galerias-impacto-site.vercel.app/quartos/quartos-completos/quarto-casal-2031-r-3717) | só tem a referência do fornecedor | nome comercial do modelo |
+| [Quarto de Casal 2031 -R.3717](https://galerias-impacto-site.vercel.app/quartos/quartos-completos/quarto-casal-2031-r-3717) | só tem a referência do fornecedor | nome comercial do modelo |
 | [Quarto de Casal Premium 01 - Cama 02 c Leds](https://galerias-impacto-site.vercel.app/quartos/quartos-completos/quarto-de-casal-premium-01-cama-02-c-leds) | tem códigos internos | o nome a mostrar no site |
-| [Quarto de Casal KIKO 02 S GV](https://galerias-impacto-site.vercel.app/quartos/quartos-completos/quarto-de-casal-kiko-02-s-gv) | tem códigos internos | o nome a mostrar no site |
+| [Quarto de Casal Kiko 02 S GV](https://galerias-impacto-site.vercel.app/quartos/quartos-completos/quarto-de-casal-kiko-02-s-gv) | tem códigos internos | o nome a mostrar no site |
 | [Quarto de Casal Fly Cama 02 Branco](https://galerias-impacto-site.vercel.app/quartos/quartos-completos/quarto-de-casal-fly-cama-02-branco) | tem códigos internos | o nome a mostrar no site |
 | [Quarto de Casal Avantgarde AV01ST](https://galerias-impacto-site.vercel.app/quartos/quartos-completos/quarto-de-casal-avantgarde-av01st) | tem códigos internos | o nome a mostrar no site |
 | [Quarto de Casal Avantgard AV01SM](https://galerias-impacto-site.vercel.app/quartos/quartos-completos/quarto-de-casal-avantgard-av01sm) | tem códigos internos | o nome a mostrar no site |
@@ -214,7 +214,7 @@ Estes nomes vêm do site atual, mas são referências do fornecedor, números de
 | [Consolas: Pé Torto/Z com Gav /3 Degraus/Contemporânea Grande](https://galerias-impacto-site.vercel.app/entrada-e-arrumacao/consolas/consolas-pe-torto-z-com-gav-3-degraus-contemporanea-grande) | junta várias peças num só produto | nome de cada peça, ou um nome para o conjunto |
 | [Consola Infinity/Inox MP/Dani Porta Lacada](https://galerias-impacto-site.vercel.app/entrada-e-arrumacao/consolas/consola-infinity-inox-mp-dani-porta-lacada) | junta várias peças num só produto | nome de cada peça, ou um nome para o conjunto |
 | [Consolas: Ondas/Lake/Obelix mate](https://galerias-impacto-site.vercel.app/entrada-e-arrumacao/consolas/consolas-ondas-lake-obelix-mate) | junta várias peças num só produto | nome de cada peça, ou um nome para o conjunto |
-| [Consolas: C/ gav. Inox/Victory/Arcos/Gotica](https://galerias-impacto-site.vercel.app/entrada-e-arrumacao/consolas/consolas-c-gav-inox-victory-arcos-gotica) | junta várias peças num só produto | nome de cada peça, ou um nome para o conjunto |
+| [Consolas: C/ gav. Inox/Victory/Arcos/Gótica](https://galerias-impacto-site.vercel.app/entrada-e-arrumacao/consolas/consolas-c-gav-inox-victory-arcos-gotica) | junta várias peças num só produto | nome de cada peça, ou um nome para o conjunto |
 | [Consolas: S 2 gavetas / Pé Torto](https://galerias-impacto-site.vercel.app/entrada-e-arrumacao/consolas/consolas-s-2-gavetas-pe-torto) | junta várias peças num só produto | nome de cada peça, ou um nome para o conjunto |
 | [Consola Laço/Moldura Laço](https://galerias-impacto-site.vercel.app/entrada-e-arrumacao/consolas/consola-laco-moldura-laco) | junta várias peças num só produto | nome de cada peça, ou um nome para o conjunto |
 | [Consola e Moldura Oceano/ Consola e Moldura Invicta](https://galerias-impacto-site.vercel.app/entrada-e-arrumacao/consolas/consola-e-moldura-oceano-consola-e-moldura-invicta) | junta várias peças num só produto | nome de cada peça, ou um nome para o conjunto |
@@ -256,3 +256,4 @@ Estes nomes vêm do site atual, mas são referências do fornecedor, números de
 | [Match Orion](https://galerias-impacto-site.vercel.app/colchoes/colchoes/match-orion) | não se percebe o que inclui (a foto mostra colchão e base) | o que inclui; o colchão já existe como Colchão Orion |
 | [Colchão Infinity Pocket F.S.](https://galerias-impacto-site.vercel.app/colchoes/colchoes/colchao-infinity-pocket-f-s) | tem códigos internos | o nome a mostrar no site |
 | [Topper](https://galerias-impacto-site.vercel.app/colchoes/almofadas-protetores-e-toppers/topper) | nome genérico, sem modelo | nome do modelo |
+| [Madrid Hall Carvalho](https://galerias-impacto-site.vercel.app/entrada-e-arrumacao/moveis-de-entrada/madrid-hall-carvalho) | a ordem das palavras não é clara (é o nome do modelo?) | o nome a mostrar no site |

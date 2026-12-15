@@ -5,6 +5,14 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-048 · 2026-12-15 · Nomes dos produtos: acentos e "Quarto de Casal"
+**Decisão:** aprovado pelo Celso. Corrigidos 33 nomes em `src/data/produtos.ts`; muda só o nome mostrado, os slugs e URLs ficam (sem 301).
+- **Acentos:** Vénus, Génova, Mónaco, Júpiter, Âncora, Gótica, Osíris; KIKO passa a Kiko.
+- **Quartos completos:** "Quarto Casal", "Quarto casal" e "Quarto de casal" passam todos a "Quarto de Casal".
+- **Ficam para a cliente:** Avantgard/Avantgarde (já estão nos nomes a confirmar) e Madrid Hall Carvalho (acrescentado; a lista passa a 104). Os nomes no documento da cliente e em `pedidos-fotos-produtos.md` foram acertados.
+
+---
+
 ### D-047 · 2026-12-15 · Fotos dos produtos: correções e pedido à cliente
 **Decisão:** pedido do Celso ("fotos desfocadas, cortadas, com espaços em branco"). Revistas as fotos dos 385 produtos.
 - **Fundo branco (≈300 fotos, principais e de galeria):** o produto é recortado e centrado numa tela 4:3 com 8% de margem, na cor do fundo. Acaba com os cortes nos cartões (cadeiras, aparadores e vitrines altos, cabeceiras, colchões) e com as margens desiguais.
