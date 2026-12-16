@@ -29,8 +29,12 @@ Contexto e notas de trabalho que não são decisões nem pendentes.
 /politica-privacidade
 ```
 
+## Site em testes (Vercel da Galerias Impacto)
+- **https://galerias-impacto-site-rosy.vercel.app** (projeto `galerias-impacto/galerias-impacto-site`, D-052).
+- **2026-12-16:** o projeto antigo na equipa da LT (`lt-marketing-digital-servicos/galerias-impacto-site`) continuava ligado ao mesmo repositório e ficava com `galerias-impacto-site.vercel.app`, **sem variáveis** (painel "não configurado", formulários com erro). O Celso apagou-o; desde então esse endereço dá 404. Se o painel disser que faltam variáveis, ver primeiro se há outro projeto Vercel ligado ao repositório (`gh api repos/celsofpereira/galerias-impacto-site/commits/<sha>/statuses`).
+
 ## Repositório
-- GitHub (privado): https://github.com/celsofpereira/galerias-impacto-site — ramo `main`. Ligado em 2026-11-02.
+- GitHub (público desde D-052): https://github.com/celsofpereira/galerias-impacto-site — ramo `main`. Ligado em 2026-11-02.
 
 ## Site Compasso como referência (2026-11-23)
 - Pré-visualização: https://site-compasso-git-alteracoes-lt-marketing-digital-servicos.vercel.app/ (protegida; abre-se pela Vercel da equipa LT).

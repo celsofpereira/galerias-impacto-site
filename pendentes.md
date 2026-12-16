@@ -14,7 +14,7 @@ O que falta decidir, receber ou fazer. Quando um ponto fica resolvido, regista-s
 | P-02 | **Aprovação da mockup da homepage** (v2) | Cliente | Registar a data e as alterações pedidas. |
 | P-04 | **Catálogo:** quantos produtos e categorias? Há exportação ou ficheiro? | Cliente | Define o modelo de dados e o esforço de migração. |
 | P-05 | **Domínio:** está nas Páginas Amarelas | Cliente | A Ana dá ao Celso os dados das Páginas Amarelas para passar o domínio para as Galerias Impacto. Resolver a situação com as Páginas Amarelas. O alojamento já está decidido (Netlify, D-010). |
-| P-37 | **Backoffice próprio** para o cliente gerir o site (D-057, esboço 32; substitui o Sanity da D-045) | LT | Feito e testado localmente (GitHub simulado): `/admin`, `api/admin/*`, conteúdo em `src/conteudo/`. **Falta do Celso:** chave fine-grained do GitHub e as variáveis `ADMIN_SEGREDO`, `ADMIN_UTILIZADORES`, `GITHUB_TOKEN`, `GITHUB_REPO` na Vercel (Production) + Redeploy; depois teste real e conta da loja. |
+| P-37 | **Backoffice próprio** para o cliente gerir o site (D-057, esboço 32; substitui o Sanity da D-045) | LT | Feito: `/admin`, `api/admin/*`, conteúdo em `src/conteudo/`. Variáveis na Vercel da Galerias e contas criadas (loja galeriasimpacto1@gmail.com e LT celsofpereira.lt@gmail.com, 2026-12-16); entrada e leitura do conteúdo testadas no site em testes. **Falta:** teste real de "Publicar" e entregar a palavra-passe à loja (com um guia de uso). |
 
 ## 🟠 Necessários antes do lançamento
 
