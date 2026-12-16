@@ -35,7 +35,7 @@ O que falta decidir, receber ou fazer. Quando um ponto fica resolvido, regista-s
 | P-26 | **Marcas:** com que marcas trabalha a loja (por exemplo, Molaflex)? | Cliente | Para o filtro "Marca" nos colchões (navegacao.md Q6). |
 | P-27 | **"Em exposição na loja":** a loja consegue manter esta etiqueta atualizada? | Cliente | Se não conseguir, a etiqueta e o filtro saem (navegacao.md Q7). |
 | P-50 | **Dados legais em falta:** nome legal da empresa e NIPC (Termos e Condições); entidade de resolução alternativa de litígios (RAL, Lei 144/2015); confirmar que a secção "Decisões automatizadas" pode sair da Política de Privacidade; validação jurídica das 3 páginas. | Cliente | As páginas já existem (D-038), com "[… a confirmar]" no lugar dos dados. Alterar em `src/data/legal.ts`. |
-| P-55 | **ID do Meta Pixel** (D-067) | Cliente | No Gestor de Eventos da Meta da loja. Entra na Vercel como `PUBLIC_META_PIXEL_ID`; até lá, o site não tem pixel nem barra de cookies. |
+| P-55 | **Meta Pixel na Vercel** (D-067) | LT | ID recebido a 2026-12-16: `592370392784012`. Falta juntar `PUBLIC_META_PIXEL_ID` às variáveis da Vercel e fazer novo deploy; depois, confirmar a barra de cookies e o PageView em "Testar eventos" no Gestor de Eventos da Meta. |
 
 ## ⚪ Podem esperar
 
