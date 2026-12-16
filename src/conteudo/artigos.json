@@ -34,5 +34,14 @@
       "autor": "Nome do cliente",
       "contexto": "Roupeiro por medida"
     }
+  },
+  {
+    "slug": "teste-publicar",
+    "titulo": "Teste do botão Publicar",
+    "data": "2026-12-16",
+    "foto": "",
+    "resumo": "",
+    "texto": "",
+    "rascunho": true
   }
 ]
