@@ -35,6 +35,7 @@ O que falta decidir, receber ou fazer. Quando um ponto fica resolvido, regista-s
 | P-26 | **Marcas:** com que marcas trabalha a loja (por exemplo, Molaflex)? | Cliente | Para o filtro "Marca" nos colchões (navegacao.md Q6). |
 | P-27 | **"Em exposição na loja":** a loja consegue manter esta etiqueta atualizada? | Cliente | Se não conseguir, a etiqueta e o filtro saem (navegacao.md Q7). |
 | P-50 | **Dados legais em falta:** nome legal da empresa e NIPC (Termos e Condições); entidade de resolução alternativa de litígios (RAL, Lei 144/2015); confirmar que a secção "Decisões automatizadas" pode sair da Política de Privacidade; validação jurídica das 3 páginas. | Cliente | As páginas já existem (D-038), com "[… a confirmar]" no lugar dos dados. Alterar em `src/data/legal.ts`. |
+| P-55 | **ID do Meta Pixel** (D-067) | Cliente | No Gestor de Eventos da Meta da loja. Entra na Vercel como `PUBLIC_META_PIXEL_ID`; até lá, o site não tem pixel nem barra de cookies. |
 
 ## ⚪ Podem esperar
 
@@ -64,7 +65,7 @@ Notas que não bloqueiam a construção. Resolvem-se todas no fim, numa só rond
 | P-34 | **Morada e mapa:** link oficial da ficha do Google da loja e nome exato da rua | O GPS do site atual (38.642084, -9.158079) cai na Praceta Cidade do Lobito, a ~45 m. O "Como chegar" passou a usar a morada e o nome da loja. Nos mapas a rua é "Rua Cidade de Lourenço Marques" (com "de"), e o texto "sobre" do site também usa "de"; o rodapé do site não. Confirmar com o cliente qual usar e o link do Google Business. |
 | P-35 | **Cadeirão Trade e Cadeirão Home** têm fotos praticamente iguais no site atual | Confirmar se são dois produtos diferentes ou se é a mesma foto por engano, e pedir a foto certa. Confirmar também a subcategoria atribuída a cada produto (D-022). |
 | P-36 | **Dimensões e materiais dos produtos** | Previstos na spec §5.3. O site atual só tem uma lista de características em alguns produtos. A página de produto mostra-os quando existirem. |
-| P-43 | **Tirar o `noindex` no lançamento** | Retirar o cabeçalho `X-Robots-Tag` de `vercel.json` quando o domínio passar para o site novo. |
+| P-43 | **Tirar o `noindex` no lançamento** | Retirar o cabeçalho `X-Robots-Tag` de `vercel.json` quando o domínio passar para o site novo. No mesmo dia: verificar o domínio no Google Search Console e enviar o sitemap; ligar o site à ficha do Google da loja (P-34). |
 | P-32 | **Rótulo do 212 588 975:** "Assistente de direção" (site) ou "Geral" (spec antiga)? | Confirmar com o cliente. |
 
 ## Resolvidos

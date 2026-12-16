@@ -3,6 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import PaginaProduto from '../../../components/PaginaProduto.astro';
 import { categorias } from '../../../data/navegacao';
 import { produtos, urlProduto } from '../../../data/produtos';
+import { fotoProduto } from '../../../data/fotos';
 
 export function getStaticPaths() {
   return produtos.map((p) => ({
@@ -26,7 +27,7 @@ const descricao = cabem.length
   : `${produto.nome} na Galerias Impacto, em Corroios. Peça o seu orçamento gratuito.`;
 ---
 
-<Base title={`${produto.nome} - Galerias Impacto - Seixal`} description={descricao} canonico={canonico}>
+<Base title={`${produto.nome} - Galerias Impacto - Seixal`} description={descricao} canonico={canonico} imagem={fotoProduto(produto.categoria, produto.foto)}>
   <main>
     <PaginaProduto produto={produto} categoria={categoria} />
   </main>

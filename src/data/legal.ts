@@ -101,6 +101,7 @@ export const privacidade: PaginaLegal = {
       blocos: [
         'O tratamento dos dados dos utilizadores poderá ser realizado por um prestador de serviços idóneo, contratado pela Galerias Impacto. Quando tal sucede, a Galerias Impacto toma as medidas adequadas, de forma a assegurar que as entidades que tenham acesso aos dados oferecem as mais elevadas garantias no que respeita à proteção de dados. Assim, qualquer subcontratado tratará os dados pessoais dos utilizadores, em nome e por conta da Galerias Impacto, cumprindo rigorosamente as normas legais sobre proteção de dados pessoais, segurança da informação e demais normas aplicáveis.',
         'O site está alojado na Vercel e as estatísticas de visitas são feitas pela Plausible Analytics, que não usa cookies nem guarda dados pessoais.',
+        'Se aceitar os cookies de publicidade, a Meta Platforms Ireland recebe dados de navegação para medir os anúncios (ver <a href="/cookies">Política de Cookies</a>).',
       ],
     },
     {
@@ -157,7 +158,7 @@ export const cookies: PaginaLegal = {
       id: 'que-usamos',
       titulo: 'Cookies que usamos',
       blocos: [
-        'O site da Galerias Impacto não usa cookies de publicidade nem de estatística, e não guarda cookies quando abre as páginas.',
+        'O site da Galerias Impacto só guarda cookies de publicidade se aceitar na barra de cookies. As estatísticas não usam cookies.',
         {
           tabela: {
             cabecalho: ['O quê', 'Para quê', 'Quando'],
@@ -165,6 +166,7 @@ export const cookies: PaginaLegal = {
               ['Mapa do Google', 'Mostrar onde fica a loja', 'Só depois de carregar em "Mostrar mapa". O Google pode então guardar cookies próprios.'],
               ['Lista de orçamento (armazenamento local)', 'Lembrar os produtos que juntou ao orçamento', 'Quando carrega em "Adicionar ao orçamento". Fica só no seu navegador.'],
               ['Estatísticas (Plausible)', 'Contar visitas de forma anónima', 'Sem cookies e sem dados pessoais.'],
+              ['Meta Pixel (Facebook e Instagram)', 'Medir os nossos anúncios e mostrá-los a quem já visitou o site', 'Só depois de carregar em "Aceitar". Guarda os cookies _fbp e fr durante até 3 meses.'],
             ],
           },
         },
@@ -192,9 +194,19 @@ export const cookies: PaginaLegal = {
       ],
     },
     {
+      id: 'publicidade',
+      titulo: 'Publicidade (Meta)',
+      blocos: [
+        'Se aceitar, o site avisa a Meta Platforms Ireland das páginas que vê e de quando nos envia um pedido ou carrega no WhatsApp ou num telefone, para medirmos os anúncios no Facebook e no Instagram. Não enviamos o seu nome, email ou telefone. Aplica-se a <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">política de privacidade da Meta</a>.',
+      ],
+    },
+    {
       id: 'gerir',
       titulo: 'Como gerir',
-      blocos: ['Pode bloquear ou apagar cookies nas definições do seu navegador. O site continua a funcionar; só o mapa deixa de aparecer.'],
+      blocos: [
+        'Pode bloquear ou apagar cookies nas definições do seu navegador. O site continua a funcionar; só o mapa deixa de aparecer.',
+        'Pode mudar a sua escolha em qualquer momento em "Preferências de cookies", no fundo de qualquer página.',
+      ],
     },
   ],
 };

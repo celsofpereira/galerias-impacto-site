@@ -6,6 +6,7 @@ import { haBlog } from '../data/artigos';
 import { loja } from '../data/loja';
 
 const ano = new Date().getFullYear();
+const pixel = import.meta.env.PUBLIC_META_PIXEL_ID;
 // Blog a seguir a Inspiração (D-061), só com artigos publicados.
 const aLoja = haBlog ? rodape.aLoja.flatMap((l) => (l.href === '/inspiracao' ? [l, blog] : [l])) : rodape.aLoja;
 ---
@@ -79,6 +80,8 @@ const aLoja = haBlog ? rodape.aLoja.flatMap((l) => (l.href === '/inspiracao' ? [
       <p>© {ano} Galerias Impacto. Todos os direitos reservados.</p>
       <ul>
         {rodape.legal.map((l) => <li><a href={l.href}>{l.rotulo}</a></li>)}
+        {/* Só com o Meta Pixel há escolha de cookies a mudar (D-067) */}
+        {pixel && <li><button type="button" class="rodape__cookies" data-preferencias-cookies>Preferências de cookies</button></li>}
         <li>
           <a class="rodape__livro" href={rodape.livroReclamacoes.href} target="_blank" rel="noopener">
             <img src="/img/livro-reclamacoes.png" alt={rodape.livroReclamacoes.rotulo} width="140" height="58" loading="lazy" />
@@ -238,6 +241,19 @@ const aLoja = haBlog ? rodape.aLoja.flatMap((l) => (l.href === '/inspiracao' ? [
     display: flex;
     flex-wrap: wrap;
     gap: var(--espaco-2) var(--espaco-5);
+  }
+
+  .rodape__cookies {
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .rodape__cookies:hover {
+    color: var(--laranja);
   }
 
   .rodape__livro img {

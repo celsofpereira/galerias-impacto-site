@@ -8,6 +8,17 @@
 @import '@fontsource/poppins/700.css';
 @import '../../design/tokens.css';
 
+/* Letra de reserva com as medidas da Poppins (D-067): enquanto a Poppins carrega, o texto já ocupa
+   o mesmo espaço e o herói não salta (Lighthouse: CLS 0,14 na página inicial). */
+@font-face {
+  font-family: 'Poppins fallback';
+  src: local('Arial');
+  size-adjust: 112.5%;
+  ascent-override: 93%;
+  descent-override: 31%;
+  line-gap-override: 0%;
+}
+
 *,
 *::before,
 *::after {

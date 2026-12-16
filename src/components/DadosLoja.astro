@@ -1,0 +1,40 @@
+---
+// Dados estruturados da loja para o Google (FurnitureStore), esboço 39, D-067.
+// Na página inicial e nos Contactos. Tudo vem de loja.ts.
+import { loja } from '../data/loja';
+
+const site = Astro.site!;
+const [rua, , codigoLocalidade] = loja.morada;
+const [, codigo, localidade] = codigoLocalidade.match(/^(\d{4}-\d{3})\s+(.+)$/) ?? [];
+const dados = {
+  '@context': 'https://schema.org',
+  '@type': 'FurnitureStore',
+  '@id': new URL('/#loja', site).href,
+  name: loja.nome,
+  url: site.href,
+  logo: new URL('/img/logo.png', site).href,
+  image: new URL('/img/logo.png', site).href,
+  foundingDate: '1990',
+  telephone: loja.telefones[0].tel,
+  email: loja.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: rua.replace(/\u00a0/g, ' '),
+    postalCode: codigo,
+    addressLocality: localidade,
+    addressCountry: 'PT',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: loja.gps.lat, longitude: loja.gps.lng },
+  hasMap: loja.comoChegar,
+  openingHoursSpecification: loja.horario.estruturado.flatMap((h) =>
+    h.periodos.map(([opens, closes]) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.dias, opens, closes })),
+  ),
+  contactPoint: [
+    ...loja.telefones.map((t) => ({ '@type': 'ContactPoint', telephone: t.tel, contactType: t.departamentos.join(', '), availableLanguage: 'Portuguese' })),
+    { '@type': 'ContactPoint', telephone: loja.whatsapp.numero.replace(/\s/g, ''), contactType: 'WhatsApp', availableLanguage: 'Portuguese' },
+  ],
+  sameAs: loja.redes.map((r) => r.href),
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(dados)} />

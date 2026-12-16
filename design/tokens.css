@@ -33,7 +33,7 @@
   --veu: rgba(20, 22, 64, 0.55);
 
   /* Tipografia — Poppins 400/500/600/700 */
-  --fonte: "Poppins", "Helvetica Neue", Arial, sans-serif;
+  --fonte: "Poppins", "Poppins fallback", "Helvetica Neue", Arial, sans-serif;
   --display-xl: 600 clamp(40px, 5vw + 1rem, 72px)/1.05 var(--fonte); /* herói da homepage; letter-spacing: -0.02em */
   --display: 600 56px/1.1 var(--fonte);       /* letter-spacing: -0.01em */
   --titulo-1: 600 44px/1.2 var(--fonte);

@@ -2,6 +2,7 @@
 // Contactos — esboço 16 aprovado (D-032). Textos do site atual; campos do formulário aprovados.
 // Envio do formulário: P-42 (ainda com os atributos da Netlify Forms, como os outros).
 import Base from '../layouts/Base.astro';
+import DadosLoja from '../components/DadosLoja.astro';
 import HeroiCurto from '../components/HeroiCurto.astro';
 import VisiteNos from '../components/VisiteNos.astro';
 import { loja } from '../data/loja';
@@ -77,6 +78,7 @@ const assuntos = ['Marcar visita', 'Pedir orçamento', 'Outra questão'];
 
     <VisiteNos id="loja" ligar />
   </main>
+  <DadosLoja />
 </Base>
 
 <script>

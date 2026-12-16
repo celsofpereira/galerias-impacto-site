@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-PT" data-theme="light"><head><meta charset="utf-8"><title>Esboço 39 — Pixel, SEO e IA</title>
+<link rel="stylesheet" href="esboco.css">
+<style>
+  .site { background: var(--fundo); border: 1px solid var(--linha); position: relative; overflow: hidden; }
+  .pagina { height: 260px; background: var(--fundo-alt); display: grid; place-items: center; color: var(--tinta-suave); font: var(--corpo-sm); }
+  .barra { background: var(--superficie); border-top: 1px solid var(--linha-forte); box-shadow: var(--sombra-2); padding: var(--espaco-4) var(--espaco-5); display: flex; gap: var(--espaco-5); align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .barra p { margin: 0; font: var(--corpo-sm); max-width: 640px; }
+  .barra a { color: var(--indigo); font-weight: 600; text-decoration: underline; }
+  .barra .botoes { display: flex; gap: var(--espaco-3); }
+  .bb { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; min-width: 120px; padding: 0 var(--espaco-5); font: var(--botao); font-size: 16px; border: 2px solid var(--indigo); color: var(--indigo); background: var(--superficie); }
+  .tel { max-width: 390px; }
+  .tel .barra { flex-direction: column; align-items: stretch; gap: var(--espaco-3); }
+  .tel .barra .botoes .bb { flex: 1; min-width: 0; }
+  .wa { position: absolute; right: 16px; width: 52px; height: 52px; border-radius: 50%; background: var(--whatsapp); }
+  table.t { border-collapse: collapse; width: 100%; max-width: 960px; font: var(--corpo-sm); background: var(--superficie); }
+  table.t th, table.t td { border: 1px solid var(--linha); padding: 8px 10px; text-align: left; vertical-align: top; }
+  table.t th { background: var(--fundo-alt); }
+  .novo td { background: var(--laranja-suave); }
+  pre.f { background: var(--superficie); border: 1px solid var(--linha); padding: var(--espaco-4); font: 13px/1.55 ui-monospace, Consolas, monospace; white-space: pre-wrap; max-width: 960px; margin: 0; }
+  .partilha { width: 420px; border: 1px solid var(--linha); background: var(--superficie); font: var(--corpo-sm); }
+  .partilha .ph { height: 220px; }
+  .partilha div { padding: 10px 12px; }
+  .partilha b { display: block; }
+  .partilha small { color: var(--tinta-suave); }
+  .lado { display: flex; gap: var(--espaco-5); flex-wrap: wrap; align-items: flex-start; }
+</style></head>
+<body><div class="doc">
+
+<header>
+  <h1>Esboço 39 — Pixel da Meta, SEO e IA</h1>
+  <p class="estado">Para aprovação · 2026-12-16 · Altera a D-038 (sem barra de cookies). Pedido do Celso: Meta Pixel com barra de consentimento; llms.txt e robots.txt; dados da loja e migalhas para o Google; imagem de partilha em todas as páginas; revisão Lighthouse.</p>
+  <div class="legenda-origens" style="margin-top:12px"><span><span class="o s">S</span> texto do site (atual ou aprovado)</span><span><span class="o a">A</span> já existe no site novo</span><span><span class="o p">P</span> proposta nova, por aprovar</span></div>
+</header>
+
+<!-- 1. Barra de cookies -->
+<section class="bloco">
+  <h3>1. Barra de cookies (só por causa do pixel)</h3>
+  <p class="nota">Aparece no fundo do ecrã na primeira visita, por cima do conteúdo, sem tapar a página toda. "Recusar" e "Aceitar" têm o mesmo peso (a CNPD não aceita "Recusar" escondido). Sem resposta, o pixel não carrega. A escolha fica guardada 6 meses. O botão do WhatsApp sobe enquanto a barra está aberta. Sem laranja: o botão laranja da página continua a ser o único.</p>
+  <div class="site">
+    <div class="pagina">(página do site)</div>
+    <div class="barra">
+      <p>Este site usa cookies para melhorar a sua experiência. <a href="#">Política de Cookies</a> <span class="o p">P</span></p>
+      <div class="botoes"><span class="bb">Recusar</span><span class="bb">Aceitar</span> <span class="o p">P</span></div>
+    </div>
+  </div>
+  <p class="nota" style="margin-top:var(--espaco-4)">Telemóvel:</p>
+  <div class="site tel">
+    <div class="pagina" style="height:200px">(página do site)</div>
+    <span class="wa" style="bottom:150px"></span>
+    <div class="barra">
+      <p>Este site usa cookies para melhorar a sua experiência. <a href="#">Política de Cookies</a></p>
+      <div class="botoes"><span class="bb">Recusar</span><span class="bb">Aceitar</span></div>
+    </div>
+  </div>
+  <p class="nota" style="margin-top:var(--espaco-4)">Para mudar de ideias: no rodapé, ao lado de "Política de Cookies", um link <b>"Preferências de cookies"</b> <span class="o p">P</span> volta a abrir a barra.</p>
+</section>
+
+<!-- 2. O pixel -->
+<section class="bloco">
+  <h3>2. Meta Pixel: o que mede</h3>
+  <p class="nota">O código do pixel só entra no site quando houver o ID do pixel da loja (variável <code>PUBLIC_META_PIXEL_ID</code> na Vercel). Sem ID, nem a barra aparece: o site fica como hoje.</p>
+  <table class="t">
+    <tr><th>Evento da Meta</th><th>Quando</th></tr>
+    <tr><td>PageView</td><td>Cada página vista</td></tr>
+    <tr><td>Lead</td><td>Pedido enviado (orçamento, marcar visita, contacto: todos acabam em "/orcamento/enviado")</td></tr>
+    <tr><td>Contact</td><td>Clique no WhatsApp ou num telefone</td></tr>
+    <tr><td>FindLocation</td><td>Clique em "Como chegar"</td></tr>
+  </table>
+  <p class="nota" style="margin-top:var(--espaco-3)">Os mesmos cliques (WhatsApp, telefone, "Como chegar") passam a contar também na Plausible, como a spec previa. A Plausible não usa cookies e não depende da barra.</p>
+</section>
+
+<!-- 3. Política de Cookies e Privacidade -->
+<section class="bloco">
+  <h3>3. Política de Cookies e Política de Privacidade</h3>
+  <p class="nota">Política de Cookies: muda a frase de abertura, entra uma linha na tabela e uma secção nova. As outras secções ficam iguais.</p>
+  <table class="t">
+    <tr><th>Onde</th><th>Hoje <span class="o s">S</span></th><th>Passa a <span class="o p">P</span></th></tr>
+    <tr><td>Cookies que usamos (abertura)</td><td>O site da Galerias Impacto não usa cookies de publicidade nem de estatística, e não guarda cookies quando abre as páginas.</td><td>O site da Galerias Impacto só guarda cookies de publicidade se aceitar na barra de cookies. As estatísticas não usam cookies.</td></tr>
+    <tr class="novo"><td>Tabela (linha nova)</td><td>—</td><td><b>Meta Pixel (Facebook e Instagram)</b> · Medir os nossos anúncios e mostrá-los a quem já visitou o site · Só depois de carregar em "Aceitar". Guarda os cookies _fbp e fr durante até 3 meses.</td></tr>
+    <tr class="novo"><td>Secção nova "Publicidade (Meta)"</td><td>—</td><td>Se aceitar, o site avisa a Meta Platforms Ireland das páginas que vê e de quando nos envia um pedido ou carrega no WhatsApp ou num telefone, para medirmos os anúncios no Facebook e no Instagram. Não enviamos o seu nome, email ou telefone. Aplica-se a <a href="#">política de privacidade da Meta</a>.</td></tr>
+    <tr><td>Como gerir</td><td>Pode bloquear ou apagar cookies nas definições do seu navegador. O site continua a funcionar; só o mapa deixa de aparecer.</td><td>(igual) + Pode mudar a sua escolha em qualquer momento em "Preferências de cookies", no fundo de qualquer página.</td></tr>
+  </table>
+  <p class="nota" style="margin-top:var(--espaco-3)">Política de Privacidade, "Transmissão de Dados": junta-se à frase da Vercel e da Plausible <span class="o s">S</span> → "Se aceitar os cookies de publicidade, a Meta Platforms Ireland recebe dados de navegação para medir os anúncios (ver <a href="#">Política de Cookies</a>)." <span class="o p">P</span>. A data de "última atualização" das duas páginas muda.</p>
+</section>
+
+<!-- 4. llms.txt e robots.txt -->
+<section class="bloco">
+  <h3>4. llms.txt e robots.txt</h3>
+  <p class="nota"><b>/llms.txt</b> é um resumo do site para ChatGPT, Claude, Perplexity e afins. É feito na construção do site a partir dos mesmos dados (loja, horário, categorias), por isso nunca fica desatualizado. Os textos vêm do site <span class="o s">S</span>; só a arrumação é nova <span class="o p">P</span>.</p>
+  <pre class="f"># Galerias Impacto
+
+> Loja de mobiliário em Corroios, Seixal, desde 1990. Móveis para quarto e sala, sofás, colchões, roupeiros e cozinhas por medida, portas e chão. Orçamentos gratuitos, transporte em viaturas próprias e assistência técnica ao cliente. O site não vende: os preços são sob consulta e as vendas são feitas na loja, com orçamento.
+
+A empresa Galerias Impacto - Móveis Mobiliário e Design surge em 1990 e desde logo se impôs no mercado devido à qualidade dos seus produtos e à excelência dos serviços prestados. (…)
+
+## Loja
+- Morada: Rua Cidade Lourenço Marques, nº 9, Quinta de São Nicolau, 2855-134 Corroios, Seixal (junto à pastelaria Santa Isabel e parque infantil)
+- Horário: Segunda a sábado, das 09h às 13h e das 15h às 19h. Domingos e feriados: encerrado. (…)
+- Telefones: 212 588 975 (assistente de direção) · 917 041 180 (roupeiros por medida, colchões, mobiliário) · 913 887 539 (cozinhas, portas e chão) · WhatsApp +351 912 470 416
+- Email: galeriasimpacto1@gmail.com
+
+## Produtos
+- [Quartos](https://www.galeriasimpacto.com/quartos)
+- [Sofás](https://www.galeriasimpacto.com/sofas)
+- (… todas as categorias do menu)
+
+## Por medida
+- [Roupeiros por medida](…) · [Cozinhas por medida](…) · [Portas e chão](…)
+
+## Mais
+- [Pedir orçamento](…/orcamento) · [Marcar visita](…/contactos#visita) · [Projetos realizados](…/projetos) · [Perguntas frequentes](…/perguntas-frequentes) · [Blog](…/blog)</pre>
+  <p class="nota" style="margin-top:var(--espaco-4)"><b>/robots.txt</b>: deixa entrar todos os motores e IAs, tapa o painel e a pesquisa interna e aponta para o sitemap. Enquanto o site está em testes, o <code>noindex</code> da Vercel continua a mandar (P-43).</p>
+  <pre class="f">User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /pesquisa
+
+Sitemap: https://www.galeriasimpacto.com/sitemap-index.xml</pre>
+</section>
+
+<!-- 5. Dados para o Google -->
+<section class="bloco">
+  <h3>5. Dados da loja e migalhas para o Google</h3>
+  <p class="nota">Invisíveis na página; o Google lê-os para a ficha da loja e para os resultados de pesquisa.</p>
+  <ul class="nota">
+    <li><b>Loja de móveis</b> (FurnitureStore) na página inicial e nos Contactos: nome, logótipo, morada, coordenadas, telefones, WhatsApp, email, Instagram, fundação em 1990, zona servida e "Orçamentos gratuitos". Tudo vem de <code>loja.ts</code> <span class="o a">A</span>.</li>
+    <li><b>Horário</b>: segunda a sábado, 09:00–13:00 e 15:00–19:00. Escrito à parte, porque o horário do painel é texto livre. Se a loja mudar o horário no painel, este tem de ser mudado pela LT. O horário de julho e agosto (sábado até às 13h) não entra: fica para a ficha do Google.</li>
+    <li><b>Migalhas</b> (BreadcrumbList) em todas as páginas que já mostram "Início › …": categorias, subcategorias, produtos, por medida, blog, serviços, sobre e orçamento <span class="o a">A</span>.</li>
+  </ul>
+</section>
+
+<!-- 6. Imagem de partilha -->
+<section class="bloco">
+  <h3>6. Imagem de partilha (WhatsApp, Facebook, LinkedIn)</h3>
+  <p class="nota">Hoje só os artigos do blog têm. Passa a haver em todas as páginas: a foto do produto nos produtos, a foto da categoria nas categorias e nas páginas por medida, a do artigo no blog; nas restantes, a foto da cozinha do herói (a mesma do ecrã de entrada do painel), cortada a 1200×630. Título e descrição são os que a página já tem <span class="o a">A</span>.</p>
+  <div class="lado">
+    <div class="partilha"><div class="ph">foto da cozinha do herói (1200×630)</div><div><small>galeriasimpacto.com</small><b>Galerias Impacto - Mobiliário e Roupeiros por Medida - Seixal</b><small>Mobiliário, roupeiros e cozinhas por medida em Corroios, Seixal. Visite-nos em Corroios, garantimos a melhor qualidade-preço!</small></div></div>
+  </div>
+</section>
+
+<!-- 7. Lighthouse -->
+<section class="bloco">
+  <h3>7. Revisão Lighthouse</h3>
+  <p class="nota">Depois de construído o resto: velocidade, acessibilidade, boas práticas e SEO na página inicial, numa categoria, num produto, num artigo e nos Contactos, em telemóvel. Corrijo o que não mudar o desenho; o que mudar o desenho vem em esboço.</p>
+</section>
+
+<section class="bloco">
+  <h3>Para decidir</h3>
+  <ol class="decidir">
+    <li class="pergunta">Barra de cookies no fundo, "Recusar" e "Aceitar" iguais, e "Preferências de cookies" no rodapé para mudar de ideias?</li>
+    <li class="pergunta">Pixel com os eventos PageView, Lead, Contact e FindLocation (e os mesmos cliques também na Plausible)?</li>
+    <li class="pergunta">Dados da loja com o horário escrito à parte (mudado pela LT quando a loja o mudar), ou sem horário (fica só a ficha do Google)?</li>
+    <li class="pergunta">Os textos novos marcados com <span class="o p">P</span> (barra, Política de Cookies, Privacidade, arrumação do llms.txt).</li>
+  </ol>
+  <p class="nota">Preciso da loja: o <b>ID do Meta Pixel</b> (no Gestor de Eventos da Meta). Sem ele constrói-se tudo, mas o pixel e a barra só aparecem quando o ID entrar na Vercel.</p>
+</section>
+
+</div></body></html>

@@ -5,6 +5,18 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-067 · 2026-12-16 · Meta Pixel com barra de cookies, SEO e IA (esboço 39; altera a D-038)
+**Decisão do Celso:** o site precisa de pixel, SEO e IA. Aprovado o [esboço 39](design/esbocos/39-pixel-seo-ia.html): a barra "Aprovo", os eventos "Aprovo", o horário "Escrito à parte" e "Aprovo todos" os textos; o texto da barra passou à versão curta ("é só aceitar os cookies, podes ver exemplos noutros sites").
+- **Meta Pixel** só depois de "Aceitar" numa **barra de cookies** no fundo do ecrã: "Este site usa cookies para melhorar a sua experiência. Política de Cookies", com "Recusar" e "Aceitar" iguais (azuis, sem laranja). A escolha fica 6 meses; "Preferências de cookies" no rodapé volta a abri-la. Substitui o "sem barra de cookies" da D-038.
+- Pixel e barra só existem com `PUBLIC_META_PIXEL_ID` na Vercel (`src/components/BarraCookies.astro`). Eventos: PageView; Lead em `/orcamento/enviado` (todos os formulários acabam lá); Contact nos cliques no WhatsApp e nos telefones; FindLocation em "Como chegar". Os mesmos cliques contam na Plausible (Telefone, WhatsApp, Como chegar).
+- **Política de Cookies e Privacidade:** linha do Meta Pixel na tabela, secção "Publicidade (Meta)", "Preferências de cookies" em "Como gerir" e a Meta em "Transmissão de Dados".
+- **IA e motores:** `/llms.txt` (resumo do site, da loja e das páginas, feito na construção a partir dos dados) e `/robots.txt` (tudo aberto menos `/admin`, `/api/` e `/pesquisa`; aponta para o sitemap).
+- **Google:** dados da loja (FurnitureStore) na página inicial e nos Contactos, a partir de `loja.ts`, com o horário escrito à parte em `loja.horario.estruturado` (se a loja mudar o horário no painel, a LT muda este); migalhas (BreadcrumbList) em todas as páginas com "Início › …", lidas do HTML final por `scripts/migalhas-google.mjs`.
+- **Imagem de partilha** em todas as páginas: a do produto, da categoria, da página por medida ou do artigo; nas outras, a cozinha do herói (1200×630).
+- **Lighthouse** (telemóvel): acessibilidade, boas práticas e SEO a 97–100 nas 5 páginas medidas. Corrigido o salto do herói da página inicial (CLS 0,14 → 0,01) com a Poppins pré-carregada e uma letra de reserva com as mesmas medidas. Os avisos de contraste na barra de topo são falsos (o texto está sobre a foto escura).
+
+---
+
 ### D-066 · 2026-12-16 · Painel: perguntas frequentes, aviso no topo e texto "Sobre nós" (esboço 38; altera D-058)
 **Decisão do Celso:** "Textos do site" só tinha o topo da página inicial e o horário. Escolhidos mais três textos e aprovado o [esboço 38](design/esbocos/38-mais-textos-no-painel.html) ("Aprovo" nos três e "Aprovo todos" os textos).
 - **Aviso no topo do site:** uma frase numa faixa laranja-clara por cima do menu, em todas as páginas, com ligação opcional a uma página do site (escolhida de uma lista) e data opcional para desligar sozinho. O visitante fecha-o no ✕ e não o volta a ver nessa visita. Desligado por omissão. Dados em `src/conteudo/textos.json` (`aviso`).

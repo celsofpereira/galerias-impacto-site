@@ -29,6 +29,9 @@ export const loja = {
     titulo: 'Horário de funcionamento',
     linhas: textos.horario.linhas,
     notaOrcamentos: textos.horario.notaOrcamentos,
+    // Para o Google (dados estruturados, D-067). O horário do painel é texto livre: se a loja o mudar,
+    // a LT muda também este. Julho e agosto (sábado até às 13h) ficam para a ficha do Google.
+    estruturado: [{ dias: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], periodos: [['09:00', '13:00'], ['15:00', '19:00']] }],
   },
   telefones: [
     { numero: '212 588 975', tel: '+351212588975', departamentos: ['Assistente de direção'], aviso: FIXA },

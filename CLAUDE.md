@@ -31,7 +31,7 @@ Decisão D-010 em `decisoes.md`.
 - **Astro** (site estático) — páginas em `src/pages/`, layouts em `src/layouts/`, componentes em `src/components/`.
 - **Backoffice próprio** (D-057, substitui o Sanity): painel em `/admin` que grava no GitHub pelas funções da Vercel; a Vercel reconstrói o site. Produtos, projetos, testemunhos e artigos do blog (D-061) vivem em `src/conteudo/*.json` (o painel escreve lá; à mão, só com o mesmo formato). Variáveis em `.env` (modelo em `.env.example`).
 - **Vercel** (D-027, substitui a Netlify) — configuração em `vercel.json`: 301 dos URLs antigos (lista em `memory.md`) e `X-Robots-Tag: noindex` enquanto o site está em testes. Formulários (D-054): `api/contacto.js` (função da Vercel; variáveis `WEBHOOK_CONTACTO`, `SEGREDO_CONTACTO`, `TOKEN_WEBHOOK_CONTACTO`) → fluxo n8n "[Site Galerias Impacto] Pedidos do site" → email da loja + LT Go Data; no browser, `src/scripts/formularios.ts` com `<form data-enviar>`.
-- **Plausible** — carregado no `Base.astro` só se `PUBLIC_PLAUSIBLE_DOMAIN` estiver definido.
+- **Plausible** — carregado no `Base.astro` só se `PUBLIC_PLAUSIBLE_DOMAIN` estiver definido. **Meta Pixel** (D-067) só com `PUBLIC_META_PIXEL_ID` e só depois de "Aceitar" na barra de cookies (`BarraCookies.astro`).
 - **Estilos:** `src/styles/global.css` importa `design/tokens.css` (fonte única) e a Poppins via `@fontsource` (sem Google Fonts). CSS com âmbito nos componentes `.astro`; sem framework de CSS.
 - **Dados partilhados:** menus e rodapé vêm de `src/data/navegacao.ts` (espelho de `navegacao.md`); morada, horário e telefones vêm de `src/data/loja.ts` (espelho da spec §7.3). Nunca escrever estes dados à mão nos componentes.
 - JavaScript só onde é preciso (ilhas Astro); respeitar `prefers-reduced-motion`.

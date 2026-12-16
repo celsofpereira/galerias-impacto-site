@@ -9,9 +9,12 @@ export function getStaticPaths() {
 }
 
 const { solucao } = Astro.props;
+// Foto de partilha: o herói da página (D-067)
+const herois = import.meta.glob<{ default: ImageMetadata }>('../assets/*/heroi.jpg', { eager: true });
+const heroi = herois[`../assets/${solucao.pasta}/heroi.jpg`]?.default;
 ---
 
-<Base title={`${solucao.titulo} - Galerias Impacto - Seixal`} description={solucao.descricao}>
+<Base title={`${solucao.titulo} - Galerias Impacto - Seixal`} description={solucao.descricao} imagem={heroi}>
   <main>
     <LandingMedida solucao={solucao} />
   </main>
