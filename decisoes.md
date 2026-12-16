@@ -5,6 +5,14 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-069 · 2026-12-16 · Botões e sobretítulos mais elegantes (esboço 40; altera D-017 e o manual de marca)
+**Decisão do Celso:** "não gosto destes traços e botões, não são nada elegantes". No [esboço 40](design/esbocos/40-botoes-e-sobretitulos.html), depois de três rondas: estilo B ("editorial") com os cantos da versão G ("cantos suaves"), em todo o site.
+- **Sobretítulos** (por cima dos títulos dos heróis e das secções): sem o traço laranja e sem maiúsculas; letra normal 500 de 15 px (`--sobretitulo-frase`), em `sobre-noite` sobre fundo escuro e `tinta-suave` sobre fundo claro. Saem também a barra laranja por cima dos títulos de secção (D-017), dos títulos dos artigos do blog e dos blocos de Contactos, Projetos e Sobre nós. As etiquetas ("Novidade"), as datas e as fichas continuam pequenas e em maiúsculas (`--sobretitulo`).
+- **Botões:** cantos de 6 px (`--raio-botao`), letra 500 de 16 px, 48 px de altura (52 px nos grandes), contorno de 1 px (semitransparente sobre fotos) e seta → nas ligações (não nos botões de formulário nem nos que já têm ícone). O botão principal continua laranja com texto azul-noite, um por ecrã.
+- **Muda o manual de marca:** os botões deixam de ter cantos retos (o resto continua com `raio-0`) e o sobretítulo deixa de ser em maiúsculas.
+
+---
+
 ### D-068 · 2026-12-16 · Painel: IndexNow a cada publicação (completa D-067)
 **Decisão do Celso:** juntar o Bing e o IndexNow ao lançamento (P-43) e construir já o IndexNow no painel. O ChatGPT pesquisa sobretudo no índice do Bing; o IndexNow avisa o Bing (e Yandex, Seznam, Naver) das páginas mudadas sem esperar que as visite.
 - Depois de cada "Publicar", `api/admin/publicar.js` compara o conteúdo antigo com o novo e avisa `api.indexnow.org` só das páginas que mudaram: produto (e a sua categoria e subcategoria), artigo publicado (e `/blog`), `/projetos`, a página inicial (testemunhos, topo, aviso), `/contactos` (horário), `/sobre` e `/perguntas-frequentes`. Rascunhos não contam.

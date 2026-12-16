@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-PT" data-theme="light"><head><meta charset="utf-8"><title>Esboço 40 — Botões e sobretítulos</title>
+<link rel="stylesheet" href="esboco.css">
+<style>
+  .heroi { position: relative; height: 520px; overflow: hidden; color: var(--sobre-noite); background: var(--noite); }
+  .heroi img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .heroi .veu { position: absolute; inset: 0; background: linear-gradient(0deg, var(--veu) 0%, var(--veu) 45%, transparent 85%); }
+  .heroi .in { position: absolute; left: 56px; right: 56px; bottom: 64px; max-width: 680px; }
+  .heroi h2 { font: var(--display-xl); letter-spacing: -0.02em; margin: 14px 0 12px; color: var(--sobre-noite); }
+  .heroi .apoio { font: var(--corpo-lg); margin: 0 0 28px; }
+  .botoes { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .sobre { font: var(--sobretitulo); letter-spacing: .08em; text-transform: uppercase; margin: 0; }
+
+  /* Hoje */
+  .hoje .sobre { display: flex; align-items: center; gap: 12px; }
+  .hoje .sobre::before { content: ""; width: 32px; height: 2px; background: var(--laranja); }
+  .hoje .b { display: inline-flex; align-items: center; min-height: 56px; padding: 0 32px; font: var(--botao); border: 2px solid; }
+  .hoje .b1 { background: var(--laranja); border-color: var(--laranja); color: var(--sobre-laranja); }
+  .hoje .b2 { color: var(--sobre-noite); }
+
+  /* A · Discreto */
+  .a .sobre { color: var(--laranja); letter-spacing: .14em; font-size: 13px; }
+  .a .b1 { display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; background: var(--laranja); color: var(--sobre-laranja); font: 500 16px/1 var(--fonte); letter-spacing: .01em; }
+  .a .b2 { color: var(--sobre-noite); font: 500 16px/1 var(--fonte); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; padding: 16px 8px; }
+
+  /* B · Editorial */
+  .b .sobre { font: 500 15px/1.4 var(--fonte); letter-spacing: .02em; text-transform: none; opacity: .9; }
+  .b .b1 { display: inline-flex; align-items: center; gap: 14px; min-height: 52px; padding: 0 24px; background: var(--laranja); color: var(--sobre-laranja); font: 500 16px/1 var(--fonte); }
+  .b .b2 { display: inline-flex; align-items: center; gap: 14px; min-height: 52px; padding: 0 24px; color: var(--sobre-noite); font: 500 16px/1 var(--fonte); border: 1px solid color-mix(in srgb, var(--sobre-noite) 55%, transparent); }
+  .seta { font-size: 18px; line-height: 1; }
+
+  /* C · Vidro */
+  .c .sobre { display: inline-block; padding: 6px 10px; border-radius: var(--raio-1); background: color-mix(in srgb, var(--noite) 45%, transparent); backdrop-filter: blur(6px); font-size: 12px; letter-spacing: .12em; }
+  .c .b1 { display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; background: var(--laranja); color: var(--sobre-laranja); font: 500 16px/1 var(--fonte); }
+  .c .b2 { display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; color: var(--sobre-noite); font: 500 16px/1 var(--fonte); background: color-mix(in srgb, var(--sobre-noite) 14%, transparent); backdrop-filter: blur(8px); }
+
+  /* Título de secção */
+  .seccao { background: var(--fundo); padding: 40px 56px; border: 1px solid var(--linha); border-top: 0; }
+  .seccao h3 { font: var(--titulo-2); margin: 8px 0 0; color: var(--tinta); }
+  .seccao .sobre { color: var(--laranja-texto); }
+  .hoje.seccao::before { content: ""; display: block; width: 48px; height: 3px; background: var(--laranja); margin-bottom: 16px; }
+  .hoje.seccao .sobre::before { display: none; }
+  .b.seccao .sobre { color: var(--tinta-suave); }
+  .c.seccao .sobre { background: var(--laranja-suave); color: var(--laranja-texto); backdrop-filter: none; }
+  .lig { color: var(--indigo); font: 500 16px/1 var(--fonte); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+
+  /* Ronda 2: só botões (sobretítulo de A em todas) */
+  .r2 .sobre { color: var(--laranja); letter-spacing: .14em; font-size: 13px; }
+  .d .b1, .d .b2 { display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; font: 500 13px/1 var(--fonte); letter-spacing: .14em; text-transform: uppercase; }
+  .d .b1 { background: var(--laranja); color: var(--sobre-laranja); }
+  .d .b2 { color: var(--sobre-noite); border: 1px solid color-mix(in srgb, var(--sobre-noite) 70%, transparent); }
+  .e .b1, .e .b2 { display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; font: 500 13px/1 var(--fonte); letter-spacing: .14em; text-transform: uppercase; }
+  .e .b1 { background: var(--sobre-noite); color: var(--noite); }
+  .e .b2 { color: var(--sobre-noite); border: 1px solid color-mix(in srgb, var(--sobre-noite) 70%, transparent); }
+  .f .botoes { gap: 36px; }
+  .f .b1, .f .b2 { display: inline-flex; align-items: center; gap: 12px; padding: 0 0 8px; font: 500 13px/1 var(--fonte); letter-spacing: .14em; text-transform: uppercase; color: var(--sobre-noite); border-bottom: 1px solid color-mix(in srgb, var(--sobre-noite) 70%, transparent); }
+  .f .b1 { color: var(--laranja); border-color: var(--laranja); }
+  .claro { background: var(--fundo); padding: 32px 56px; border: 1px solid var(--linha); border-top: 0; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .claro .nota { margin: 0 16px 0 0; }
+  .d .claro .b2, .e .claro .b2 { color: var(--indigo); border-color: var(--indigo); }
+  .e .claro .b1 { background: var(--noite); color: var(--sobre-noite); }
+  .f .claro .b2 { color: var(--indigo); border-color: var(--indigo); }
+  .f .claro .b1 { color: var(--laranja-texto); border-color: var(--laranja-texto); }
+
+  /* Ronda 3: B com cantos arredondados */
+  .r3 .sobre { font: 500 15px/1.4 var(--fonte); letter-spacing: .02em; text-transform: none; opacity: .9; }
+  .r3 .b1, .r3 .b2 { display: inline-flex; align-items: center; gap: 12px; min-height: 50px; padding: 0 26px; font: 500 16px/1 var(--fonte); letter-spacing: .01em; }
+  .r3 .b1 { background: var(--laranja); color: var(--sobre-laranja); }
+  .r3 .b2 { color: var(--sobre-noite); border: 1px solid color-mix(in srgb, var(--sobre-noite) 55%, transparent); }
+  .r3 .claro .b2 { color: var(--indigo); border-color: color-mix(in srgb, var(--indigo) 55%, transparent); }
+  .g .b1, .g .b2 { border-radius: 6px; } /* permitido: proposta de raio para aprovação */
+  .h .b1, .h .b2 { border-radius: var(--raio-pilula); padding: 0 28px; }
+  .i .b1, .i .b2 { border-radius: var(--raio-pilula); padding: 0 8px 0 26px; gap: 16px; min-height: 52px; }
+  .i .b2 { padding-right: 8px; }
+  .i .circ { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; font-size: 16px; }
+  .i .b1 .circ { background: var(--noite); color: var(--sobre-noite); }
+  .i .b2 .circ { background: var(--sobre-noite); color: var(--noite); }
+  .i .claro .b2 .circ { background: var(--indigo); color: var(--sobre-noite); }
+</style></head>
+<body><div class="doc">
+
+<header>
+  <h1>Esboço 40 — Botões e sobretítulos</h1>
+  <p class="estado">Para aprovação · 2026-12-16 · Pedido do Celso: "não gosto destes traços e botões, não são nada elegantes". O traço laranja antes dos sobretítulos e os botões grossos aparecem em todo o site, por isso a escolha vale para todas as páginas. Ficam as regras do manual: cantos retos, um só botão laranja por ecrã, nunca texto branco sobre laranja. Os textos não mudam.</p>
+</header>
+
+<section class="bloco">
+  <h3>Hoje</h3>
+  <p class="nota">Traço laranja antes do sobretítulo e barra laranja por cima dos títulos de secção; botões de 56 px com letra 600 e contorno de 2 px.</p>
+  <div class="heroi hoje">
+    <img src="../../src/assets/heroi/heroi-02-cozinha.jpg" alt=""><div class="veu"></div>
+    <div class="in"><p class="sobre">Desde 1990 em Corroios</p><h2>Apaixone-se pela sua casa</h2><p class="apoio">Visite-nos em Corroios, garantimos a melhor qualidade-preço!</p>
+      <div class="botoes"><span class="b b1">Pedir orçamento</span><span class="b b2">Visite-nos!</span></div></div>
+  </div>
+  <div class="seccao hoje"><p class="sobre">Inspiração</p><h3>Temos os móveis certos para o seu lar.</h3></div>
+</section>
+
+<section class="bloco">
+  <h3>A · Discreto</h3>
+  <p class="nota">Sem traços. O sobretítulo fica só em letra laranja, pequena e espaçada. O botão principal fica mais fino (letra 500, 52 px); o segundo deixa de ser caixa e passa a ligação sublinhada. Menos peso visual, mais "loja de design".</p>
+  <div class="heroi a">
+    <img src="../../src/assets/heroi/heroi-02-cozinha.jpg" alt=""><div class="veu"></div>
+    <div class="in"><p class="sobre">Desde 1990 em Corroios</p><h2>Apaixone-se pela sua casa</h2><p class="apoio">Visite-nos em Corroios, garantimos a melhor qualidade-preço!</p>
+      <div class="botoes"><span class="b1">Pedir orçamento</span><span class="b2">Visite-nos!</span></div></div>
+  </div>
+  <div class="seccao a"><p class="sobre">Inspiração</p><h3>Temos os móveis certos para o seu lar.</h3></div>
+</section>
+
+<section class="bloco">
+  <h3>B · Editorial</h3>
+  <p class="nota">Sem traços e sem maiúsculas: o sobretítulo fica em letra normal, como uma linha de revista. Botões finos com seta (→); o segundo com contorno de 1 px, semitransparente. Mais sóbrio e "revista de decoração".</p>
+  <div class="heroi b">
+    <img src="../../src/assets/heroi/heroi-02-cozinha.jpg" alt=""><div class="veu"></div>
+    <div class="in"><p class="sobre">Desde 1990 em Corroios</p><h2>Apaixone-se pela sua casa</h2><p class="apoio">Visite-nos em Corroios, garantimos a melhor qualidade-preço!</p>
+      <div class="botoes"><span class="b1">Pedir orçamento <span class="seta">→</span></span><span class="b2">Visite-nos! <span class="seta">→</span></span></div></div>
+  </div>
+  <div class="seccao b"><p class="sobre">Inspiração</p><h3>Temos os móveis certos para o seu lar.</h3></div>
+</section>
+
+<section class="bloco">
+  <h3>C · Vidro</h3>
+  <p class="nota">Sem traços. O sobretítulo vira uma etiqueta pequena (cantos de 2 px, como as etiquetas do manual). O segundo botão deixa o contorno e ganha um fundo translúcido sobre a foto. Mais moderno.</p>
+  <div class="heroi c">
+    <img src="../../src/assets/heroi/heroi-02-cozinha.jpg" alt=""><div class="veu"></div>
+    <div class="in"><p class="sobre">Desde 1990 em Corroios</p><h2>Apaixone-se pela sua casa</h2><p class="apoio">Visite-nos em Corroios, garantimos a melhor qualidade-preço!</p>
+      <div class="botoes"><span class="b1">Pedir orçamento</span><span class="b2">Visite-nos!</span></div></div>
+  </div>
+  <div class="seccao c"><p class="sobre">Inspiração</p><h3>Temos os móveis certos para o seu lar.</h3></div>
+</section>
+
+<section class="bloco">
+  <h3>Ronda 2 · só os botões</h3>
+  <p class="nota">As três versões acima não convenceram nos botões. Estas seguem as lojas de mobiliário de gama alta: letra pequena (13 px), em maiúsculas espaçadas, peso 500, linhas de 1 px, menos altura. O sobretítulo é o de A (sem traço) em todas. Por baixo de cada herói, os mesmos botões sobre fundo claro.</p>
+</section>
+
+<section class="bloco">
+  <h3>D · Fino com laranja</h3>
+  <p class="nota">Mantém o botão laranja do manual, mas fino: 48 px, letra pequena e espaçada. O segundo com contorno de 1 px. <b>Sai do manual só nas maiúsculas</b> ("sem maiúsculas forçadas").</p>
+  <div class="d">
+  <div class="heroi r2">
+    <img src="../../src/assets/heroi/heroi-02-cozinha.jpg" alt=""><div class="veu"></div>
+    <div class="in"><p class="sobre">Desde 1990 em Corroios</p><h2>Apaixone-se pela sua casa</h2><p class="apoio">Visite-nos em Corroios, garantimos a melhor qualidade-preço!</p>
+      <div class="botoes"><span class="b1">Pedir orçamento</span><span class="b2">Visite-nos!</span></div></div>
+  </div>
+  <div class="claro"><p class="nota">Sobre fundo claro:</p><span class="b1">Pedir orçamento</span><span class="b2">Ver produtos</span></div>
+  </div>
+</section>
+
+<section class="bloco">
+  <h3>E · Claro e escuro, sem laranja</h3>
+  <p class="nota">O botão principal deixa de ser laranja: branco sobre a foto, azul-noite sobre fundo claro. O laranja fica para o logótipo, os sobretítulos e os pormenores. O mais "gama alta". <b>Sai do manual</b>: botão primário laranja e maiúsculas.</p>
+  <div class="e">
+  <div class="heroi r2">
+    <img src="../../src/assets/heroi/heroi-02-cozinha.jpg" alt=""><div class="veu"></div>
+    <div class="in"><p class="sobre">Desde 1990 em Corroios</p><h2>Apaixone-se pela sua casa</h2><p class="apoio">Visite-nos em Corroios, garantimos a melhor qualidade-preço!</p>
+      <div class="botoes"><span class="b1">Pedir orçamento</span><span class="b2">Visite-nos!</span></div></div>
+  </div>
+  <div class="claro"><p class="nota">Sobre fundo claro:</p><span class="b1">Pedir orçamento</span><span class="b2">Ver produtos</span></div>
+  </div>
+</section>
+
+<section class="bloco">
+  <h3>F · Só linhas</h3>
+  <p class="nota">Sem caixas: texto pequeno e espaçado com uma linha fina por baixo, o principal em laranja. O mais leve, mas chama menos a atenção para o orçamento. <b>Sai do manual</b>: botão primário laranja (fica só o texto) e maiúsculas.</p>
+  <div class="f">
+  <div class="heroi r2">
+    <img src="../../src/assets/heroi/heroi-02-cozinha.jpg" alt=""><div class="veu"></div>
+    <div class="in"><p class="sobre">Desde 1990 em Corroios</p><h2>Apaixone-se pela sua casa</h2><p class="apoio">Visite-nos em Corroios, garantimos a melhor qualidade-preço!</p>
+      <div class="botoes"><span class="b1">Pedir orçamento <span class="seta">→</span></span><span class="b2">Visite-nos! <span class="seta">→</span></span></div></div>
+  </div>
+  <div class="claro"><p class="nota">Sobre fundo claro:</p><span class="b1">Pedir orçamento</span><span class="b2">Ver produtos</span></div>
+  </div>
+</section>
+
+<section class="bloco">
+  <h3>Ronda 3 · B com cantos arredondados</h3>
+  <p class="nota">Escolhido o B (letra normal, seta, contorno fino), sem o botão retangular. Três graus de arredondamento. <b>Muda o manual</b>: hoje os botões têm cantos retos e a pílula é só para o WhatsApp. O resto (cartões, fotos, faixas) continua de cantos retos.</p>
+</section>
+
+<section class="bloco">
+  <h3>G · Cantos suaves (6 px)</h3>
+  <div class="r3 g">
+  <div class="heroi">
+    <img src="../../src/assets/heroi/heroi-02-cozinha.jpg" alt=""><div class="veu"></div>
+    <div class="in"><p class="sobre">Desde 1990 em Corroios</p><h2>Apaixone-se pela sua casa</h2><p class="apoio">Visite-nos em Corroios, garantimos a melhor qualidade-preço!</p>
+      <div class="botoes"><span class="b1">Pedir orçamento <span class="seta">→</span></span><span class="b2">Visite-nos! <span class="seta">→</span></span></div></div>
+  </div>
+  <div class="claro"><p class="nota">Sobre fundo claro:</p><span class="b1">Pedir orçamento <span class="seta">→</span></span><span class="b2">Ver produtos <span class="seta">→</span></span></div>
+  </div>
+</section>
+
+<section class="bloco">
+  <h3>H · Pílula</h3>
+  <div class="r3 h">
+  <div class="heroi">
+    <img src="../../src/assets/heroi/heroi-02-cozinha.jpg" alt=""><div class="veu"></div>
+    <div class="in"><p class="sobre">Desde 1990 em Corroios</p><h2>Apaixone-se pela sua casa</h2><p class="apoio">Visite-nos em Corroios, garantimos a melhor qualidade-preço!</p>
+      <div class="botoes"><span class="b1">Pedir orçamento <span class="seta">→</span></span><span class="b2">Visite-nos! <span class="seta">→</span></span></div></div>
+  </div>
+  <div class="claro"><p class="nota">Sobre fundo claro:</p><span class="b1">Pedir orçamento <span class="seta">→</span></span><span class="b2">Ver produtos <span class="seta">→</span></span></div>
+  </div>
+</section>
+
+<section class="bloco">
+  <h3>I · Pílula com seta num círculo</h3>
+  <div class="r3 i">
+  <div class="heroi">
+    <img src="../../src/assets/heroi/heroi-02-cozinha.jpg" alt=""><div class="veu"></div>
+    <div class="in"><p class="sobre">Desde 1990 em Corroios</p><h2>Apaixone-se pela sua casa</h2><p class="apoio">Visite-nos em Corroios, garantimos a melhor qualidade-preço!</p>
+      <div class="botoes"><span class="b1">Pedir orçamento <span class="circ">→</span></span><span class="b2">Visite-nos! <span class="circ">→</span></span></div></div>
+  </div>
+  <div class="claro"><p class="nota">Sobre fundo claro:</p><span class="b1">Pedir orçamento <span class="circ">→</span></span><span class="b2">Ver produtos <span class="circ">→</span></span></div>
+  </div>
+</section>
+
+<section class="bloco">
+  <h3>Para decidir</h3>
+  <ol class="decidir">
+    <li class="pergunta">Botões (ronda 3): G (cantos suaves), H (pílula) ou I (pílula com seta num círculo)?</li>
+    <li class="pergunta">Sobretítulos: A (letra laranja pequena, sem traço), B (letra normal) ou C (etiqueta)?</li>
+    <li class="pergunta">Vale para o site todo (decidido: sim).</li>
+  </ol>
+</section>
+
+</div></body></html>

@@ -75,26 +75,40 @@ a {
   padding-inline: var(--espaco-4);
 }
 
-/* Botões — cantos retos; um só .botao--primario (laranja) por ecrã */
+/* Botões — cantos suaves, letra 500 e seta nas ligações (D-069); um só .botao--primario (laranja) por ecrã */
 .botao {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: var(--espaco-3);
   min-height: var(--altura-botao);
   padding-inline: var(--espaco-5);
   font: var(--botao);
+  letter-spacing: 0.01em;
   text-decoration: none;
   white-space: nowrap;
-  border: 2px solid currentColor;
-  border-radius: var(--raio-0);
+  border: 1px solid currentColor;
+  border-radius: var(--raio-botao);
   cursor: pointer;
   transition: background-color var(--duracao-rapida) var(--easing), color var(--duracao-rapida) var(--easing),
     border-color var(--duracao-rapida) var(--easing);
 }
 
 .botao--lg {
-  min-height: 60px;
+  min-height: 52px;
   padding-inline: var(--espaco-6);
+}
+
+/* Seta nas ligações (não nos botões de formulário nem nos que já têm ícone) */
+a.botao:not(:has(svg))::after {
+  content: '→';
+  font-size: 1.1em;
+  line-height: 1;
+  transition: transform var(--duracao-rapida) var(--easing);
+}
+
+a.botao:hover::after {
+  transform: translateX(3px);
 }
 
 .botao--primario {
@@ -121,6 +135,7 @@ a {
 
 .botao--contorno-claro {
   color: var(--sobre-noite);
+  border-color: color-mix(in srgb, var(--sobre-noite) 55%, transparent);
 }
 
 .botao--contorno-claro:hover {

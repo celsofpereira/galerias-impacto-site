@@ -65,7 +65,6 @@ const servicos = [
     <section class="seccao" aria-labelledby="historia-titulo">
       <div class="contentor historia">
         <header data-entrada>
-          <span class="traco" aria-hidden="true"></span>
           <p class="sobretitulo">Sobre nós</p>
           <h2 class="historia__titulo" id="historia-titulo">{textos.sobre.titulo}</h2>
         </header>
@@ -89,7 +88,6 @@ const servicos = [
     <section class="seccao" id="servicos" aria-labelledby="servicos-titulo">
       <div class="contentor">
         <header data-entrada>
-          <span class="traco" aria-hidden="true"></span>
           <h2 class="servicos__titulo" id="servicos-titulo">Transporte e montagem</h2>
         </header>
         <ul class="servicos" data-entrada>
@@ -168,16 +166,7 @@ const servicos = [
     display: flex;
     align-items: center;
     gap: var(--espaco-3);
-    font: var(--sobretitulo);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .heroi-s__sobre::before {
-    content: '';
-    flex: 0 0 32px;
-    height: 2px;
-    background: var(--laranja);
+    font: var(--sobretitulo-frase);
   }
 
   .heroi-s__titulo {
@@ -212,20 +201,10 @@ const servicos = [
     background: var(--fundo-alt);
   }
 
-  .traco {
-    display: block;
-    width: 48px;
-    height: 3px;
-    margin-bottom: var(--espaco-4);
-    background: var(--laranja);
-  }
-
   .sobretitulo {
     margin-bottom: var(--espaco-2);
-    font: var(--sobretitulo);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--laranja-texto);
+    font: var(--sobretitulo-frase);
+    color: var(--tinta-suave);
   }
 
   .historia {

@@ -20,7 +20,7 @@ Site para **Galerias Impacto** (projeto Compasso).
 ## Regras de trabalho
 - Ler `spec.md` antes de implementar qualquer funcionalidade; ver `pendentes.md` para saber o que ainda não está decidido.
 - Seguir o manual de marca (`design/brand/manual-de-marca.txt` para consulta rápida) e usar sempre os tokens de `design/tokens.css` — nunca hex soltos.
-- Nunca texto branco sobre laranja; um só botão laranja por ecrã; cantos retos por omissão.
+- Nunca texto branco sobre laranja; um só botão laranja por ecrã; cantos retos por omissão (os botões têm cantos suaves de 6 px e os sobretítulos não levam traço nem maiúsculas, D-069).
 - **Copy:** usar sempre os textos do site atual (galeriasimpacto.com), copiados em [design/site-atual/](design/site-atual/) (um `.md` por página). Texto novo só quando o Celso aprovou essa proposta. Todo o texto que não vem do site é assinalado como proposta.
 - **Esboço primeiro:** antes de construir qualquer componente ou página, apresentar um esboço (estrutura e copy, com a origem de cada texto) e esperar aprovação. O esboço é um ficheiro HTML local em `design/esbocos/NN-nome.html`, o formato que gasta menos tokens, com `<link rel="stylesheet" href="esboco.css">` (fontes, tokens e peças comuns) e só os estilos próprios no ficheiro. Factos que o esboço afirma (há página de produto, secção da spec, contagens) confirmam-se em `src/data/` ou no documento antes de os escrever.
 - Textos em PT-PT (AO90), tom de voz do manual; dados da loja exatamente como na secção 7.3 da spec.

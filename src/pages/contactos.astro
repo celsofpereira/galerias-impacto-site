@@ -21,7 +21,6 @@ const assuntos = ['Marcar visita', 'Pedir orçamento', 'Outra questão'];
     <section class="seccao" aria-labelledby="telefones-titulo">
       <div class="contentor">
         <header class="cabeca" data-entrada>
-          <span class="traco" aria-hidden="true"></span>
           <h2 class="cabeca__titulo" id="telefones-titulo">Tem dúvidas? Entre em contacto!</h2>
         </header>
         <ul class="tels" data-entrada>
@@ -44,7 +43,6 @@ const assuntos = ['Marcar visita', 'Pedir orçamento', 'Outra questão'];
     <section class="seccao fundo-alt" id="visita" aria-labelledby="contacto-titulo">
       <div class="contentor contacto">
         <div data-entrada>
-          <span class="traco" aria-hidden="true"></span>
           <h2 class="contacto__titulo" id="contacto-titulo">Entre em contacto</h2>
           <p class="contacto__texto">Marque a sua visita com um dos nossos especialistas para um atendimento mais personalizado!</p>
           <p class="contacto__nota">{loja.horario.notaOrcamentos}</p>
@@ -101,14 +99,6 @@ const assuntos = ['Marcar visita', 'Pedir orçamento', 'Outra questão'];
 
   .fundo-alt {
     background: var(--fundo-alt);
-  }
-
-  .traco {
-    display: block;
-    width: 48px;
-    height: 3px;
-    margin-bottom: var(--espaco-4);
-    background: var(--laranja);
   }
 
   .cabeca {
