@@ -10,5 +10,29 @@
       "sofa-stuart",
       "sofa-trevor"
     ]
+  },
+  {
+    "slug": "casa-de-cliente-de-exemplo",
+    "titulo": "Casa de cliente de exemplo",
+    "data": "2026-12-15",
+    "foto": "casa-de-cliente-de-exemplo",
+    "resumo": "Exemplo de um artigo \"Casa de cliente\" para ver o formato no site. A loja substitui-o por um projeto real, no painel.",
+    "texto": "## O pedido\n\nAqui a loja conta o que o cliente precisava: as medidas, o espaço e as dificuldades.\n\n## A solução\n\nAqui a loja conta os materiais, os acabamentos e como correu a montagem. Pode juntar uma ligação, como para os nossos [roupeiros por medida](/roupeiros-por-medida).",
+    "tipo": "cliente",
+    "ficha": {
+      "feito": "Roupeiro por medida",
+      "onde": "Localidade do cliente",
+      "prazo": "Prazo da obra"
+    },
+    "galeria": [
+      "projeto-03",
+      "projeto-05",
+      "projeto-07"
+    ],
+    "testemunho": {
+      "texto": "Aqui fica o testemunho do cliente deste projeto, com a autorização dele. Este é só um exemplo.",
+      "autor": "Nome do cliente",
+      "contexto": "Roupeiro por medida"
+    }
   }
 ]
