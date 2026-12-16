@@ -5,16 +5,14 @@ O que falta decidir, receber ou fazer. Quando um ponto fica resolvido, regista-s
 **Responsável:** Cliente = Galerias Impacto · LT = LT Marketing Digital
 **Prioridade:** 🔴 bloqueia a construção · 🟠 necessário antes do lançamento · ⚪ pode esperar
 
-> Atualizado: 2026-11-23 (reunião com a Ana, D-026).
+> Atualizado: 2026-12-16.
 
 ## 🔴 Bloqueiam o início da construção
 
 | # | Pendente | Responsável | Notas |
 |---|---|---|---|
-| P-02 | **Aprovação da mockup da homepage** (v2) | Cliente | Registar a data e as alterações pedidas. |
-| P-04 | **Catálogo:** quantos produtos e categorias? Há exportação ou ficheiro? | Cliente | Define o modelo de dados e o esforço de migração. |
 | P-05 | **Domínio:** está nas Páginas Amarelas | Cliente | A Ana dá ao Celso os dados das Páginas Amarelas para passar o domínio para as Galerias Impacto. Resolver a situação com as Páginas Amarelas. O alojamento já está decidido (Netlify, D-010). |
-| P-37 | **Backoffice próprio** para o cliente gerir o site (D-057, esboço 32; substitui o Sanity da D-045) | LT | Feito: `/admin`, `api/admin/*`, conteúdo em `src/conteudo/`. Variáveis na Vercel da Galerias e contas criadas (loja galeriasimpacto1@gmail.com e LT celsofpereira.lt@gmail.com, 2026-12-16); entrada, leitura e "Publicar" testados no site em testes (2026-12-16: um rascunho publicado e apagado, commits bd9ec23 e be745c1). Guia para a loja: [Guia do painel do site Galerias Impacto](https://claude.ai/artifact/CkTxX92KYyhRa6ogPXjUrp). Painel redesenhado (D-064) e guia atualizado (2026-12-16). Recuperar a palavra-passe por email (D-065): falta a variável `WEBHOOK_RECUPERAR` na Vercel (valor em `.env.example`) (o envio de emails já funciona, P-52); depois, testar com a conta da LT. **Falta:** entregar à loja a palavra-passe e o guia (em PDF), **só no fim, como último passo antes do lançamento** (decisão do Celso, 2026-12-16). |
+| P-37 | **Backoffice próprio** para o cliente gerir o site (D-057, esboço 32; substitui o Sanity da D-045) | LT | Feito: `/admin`, `api/admin/*`, conteúdo em `src/conteudo/`. Contas da loja (galeriasimpacto1@gmail.com) e da LT criadas; entrada e "Publicar" testados no site em testes. Painel redesenhado (D-064), recuperar a palavra-passe por email (D-065, `WEBHOOK_RECUPERAR` definida na Vercel e testada, 2026-12-16) e mais textos editáveis (D-066). Sem guia para a loja (decisão do Celso, 2026-12-16). **Falta:** entregar à loja a palavra-passe, **só no fim, como último passo antes do lançamento** (decisão do Celso, 2026-12-16). |
 
 ## 🟠 Necessários antes do lançamento
 
@@ -45,7 +43,6 @@ O que falta decidir, receber ou fazer. Quando um ponto fica resolvido, regista-s
 | P-20 | **Venda online** (carrinho, checkout) | Cliente | Fora de âmbito na v1 (spec §9). |
 | P-21 | **Prazo e orçamento** do projeto | Cliente + LT | |
 | P-22 | **Análise manual** de Vitra, Crate & Barrel e Land-book | LT | Bloqueiam pedidos automáticos. |
-| P-23 | **Mockups das restantes páginas** (categoria, produto, landing por medida, contactos) | LT | Spec §10, entregáveis 1 e 2. |
 | P-54 | **Blog: bloco "Ambiente"** (D-063, esboço 35) | LT | Foto a meio do artigo com pontos numerados sobre as peças (os pontos da Inspiração, D-019) e a lista das peças por baixo; no painel, a loja marca cada ponto com um clique na foto. Fica para depois do lançamento. |
 
 ## 🔧 Ajustes finais (rever antes do lançamento)
@@ -74,7 +71,10 @@ Notas que não bloqueiam a construção. Resolvem-se todas no fim, numa só rond
 
 | # | Pendente | Decisão |
 |---|---|---|
-| P-52 | Email de alerta dos pedidos do site | D-055: palavra-passe de aplicação na credencial `SMTP Gmail Galerias Impacto` (2026-12-16); teste com a lead "TESTE site – apagar" no Go Data (apagar) e email aceite; fluxo "[Site Galerias Impacto] Pedidos do site" publicado. A mesma credencial envia o email de recuperar a palavra-passe do painel (D-065, testado). |
+| P-02 | Aprovação da mockup da homepage (v2) | Ultrapassado: o site foi construído e aprovado por esboços (`design/esbocos/`), 2026-12-16. |
+| P-04 | Catálogo: quantos produtos e categorias | Ultrapassado: o catálogo foi migrado do site atual (D-022, D-030) e a loja gere-o no painel (D-057). |
+| P-23 | Mockups das restantes páginas | Ultrapassado: as páginas foram construídas a partir de esboços aprovados, 2026-12-16. |
+| P-52 | Email de alerta dos pedidos do site | D-055: palavra-passe de aplicação na credencial `SMTP Gmail Galerias Impacto` (2026-12-16); teste com a lead "TESTE site – apagar" no Go Data (apagada a 2026-12-16) e email aceite; fluxo "[Site Galerias Impacto] Pedidos do site" publicado. A mesma credencial envia o email de recuperar a palavra-passe do painel (D-065, testado). |
 | P-38 | Blog | D-056: sem blog (o site atual também não tem). Reaberto como P-53 (D-060). |
 | P-42 | Formulários na Vercel | D-054: função `api/contacto.js` → fluxo n8n → email da loja + LT Go Data (sem a Patrícia). |
 | P-14 | Formulários: para onde vão os pedidos e anti-spam | D-054: galeriasimpacto1@gmail.com e LT Go Data; anti-spam com bilhete assinado, campo isco e limite por IP. |
