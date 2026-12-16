@@ -5,6 +5,16 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-063 · 2026-12-16 · Blog: artigos "Casa de cliente" (esboço 35; completa D-062)
+**Decisão do Celso:** aprovado o [esboço 35](design/esbocos/35-blog-referencias.html), com ideias de blogs de mobiliário (Castlery, Finnish Design Shop, MOHD).
+- **Dois tipos de artigo:** "Ideias" (o de sempre) e "Casa de cliente". Cada artigo mostra uma etiqueta discreta com o tipo, que não funciona como filtro (continua sem categorias, D-061).
+- **Casa de cliente:** ficha do projeto (O que fizemos / Onde / Prazo; os campos vazios não aparecem), texto com "O pedido" e "A solução" (vem preenchido no painel), até 3 fotos das fotos de Projetos e o testemunho do cliente em destaque. A foto e o testemunho têm de ser do mesmo cliente, com autorização.
+- **Lista:** faixa cinzenta "Casas dos nossos clientes" / "Feito por nós, em casa de quem confia em nós" com até 3 artigos deste tipo (no telemóvel, carrossel com o dedo). Só aparece quando há pelo menos 1.
+- **Bloco "Ambiente"** (foto com pontos clicáveis sobre as peças, ideia da MOHD): fica para depois do lançamento (P-54).
+- Textos novos aprovados: os títulos da faixa, "Projetos reais montados pela nossa equipa, contados por quem lá vive.", os da ficha e "Clique nos pontos para ver cada peça" / "Toque…" (este último para o bloco Ambiente).
+
+---
+
 ### D-062 · 2026-12-16 · Blog redesenhado: artigo em destaque (esboço 34; altera o desenho da D-061)
 **Decisão do Celso:** aprovado o [esboço 34](design/esbocos/34-blog-redesenho.html). O desenho do esboço 33 estava feio (um cartão pequeno perdido na página).
 - **Lista:** topo azul-noite mais baixo com "Blog" em sobretítulo; o artigo mais recente em destaque a toda a largura (foto 4:3 à esquerda, data, título grande, resumo, "Ler artigo" sublinhado a laranja); "Mais artigos" em grelha de 3, só com mais de um artigo. Nas páginas 2 e seguintes, só a grelha.

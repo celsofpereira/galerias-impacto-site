@@ -47,6 +47,7 @@ O que falta decidir, receber ou fazer. Quando um ponto fica resolvido, regista-s
 | P-21 | **Prazo e orçamento** do projeto | Cliente + LT | |
 | P-22 | **Análise manual** de Vitra, Crate & Barrel e Land-book | LT | Bloqueiam pedidos automáticos. |
 | P-23 | **Mockups das restantes páginas** (categoria, produto, landing por medida, contactos) | LT | Spec §10, entregáveis 1 e 2. |
+| P-54 | **Blog: bloco "Ambiente"** (D-063, esboço 35) | LT | Foto a meio do artigo com pontos numerados sobre as peças (os pontos da Inspiração, D-019) e a lista das peças por baixo; no painel, a loja marca cada ponto com um clique na foto. Fica para depois do lançamento. |
 
 ## 🔧 Ajustes finais (rever antes do lançamento)
 

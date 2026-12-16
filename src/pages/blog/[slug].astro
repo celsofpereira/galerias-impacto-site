@@ -1,14 +1,15 @@
 ---
 // Blog: página de artigo — esboço 34 aprovado (D-062; textos do esboço 33, D-061). Texto da cliente (painel /admin) lido por
 // src/scripts/textoArtigo.ts; "Produtos deste artigo" opcional; um só botão laranja ("Marcar visita").
+// Casa de cliente (esboço 35, D-063): ficha do projeto, galeria de fotos de projetos e testemunho do cliente.
 import type { GetStaticPaths } from 'astro';
 import { Image, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import CartaoArtigo from '../../components/CartaoArtigo.astro';
 import CartaoProduto from '../../components/CartaoProduto.astro';
-import { type Artigo, artigos, dataLegivel, outrosArtigos, produtosDoArtigo } from '../../data/artigos';
+import { type Artigo, artigos, dataLegivel, eCasaDeCliente, etiqueta, outrosArtigos, produtosDoArtigo } from '../../data/artigos';
 import { categorias, marcarVisita } from '../../data/navegacao';
-import { fotoArtigo, fotoCartao } from '../../data/fotos';
+import { fotoArtigo, fotoCartao, fotoProjeto } from '../../data/fotos';
 import { blocos } from '../../scripts/textoArtigo';
 
 export const getStaticPaths = (() => artigos.map((artigo) => ({ params: { slug: artigo.slug }, props: { artigo } }))) satisfies GetStaticPaths;
@@ -20,6 +21,16 @@ const imagem = new URL(partilha.src, Astro.site).href;
 const corpo = blocos(artigo.texto);
 const produtos = produtosDoArtigo(artigo);
 const outros = outrosArtigos(artigo);
+const cliente = eCasaDeCliente(artigo);
+const ficha = cliente
+  ? [
+      ['O que fizemos', artigo.ficha?.feito],
+      ['Onde', artigo.ficha?.onde],
+      ['Prazo', artigo.ficha?.prazo],
+    ].filter((d): d is [string, string] => Boolean(d[1]?.trim()))
+  : [];
+const galeria = cliente ? (artigo.galeria ?? []).slice(0, 3).map(fotoProjeto) : [];
+const testemunho = cliente && artigo.testemunho?.texto ? artigo.testemunho : undefined;
 const rotuloSub = (cat: string, sub: string) =>
   categorias.find((c) => c.slug === cat)?.subcategorias.find((s) => s.slug === sub)?.rotulo ?? '';
 
@@ -45,7 +56,7 @@ const dadosEstruturados = {
             <a href="/">Início</a> <span aria-hidden="true">›</span> <a href="/blog">Blog</a> <span aria-hidden="true">›</span>
             <span aria-current="page">{artigo.titulo}</span>
           </nav>
-          <time class="cabeca__data" datetime={artigo.data}>{dataLegivel(artigo.data)}</time>
+          <p class="cabeca__data"><time datetime={artigo.data}>{dataLegivel(artigo.data)}</time> · {etiqueta(artigo)}</p>
           <h1 class="cabeca__titulo">{artigo.titulo}</h1>
           <p class="cabeca__entrada">{artigo.resumo}</p>
         </div>
@@ -54,6 +65,19 @@ const dadosEstruturados = {
       <div class="capa">
         <Image src={capa} alt="" widths={[600, 900, 1200, 1600]} sizes="(min-width: 1100px) 1000px, 100vw" loading="eager" />
       </div>
+
+      {ficha.length > 0 && (
+        <div class="ficha">
+          <dl class:list={['ficha__dados', `ficha__dados--${ficha.length}`]}>
+            {ficha.map(([termo, valor]) => (
+              <div>
+                <dt>{termo}</dt>
+                <dd>{valor}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      )}
 
       <div class="texto">
         {corpo.map((b) =>
@@ -70,6 +94,21 @@ const dadosEstruturados = {
           ),
         )}
       </div>
+
+      {galeria.length > 0 && (
+        <div class:list={['galeria', `galeria--${galeria.length}`]}>
+          {galeria.map((foto, i) => (
+            <Image src={foto} alt={`${artigo.titulo}: foto ${i + 1} de ${galeria.length}`} widths={[400, 700, 1000]} sizes={i === 0 ? '(min-width: 900px) 520px, 100vw' : '(min-width: 900px) 260px, 100vw'} loading="lazy" />
+          ))}
+        </div>
+      )}
+
+      {testemunho && (
+        <figure class="citacao">
+          <blockquote>{testemunho.texto}</blockquote>
+          <figcaption>{[testemunho.autor, testemunho.contexto].filter(Boolean).join(' · ')}</figcaption>
+        </figure>
+      )}
     </article>
 
     {produtos.length > 0 && (
@@ -150,7 +189,7 @@ const dadosEstruturados = {
   }
 
   .cabeca__data {
-    margin-top: var(--espaco-4);
+    margin: var(--espaco-4) 0 0;
     font: var(--sobretitulo);
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -244,6 +283,87 @@ const dadosEstruturados = {
     height: auto;
   }
 
+
+  /* Casa de cliente: ficha do projeto, galeria e testemunho */
+  .ficha {
+    max-width: calc(var(--coluna-texto) + 2 * var(--espaco-4));
+    margin-inline: auto;
+    padding: var(--espaco-7) var(--espaco-4) 0;
+  }
+
+  .ficha__dados {
+    display: grid;
+    margin: 0;
+    border-top: 3px solid var(--noite);
+    border-bottom: 1px solid var(--linha);
+  }
+
+  .ficha__dados div {
+    padding: var(--espaco-3) var(--espaco-3) var(--espaco-3) 0;
+  }
+
+  .ficha__dados div + div {
+    border-top: 1px solid var(--linha);
+  }
+
+  .ficha dt {
+    font: var(--sobretitulo);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--tinta-suave);
+  }
+
+  .ficha dd {
+    margin: var(--espaco-1) 0 0;
+    font: var(--titulo-4);
+    overflow-wrap: anywhere;
+  }
+
+  .ficha + .texto {
+    padding-top: var(--espaco-6);
+  }
+
+  .galeria {
+    display: grid;
+    gap: var(--espaco-3);
+    max-width: 1040px;
+    margin-inline: auto;
+    padding: 0 var(--espaco-4) var(--espaco-7);
+  }
+
+  .galeria :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .citacao {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: var(--espaco-6) var(--espaco-4) var(--espaco-8);
+    text-align: center;
+  }
+
+  .citacao blockquote {
+    margin: 0;
+    font: var(--titulo-4);
+  }
+
+  .citacao blockquote::before {
+    content: '“';
+    display: block;
+    margin-bottom: var(--espaco-4);
+    font: 600 72px/0.6 var(--fonte);
+    color: var(--laranja);
+  }
+
+  .citacao figcaption {
+    margin-top: var(--espaco-4);
+    color: var(--tinta-suave);
+  }
+
   .seccao__titulo {
     margin: 0 0 var(--espaco-5);
     font: var(--titulo-3);
@@ -309,6 +429,41 @@ const dadosEstruturados = {
 
     .capa {
       padding-inline: var(--espaco-5);
+    }
+
+    .ficha__dados--2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .ficha__dados--3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .ficha__dados div + div {
+      border-top: 0;
+    }
+
+    .galeria {
+      padding-inline: var(--espaco-5);
+    }
+
+    .galeria--2 {
+      grid-template-columns: 2fr 1fr;
+      grid-auto-rows: 380px;
+    }
+
+    .galeria--3 {
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-auto-rows: 380px;
+    }
+
+    .galeria--2 :global(img),
+    .galeria--3 :global(img) {
+      aspect-ratio: auto;
+    }
+
+    .citacao blockquote {
+      font: var(--titulo-3);
     }
 
     .cta__in {

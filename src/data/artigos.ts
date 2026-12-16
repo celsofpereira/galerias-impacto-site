@@ -2,6 +2,8 @@
  * Blog (D-060, D-061, esboço 33). Os artigos estão em src/conteudo/artigos.json, escritos pela
  * cliente no painel /admin; as fotos em src/assets/artigos/. Os rascunhos não entram no site.
  * Sem artigos publicados não há /blog nem item "Blog" no menu e no rodapé.
+ * Dois tipos (esboço 35, D-063): "Ideias" (o de sempre) e "Casa de cliente", com ficha do projeto,
+ * galeria de fotos de projetos e testemunho do cliente.
  */
 
 import lista from '../conteudo/artigos.json';
@@ -21,6 +23,14 @@ export interface Artigo {
   texto: string;
   /** "Produtos deste artigo": até 4 slugs de produto. */
   produtos?: string[];
+  /** Sem tipo: "Ideias". */
+  tipo?: 'cliente';
+  /** Casa de cliente: os dados vazios não aparecem. */
+  ficha?: { feito?: string; onde?: string; prazo?: string };
+  /** Casa de cliente: até 3 fotos de src/assets/projetos/ (nome sem extensão). */
+  galeria?: string[];
+  /** Casa de cliente: o testemunho do mesmo cliente (copiado dos testemunhos ou escrito no painel). */
+  testemunho?: { texto: string; autor: string; contexto?: string };
   rascunho?: boolean;
 }
 
@@ -30,6 +40,26 @@ export const artigos: Artigo[] = (lista as Artigo[])
   .sort((a, b) => b.data.localeCompare(a.data));
 
 export const haBlog = artigos.length > 0;
+
+export const eCasaDeCliente = (a: Artigo) => a.tipo === 'cliente';
+
+/** Etiqueta discreta do artigo (não é filtro: sem categorias no lançamento, D-061). */
+export const etiqueta = (a: Artigo) => (eCasaDeCliente(a) ? 'Casa de cliente' : 'Ideias');
+
+/** "Carla Sousa · Roupeiro por medida · Seixal" (o que houver). */
+export const quemCliente = (a: Artigo) =>
+  [a.testemunho?.autor, a.ficha?.feito, a.ficha?.onde].filter((x) => x && x.trim()).join(' · ');
+
+/** O início do testemunho (frases inteiras até ~60 carateres), para o cartão da faixa "Casas dos nossos clientes". */
+export const fraseCurta = (texto: string) => {
+  const frases = texto.trim().match(/[^.!?]+[.!?]+(?=\s|$)|[^.!?]+$/g) ?? [texto];
+  let curta = '';
+  for (const f of frases) {
+    curta = `${curta} ${f.trim()}`.trim();
+    if (curta.length >= 60) break;
+  }
+  return curta.length > 140 ? `${curta.slice(0, 137).trimEnd()}…` : curta;
+};
 
 export const urlArtigo = (a: Artigo) => `/blog/${a.slug}`;
 

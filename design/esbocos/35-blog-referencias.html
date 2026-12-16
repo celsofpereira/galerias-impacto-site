@@ -1,0 +1,338 @@
+<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esboço 35 — Blog com ideias das referências</title>
+<link rel="stylesheet" href="esboco.css">
+<style>
+  .topo-site { background: var(--noite); color: var(--sobre-noite); font: 600 15px/1 var(--fonte); padding: 22px var(--espaco-5); display:flex; gap: var(--espaco-5); flex-wrap: wrap; }
+  .topo-site b { color: var(--laranja); }
+  .ref { font: 600 12px/1 var(--fonte); background: var(--indigo-suave); color: var(--indigo); padding: 3px 7px; margin-left: 6px; vertical-align: middle; white-space: nowrap; }
+  .novo { outline: 3px dashed var(--laranja); outline-offset: -3px; position: relative; }
+
+  /* Lista */
+  .heroi-blog { background: var(--noite); color: var(--sobre-noite); }
+  .heroi-blog .contentor { padding-block: var(--espaco-6) var(--espaco-7); display:grid; gap: var(--espaco-2); }
+  .heroi-blog .sobre { color: var(--laranja); margin: 0; }
+  .heroi-blog h2 { font: var(--titulo-1); margin: 0; }
+  .heroi-blog p { opacity: .85; max-width: 560px; }
+  .destaque { display:grid; grid-template-columns: 7fr 5fr; gap: var(--espaco-7); align-items:center; padding-block: var(--espaco-8) var(--espaco-7); }
+  .destaque img { width:100%; aspect-ratio: 4/3; object-fit: cover; display:block; }
+  .data { font: var(--sobretitulo); letter-spacing:.08em; text-transform:uppercase; color: var(--laranja-texto); }
+  .destaque h3 { font: var(--titulo-1); margin: var(--espaco-3) 0 var(--espaco-4); }
+  .destaque p { font: var(--corpo-lg); color: var(--tinta-suave); }
+  .ler { display:inline-flex; gap: 8px; margin-top: var(--espaco-5); font: var(--botao); color: var(--indigo); border-bottom: 2px solid var(--laranja); padding-bottom: 4px; }
+  .etiqueta { justify-self: start; display:inline-block; font: var(--sobretitulo); letter-spacing:.08em; text-transform:uppercase; background: var(--indigo-suave); color: var(--indigo); padding: 4px 8px; border-radius: var(--raio-1); margin-bottom: var(--espaco-2); }
+
+  .casas { background: var(--fundo-alt); padding-block: var(--espaco-8); }
+  .casas .cab { display:flex; justify-content:space-between; align-items:end; gap: var(--espaco-5); margin-bottom: var(--espaco-6); flex-wrap: wrap; }
+  .casas h3 { font: var(--titulo-2); margin: 0; }
+  .casas .cab p { color: var(--tinta-suave); max-width: 520px; }
+  .grelha-casas { display:grid; grid-template-columns: 5fr 4fr 4fr; gap: var(--espaco-5); }
+  .casa { background: var(--superficie); display:grid; grid-template-rows: auto 1fr; }
+  .casa img, .casa .ph { width:100%; aspect-ratio: 4/3; object-fit: cover; display:block; }
+  .casa .ph { padding: 0; display:grid; place-items:center; }
+  .casa:first-child img { aspect-ratio: 4/3.6; }
+  .casa .corpo { padding: var(--espaco-5); display:grid; gap: var(--espaco-2); align-content: start; }
+  .casa h4 { font: var(--titulo-4); margin: 0; }
+  .casa blockquote { margin: 0; font: var(--corpo-sm); color: var(--tinta-suave); border-left: 3px solid var(--laranja); padding-left: var(--espaco-3); }
+  .casa .quem { font: var(--legenda); color: var(--tinta-suave); }
+
+  .mais { padding-block: var(--espaco-8); }
+  .mais h3 { font: var(--titulo-3); margin: 0 0 var(--espaco-5); }
+  .grelha3 { display:grid; grid-template-columns: repeat(3,1fr); gap: var(--espaco-6); }
+  .cartao img, .cartao .ph { width:100%; aspect-ratio: 3/2; object-fit: cover; display:block; margin-bottom: var(--espaco-3); }
+  .cartao .ph { padding:0; display:grid; place-items:center; }
+  .cartao .dt { font: var(--legenda); color: var(--tinta-suave); }
+  .cartao h4 { font: var(--titulo-4); margin: 4px 0 6px; }
+  .cartao p { color: var(--tinta-suave); font: var(--corpo-sm); }
+
+  /* Artigo */
+  .cab-artigo { background: var(--noite); color: var(--sobre-noite); padding-bottom: 160px; }
+  .cab-artigo .in { max-width: 880px; margin: 0 auto; padding: var(--espaco-5) var(--espaco-5) 0; display:grid; gap: var(--espaco-3); }
+  .migalhas { font: var(--corpo-sm); opacity: .8; }
+  .cab-artigo .data { color: var(--laranja); margin-top: var(--espaco-4); }
+  .cab-artigo h2 { font: var(--display); margin: 0; }
+  .cab-artigo .entrada { font: var(--corpo-lg); opacity: .85; max-width: 680px; }
+  .capa { max-width: 1040px; margin: -130px auto 0; padding: 0 var(--espaco-5); }
+  .capa img { width:100%; aspect-ratio: 16/9; object-fit: cover; display:block; box-shadow: var(--sombra-2); }
+  .texto { max-width: var(--coluna-texto); margin: 0 auto; padding: var(--espaco-7) var(--espaco-5) var(--espaco-6); font: var(--corpo); }
+  .texto > * { margin: 0 0 var(--espaco-5); }
+  .texto h3 { font: var(--titulo-3); margin-top: var(--espaco-7); }
+  .texto h3::before { content:""; display:block; width: 48px; height: 3px; background: var(--laranja); margin-bottom: var(--espaco-3); }
+  .texto a { color: var(--indigo); text-decoration-color: var(--laranja); text-underline-offset: 3px; }
+
+  .ambiente { max-width: 1040px; margin: 0 auto var(--espaco-6); padding: var(--espaco-5); }
+  .ambiente .titulo-amb { font: var(--titulo-4); margin: 0 0 var(--espaco-3); }
+  .foto { position: relative; }
+  .foto img { width:100%; display:block; aspect-ratio: 16/8.7; object-fit: cover; }
+  .ponto { position:absolute; width:28px; height:28px; margin:-14px; border-radius:50%; background: var(--laranja); box-shadow: 0 0 0 6px rgba(232,124,50,.35); color: var(--sobre-laranja); font: 600 14px/28px var(--fonte); text-align:center; } /* permitido: anel do ponto igual ao esboço 23 */
+  .card-ponto { position:absolute; background: var(--superficie); padding: 12px; width: 230px; box-shadow: var(--sombra-2); font: var(--corpo-sm); display:grid; gap: 6px; }
+  .card-ponto img { width:100%; aspect-ratio: 4/3; object-fit: contain; background: var(--fundo); }
+  .card-ponto b { font-weight: 600; }
+  .lk { color: var(--indigo); font-weight: 600; }
+  .pecas { display:grid; grid-template-columns: repeat(3, 1fr); gap: var(--espaco-3); margin-top: var(--espaco-4); }
+  .peca { border: 1px solid var(--linha); padding: 10px; font: var(--corpo-sm); display:grid; grid-template-columns: 88px 1fr; gap: var(--espaco-3); align-items:center; }
+  .peca img { width: 88px; aspect-ratio: 1; object-fit: contain; }
+  .peca .n { display:inline-grid; place-items:center; width: 22px; height: 22px; border-radius: 50%; background: var(--laranja); color: var(--sobre-laranja); font: 600 12px/1 var(--fonte); margin-right: 6px; }
+
+  .ficha { max-width: var(--coluna-texto); margin: 0 auto var(--espaco-6); padding: 0 var(--espaco-5); }
+  .ficha dl { margin: 0; display:grid; grid-template-columns: repeat(3, 1fr); border-top: 3px solid var(--noite); border-bottom: 1px solid var(--linha); }
+  .ficha dl div { padding: var(--espaco-4) var(--espaco-3) var(--espaco-4) 0; }
+  .ficha dt { font: var(--sobretitulo); letter-spacing:.08em; text-transform:uppercase; color: var(--tinta-suave); }
+  .ficha dd { margin: 4px 0 0; font: var(--titulo-4); }
+  .galeria { max-width: 1040px; margin: 0 auto; padding: 0 var(--espaco-5) var(--espaco-6); display:grid; grid-template-columns: 2fr 1fr 1fr; grid-auto-rows: 380px; gap: var(--espaco-3); }
+  .galeria img, .galeria .ph { width:100%; height: 100%; object-fit: cover; display:block; box-sizing: border-box; }
+  .galeria .ph { padding: 0; display:grid; place-items:center; }
+  .citacao { max-width: 880px; margin: 0 auto; padding: var(--espaco-7) var(--espaco-5); text-align:center; }
+  .citacao blockquote { margin: 0; font: var(--titulo-3); }
+  .citacao blockquote::before { content: "“"; display:block; font: 600 72px/0.6 var(--fonte); color: var(--laranja); margin-bottom: var(--espaco-4); }
+  .citacao p { margin-top: var(--espaco-4); color: var(--tinta-suave); }
+
+  .produtos { background: var(--fundo-alt); padding-block: var(--espaco-8); }
+  .produtos h3 { font: var(--titulo-3); margin: 0 0 var(--espaco-5); }
+  .cta { background: var(--noite); color: var(--sobre-noite); }
+  .cta .contentor { padding-block: var(--espaco-8); display:grid; grid-template-columns: 1fr auto; gap: var(--espaco-6); align-items:center; }
+  .cta h3 { font: var(--titulo-2); margin: 0 0 var(--espaco-2); }
+  .cta p { opacity: .85; }
+
+  /* Telemóvel */
+  .telemoveis { display:flex; gap: var(--espaco-6); flex-wrap: wrap; align-items:flex-start; }
+  .tel { width: 390px; background: var(--fundo); box-shadow: var(--sombra-2); overflow: hidden; }
+  .tel .topo-site { padding: 16px; font-size: 14px; justify-content: space-between; }
+  .tel .heroi-blog .contentor { padding: var(--espaco-5) var(--espaco-4); }
+  .tel .heroi-blog h2 { font: var(--titulo-2); }
+  .tel .pad { padding: var(--espaco-5) var(--espaco-4); }
+  .tel h3 { font: var(--titulo-3); margin: 0 0 var(--espaco-4); }
+  .tel .casa { margin-bottom: var(--espaco-4); }
+  .tel .rolar { display:flex; gap: var(--espaco-3); overflow: hidden; }
+  .tel .rolar .casa { min-width: 300px; }
+  .tel .foto img { aspect-ratio: 4/3; }
+  .tel .peca { grid-template-columns: 64px 1fr; }
+  .tel .peca img { width: 64px; }
+  .tel .cab-artigo { padding-bottom: 80px; }
+  .tel .cab-artigo .in { padding: var(--espaco-4) var(--espaco-4) 0; }
+  .tel .cab-artigo h2 { font: var(--titulo-2); }
+  .tel .capa { margin-top: -60px; padding: 0 var(--espaco-4); }
+  .tel .texto { padding: var(--espaco-5) var(--espaco-4); font: var(--corpo); }
+  .tel .ambiente { padding: 0 var(--espaco-4); }
+  .tel .pecas { grid-template-columns: 1fr; }
+  .lbl { font: var(--corpo-sm); font-weight: 600; margin-bottom: 8px; }
+</style></head><body><div class="doc">
+
+<header><h1>Esboço 35 — Blog com ideias das referências (MOHD e Castlery)</h1>
+<p class="estado">Para aprovação · 2026-12-16 · Parte do blog aprovado no <a href="34-blog-redesenho.html">esboço 34</a> (D-062) e acrescenta duas ideias das referências de blogs de mobiliário: <b>peças clicáveis dentro do artigo</b> (MOHD Inspire, Itália) e <b>casas de clientes reais</b> (Castlery, EUA; Finnish Design Shop, Finlândia). O que é novo está com contorno laranja tracejado. Os pontos sobre as peças são o componente já aprovado da Inspiração (D-019).</p>
+<p class="estado legenda-origens" style="margin-top:12px"><span><span class="o s">S</span> texto do site atual</span><span><span class="o a">A</span> já aprovado</span><span><span class="o p">P</span> proposta nova, por aprovar</span><span><span class="ref">MOHD</span> ideia tirada de uma referência</span></p></header>
+
+<!-- ============ LISTA ============ -->
+<h2 class="pagina-titulo">/blog — lista</h2>
+<section class="bloco">
+<div class="quadro">
+  <div class="topo-site">GALERIAS IMPACTO · Produtos · Por medida · Inspiração · Projetos · <b>Blog</b> · A loja</div>
+  <div class="heroi-blog"><div class="contentor">
+    <p class="sobre">Blog <span class="o a">A</span></p>
+    <h2>Ideias para a sua casa <span class="o a">A</span></h2>
+    <p>Conselhos para escolher, combinar e cuidar dos móveis, da equipa da Galerias Impacto. <span class="o a">A</span></p>
+  </div></div>
+  <div class="contentor">
+    <article class="destaque">
+      <img src="../../src/assets/inspiracao/sala-estar-toronto.jpg" alt="">
+      <div>
+        <span class="etiqueta">Ideias <span class="o p">P</span></span><br>
+        <span class="data">16 de dezembro de 2026</span>
+        <h3>Como montar uma sala de estar com a coleção Toronto <span class="o p">P</span></h3>
+        <p>Base de TV, estante e mesa de centro a combinar: veja como ficam juntas e clique em cada peça para a ver na loja. <span class="o p">P</span></p>
+        <span class="ler">Ler artigo → <span class="o a">A</span></span>
+      </div>
+    </article>
+  </div>
+
+  <div class="casas novo"><div class="contentor">
+    <div class="cab">
+      <div><p class="sobre">Casas dos nossos clientes <span class="o p">P</span> <span class="ref">Castlery</span></p>
+      <h3>Feito por nós, em casa de quem confia em nós <span class="o p">P</span></h3></div>
+      <p>Projetos reais montados pela nossa equipa, contados por quem lá vive. <span class="o p">P</span></p>
+    </div>
+    <div class="grelha-casas">
+      <article class="casa"><img src="../../src/assets/projetos/projeto-19.jpg" alt=""><div class="corpo">
+        <span class="etiqueta">Casa de cliente</span>
+        <h4>Um roupeiro por medida em carvalho e vidro fumado <span class="o p">P</span></h4>
+        <blockquote>“Excelente trabalho. Acabamentos e materiais de ótima qualidade.” <span class="o a">A</span></blockquote>
+        <span class="quem">Carla Sousa · Roupeiro por medida · [localidade]</span>
+      </div></article>
+      <article class="casa"><img src="../../src/assets/projetos/projeto-14.jpg" alt=""><div class="corpo">
+        <span class="etiqueta">Casa de cliente</span>
+        <h4>Cozinha branca com gavetas de arrumação a toda a largura <span class="o p">P</span></h4>
+        <span class="quem">[Nome do cliente] · Cozinha · [localidade]</span>
+      </div></article>
+      <article class="casa"><img src="../../src/assets/projetos/projeto-04.jpg" alt=""><div class="corpo">
+        <span class="etiqueta">Casa de cliente</span>
+        <h4>Móvel de TV por medida para uma sala comprida <span class="o p">P</span></h4>
+        <span class="quem">[Nome do cliente] · Móvel por medida · [localidade]</span>
+      </div></article>
+    </div>
+  </div></div>
+
+  <div class="contentor mais">
+    <h3>Mais artigos <span class="o a">A</span></h3>
+    <div class="grelha3">
+      <div class="cartao"><img src="../../src/assets/inspiracao/quarto-toronto.jpg" alt=""><span class="dt">3 de dezembro de 2026 · Ideias</span><h4>Título do artigo</h4><p>Resumo do artigo.</p></div>
+      <div class="cartao"><img src="../../src/assets/inspiracao/sala-jantar-toronto.jpg" alt=""><span class="dt">20 de novembro de 2026 · Ideias</span><h4>Título do artigo</h4><p>Resumo do artigo.</p></div>
+      <div class="cartao"><img src="../../src/assets/projetos/projeto-02.jpg" alt=""><span class="dt">8 de novembro de 2026 · Casa de cliente</span><h4>Título do artigo</h4><p>Resumo do artigo.</p></div>
+    </div>
+  </div>
+</div>
+<p class="nota" style="margin-top:8px">Destaque e "Mais artigos" como no esboço 34. <b>Novo:</b> a faixa cinzenta "Casas dos nossos clientes" junta os artigos do tipo <i>Casa de cliente</i> (a primeira maior, as outras duas ao lado), com foto do projeto, o que se fez e, quando houver, uma frase do testemunho. Só aparece quando houver pelo menos 1 artigo desse tipo. Cada artigo tem uma etiqueta discreta (Ideias ou Casa de cliente); isto não é um filtro, por isso não contraria a D-061 (sem categorias no lançamento). <b>Atenção:</b> a foto e o testemunho da Carla Sousa estão juntos só para mostrar o formato; no site, foto e testemunho têm de ser do mesmo cliente, com autorização. As localidades continuam na P-10.</p>
+</section>
+
+<!-- ============ ARTIGO IDEIAS ============ -->
+<h2 class="pagina-titulo">/blog/artigo — artigo "Ideias" com peças clicáveis</h2>
+<section class="bloco">
+<div class="quadro">
+  <div class="topo-site">GALERIAS IMPACTO · Produtos · Por medida · Inspiração · Projetos · <b>Blog</b> · A loja</div>
+  <div class="cab-artigo"><div class="in">
+    <span class="migalhas">Início › Blog › Como montar uma sala de estar com a coleção Toronto</span>
+    <span class="data">16 de dezembro de 2026 · Ideias</span>
+    <h2>Como montar uma sala de estar com a coleção Toronto <span class="o p">P</span></h2>
+    <p class="entrada">Base de TV, estante e mesa de centro a combinar: veja como ficam juntas e clique em cada peça para a ver na loja. <span class="o p">P</span></p>
+  </div></div>
+  <div class="capa"><img src="../../src/assets/inspiracao/sala-estar-toronto.jpg" alt=""></div>
+  <div class="texto">
+    <p>Uma sala de estar fica mais tranquila quando os móveis falam a mesma língua: a mesma madeira, o mesmo cinzento, as mesmas linhas retas. A coleção Toronto foi pensada assim. <span class="o p">P</span></p>
+    <h3>Comece pela parede da televisão <span class="o p">P</span></h3>
+    <p>A base de TV é a peça que define a sala. Deixe pelo menos 30 cm livres de cada lado e junte uma estante alta para equilibrar. <span class="o p">P</span></p>
+  </div>
+
+  <div class="ambiente novo">
+    <p class="titulo-amb">Clique nos pontos para ver cada peça <span class="o p">P</span> <span class="ref">MOHD</span></p>
+    <div class="foto">
+      <img src="../../src/assets/inspiracao/sala-estar-toronto.jpg" alt="Sala de estar Toronto">
+      <span class="ponto" style="left:44%;top:60%">1</span>
+      <span class="ponto" style="left:60%;top:42%">2</span>
+      <span class="ponto" style="left:57%;top:71%">3</span>
+      <div class="card-ponto" style="left:63%;top:22%"><img src="../../src/assets/inspiracao/estante-toronto.jpg" alt=""><b>Estante Toronto</b><span class="lk">Ver produto →</span></div>
+    </div>
+    <div class="pecas">
+      <div class="peca"><img src="../../src/assets/inspiracao/base-tv-toronto.jpg" alt=""><div><span class="n">1</span><b>Base TV Toronto</b><br><span class="lk">Ver produto →</span></div></div>
+      <div class="peca"><img src="../../src/assets/inspiracao/estante-toronto.jpg" alt=""><div><span class="n">2</span><b>Estante Toronto</b><br><span class="lk">Ver produto →</span></div></div>
+      <div class="peca"><img src="../../src/assets/inspiracao/mesa-centro-toronto.jpg" alt=""><div><span class="n">3</span><b>Mesa de Centro Toronto</b><br><span class="lk">Ver produto →</span></div></div>
+    </div>
+  </div>
+
+  <div class="texto" style="padding-top:0">
+    <h3>Feche com a mesa de centro <span class="o p">P</span></h3>
+    <p>Escolha uma mesa de centro mais baixa que o assento do sofá e com espaço para passar à volta. Venha ver as peças ao vivo na loja, em Corroios. <span class="o p">P</span></p>
+  </div>
+
+  <div class="produtos"><div class="contentor">
+    <h3>Produtos deste artigo <span class="o a">A</span></h3>
+    <p class="nota">Os cartões de produto de sempre (com "Adicionar ao orçamento"), em grelha de 4, como no esboço 34.</p>
+  </div></div>
+  <div class="cta"><div class="contentor">
+    <div><h3>Quer ver estas ideias ao vivo? <span class="o a">A</span></h3><p>Visite a nossa loja e fale connosco: ajudamos a escolher o que fica melhor na sua casa. <span class="o a">A</span></p></div>
+    <span class="btn btn--laranja">Marcar visita</span>
+  </div></div>
+</div>
+<p class="nota" style="margin-top:8px"><b>Novo (MOHD):</b> em vez de os produtos aparecerem só no fim, a loja pode pôr <b>um bloco "Ambiente" a meio do texto</b>: uma foto com pontos numerados sobre as peças. Ao clicar num ponto abre o cartão da peça, igual ao da Inspiração e da página inicial (D-019). Por baixo da foto, a lista numerada das peças, para quem não clica nos pontos (público 50+). Não há botões laranja no bloco: o único continua a ser "Marcar visita". No painel, o bloco escolhe-se como os "Produtos deste artigo", com a posição de cada ponto marcada com um clique na foto. Os textos do artigo são só um exemplo de tom (P); o artigo de exemplo atual continua até a loja publicar o primeiro.</p>
+</section>
+
+<!-- ============ ARTIGO CASA DE CLIENTE ============ -->
+<h2 class="pagina-titulo">/blog/artigo — artigo "Casa de cliente"</h2>
+<section class="bloco">
+<div class="quadro">
+  <div class="topo-site">GALERIAS IMPACTO · Produtos · Por medida · Inspiração · Projetos · <b>Blog</b> · A loja</div>
+  <div class="cab-artigo"><div class="in">
+    <span class="migalhas">Início › Blog › Um roupeiro por medida em carvalho e vidro fumado</span>
+    <span class="data">2 de dezembro de 2026 · Casa de cliente</span>
+    <h2>Um roupeiro por medida em carvalho e vidro fumado <span class="o p">P</span></h2>
+    <p class="entrada">Um corredor estreito, uma parede inteira para arrumar e portas de correr para não roubar espaço. <span class="o p">P</span></p>
+  </div></div>
+  <div class="capa"><img src="../../src/assets/projetos/projeto-19.jpg" alt="" style="object-position: 50% 40%"></div>
+  <div class="ficha novo" style="margin-top: var(--espaco-7); padding-block: var(--espaco-3)">
+    <dl>
+      <div><dt>O que fizemos</dt><dd>Roupeiro por medida</dd></div>
+      <div><dt>Onde</dt><dd>[localidade]</dd></div>
+      <div><dt>Prazo</dt><dd>[semanas]</dd></div>
+    </dl>
+    <p class="nota" style="margin-top:8px">Ficha do projeto <span class="o p">P</span> <span class="ref">Castlery</span> — três dados curtos, preenchidos no painel; os que ficarem vazios não aparecem.</p>
+  </div>
+  <div class="texto" style="padding-top: var(--espaco-5)">
+    <h3>O pedido <span class="o p">P</span></h3>
+    <p>[Texto da loja: o que o cliente precisava, as medidas, as dificuldades do espaço.]</p>
+    <h3>A solução <span class="o p">P</span></h3>
+    <p>[Texto da loja: materiais, acabamentos, como foi a montagem.] Veja também os nossos <a href="#">roupeiros por medida</a>.</p>
+  </div>
+  <div class="galeria novo">
+    <img src="../../src/assets/projetos/projeto-19.jpg" alt="" style="object-position: 50% 30%">
+    <div class="ph">foto do mesmo projeto</div>
+    <div class="ph">foto do mesmo projeto</div>
+  </div>
+  <div class="citacao novo">
+    <blockquote>Excelente trabalho. Acabamentos e materiais de ótima qualidade. Fiquei muito satisfeita com o meu roupeiro. <span class="o a">A</span></blockquote>
+    <p>Carla Sousa · Roupeiro por medida</p>
+  </div>
+  <div class="cta"><div class="contentor">
+    <div><h3>Quer ver estas ideias ao vivo? <span class="o a">A</span></h3><p>Visite a nossa loja e fale connosco: ajudamos a escolher o que fica melhor na sua casa. <span class="o a">A</span></p></div>
+    <span class="btn btn--laranja">Marcar visita</span>
+  </div></div>
+</div>
+<p class="nota" style="margin-top:8px"><b>Novo (Castlery e Finnish Design Shop):</b> o artigo do tipo <i>Casa de cliente</i> tem a mesma página, com três peças a mais: a <b>ficha do projeto</b> (o que se fez, onde, prazo), uma <b>galeria</b> de até 3 fotos do mesmo projeto (vêm das fotos de projetos que a loja já tem) e o <b>testemunho do cliente</b> em destaque. Os textos entre parênteses retos são para a loja escrever. A foto e o testemunho estão juntos só para mostrar o formato.</p>
+</section>
+
+<!-- ============ TELEMÓVEL ============ -->
+<h2 class="pagina-titulo">Telemóvel (390 px)</h2>
+<section class="bloco">
+<div class="telemoveis">
+  <div>
+    <p class="lbl">/blog — lista</p>
+    <div class="tel">
+      <div class="topo-site"><span>GALERIAS IMPACTO</span><span>☰</span></div>
+      <div class="heroi-blog"><div class="contentor"><p class="sobre">Blog</p><h2>Ideias para a sua casa</h2></div></div>
+      <div class="pad">
+        <img src="../../src/assets/inspiracao/sala-estar-toronto.jpg" alt="" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;margin-bottom:12px">
+        <span class="data">16 de dezembro de 2026</span>
+        <h3 style="margin-top:8px">Como montar uma sala de estar com a coleção Toronto</h3>
+        <span class="ler" style="margin-top:0">Ler artigo →</span>
+      </div>
+      <div class="casas novo" style="padding: var(--espaco-6) var(--espaco-4)">
+        <p class="sobre">Casas dos nossos clientes</p>
+        <h3>Feito por nós, em casa de quem confia em nós</h3>
+        <div class="rolar">
+          <article class="casa"><img src="../../src/assets/projetos/projeto-19.jpg" alt=""><div class="corpo"><h4>Um roupeiro por medida em carvalho e vidro fumado</h4><span class="quem">Carla Sousa · Roupeiro por medida</span></div></article>
+          <article class="casa"><img src="../../src/assets/projetos/projeto-14.jpg" alt=""><div class="corpo"><h4>Cozinha branca</h4></div></article>
+        </div>
+      </div>
+    </div>
+    <p class="nota" style="margin-top:8px;max-width:390px">As casas de clientes passam a carrossel com o dedo (a seguinte espreita à direita).</p>
+  </div>
+  <div>
+    <p class="lbl">/blog/artigo — bloco "Ambiente"</p>
+    <div class="tel">
+      <div class="topo-site"><span>GALERIAS IMPACTO</span><span>☰</span></div>
+      <div class="cab-artigo"><div class="in"><span class="data">Ideias</span><h2>Como montar uma sala de estar com a coleção Toronto</h2></div></div>
+      <div class="capa"><img src="../../src/assets/inspiracao/sala-estar-toronto.jpg" alt=""></div>
+      <div class="texto"><p>Uma sala de estar fica mais tranquila quando os móveis falam a mesma língua…</p></div>
+      <div class="ambiente novo" style="padding-block: var(--espaco-4)">
+        <p class="titulo-amb">Toque nos pontos para ver cada peça <span class="o p">P</span></p>
+        <div class="foto">
+          <img src="../../src/assets/inspiracao/sala-estar-toronto.jpg" alt="" style="object-position: 50% 50%">
+          <span class="ponto" style="left:38%;top:60%">1</span>
+          <span class="ponto" style="left:60%;top:42%">2</span>
+          <span class="ponto" style="left:56%;top:72%">3</span>
+        </div>
+        <div class="pecas">
+          <div class="peca"><img src="../../src/assets/inspiracao/base-tv-toronto.jpg" alt=""><div><span class="n">1</span><b>Base TV Toronto</b><br><span class="lk">Ver produto →</span></div></div>
+          <div class="peca"><img src="../../src/assets/inspiracao/estante-toronto.jpg" alt=""><div><span class="n">2</span><b>Estante Toronto</b><br><span class="lk">Ver produto →</span></div></div>
+          <div class="peca"><img src="../../src/assets/inspiracao/mesa-centro-toronto.jpg" alt=""><div><span class="n">3</span><b>Mesa de Centro Toronto</b><br><span class="lk">Ver produto →</span></div></div>
+        </div>
+      </div>
+    </div>
+    <p class="nota" style="margin-top:8px;max-width:390px">No telemóvel o cartão do ponto abre por baixo da foto (como na Inspiração) e a lista das peças fica numa coluna.</p>
+  </div>
+</div>
+</section>
+
+<section class="bloco"><h3>Para decidir</h3>
+<p class="pergunta">1. Avançamos com os dois tipos de artigo (<b>Ideias</b> e <b>Casa de cliente</b>) e a faixa "Casas dos nossos clientes" na lista?</p>
+<p class="pergunta">2. O bloco "Ambiente" com pontos entra no painel já, ou fica para depois do lançamento (o lançamento só precisa de 1 artigo)?</p>
+<p class="pergunta">3. Os textos novos (P): "Casas dos nossos clientes", "Feito por nós, em casa de quem confia em nós", "Clique nos pontos para ver cada peça" (no telemóvel, "Toque…") e os títulos da ficha do projeto.</p>
+</section>
+
+</div></body></html>

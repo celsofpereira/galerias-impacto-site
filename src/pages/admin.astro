@@ -120,6 +120,13 @@ const catalogo = {
       .adm-grelha .adm-foto img { height: 140px; object-fit: cover; }
       .adm-grelha select { padding: 4px; }
       .adm-cartao { background: var(--superficie); border: 1px solid var(--linha); padding: var(--espaco-4); margin-bottom: var(--espaco-3); }
+      .adm-bloco { margin: var(--espaco-4) 0; padding: var(--espaco-3) var(--espaco-4) var(--espaco-4); border: 1px solid var(--linha-forte); }
+      .adm-bloco legend { padding-inline: var(--espaco-2); font-weight: 600; }
+      .adm-tres { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--espaco-3); }
+      .adm-grelha--mini { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: var(--espaco-2); max-height: 360px; overflow-y: auto; margin-top: var(--espaco-2); }
+      .adm-grelha--mini .adm-foto img { height: 80px; }
+      .adm-foto--botao { padding: 0; cursor: pointer; }
+      .adm-foto--botao:hover, .adm-foto--botao:focus-visible { outline: 2px solid var(--indigo); }
       .adm-escolhidos { margin: 0 0 var(--espaco-2); padding-left: var(--espaco-5); }
       .adm-previsao { margin-top: var(--espaco-5); padding: var(--espaco-5); border: 1px dashed var(--linha-forte); font: var(--corpo); max-width: 760px; }
       .adm-previsao h2 { font: var(--titulo-2); margin: 0 0 var(--espaco-4); }

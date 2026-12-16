@@ -1,7 +1,7 @@
 ---
-// Cartão de artigo do blog — esboço 33 (D-061): foto de capa, data, título, resumo e "Ler artigo".
+// Cartão de artigo do blog — esboço 33 (D-061): foto de capa, data e etiqueta (esboço 35, D-063), título, resumo e "Ler artigo".
 import { Image } from 'astro:assets';
-import { type Artigo, dataLegivel, urlArtigo } from '../data/artigos';
+import { type Artigo, dataLegivel, etiqueta, urlArtigo } from '../data/artigos';
 import { fotoArtigo } from '../data/fotos';
 
 interface Props {
@@ -20,7 +20,7 @@ const Titulo = (nivel === 3 ? 'h3' : 'h2') as 'h2' | 'h3';
   <a class="cartao-artigo__foto" href={href} tabindex="-1" aria-hidden="true">
     <Image src={fotoArtigo(artigo.foto)} alt="" widths={[400, 600, 800]} sizes="(min-width: 900px) 370px, 100vw" loading={carregar} />
   </a>
-  <time class="cartao-artigo__data" datetime={artigo.data}>{dataLegivel(artigo.data)}</time>
+  <p class="cartao-artigo__data"><time datetime={artigo.data}>{dataLegivel(artigo.data)}</time> · {etiqueta(artigo)}</p>
   <Titulo class="cartao-artigo__titulo"><a href={href}>{artigo.titulo}</a></Titulo>
   <p>{artigo.resumo}</p>
   <a class="cartao-artigo__ler" href={href} aria-label={`Ler artigo: ${artigo.titulo}`}>Ler artigo →</a>
@@ -52,7 +52,7 @@ const Titulo = (nivel === 3 ? 'h3' : 'h2') as 'h2' | 'h3';
     transform: scale(1.03);
   }
 
-  .cartao-artigo__data {
+  .cartao-artigo .cartao-artigo__data {
     font: var(--legenda);
     color: var(--tinta-suave);
   }

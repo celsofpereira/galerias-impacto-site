@@ -36,6 +36,10 @@ interface Artigo {
   resumo: string;
   texto: string;
   produtos?: string[];
+  tipo?: 'cliente';
+  ficha?: { feito?: string; onde?: string; prazo?: string };
+  galeria?: string[];
+  testemunho?: { texto: string; autor: string; contexto?: string };
   rascunho?: boolean;
 }
 interface Dados {
@@ -71,6 +75,8 @@ let filtroTipo = '';
 let artigoSel: Artigo | null = null;
 /** Artigos criados nesta sessão (o endereço ainda acompanha o título). */
 let artigosNovos = new Set<Artigo>();
+/** A lista de fotos de projetos fica aberta depois de escolher uma. */
+let galeriaAberta = false;
 let previsualizar = false;
 /** Ecrã de mudar a palavra-passe (fora das secções de conteúdo). */
 let ecraSenha = false;
@@ -651,6 +657,8 @@ function previsao(a: Artigo) {
       <h2>${esc(a.titulo || '(sem título)')}</h2>
       ${a.foto ? `<img src="${esc(urlFoto(caminhoArtigo(a.foto)))}" alt="" />` : ''}
       ${corpo || '<p class="adm-ajuda">(sem texto)</p>'}
+      ${(a.galeria ?? []).map((f) => `<img src="${esc(urlFoto(`src/assets/projetos/${f}.jpg`))}" alt="" />`).join('')}
+      ${a.testemunho?.texto ? `<blockquote>“${esc(a.testemunho.texto)}”<br /><small>${esc([a.testemunho.autor, a.testemunho.contexto].filter(Boolean).join(' · '))}</small></blockquote>` : ''}
     </div>`;
 }
 
@@ -660,7 +668,7 @@ function desenharArtigos() {
       <section class="adm-caixa">
         <div class="adm-filtros"><button type="button" class="adm-btn adm-btn--sec" data-novo-artigo>+ Novo artigo</button></div>
         <ul class="adm-lista">
-          ${dados.artigos.map((a, i) => `<li><button type="button" data-artigo="${i}" aria-current="${a === artigoSel}">${esc(a.titulo || '(sem título)')}<small>${a.rascunho ? 'Rascunho' : 'Publicado'} · ${esc(dataCurta(a.data))}</small></button></li>`).join('') || '<li class="adm-ajuda">Ainda não há artigos.</li>'}
+          ${dados.artigos.map((a, i) => `<li><button type="button" data-artigo="${i}" aria-current="${a === artigoSel}">${esc(a.titulo || '(sem título)')}<small>${a.rascunho ? 'Rascunho' : 'Publicado'} · ${a.tipo === 'cliente' ? 'Casa de cliente' : 'Ideias'} · ${esc(dataCurta(a.data))}</small></button></li>`).join('') || '<li class="adm-ajuda">Ainda não há artigos.</li>'}
         </ul>
       </section>
       <section class="adm-caixa" data-editor>${artigoSel ? editorArtigo(artigoSel) : '<p class="adm-ajuda">Escolha um artigo na lista ou crie um novo.</p>'}</section>
@@ -682,6 +690,12 @@ function editorArtigo(a: Artigo) {
         </select>
       </label>
     </div>
+    <label>Tipo de artigo
+      <select data-a="tipo">
+        <option value="ideias" ${a.tipo === 'cliente' ? '' : 'selected'}>Ideias (conselhos, coleções, como escolher)</option>
+        <option value="cliente" ${a.tipo === 'cliente' ? 'selected' : ''}>Casa de cliente (um projeto feito por nós)</option>
+      </select>
+    </label>
     <label>Foto de capa</label>
     <div class="adm-fotos">
       ${a.foto ? `<figure class="adm-foto" style="margin:0"><img src="${esc(urlFoto(caminhoArtigo(a.foto)))}" alt="" /></figure>` : ''}
@@ -700,6 +714,7 @@ function editorArtigo(a: Artigo) {
     </div>
     <textarea data-a="texto" style="min-height:320px">${esc(a.texto)}</textarea>
     <p class="adm-ajuda">Deixe uma linha em branco entre parágrafos. Subtítulo: linha que começa por "## ". Lista: linhas que começam por "- ". Negrito: **texto**. Ligação: [texto](endereço). Numa foto, pode escrever entre os parênteses retos o que ela mostra.</p>
+    ${a.tipo === 'cliente' ? blocoCliente(a) : ''}
     <label>Produtos deste artigo <span class="adm-ajuda">(opcional, até 4; aparecem no fim do artigo)</span></label>
     <ul class="adm-escolhidos">
       ${escolhidos.map((p, i) => `<li>${esc(p?.nome ?? `${a.produtos![i]} (já não existe)`)} <button type="button" class="adm-ligacao" data-tirar-produto="${i}">Tirar</button></li>`).join('')}
@@ -712,6 +727,96 @@ function editorArtigo(a: Artigo) {
       <button type="button" class="adm-btn adm-btn--perigo" data-apagar-artigo>Apagar artigo</button>
     </div>
     ${previsualizar ? previsao(a) : ''}`;
+}
+
+/** Casa de cliente (esboço 35, D-063): ficha, fotos de projetos e testemunho. */
+function blocoCliente(a: Artigo) {
+  const galeria = a.galeria ?? [];
+  const t = a.testemunho ?? { texto: '', autor: '' };
+  const urlProjeto = (f: string) => esc(urlFoto(`src/assets/projetos/${f}.jpg`));
+  return `
+    <fieldset class="adm-bloco">
+      <legend>Casa de cliente</legend>
+      <p class="adm-ajuda">Ficha do projeto: aparece por baixo da foto de capa. Os campos vazios não aparecem.</p>
+      <div class="adm-tres">
+        <label>O que fizemos <input data-ficha="feito" value="${esc(a.ficha?.feito ?? '')}" maxlength="60" placeholder="Roupeiro por medida" /></label>
+        <label>Onde <input data-ficha="onde" value="${esc(a.ficha?.onde ?? '')}" maxlength="60" placeholder="Seixal" /></label>
+        <label>Prazo <input data-ficha="prazo" value="${esc(a.ficha?.prazo ?? '')}" maxlength="60" placeholder="3 semanas" /></label>
+      </div>
+      <label>Fotos do projeto <span class="adm-ajuda">(até 3, das fotos de Projetos; aparecem depois do texto)</span></label>
+      <div class="adm-fotos">
+        ${galeria.map((f, i) => `<figure class="adm-foto" style="margin:0"><img src="${urlProjeto(f)}" alt="" /><div><button type="button" class="adm-ligacao" data-tirar-galeria="${i}">Tirar</button></div></figure>`).join('')}
+      </div>
+      ${galeria.length < 3 ? `
+        <details data-galeria ${galeriaAberta ? 'open' : ''}>
+          <summary class="adm-ligacao">Escolher fotos de projetos</summary>
+          <div class="adm-grelha adm-grelha--mini">
+            ${dados.projetos.filter((p) => !galeria.includes(p.foto)).map((p) => `<button type="button" class="adm-foto adm-foto--botao" data-juntar-galeria="${esc(p.foto)}" aria-label="Juntar ${esc(p.foto)}"><img src="${urlProjeto(p.foto)}" alt="" loading="lazy" /></button>`).join('')}
+          </div>
+        </details>` : ''}
+      <label>Testemunho do cliente <span class="adm-ajuda">(opcional; tem de ser do mesmo cliente das fotos, com autorização)</span></label>
+      <select data-copiar-testemunho aria-label="Copiar de um testemunho">
+        <option value="">Copiar de um testemunho…</option>
+        ${dados.testemunhos.map((x, i) => `<option value="${i}">${esc(x.autor)}${x.contexto ? ` · ${esc(x.contexto)}` : ''}</option>`).join('')}
+      </select>
+      <textarea data-t="texto" maxlength="1500" style="min-height:90px" aria-label="Texto do testemunho">${esc(t.texto)}</textarea>
+      <div class="adm-dois">
+        <label>Nome do cliente <input data-t="autor" value="${esc(t.autor)}" maxlength="80" /></label>
+        <label>O que comprou <input data-t="contexto" value="${esc(t.contexto ?? '')}" maxlength="80" placeholder="Roupeiro por medida" /></label>
+      </div>
+    </fieldset>`;
+}
+
+function ligarCliente(a: Artigo, ed: HTMLElement) {
+  ed.querySelectorAll<HTMLInputElement>('[data-ficha]').forEach((c) => {
+    c.oninput = () => {
+      const ficha = { ...a.ficha, [c.dataset.ficha!]: c.value };
+      for (const k of Object.keys(ficha) as (keyof typeof ficha)[]) if (!ficha[k]?.trim()) delete ficha[k];
+      if (Object.keys(ficha).length) a.ficha = ficha;
+      else delete a.ficha;
+      marcar('artigos');
+    };
+  });
+  const detalhes = ed.querySelector<HTMLDetailsElement>('[data-galeria]');
+  if (detalhes) detalhes.ontoggle = () => (galeriaAberta = detalhes.open);
+  ed.querySelectorAll<HTMLButtonElement>('[data-juntar-galeria]').forEach((b) => {
+    b.onclick = () => {
+      a.galeria = [...(a.galeria ?? []), b.dataset.juntarGaleria!].slice(0, 3);
+      if (a.galeria.length >= 3) galeriaAberta = false;
+      marcar('artigos');
+      desenhar();
+    };
+  });
+  ed.querySelectorAll<HTMLButtonElement>('[data-tirar-galeria]').forEach((b) => {
+    b.onclick = () => {
+      a.galeria!.splice(Number(b.dataset.tirarGaleria), 1);
+      if (!a.galeria!.length) delete a.galeria;
+      marcar('artigos');
+      desenhar();
+    };
+  });
+  const acertarTestemunho = () => {
+    const t = a.testemunho;
+    if (t && !t.contexto?.trim()) delete t.contexto;
+    if (t && !t.texto.trim() && !t.autor.trim()) delete a.testemunho;
+    marcar('artigos');
+  };
+  ed.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-t]').forEach((c) => {
+    c.oninput = () => {
+      a.testemunho = { texto: '', autor: '', ...a.testemunho, [c.dataset.t!]: c.value };
+      acertarTestemunho();
+    };
+  });
+  const copiar = ed.querySelector<HTMLSelectElement>('[data-copiar-testemunho]');
+  if (copiar) {
+    copiar.onchange = () => {
+      const x = dados.testemunhos[Number(copiar.value)];
+      if (!copiar.value || !x) return;
+      a.testemunho = { texto: x.texto, autor: x.autor, ...(x.contexto ? { contexto: x.contexto } : {}) };
+      acertarTestemunho();
+      desenhar();
+    };
+  }
 }
 
 function ligarArtigos() {
@@ -756,6 +861,25 @@ function ligarArtigos() {
     marcar('artigos');
     desenhar();
   };
+  campo<HTMLSelectElement>('tipo').onchange = (e) => {
+    if ((e.target as HTMLSelectElement).value === 'cliente') {
+      a.tipo = 'cliente';
+      // Estrutura do esboço 35 num artigo ainda sem texto.
+      if (!a.texto.trim()) a.texto = '## O pedido\n\n\n\n## A solução\n\n';
+    } else {
+      if ((a.ficha || a.galeria || a.testemunho) && !confirm('Um artigo "Ideias" não tem ficha, fotos do projeto nem testemunho. Tirá-los deste artigo?')) {
+        (e.target as HTMLSelectElement).value = 'cliente';
+        return;
+      }
+      delete a.tipo;
+      delete a.ficha;
+      delete a.galeria;
+      delete a.testemunho;
+    }
+    marcar('artigos');
+    desenhar();
+  };
+  if (a.tipo === 'cliente') ligarCliente(a, ed);
   campo<HTMLTextAreaElement>('resumo').oninput = (e) => {
     a.resumo = (e.target as HTMLTextAreaElement).value.replace(/\s*\n\s*/g, ' ');
     ed.querySelector('[data-contador]')!.textContent = String(a.resumo.length);

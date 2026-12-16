@@ -389,6 +389,28 @@ export const validar = {
       const produtos = lista(a.produtos ?? [], `${onde} (produtos)`, 4, erros);
       if (produtos.some((s) => typeof s !== 'string' || !SLUG.test(s))) erros.push(`${onde}: produto inválido`);
       if (produtos.length) o.produtos = produtos;
+      // Casa de cliente (esboço 35, D-063): ficha, galeria de fotos de projetos e testemunho, todos opcionais.
+      if (a.tipo !== undefined && a.tipo !== 'cliente') erros.push(`${onde}: tipo inválido`);
+      if (a.tipo === 'cliente') {
+        o.tipo = 'cliente';
+        const f = a.ficha && typeof a.ficha === 'object' ? a.ficha : {};
+        const ficha = {};
+        for (const [chave, rotulo] of [['feito', 'o que fizemos'], ['onde', 'onde'], ['prazo', 'prazo']]) {
+          if (typeof f[chave] === 'string' && f[chave].trim()) ficha[chave] = texto(f[chave], `${onde} (${rotulo})`, 1, 60, erros);
+        }
+        if (Object.keys(ficha).length) o.ficha = ficha;
+        const galeria = lista(a.galeria ?? [], `${onde} (fotos do projeto)`, 3, erros);
+        for (const g of galeria) {
+          if (typeof g !== 'string' || !/^projeto-\d+$/.test(g)) erros.push(`${onde}: foto do projeto inválida`);
+          else if (!existe(`${PASTA_PROJETOS}${g}.jpg`)) erros.push(`${onde}: foto do projeto em falta (${g})`);
+        }
+        if (galeria.length) o.galeria = galeria;
+        const t = a.testemunho;
+        if (t && typeof t === 'object' && (t.texto || t.autor)) {
+          o.testemunho = { texto: texto(t.texto, `${onde} (testemunho)`, 10, 1500, erros), autor: texto(t.autor, `${onde} (nome do cliente)`, 2, 80, erros) };
+          if (t.contexto) o.testemunho.contexto = texto(t.contexto, `${onde} (o que comprou)`, 2, 80, erros);
+        }
+      }
       if (rascunho) o.rascunho = true;
       return o;
     });
