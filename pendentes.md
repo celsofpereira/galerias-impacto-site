@@ -21,6 +21,7 @@ O que falta decidir, receber ou fazer. Quando um ponto fica resolvido, regista-s
 ### Conteúdos (cliente)
 | # | Pendente | Notas |
 |---|---|---|
+| P-53 | **Blog** (D-060, substitui D-056) | Celso + LT + Cliente | Esboço (`design/esbocos/33-blog.html`): lista de artigos, página de artigo, item "Blog" no menu e ecrã "Artigos" no painel. Depois: construir, atualizar `navegacao.md`/`navegacao.ts` e a spec. A cliente precisa de alguns artigos prontos para o lançamento. |
 | P-52 | **Email de alerta dos pedidos do site** (D-055) | Cliente + LT | À espera da cliente: palavra-passe de aplicação do Gmail galeriasimpacto1@gmail.com (com verificação em dois passos). Depois: credencial SMTP `SMTP Gmail Galerias Impacto` no n8n (smtp.gmail.com, 465, SSL), escolhê-la no nó "Email para a loja", **Publish** do fluxo "[Site Galerias Impacto] Pedidos do site" e pedido de teste (lead "TESTE site – apagar" no Go Data). Até lá a versão publicada usa o Gmail da LT, que está desligado: os formulários mostram o aviso de erro com o telefone. |
 | P-06 | **Fotografias em alta resolução** do catálogo | A Ana vai enviar fotos para o site e criar uma Drive com todos os documentos e fotos pedidas. As atuais vêm do Wix. Prioridade (D-030): os quartos e as salas de jantar com foto de catálogo digitalizada (Invicto, Invicto II, Swatch, Guess, Nobre, R. N. Faixa Vertical, Jordânia, Oceano, Mango, Boleada, "Sala de Jantar"…). |
 | P-07 | **Fotos da loja, fachada e equipa** | Há uma fachada provisória em `design/assets/loja/fachada.webp`. |
@@ -73,7 +74,7 @@ Notas que não bloqueiam a construção. Resolvem-se todas no fim, numa só rond
 
 | # | Pendente | Decisão |
 |---|---|---|
-| P-38 | Blog | D-056: sem blog (o site atual também não tem). |
+| P-38 | Blog | D-056: sem blog (o site atual também não tem). Reaberto como P-53 (D-060). |
 | P-42 | Formulários na Vercel | D-054: função `api/contacto.js` → fluxo n8n → email da loja + LT Go Data (sem a Patrícia). |
 | P-14 | Formulários: para onde vão os pedidos e anti-spam | D-054: galeriasimpacto1@gmail.com e LT Go Data; anti-spam com bilhete assinado, campo isco e limite por IP. |
 | P-16 | Página `/inspiracao` | D-039: feita com os 5 ambientes já aprovados (D-019), um por baixo do outro. |

@@ -5,6 +5,14 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-060 · 2026-12-16 · O site tem blog (substitui D-056)
+**Decisão do Celso:** afinal o site tem blog, pronto no lançamento.
+- **Menu:** item "Blog" próprio no menu principal (acrescenta à navegação da D-011).
+- **Autoria:** a cliente escreve e publica os artigos no painel (`/admin`), num ecrã "Artigos", gravados em `src/conteudo/artigos.json`, como os produtos (D-057).
+- **Falta:** esboço da lista de artigos, da página de artigo e do ecrã do painel (P-53). O site atual não tem blog, por isso a copy destas páginas é toda proposta; `/artigos-descanso` continua sem 301 (D-056).
+
+---
+
 ### D-059 · 2026-12-15 · Painel: cada pessoa muda a própria palavra-passe
 **Decisão do Celso:** no painel, cada pessoa pode mudar a sua palavra-passe ("Palavra-passe", no topo). Criar e retirar contas continua com a LT (`npm run criar-utilizador` e a variável `ADMIN_UTILIZADORES` na Vercel).
 - A palavra-passe nova fica em `painel/contas.enc`, no repositório, **cifrada** (AES-256-GCM com o `ADMIN_SEGREDO`), porque o repositório é público; só guarda o hash. Uma conta retirada da variável deixa de entrar, mesmo que esteja no ficheiro.
