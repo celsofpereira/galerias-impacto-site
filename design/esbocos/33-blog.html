@@ -1,0 +1,133 @@
+<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esboço 33 — Blog</title>
+<link rel="stylesheet" href="esboco.css">
+<style>
+  .topo { display:flex; flex-wrap:wrap; align-items:center; gap: var(--espaco-5); padding: var(--espaco-4) var(--espaco-5); border-bottom:1px solid var(--linha); font: 500 16px/1 var(--fonte); }
+  .topo .logo { font-weight:600; color: var(--noite); margin-right: var(--espaco-4); }
+  .topo .novo { color: var(--indigo); border-bottom: 3px solid var(--laranja); padding-bottom: 4px; }
+  .topo .dir { margin-left:auto; display:flex; gap: var(--espaco-4); color: var(--tinta-suave); }
+  .grelha { display:grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--espaco-6); }
+  .cartao .ph { aspect-ratio: 3/2; padding: 0; display:grid; place-items:center; margin-bottom: var(--espaco-3); }
+  .cartao h4 { font: var(--titulo-4); margin: 4px 0 var(--espaco-2); }
+  .cartao .data { font: var(--legenda); color: var(--tinta-suave); }
+  .cartao .ler { font: var(--botao); color: var(--indigo); display:inline-block; margin-top: var(--espaco-3); }
+  .paginas { display:flex; gap: var(--espaco-2); margin-top: var(--espaco-7); font: var(--corpo-sm); }
+  .paginas span { border:1px solid var(--linha-forte); padding: 8px 14px; } .paginas .sel { background: var(--noite); color: var(--sobre-noite); border-color: var(--noite); }
+  .migalhas { font: var(--corpo-sm); color: var(--tinta-suave); padding: var(--espaco-4) 0; }
+  .artigo { max-width: var(--coluna-texto); margin: 0 auto; padding-bottom: var(--espaco-8); display:grid; gap: var(--espaco-4); }
+  .artigo h2 { font: var(--titulo-1); margin: 0; } .artigo h3 { font: var(--titulo-3); margin: var(--espaco-3) 0 0; }
+  .artigo .ph.larga { aspect-ratio: 16/9; display:grid; place-items:center; }
+  .cta { background: var(--fundo-alt); padding: var(--espaco-6); display:grid; gap: var(--espaco-3); margin-top: var(--espaco-5); }
+  .cta h3 { margin: 0; }
+  .relacionados { display:flex; gap: var(--espaco-3); } .relacionados div { flex:1; font: var(--corpo-sm); } .relacionados .ph { aspect-ratio:1; padding:0; margin-bottom: 6px; }
+  .painel { display:grid; grid-template-columns: 190px 250px 1fr; min-height: 400px; border:1px solid var(--linha-forte); background: var(--superficie); font: var(--corpo-sm); }
+  .painel > div { border-right:1px solid var(--linha); padding: 12px; }
+  .painel h4 { margin: 0 0 10px; font: var(--titulo-4); font-size: 15px; }
+  .painel ul { margin:0; padding:0; } .painel li { list-style:none; padding: 7px 8px; }
+  .painel .sel { background: var(--fundo-alt); font-weight:600; }
+  .painel small { color: var(--tinta-suave); }
+  .campo { margin-bottom: 12px; } .campo b { display:block; font-size: 13px; margin-bottom: 4px; }
+  .campo span { display:block; border:1px solid var(--linha-forte); border-radius: var(--raio-1); padding: 8px; color: var(--tinta-suave); }
+  .campo .texto { min-height: 110px; }
+  .barra { display:flex; gap: 4px; margin-bottom: 4px; } .barra i { font-style:normal; border:1px solid var(--linha); padding: 2px 8px; font-size: 13px; }
+  .acoes { display:flex; gap: 8px; margin-top: 8px; align-items:center; }
+  .pub { display:inline-block; padding: 9px 16px; background: var(--indigo); color: var(--sobre-noite); font: var(--botao); font-size: 14px; }
+  .sec2 { display:inline-block; padding: 8px 14px; border:1px solid var(--linha-forte); font: var(--botao); font-size: 14px; }
+  table { border-collapse: collapse; width: 100%; font: var(--corpo-sm); } td, th { border:1px solid var(--linha); padding: 6px 8px; text-align:left; vertical-align: top; }
+  @media (max-width: 800px) { .painel { grid-template-columns: 1fr; } .relacionados { flex-wrap: wrap; } }
+</style></head><body><div class="doc">
+
+<header><h1>Esboço 33 — Blog</h1>
+<p class="estado">Para aprovação · 2026-12-16 · D-060 · P-53. O site atual não tem blog: todos os textos das páginas do blog e do painel são <b>propostas</b>. Os artigos em si são escritos pela cliente.</p>
+<p class="legenda-origens"><span><span class="o a">A</span> aprovado (D-011, D-060)</span><span><span class="o p">P</span> proposta</span></p></header>
+
+<section class="bloco"><h3>1. Menu e rodapé</h3>
+<div class="quadro"><div class="topo">
+  <span class="logo">GALERIAS IMPACTO</span>
+  <span>Produtos ▾ <span class="o a">A</span></span><span>Por medida ▾</span><span>Inspiração</span><span>Projetos</span>
+  <span class="novo">Blog <span class="o a">A</span></span>
+  <span>A loja ▾</span>
+  <span class="dir"><span>🔍 Procurar…</span><span>♡ Orçamento</span><span>[Marcar visita]</span></span>
+</div></div>
+<p class="nota" style="margin-top:8px"><b>Posição <span class="o p">P</span>:</b> entre "Projetos" e "A loja" — fica junto dos outros conteúdos de inspiração e antes do que é institucional. No telemóvel, entra na mesma ordem no menu aberto.<br>
+<b>Rodapé <span class="o p">P</span>:</b> "Blog" na coluna "A loja", a seguir a "Inspiração". <b>Mapa do site:</b> <code>/blog</code> e <code>/blog/nome-do-artigo</code>.</p></section>
+
+<h2 class="pagina-titulo">/blog — lista de artigos</h2>
+<section class="bloco"><div class="quadro">
+<div class="heroi-curto"><div class="contentor">
+  <div class="sobre" style="color:var(--laranja)">Blog <span class="o a">A</span></div>
+  <h2>Ideias para a sua casa <span class="o p">P</span></h2>
+  <p>Conselhos para escolher, combinar e cuidar dos móveis, da equipa da Galerias Impacto. <span class="o p">P</span></p>
+</div></div>
+<div class="sec"><div class="contentor">
+  <div class="grelha">
+    <div class="cartao"><div class="ph">foto de capa</div><span class="data">12 de dezembro de 2026</span><h4>Título do artigo escrito pela cliente</h4><p>Resumo do artigo, em duas ou três linhas, também escrito no painel.</p><span class="ler">Ler artigo → <span class="o p">P</span></span></div>
+    <div class="cartao"><div class="ph">foto de capa</div><span class="data">3 de dezembro de 2026</span><h4>Título do artigo</h4><p>Resumo do artigo.</p><span class="ler">Ler artigo →</span></div>
+    <div class="cartao"><div class="ph">foto de capa</div><span class="data">20 de novembro de 2026</span><h4>Título do artigo</h4><p>Resumo do artigo.</p><span class="ler">Ler artigo →</span></div>
+  </div>
+  <div class="paginas"><span class="sel">1</span><span>2</span><span>Seguinte →</span></div>
+</div></div>
+</div>
+<p class="nota" style="margin-top:8px">Mais recentes primeiro, 12 por página (páginas em <code>/blog/2</code>, …). Sem botão laranja nesta página: o pedido de orçamento já está no menu. Sem categorias de artigos no lançamento (ver pergunta 2).</p></section>
+
+<h2 class="pagina-titulo">/blog/nome-do-artigo — página de artigo</h2>
+<section class="bloco"><div class="quadro"><div class="contentor">
+<nav class="migalhas">Início › Blog › Título do artigo</nav>
+<article class="artigo">
+  <span class="data" style="font:var(--legenda);color:var(--tinta-suave)">12 de dezembro de 2026</span>
+  <h2>Título do artigo escrito pela cliente</h2>
+  <div class="ph larga">foto de capa</div>
+  <p>Texto do artigo, numa coluna estreita (680 px) e letra de 18 px, como o resto do site, para ler com conforto.</p>
+  <h3>Subtítulo dentro do artigo</h3>
+  <p>Mais texto, com <b>negrito</b>, listas, ligações e fotos pelo meio, conforme a cliente escrever no painel.</p>
+  <div>
+    <h3 style="margin-bottom:var(--espaco-3)">Produtos deste artigo <span class="o p">P</span></h3>
+    <div class="relacionados"><div><div class="ph"></div>Sofá Luna</div><div><div class="ph"></div>Mesa de centro …</div><div><div class="ph"></div>Cadeirão …</div></div>
+  </div>
+  <div class="cta">
+    <h3>Quer ver estas ideias ao vivo? <span class="o p">P</span></h3>
+    <p>Visite a nossa loja e fale connosco: ajudamos a escolher o que fica melhor na sua casa. <span class="o p">P</span></p>
+    <div><span class="btn btn--laranja">Marcar visita <span class="o a">A</span></span></div>
+  </div>
+  <div>
+    <h3 style="margin-bottom:var(--espaco-3)">Outros artigos <span class="o p">P</span></h3>
+    <p class="nota">Os 3 artigos mais recentes (sem o atual), com o mesmo cartão da lista.</p>
+  </div>
+</article>
+</div></div>
+<p class="nota" style="margin-top:8px">Um só botão laranja: "Marcar visita", no fim. "Produtos deste artigo" só aparece se a cliente os escolher no painel. No Google: título e resumo do artigo, foto de capa nas partilhas (Facebook, WhatsApp) e dados estruturados de artigo; entra no sitemap.</p></section>
+
+<h2 class="pagina-titulo">/admin — ecrã "Artigos"</h2>
+<section class="bloco">
+<div class="painel">
+<div><h4>Conteúdo</h4><ul><li>Produtos</li><li>Projetos realizados</li><li>Testemunhos</li><li class="sel">Artigos <span class="o p">P</span></li><li>Textos do site</li></ul></div>
+<div><h4>Artigos</h4><p class="nota" style="margin:0 0 8px">[ + Novo artigo ] <span class="o p">P</span></p><ul><li class="sel">Título do artigo<br><small>Publicado · 12/12/2026</small></li><li>Outro artigo<br><small>Rascunho</small></li><li>…</li></ul></div>
+<div><h4>Título do artigo</h4>
+<div class="campo"><b>Título</b><span>Título do artigo escrito pela cliente</span></div>
+<div class="campo"><b>Data</b><span>12/12/2026 (hoje, por omissão)</span></div>
+<div class="campo"><b>Foto de capa</b><span>[ Escolher foto ] — reduzida a 1600 px antes do envio, como os produtos</span></div>
+<div class="campo"><b>Resumo</b><span>Aparece na lista e no Google (até 160 carateres; contador ao lado)</span></div>
+<div class="campo"><b>Texto</b><div class="barra"><i>Subtítulo</i><i><b>N</b></i><i>Lista</i><i>Ligação</i><i>Foto</i></div><span class="texto">Editor simples com estes botões; sem cores nem tamanhos de letra, para o site ficar coerente.</span></div>
+<div class="campo"><b>Produtos deste artigo (opcional)</b><span>Procurar produto… — até 4</span></div>
+<div class="campo"><b>Estado</b><span>Rascunho / Publicado</span></div>
+<div class="acoes"><span class="sec2">Pré-visualizar</span><span class="sec2">Apagar artigo</span></div>
+</div></div>
+<p class="nota" style="margin-top:8px">O "Publicar" do topo do painel junta os artigos às outras alterações num só commit (D-058). Um rascunho fica guardado mas não aparece no site. O endereço cria-se a partir do título e não muda depois. Gravado em <code>src/conteudo/artigos.json</code> (texto em Markdown), fotos em <code>src/assets/artigos/</code>.</p></section>
+
+<section class="bloco"><h3>2. Perguntas para o Celso</h3>
+<p class="pergunta"><b>1.</b> "Blog" entre "Projetos" e "A loja" — ou outra posição?</p>
+<p class="pergunta"><b>2.</b> Categorias de artigos (p. ex. "Sono", "Decoração", "Cuidados")? Proposta: não no lançamento; acrescentam-se quando houver mais de ~10 artigos.</p>
+<p class="pergunta"><b>3.</b> "Produtos deste artigo" no fim do artigo: sim ou não? (Mais trabalho no painel, mas leva o leitor ao catálogo.)</p>
+<p class="pergunta"><b>4.</b> Mostrar os 3 artigos mais recentes na homepage? Proposta: não por agora (a homepage já foi aprovada sem isso, P-02).</p>
+<p class="pergunta"><b>5.</b> Quantos artigos no lançamento e quem escreve os primeiros (a cliente, ou a LT a partir de temas da cliente)?</p></section>
+
+<section class="bloco"><h3>3. O que faço (LT), depois de aprovado</h3>
+<table>
+<tr><th>Onde</th><th>O quê</th></tr>
+<tr><td>Navegação</td><td>"Blog" em <code>menuPrincipal</code> e no rodapé (<code>navegacao.ts</code>), <code>navegacao.md</code> e a spec.</td></tr>
+<tr><td>Páginas</td><td><code>src/pages/blog/[...pagina].astro</code> (lista) e <code>src/pages/blog/[slug].astro</code> (artigo), a ler <code>src/conteudo/artigos.json</code>.</td></tr>
+<tr><td>Painel</td><td>Ecrã "Artigos" e validação em <code>api/admin/</code> (só grava em <code>artigos.json</code> e na pasta das fotos dos artigos).</td></tr>
+<tr><td>Verificação</td><td><code>npm run verificar</code> nas duas páginas, com 2 artigos de exemplo marcados como rascunho (não aparecem no site).</td></tr>
+</table></section>
+
+</div></body></html>
