@@ -37,7 +37,7 @@ const servicos = [
     <ul class="servicos__grelha">
       {servicos.map((s, i) => (
         <li class="servico" data-entrada style={`--atraso: ${i * 80}ms`}>
-          <Icone nome={s.icone} tamanho={32} />
+          <span class="servico__icone"><Icone nome={s.icone} tamanho={30} /></span>
           <h2 class="servico__titulo">{s.titulo}</h2>
           <p class="servico__texto">{s.texto}</p>
           {'nota' in s && <p class="servico__nota">{s.nota}</p>}
@@ -72,8 +72,22 @@ const servicos = [
     gap: var(--espaco-2);
   }
 
+  /* Ícone num círculo pêssego (esboço 42, D-071) */
+  .servico__icone {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: var(--raio-pilula);
+    background: var(--laranja-suave);
+    color: var(--laranja-texto);
+  }
+
+  .servico__icone :global(.icone) {
+    stroke-width: 1.5;
+  }
+
   /* Laranja nos pormenores (D-017; o moodboard prevalece sobre o índigo do manual) */
-  .servico :global(.icone),
   .servicos__mais :global(.icone) {
     color: var(--laranja);
   }

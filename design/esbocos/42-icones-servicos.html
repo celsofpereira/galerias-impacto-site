@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-PT" data-theme="light"><head><meta charset="utf-8"><title>Esboço 42 — Ícones da faixa de serviços</title>
+<link rel="stylesheet" href="esboco.css">
+<style>
+  .faixa { background: var(--fundo-alt); padding: 48px 40px; }
+  .grelha { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; }
+  .servico { display: grid; align-content: start; gap: 8px; }
+  .servico h4 { margin: 8px 0 0; font: var(--titulo-4); }
+  .servico p { margin: 0; font: var(--corpo-sm); color: var(--tinta-suave); }
+  svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+
+  .hoje svg { width: 32px; height: 32px; stroke-width: 1.75; color: var(--laranja); }
+
+  /* A · Traço fino, maior */
+  .a svg { width: 44px; height: 44px; stroke-width: 1.25; color: var(--laranja); }
+
+  /* B · Círculo pêssego */
+  .b .ic { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--laranja-suave); color: var(--laranja-texto); }
+  .b svg { width: 30px; height: 30px; stroke-width: 1.5; }
+
+  /* C · Quadrado azul-noite */
+  .c .ic { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 6px; /* permitido: raio-botao da D-069 */ background: var(--noite); color: var(--laranja); }
+  .c svg { width: 28px; height: 28px; stroke-width: 1.5; }
+
+  /* D · Números */
+  .d .num { font: 300 44px/1 var(--fonte); color: var(--laranja); letter-spacing: -.02em; }
+  .d .servico { border-top: 1px solid var(--linha-forte); padding-top: 20px; }
+</style></head>
+<body><div class="doc">
+
+<header>
+  <h1>Esboço 42 — Ícones da faixa de serviços</h1>
+  <p class="estado">Para aprovação · 2026-12-16 · Pedido do Celso: "estes ícones também estão feios" (faixa de serviços da página inicial). Os textos não mudam (vêm de /transporte-montagem do site atual). Em A, B e C os quatro ícones são redesenhados: prancheta, carrinha, chave inglesa e escudo com visto, mais simples e com cantos arredondados.</p>
+</header>
+
+<section class="bloco"><h3>Hoje</h3><div class="faixa hoje" data-v="hoje"></div></section>
+
+<section class="bloco"><h3>A · Traço fino</h3>
+  <p class="nota">Ícones novos, maiores e com traço mais fino, a laranja e sem fundo. Leve, no espírito dos botões novos.</p>
+  <div class="faixa a" data-v="novo"></div></section>
+
+<section class="bloco"><h3>B · Círculo pêssego</h3>
+  <p class="nota">Ícone novo dentro de um círculo laranja-suave, com o traço em laranja escuro. Mais presença, ainda suave.</p>
+  <div class="faixa b" data-v="novo"></div></section>
+
+<section class="bloco"><h3>C · Quadrado azul-noite</h3>
+  <p class="nota">Ícone laranja num quadrado azul-noite com os cantos de 6 px dos botões. Liga a faixa ao cabeçalho e ao rodapé.</p>
+  <div class="faixa c" data-v="novo"></div></section>
+
+<section class="bloco"><h3>D · Sem ícones</h3>
+  <p class="nota">Sem desenhos: número fino a laranja (01 a 04) e uma linha por cima de cada serviço. O mais editorial.</p>
+  <div class="faixa d" data-v="num"></div></section>
+
+</div>
+<script>
+  const antigos = {
+    orc: '<path d="M9 4h6v3H9zM7 5.5H5V21h14V5.5h-2M8.5 11h7M8.5 15h7"/>',
+    ent: '<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm10 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/>',
+    mon: '<path d="M14.5 5.5a4 4 0 0 0 4.9 4.9L21 12l-9 9-3-3 9-9-1.6-1.6M3 21l4-4"/>',
+    ass: '<path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Zm-3.5 9 2.5 2.5 4.5-5"/>',
+  };
+  const novos = {
+    orc: '<rect x="8" y="2.5" width="8" height="4" rx="1"/><path d="M16 4.5h2a2 2 0 0 1 2 2V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2h2M9 12h6M9 16.5h4"/>',
+    ent: '<path d="M14 17.5V6a1.5 1.5 0 0 0-1.5-1.5h-9A1.5 1.5 0 0 0 2 6v10.5a1 1 0 0 0 1 1h1.5M14 17.5H9.5M14 8.5h3.6a1 1 0 0 1 .8.4l3.4 4.3a1 1 0 0 1 .2.6v2.7a1 1 0 0 1-1 1h-1"/><circle cx="7" cy="17.5" r="2.25"/><circle cx="17" cy="17.5" r="2.25"/>',
+    mon: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/>',
+    ass: '<path d="M12 21.5s7.5-3.2 7.5-9.5V5.5L12 2.5l-7.5 3V12c0 6.3 7.5 9.5 7.5 9.5Z"/><path d="m9 12 2.2 2.2L15.5 10"/>',
+  };
+  const servicos = [
+    ['orc', 'Orçamentos grátis', 'Fornecemos orçamentos para todos os nossos produtos, incluindo a respetiva entrega, montagem e assistência técnica.'],
+    ['ent', 'Entregas grátis', 'A entrega e montagem dos artigos é grátis num raio de 30 km a partir da nossa loja.'],
+    ['mon', 'Montagem grátis', 'Técnicos especializados garantem a montagem da sua mobília em perfeitas condições sem custos adicionais.'],
+    ['ass', 'Assistência grátis', 'Resolvemos o seu problema gratuitamente* durante os primeiros 2 anos.'],
+  ];
+  document.querySelectorAll('.faixa').forEach((f) => {
+    const v = f.dataset.v;
+    f.innerHTML = '<div class="grelha">' + servicos.map(([k, t, x], i) => {
+      const svg = `<svg viewBox="0 0 24 24">${(v === 'hoje' ? antigos : novos)[k]}</svg>`;
+      const topo = v === 'num' ? `<span class="num">0${i + 1}</span>` : (f.classList.contains('b') || f.classList.contains('c') ? `<span class="ic">${svg}</span>` : svg);
+      return `<div class="servico">${topo}<h4>${t}</h4><p>${x}</p></div>`;
+    }).join('') + '</div>';
+  });
+</script>
+</body></html>

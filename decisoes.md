@@ -5,6 +5,13 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-071 · 2026-12-16 · Faixa de serviços: ícones redesenhados num círculo pêssego (esboço 42)
+**Decisão do Celso:** "estes ícones também estão feios" (faixa de serviços da página inicial). No [esboço 42](design/esbocos/42-icones-servicos.html): versão B.
+- **Ícones novos** de orçamento (prancheta), entrega (carrinha), montagem (chave inglesa) e assistência (escudo com visto), mais simples e de cantos arredondados. Mudam em todo o site (cabeçalho, página de serviços, página de produto), porque vêm todos do `Icone.astro`.
+- **Na faixa de serviços:** cada ícone fica num círculo `laranja-suave` de 64 px, com traço de 1,5 em `laranja-texto`. Os textos não mudam.
+
+---
+
 ### D-070 · 2026-12-16 · Cabeçalho: pesquisa em linha, orçamento só com ícone e destaque laranja (esboço 41)
 **Decisão do Celso:** "isto pode ficar mais elegante" (pesquisa, Orçamento e Marcar visita). No [esboço 41](design/esbocos/41-acoes-do-cabecalho.html): versão C, "tirar a palavra orçamento", ícones laranja e destaque "ao passar o rato".
 - **Pesquisa:** sem a caixa branca; só a lupa, o texto e uma linha fina por baixo, que fica laranja ao passar o rato ou ao escrever.
