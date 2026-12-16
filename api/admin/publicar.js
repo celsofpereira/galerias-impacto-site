@@ -1,10 +1,11 @@
 // POST /api/admin/publicar → grava as alterações num só commit no GitHub; a Vercel reconstrói o site. D-057.
 // Corpo: { versao, alteracoes: { produtos?, projetos?, testemunhos?, textos?, artigos? }, fotos: [{ caminho, blob }] }
 // `versao` é o commit que o painel leu: se alguém publicou entretanto os mesmos ficheiros, recusa (409).
-import { CAMINHOS, RAMO, caminhoFotoValido, corpo, estadoAtual, ficheirosDe, github, origemValida, responder, sessao, validar } from './_lib.js';
+import { CAMINHOS, RAMO, caminhoFotoValido, corpo, estadoAtual, ficheirosDe, github, lerJson, origemValida, responder, sessao, validar } from './_lib.js';
+import { avisarIndexNow, caminhosAlterados } from './_indexnow.js';
 
 const SHA = /^[0-9a-f]{40}$/;
-const NOMES = { produtos: 'produtos', projetos: 'projetos', testemunhos: 'testemunhos', textos: 'textos', artigos: 'artigos do blog' };
+const NOMES = { produtos: 'produtos', projetos: 'projetos', testemunhos: 'testemunhos', textos: 'textos', artigos: 'artigos do blog', perguntas: 'perguntas frequentes' };
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return responder(res, 405, { erro: 'Método não permitido' });
@@ -38,9 +39,11 @@ export default async function handler(req, res) {
 
     const erros = [];
     const ficheiros = {};
+    const validados = {};
     for (const n of nomes) {
       const r = validar[n](alteracoes[n], existe);
       erros.push(...r.erros);
+      validados[n] = r.dados;
       ficheiros[CAMINHOS[n]] = JSON.stringify(r.dados, null, 2) + '\n';
     }
     if (erros.length) return responder(res, 400, { erro: 'Há campos por corrigir.', detalhes: erros.slice(0, 20) });
@@ -72,6 +75,19 @@ export default async function handler(req, res) {
     } catch (e) {
       if (e.estado === 422) return responder(res, 409, { erro: 'Outra pessoa publicou alterações entretanto. Recarregue o painel e repita.' });
       throw e;
+    }
+
+    // IndexNow (D-068): avisa o Bing das páginas que mudaram. Se falhar, a publicação já está feita.
+    try {
+      const caminhos = [];
+      for (const n of nomes) {
+        const sha = atual.ficheiros.get(CAMINHOS[n]);
+        const antes = sha ? await lerJson(sha) : undefined;
+        caminhos.push(...caminhosAlterados(n, antes, validados[n]));
+      }
+      console.log(await avisarIndexNow(caminhos));
+    } catch (e) {
+      console.error('IndexNow:', e);
     }
     return responder(res, 200, { versao: commit.sha });
   } catch (e) {

@@ -49,6 +49,12 @@ if (!painel.categorias().projetos.length || painel.categorias().projetos.some((i
   erros.push('api/admin/_lib.js  O painel não lê bem os tipos de projeto de src/data/projetos.ts');
 }
 
+// IndexNow (D-068): a chave do painel tem de estar em public/<chave>.txt, que é onde o Bing a vai ler.
+const { CHAVE } = await import('../api/admin/_indexnow.js');
+let ficheiroChave = '';
+try { ficheiroChave = readFileSync(`public/${CHAVE}.txt`, 'utf8').trim(); } catch {}
+if (ficheiroChave !== CHAVE) erros.push(`public/${CHAVE}.txt  Falta o ficheiro da chave do IndexNow, ou não tem a chave de api/admin/_indexnow.js`);
+
 if (erros.length) {
   console.error(`Regras do projeto: ${erros.length} problema(s)\n\n${erros.join('\n')}`);
   process.exit(1);

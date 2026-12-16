@@ -5,6 +5,15 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-068 · 2026-12-16 · Painel: IndexNow a cada publicação (completa D-067)
+**Decisão do Celso:** juntar o Bing e o IndexNow ao lançamento (P-43) e construir já o IndexNow no painel. O ChatGPT pesquisa sobretudo no índice do Bing; o IndexNow avisa o Bing (e Yandex, Seznam, Naver) das páginas mudadas sem esperar que as visite.
+- Depois de cada "Publicar", `api/admin/publicar.js` compara o conteúdo antigo com o novo e avisa `api.indexnow.org` só das páginas que mudaram: produto (e a sua categoria e subcategoria), artigo publicado (e `/blog`), `/projetos`, a página inicial (testemunhos, topo, aviso), `/contactos` (horário), `/sobre` e `/perguntas-frequentes`. Rascunhos não contam.
+- A chave está em `api/admin/_indexnow.js` e no ficheiro `public/<chave>.txt`, onde o IndexNow a confirma (o `check` verifica que batem certo). Não é secreta.
+- Só avisa quando esse ficheiro responde em www.galeriasimpacto.com, ou seja, depois do lançamento; antes disso não faz nada. Se o aviso falhar, a publicação fica feita na mesma; o resultado fica nos registos da função na Vercel.
+- Sem texto novo no painel: a loja não vê diferença.
+
+---
+
 ### D-067 · 2026-12-16 · Meta Pixel com barra de cookies, SEO e IA (esboço 39; altera a D-038)
 **Decisão do Celso:** o site precisa de pixel, SEO e IA. Aprovado o [esboço 39](design/esbocos/39-pixel-seo-ia.html): a barra "Aprovo", os eventos "Aprovo", o horário "Escrito à parte" e "Aprovo todos" os textos; o texto da barra passou à versão curta ("é só aceitar os cookies, podes ver exemplos noutros sites").
 - **Meta Pixel** só depois de "Aceitar" numa **barra de cookies** no fundo do ecrã: "Este site usa cookies para melhorar a sua experiência. Política de Cookies", com "Recusar" e "Aceitar" iguais (azuis, sem laranja). A escolha fica 6 meses; "Preferências de cookies" no rodapé volta a abri-la. Substitui o "sem barra de cookies" da D-038.
