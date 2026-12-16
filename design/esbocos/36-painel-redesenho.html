@@ -87,7 +87,9 @@
   /* Entrada */
   .entrada { display: grid; grid-template-columns: 1fr 1fr; min-height: 560px; background: var(--fundo); }
   .entrada .imagem { position: relative; background: var(--noite); }
-  .entrada .imagem img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .85; }
+  .entrada .imagem img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .entrada .imagem::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, color-mix(in srgb, var(--noite) 75%, transparent)); }
+  .entrada .imagem p { z-index: 1; }
   .entrada .imagem p { position: absolute; left: var(--espaco-6); bottom: var(--espaco-6); right: var(--espaco-6); color: var(--sobre-noite); font: var(--titulo-3); text-shadow: 0 2px 12px rgba(0,0,0,.5); } /* permitido: sombra do texto sobre a foto */
   .entrada .form { display: grid; align-content: center; justify-items: start; gap: var(--espaco-4); padding: var(--espaco-7); max-width: 420px; }
   .entrada .form img { width: 170px; }
@@ -147,10 +149,10 @@
 <!-- 1. Entrada -->
 <section class="bloco">
   <h3>1. Entrada</h3>
-  <p class="nota">Foto de um projeto da loja à esquerda; à direita, o logótipo e o formulário. "Mostrar" deixa ver a palavra-passe escrita (ajuda quem escreve devagar). No telemóvel, a foto desaparece.</p>
+  <p class="nota">Foto de cozinha (uma das fotos do herói da página inicial) à esquerda; à direita, o logótipo e o formulário. "Mostrar" deixa ver a palavra-passe escrita (ajuda quem escreve devagar). No telemóvel, a foto desaparece.</p>
   <div class="ecra">
     <div class="entrada">
-      <div class="imagem"><img src="../../src/assets/projetos/projeto-37.jpg" alt=""><p>Painel da loja <span class="o p">P</span></p></div>
+      <div class="imagem"><img src="../../src/assets/heroi/heroi-02-cozinha.jpg" alt="" style="object-position:40% 50%"><p>Painel da loja <span class="o p">P</span></p></div>
       <div class="form">
         <img src="../../public/img/logo.png" alt="Galerias Impacto">
         <h2>Entrar no painel <span class="o p">P</span></h2>
