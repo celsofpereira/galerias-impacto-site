@@ -11,6 +11,8 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 - **Orçamento:** só o ícone com o número de produtos; o nome fica para os leitores de ecrã.
 - **Ícones** de pesquisa, telefone e orçamento sempre em laranja (no telemóvel também; o menu fica branco).
 - **Ao passar o rato:** o ícone do orçamento e o "Marcar visita" (texto e contorno) ficam laranja, sem fundo. O botão usa a letra 500 da D-069.
+- **Sobretítulos a laranja** ("esta frase pode ficar laranja"; altera a cor da D-069): `laranja` sobre fotos e fundos escuros, `laranja-texto` sobre fundos claros. Continuam sem traço e sem maiúsculas.
+- **Pesquisa sem o retângulo de foco:** ao clicar, a linha de baixo fica laranja e com 2 px.
 
 ---
 
