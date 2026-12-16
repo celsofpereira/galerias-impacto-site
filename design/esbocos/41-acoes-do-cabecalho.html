@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-PT" data-theme="light"><head><meta charset="utf-8"><title>Esboço 41 — Ações do cabeçalho</title>
+<link rel="stylesheet" href="esboco.css">
+<style>
+  .faixa { position: relative; height: 112px; overflow: hidden; color: var(--sobre-noite); display: flex; align-items: center; justify-content: flex-end; padding: 0 40px; gap: 14px; }
+  .faixa.foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; }
+  .faixa.foto::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--noite) 80%, transparent), color-mix(in srgb, var(--noite) 35%, transparent)); }
+  .faixa.noite { background: var(--noite); }
+  .faixa > * { position: relative; }
+  .faixa .rot { position: absolute; left: 40px; top: 12px; font: var(--legenda); opacity: .7; }
+  svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .bt { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 24px; font: 500 16px/1 var(--fonte); border: 1px solid color-mix(in srgb, var(--sobre-noite) 55%, transparent); border-radius: 6px; } /* permitido: raio-botao da D-069 */
+  .orc { display: inline-flex; align-items: center; gap: 8px; font: 500 16px/1 var(--fonte); position: relative; }
+  .cont { position: absolute; top: -8px; left: 12px; min-width: 18px; padding: 0 4px; font: 700 12px/18px var(--fonte); text-align: center; color: var(--sobre-laranja); background: var(--laranja); border-radius: 999px; }
+
+  /* Hoje */
+  .hoje .pq { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 12px; width: 220px; background: var(--superficie); color: var(--tinta-suave); border-radius: var(--raio-1); font: var(--corpo-sm); }
+  .hoje .orc { font-weight: 600; font-size: 17px; }
+  .hoje .bt { border-width: 2px; border-color: var(--sobre-noite); border-radius: 0; font-weight: 600; font-size: 17px; }
+
+  /* A · Vidro */
+  .a .pq { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px; width: 230px; border-radius: 6px; /* permitido: raio-botao */ background: color-mix(in srgb, var(--sobre-noite) 12%, transparent); border: 1px solid color-mix(in srgb, var(--sobre-noite) 25%, transparent); color: color-mix(in srgb, var(--sobre-noite) 75%, transparent); font: 400 15px/1 var(--fonte); backdrop-filter: blur(8px); }
+  .a .sep { width: 1px; height: 24px; background: color-mix(in srgb, var(--sobre-noite) 30%, transparent); margin: 0 6px; }
+
+  /* B · Só ícones */
+  .b .ic { display: inline-grid; place-items: center; width: 44px; height: 44px; position: relative; }
+  .b .ic .cont { top: 2px; left: 26px; }
+  .b .sep { width: 1px; height: 24px; background: color-mix(in srgb, var(--sobre-noite) 30%, transparent); margin: 0 10px; }
+
+  /* C · Linha */
+  .c .pq { display: inline-flex; align-items: center; gap: 10px; width: 210px; padding: 10px 2px; border-bottom: 1px solid color-mix(in srgb, var(--sobre-noite) 45%, transparent); color: color-mix(in srgb, var(--sobre-noite) 75%, transparent); font: 400 15px/1 var(--fonte); margin-right: 18px; }
+  .c .orc { margin-right: 10px; }
+
+  /* Ronda 2 */
+  .r2 { justify-content: space-between; }
+  .r2 .menu { display: flex; gap: 26px; font: 600 16px/1 var(--fonte); }
+  .r2 .dir { display: flex; align-items: center; gap: 16px; }
+  .r2 .pq { display: inline-flex; align-items: center; gap: 10px; width: 200px; padding: 10px 2px; border-bottom: 1px solid color-mix(in srgb, currentColor 45%, transparent); font: 400 15px/1 var(--fonte); opacity: .85; }
+  .r2 .ic { display: inline-grid; place-items: center; width: 44px; height: 44px; position: relative; }
+  .r2 .ic .cont { top: 2px; left: 26px; }
+  .r2 .rot { top: 8px; }
+  .v1 { display: inline-flex; align-items: center; gap: 10px; padding: 8px 0; font: 500 16px/1 var(--fonte); border-bottom: 1px solid currentColor; }
+  .v2 { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 22px; font: 500 15px/1 var(--fonte); color: var(--noite); background: var(--sobre-noite); border-radius: 6px; } /* permitido: raio-botao */
+  .v3 { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 22px; font: 500 15px/1 var(--fonte); border-radius: 6px; /* permitido: raio-botao */ background: color-mix(in srgb, var(--sobre-noite) 14%, transparent); backdrop-filter: blur(8px); }
+  .creme { color: var(--laranja-suave); }
+  .misto .ic, .misto .pq svg { color: var(--laranja); }
+</style></head>
+<body><div class="doc">
+
+<header>
+  <h1>Esboço 41 — Ações do cabeçalho</h1>
+  <p class="estado">Para aprovação · 2026-12-16 · Pedido do Celso: "isto pode ficar mais elegante" (caixa de pesquisa, Orçamento e Marcar visita, à direita do menu). Cada versão sobre a foto (página inicial) e sobre o azul-noite (outras páginas). Os textos não mudam. Nos ecrãs médios, a pesquisa já passa a ícone; no telemóvel nada muda.</p>
+</header>
+
+<section class="bloco">
+  <h3>Hoje</h3>
+  <div class="faixa foto hoje"><img src="../../src/assets/heroi/heroi-02-cozinha.jpg" alt=""><span class="rot">sobre a foto</span>
+    <span class="pq"><svg viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm5-2 4 4"/></svg>Procurar móveis…</span>
+    <span class="orc"><svg viewBox="0 0 24 24"><path d="M9 4h6v3H9zM7 5.5H5V21h14V5.5h-2M8.5 11h7M8.5 15h7"/></svg>Orçamento</span>
+    <span class="bt">Marcar visita →</span>
+  </div>
+</section>
+
+<section class="bloco">
+  <h3>A · Vidro</h3>
+  <p class="nota">A caixa branca passa a vidro escuro translúcido, com os mesmos cantos suaves dos botões; texto claro. Uma linha fina separa a pesquisa do resto. "Orçamento" em letra 500, como o menu.</p>
+  <div class="faixa foto a"><img src="../../src/assets/heroi/heroi-02-cozinha.jpg" alt=""><span class="rot">sobre a foto</span>
+    <span class="pq"><svg viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm5-2 4 4"/></svg>Procurar móveis…</span>
+    <span class="sep"></span>
+    <span class="orc"><svg viewBox="0 0 24 24"><path d="M9 4h6v3H9zM7 5.5H5V21h14V5.5h-2M8.5 11h7M8.5 15h7"/></svg>Orçamento<span class="cont">2</span></span>
+    <span class="bt">Marcar visita →</span>
+  </div>
+  <div class="faixa noite a"><span class="rot">sobre o azul-noite</span>
+    <span class="pq"><svg viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm5-2 4 4"/></svg>Procurar móveis…</span>
+    <span class="sep"></span>
+    <span class="orc"><svg viewBox="0 0 24 24"><path d="M9 4h6v3H9zM7 5.5H5V21h14V5.5h-2M8.5 11h7M8.5 15h7"/></svg>Orçamento<span class="cont">2</span></span>
+    <span class="bt">Marcar visita →</span>
+  </div>
+</section>
+
+<section class="bloco">
+  <h3>B · Só ícones</h3>
+  <p class="nota">O mais limpo: lupa e ícone do orçamento (com o número de produtos), uma linha fina e o botão. A lupa abre a caixa de pesquisa por cima do menu, com as mesmas sugestões de hoje. "Orçamento" continua escrito para os leitores de ecrã.</p>
+  <div class="faixa foto b"><img src="../../src/assets/heroi/heroi-02-cozinha.jpg" alt=""><span class="rot">sobre a foto</span>
+    <span class="ic"><svg viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm5-2 4 4"/></svg></span>
+    <span class="ic"><svg viewBox="0 0 24 24"><path d="M9 4h6v3H9zM7 5.5H5V21h14V5.5h-2M8.5 11h7M8.5 15h7"/></svg><span class="cont">2</span></span>
+    <span class="sep"></span>
+    <span class="bt">Marcar visita →</span>
+  </div>
+  <div class="faixa noite b"><span class="rot">sobre o azul-noite</span>
+    <span class="ic"><svg viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm5-2 4 4"/></svg></span>
+    <span class="ic"><svg viewBox="0 0 24 24"><path d="M9 4h6v3H9zM7 5.5H5V21h14V5.5h-2M8.5 11h7M8.5 15h7"/></svg><span class="cont">2</span></span>
+    <span class="sep"></span>
+    <span class="bt">Marcar visita →</span>
+  </div>
+</section>
+
+<section class="bloco">
+  <h3>C · Linha</h3>
+  <p class="nota">A pesquisa perde a caixa e fica só com uma linha fina por baixo, como num formulário de revista. "Orçamento" em letra 500.</p>
+  <div class="faixa foto c"><img src="../../src/assets/heroi/heroi-02-cozinha.jpg" alt=""><span class="rot">sobre a foto</span>
+    <span class="pq"><svg viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm5-2 4 4"/></svg>Procurar móveis…</span>
+    <span class="orc"><svg viewBox="0 0 24 24"><path d="M9 4h6v3H9zM7 5.5H5V21h14V5.5h-2M8.5 11h7M8.5 15h7"/></svg>Orçamento<span class="cont">2</span></span>
+    <span class="bt">Marcar visita →</span>
+  </div>
+  <div class="faixa noite c"><span class="rot">sobre o azul-noite</span>
+    <span class="pq"><svg viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm5-2 4 4"/></svg>Procurar móveis…</span>
+    <span class="orc"><svg viewBox="0 0 24 24"><path d="M9 4h6v3H9zM7 5.5H5V21h14V5.5h-2M8.5 11h7M8.5 15h7"/></svg>Orçamento<span class="cont">2</span></span>
+    <span class="bt">Marcar visita →</span>
+  </div>
+</section>
+
+<section class="bloco">
+  <h3>Ronda 2 · C sem a palavra "Orçamento"</h3>
+  <p class="nota">Pesquisa só com a linha fina; o orçamento passa a ícone com o número de produtos (o nome continua para os leitores de ecrã). Duas escolhas à parte: o botão "Marcar visita" e a cor do texto sobre a foto.</p>
+</section>
+
+<section class="bloco">
+  <h3>"Marcar visita"</h3>
+  <p class="nota"><b>1 · Ligação:</b> sem caixa, sublinhado fino e seta, igual à pesquisa.</p>
+  <div class="faixa foto r2 "><img src="../../src/assets/heroi/heroi-02-cozinha.jpg" alt=""><span class="rot">1 · ligação</span>
+    <span class="menu"><span>Produtos</span><span>Por medida</span><span>Inspiração</span><span>Projetos</span><span>Blog</span><span>A loja</span></span>
+    <span class="dir"><span class="pq"><svg viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm5-2 4 4"/></svg>Procurar móveis…</span>
+      <span class="ic" aria-label="Orçamento"><svg viewBox="0 0 24 24"><path d="M9 4h6v3H9zM7 5.5H5V21h14V5.5h-2M8.5 11h7M8.5 15h7"/></svg><span class="cont">2</span></span>
+      <span class="v1">Marcar visita →</span></span>
+  </div>
+  <p class="nota" style="margin-top:var(--espaco-4)"><b>2 · Claro cheio:</b> botão pequeno branco com letra azul-noite; destaca-se sem pesar.</p>
+  <div class="faixa foto r2 "><img src="../../src/assets/heroi/heroi-02-cozinha.jpg" alt=""><span class="rot">2 · claro cheio</span>
+    <span class="menu"><span>Produtos</span><span>Por medida</span><span>Inspiração</span><span>Projetos</span><span>Blog</span><span>A loja</span></span>
+    <span class="dir"><span class="pq"><svg viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm5-2 4 4"/></svg>Procurar móveis…</span>
+      <span class="ic" aria-label="Orçamento"><svg viewBox="0 0 24 24"><path d="M9 4h6v3H9zM7 5.5H5V21h14V5.5h-2M8.5 11h7M8.5 15h7"/></svg><span class="cont">2</span></span>
+      <span class="v2">Marcar visita</span></span>
+  </div>
+  <p class="nota" style="margin-top:var(--espaco-4)"><b>3 · Vidro:</b> sem contorno, fundo translúcido.</p>
+  <div class="faixa foto r2 "><img src="../../src/assets/heroi/heroi-02-cozinha.jpg" alt=""><span class="rot">3 · vidro</span>
+    <span class="menu"><span>Produtos</span><span>Por medida</span><span>Inspiração</span><span>Projetos</span><span>Blog</span><span>A loja</span></span>
+    <span class="dir"><span class="pq"><svg viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm5-2 4 4"/></svg>Procurar móveis…</span>
+      <span class="ic" aria-label="Orçamento"><svg viewBox="0 0 24 24"><path d="M9 4h6v3H9zM7 5.5H5V21h14V5.5h-2M8.5 11h7M8.5 15h7"/></svg><span class="cont">2</span></span>
+      <span class="v3">Marcar visita</span></span>
+  </div>
+</section>
+
+<section class="bloco">
+  <h3>Cor do texto sobre a foto (página inicial)</h3>
+  <p class="nota">Com o botão 2, para comparar. Nas outras páginas (fundo azul-noite) o texto fica branco.</p>
+  <div class="faixa foto r2 "><img src="../../src/assets/heroi/heroi-02-cozinha.jpg" alt=""><span class="rot">branco (hoje)</span>
+    <span class="menu"><span>Produtos</span><span>Por medida</span><span>Inspiração</span><span>Projetos</span><span>Blog</span><span>A loja</span></span>
+    <span class="dir"><span class="pq"><svg viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm5-2 4 4"/></svg>Procurar móveis…</span>
+      <span class="ic" aria-label="Orçamento"><svg viewBox="0 0 24 24"><path d="M9 4h6v3H9zM7 5.5H5V21h14V5.5h-2M8.5 11h7M8.5 15h7"/></svg><span class="cont">2</span></span>
+      <span class="v2">Marcar visita</span></span>
+  </div>
+  <div class="faixa foto r2 creme"><img src="../../src/assets/heroi/heroi-02-cozinha.jpg" alt=""><span class="rot">creme quente</span>
+    <span class="menu"><span>Produtos</span><span>Por medida</span><span>Inspiração</span><span>Projetos</span><span>Blog</span><span>A loja</span></span>
+    <span class="dir"><span class="pq"><svg viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm5-2 4 4"/></svg>Procurar móveis…</span>
+      <span class="ic" aria-label="Orçamento"><svg viewBox="0 0 24 24"><path d="M9 4h6v3H9zM7 5.5H5V21h14V5.5h-2M8.5 11h7M8.5 15h7"/></svg><span class="cont">2</span></span>
+      <span class="v2">Marcar visita</span></span>
+  </div>
+  <div class="faixa foto r2 misto"><img src="../../src/assets/heroi/heroi-02-cozinha.jpg" alt=""><span class="rot">branco com ícones laranja</span>
+    <span class="menu"><span>Produtos</span><span>Por medida</span><span>Inspiração</span><span>Projetos</span><span>Blog</span><span>A loja</span></span>
+    <span class="dir"><span class="pq"><svg viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm5-2 4 4"/></svg>Procurar móveis…</span>
+      <span class="ic" aria-label="Orçamento"><svg viewBox="0 0 24 24"><path d="M9 4h6v3H9zM7 5.5H5V21h14V5.5h-2M8.5 11h7M8.5 15h7"/></svg><span class="cont">2</span></span>
+      <span class="v2">Marcar visita</span></span>
+  </div>
+</section>
+
+<section class="bloco">
+  <h3>Para decidir</h3>
+  <ol class="decidir">
+    <li class="pergunta">"Marcar visita": 1 (ligação), 2 (claro cheio) ou 3 (vidro)?</li>
+    <li class="pergunta">Texto sobre a foto: branco, creme quente ou branco com ícones laranja?</li>
+  </ol>
+</section>
+
+</div></body></html>

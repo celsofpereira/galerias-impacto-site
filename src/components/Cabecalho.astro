@@ -831,24 +831,60 @@ const fotosMedida: Record<string, string | undefined> = {
     margin-left: auto;
   }
 
+  /* Pesquisa só com uma linha fina por baixo (esboço 41, D-070) */
   .pesquisa {
     display: none;
     align-items: center;
     gap: var(--espaco-2);
-    padding-inline: var(--espaco-3);
+    margin-right: var(--espaco-3);
+    padding-inline: 2px;
     min-height: var(--altura-botao);
-    background: var(--superficie);
-    color: var(--tinta-suave);
-    border-radius: var(--raio-1);
+    color: inherit;
+    border-bottom: 1px solid color-mix(in srgb, var(--sobre-noite) 45%, transparent);
+    transition: border-color var(--duracao-rapida) var(--easing);
+  }
+
+  .pesquisa:hover,
+  .pesquisa:focus-within {
+    border-bottom-color: var(--laranja);
   }
 
   .pesquisa input {
     width: 180px;
     font: var(--corpo-sm);
-    color: var(--tinta);
+    color: inherit;
     background: none;
     border: 0;
     outline: none;
+  }
+
+  .pesquisa input::placeholder {
+    color: color-mix(in srgb, var(--sobre-noite) 70%, transparent);
+  }
+
+  /* Ícones de ação em laranja; ao passar o rato, o resto também (D-070) */
+  .pesquisa :global(.icone),
+  .acoes > a.icone-botao :global(.icone),
+  .lista-orcamento :global(.icone) {
+    color: var(--laranja);
+  }
+
+  .lista-orcamento {
+    transition: color var(--duracao-rapida) var(--easing);
+  }
+
+  .lista-orcamento:hover {
+    color: var(--laranja);
+  }
+
+  .acoes .botao {
+    font-weight: 500;
+  }
+
+  .acoes .botao--contorno-claro:hover {
+    color: var(--laranja);
+    background: none;
+    border-color: var(--laranja);
   }
 
   .pesquisa:focus-within {
@@ -1079,14 +1115,6 @@ const fotosMedida: Record<string, string | undefined> = {
       display: none;
     }
 
-    .lista-orcamento__rotulo {
-      display: inline;
-      margin-left: var(--espaco-2); /* espaço para o contador, que fica sobre o ícone */
-    }
-
-    .lista-orcamento__contador {
-      left: 14px;
-    }
 
     .logo img {
       width: 140px;
@@ -1100,17 +1128,12 @@ const fotosMedida: Record<string, string | undefined> = {
   /* Ecrãs médios: com a letra maior (D-028) não cabe tudo; a pesquisa passa a ícone
      e o "Orçamento" fica só com o ícone e o contador. */
   @media (min-width: 1100px) and (max-width: 1439px) {
-    .pesquisa,
-    .lista-orcamento__rotulo {
+    .pesquisa {
       display: none;
     }
 
     .pesquisa-icone {
       display: inline-flex;
-    }
-
-    .lista-orcamento__contador {
-      left: 28px;
     }
 
     .cabecalho__in {
