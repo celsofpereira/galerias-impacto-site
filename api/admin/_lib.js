@@ -55,7 +55,10 @@ export const responder = (res, estado, dados) => {
   return res.status(estado).json(dados);
 };
 
-export const configurado = () => Boolean(SEGREDO && process.env.ADMIN_UTILIZADORES && process.env.GITHUB_TOKEN && REPO);
+const VARIAVEIS = ['ADMIN_SEGREDO', 'ADMIN_UTILIZADORES', 'GITHUB_TOKEN', 'GITHUB_REPO'];
+/** Nomes (nunca os valores) das variáveis do painel que faltam nesta publicação. */
+export const variaveisEmFalta = () => VARIAVEIS.filter((v) => !String(process.env[v] ?? '').trim());
+export const configurado = () => variaveisEmFalta().length === 0;
 
 // ---------- Contas e sessão ----------
 

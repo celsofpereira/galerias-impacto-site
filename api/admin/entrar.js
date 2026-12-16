@@ -1,5 +1,5 @@
 // POST /api/admin/entrar { email, senha } → abre a sessão (cookie de 7 dias). D-057.
-import { abrirSessao, configurado, corpo, ip, origemValida, responder, verificarConta } from './_lib.js';
+import { abrirSessao, configurado, corpo, variaveisEmFalta, ip, origemValida, responder, verificarConta } from './_lib.js';
 
 const LIMITE = 5; // tentativas erradas...
 const JANELA = 15 * 60 * 1000; // ...em 15 minutos, por IP e por email
@@ -16,7 +16,7 @@ const registarFalha = (chave) => falhas.set(chave, [...(falhas.get(chave) || [])
 export default async function handler(req, res) {
   if (req.method !== 'POST') return responder(res, 405, { erro: 'Método não permitido' });
   if (!origemValida(req)) return responder(res, 403, { erro: 'Origem não permitida' });
-  if (!configurado()) return responder(res, 503, { erro: 'O painel ainda não está configurado.' });
+  if (!configurado()) return responder(res, 503, { erro: `O painel ainda não está configurado (falta na Vercel: ${variaveisEmFalta().join(', ')}).` });
 
   const { email, senha } = corpo(req);
   const chaves = [`ip:${ip(req)}`, `email:${String(email || '').trim().toLowerCase()}`];
