@@ -6,7 +6,6 @@ import CabecaSeccao from './CabecaSeccao.astro';
 import { marcarVisita } from '../data/navegacao';
 import { loja } from '../data/loja';
 import fachada from '../assets/visita/fachada.jpg';
-import carrinha from '../assets/visita/carrinha.jpg';
 
 interface Props {
   /** Âncora da secção ("visita" na página inicial; em /contactos o #visita é o formulário). */
@@ -26,12 +25,8 @@ const geral = loja.telefones[0];
     <div class="visita__grelha">
       <div class="fotos" data-entrada>
         <figure>
-          <Image src={fachada} alt="Fachada da loja Galerias Impacto em Corroios" widths={[480, 680]} sizes="(min-width: 900px) 420px, 66vw" loading="lazy" decoding="async" />
+          <Image src={fachada} alt="Fachada da loja Galerias Impacto em Corroios" widths={[480, 680, 960]} sizes="(min-width: 900px) 640px, 100vw" loading="lazy" decoding="async" />
           <figcaption>A nossa loja em Corroios</figcaption>
-        </figure>
-        <figure>
-          <Image src={carrinha} alt="Carrinha de entregas das Galerias Impacto" widths={[320, 480]} sizes="(min-width: 900px) 210px, 33vw" loading="lazy" decoding="async" />
-          <figcaption>Transporte em viaturas próprias</figcaption>
         </figure>
       </div>
 
@@ -97,11 +92,9 @@ const geral = loja.telefones[0];
     gap: var(--espaco-6);
   }
 
+  /* Só a fachada (a carrinha saiu a pedido do Celso, D-073) */
   .fotos {
     display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: var(--espaco-3);
-    align-items: start;
   }
 
   .fotos figure {

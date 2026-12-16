@@ -5,6 +5,11 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-073 · 2026-12-16 · "Visite-nos!" sem a foto da carrinha (altera D-020)
+**Decisão do Celso:** "não gosto disto, tens de tirar a carrinha daqui". O bloco "Visite-nos!" fica só com a foto da fachada e a legenda "A nossa loja em Corroios", a ocupar a coluna toda. Muda em todas as páginas que usam o bloco.
+
+---
+
 ### D-072 · 2026-12-16 · Ficha do Google da loja e GPS corrigido
 **Decisão do Celso:** enviou o link da ficha do Google (https://maps.app.goo.gl/etwDr86WfSEpm5Kz5) e escolheu usar as coordenadas da ficha no texto visível.
 - **Ficha:** `https://maps.google.com/?cid=17077925761342185118`, em `loja.fichaGoogle`; entra nos dados estruturados como `hasMap` e `sameAs`.
