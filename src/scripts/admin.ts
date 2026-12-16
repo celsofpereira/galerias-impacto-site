@@ -1,5 +1,7 @@
+import { blocos } from './textoArtigo';
+
 /*
- * Painel da loja (D-057, esboço 32). As alterações ficam guardadas no browser até "Publicar",
+ * Painel da loja (D-057, esboço 32; artigos do blog: D-061, esboço 33). As alterações ficam guardadas no browser até "Publicar",
  * que as envia todas num só commit (uma só reconstrução do site).
  */
 
@@ -26,11 +28,22 @@ interface Textos {
   inicio: { sobretitulo: string; titulo: string; apoio: string };
   horario: { linhas: string[]; notaOrcamentos: string };
 }
+interface Artigo {
+  slug: string;
+  titulo: string;
+  data: string;
+  foto: string;
+  resumo: string;
+  texto: string;
+  produtos?: string[];
+  rascunho?: boolean;
+}
 interface Dados {
   produtos: Produto[];
   projetos: Projeto[];
   testemunhos: Testemunho[];
   textos: Textos;
+  artigos: Artigo[];
 }
 type Secao = keyof Dados;
 interface Catalogo {
@@ -44,7 +57,7 @@ const $ = <T extends HTMLElement = HTMLElement>(sel: string, raiz: ParentNode = 
 let repo = '';
 let versao = '';
 let dados: Dados;
-let fotosRepo: { produtos: Record<string, string[]>; projetos: string[] } = { produtos: {}, projetos: [] };
+let fotosRepo: { produtos: Record<string, string[]>; projetos: string[]; artigos: string[] } = { produtos: {}, projetos: [], artigos: [] };
 /** Fotos enviadas mas ainda não publicadas: caminho → { blob, url local para mostrar } */
 let fotosNovas = new Map<string, { blob: string; url: string }>();
 let alterado = new Set<Secao>();
@@ -55,6 +68,10 @@ let filtroCategoria = '';
 let pesquisa = '';
 let selecionado: Produto | null = null;
 let filtroTipo = '';
+let artigoSel: Artigo | null = null;
+/** Artigos criados nesta sessão (o endereço ainda acompanha o título). */
+let artigosNovos = new Set<Artigo>();
+let previsualizar = false;
 /** Ecrã de mudar a palavra-passe (fora das secções de conteúdo). */
 let ecraSenha = false;
 
@@ -87,7 +104,7 @@ function atualizarTopo() {
   $('[data-descartar]').hidden = !n;
 }
 
-const nomeSecao: Record<Secao, string> = { produtos: 'produtos', projetos: 'projetos', testemunhos: 'testemunhos', textos: 'textos' };
+const nomeSecao: Record<Secao, string> = { produtos: 'produtos', projetos: 'projetos', testemunhos: 'testemunhos', textos: 'textos', artigos: 'artigos' };
 
 // ---------- Pedidos ----------
 
@@ -115,6 +132,8 @@ async function carregar(silencioso = false) {
   alterado = new Set();
   novos = new Set();
   selecionado = null;
+  artigosNovos = new Set();
+  artigoSel = null;
   $('[data-topo]').hidden = false;
   atualizarTopo();
   desenhar();
@@ -129,6 +148,7 @@ function mostrarEntrar() {
 
 const caminhoProduto = (cat: string, nome: string) => `src/assets/produtos/${cat}/${nome}.jpg`;
 const caminhoProjeto = (nome: string) => `src/assets/projetos/${nome}.jpg`;
+const caminhoArtigo = (nome: string) => `src/assets/artigos/${nome}.jpg`;
 
 function urlFoto(caminho: string) {
   return fotosNovas.get(caminho)?.url ?? `https://raw.githubusercontent.com/${repo}/${versao}/${caminho}`;
@@ -139,7 +159,9 @@ const ocupado = (caminho: string) => {
   const m = caminho.match(/^src\/assets\/produtos\/([^/]+)\/(.+)\.jpg$/);
   if (m) return (fotosRepo.produtos[m[1]] ?? []).includes(m[2]);
   const p = caminho.match(/^src\/assets\/projetos\/(.+)\.jpg$/);
-  return p ? fotosRepo.projetos.includes(p[1]) : true;
+  if (p) return fotosRepo.projetos.includes(p[1]);
+  const a = caminho.match(/^src\/assets\/artigos\/(.+)\.jpg$/);
+  return a ? fotosRepo.artigos.includes(a[1]) : true;
 };
 
 /** Reduz a foto a 1600 px (lado maior) em JPEG e envia-a; devolve o blob do GitHub. */
@@ -593,6 +615,247 @@ function ligarTextos() {
   });
 }
 
+// ---------- Artigos do blog (D-061, esboço 33) ----------
+
+const hoje = () => new Date().toISOString().slice(0, 10);
+const dataCurta = (d: string) => d.split('-').reverse().join('/');
+
+function slugArtigo(a: Artigo) {
+  let base = slugDe(a.titulo).replace(/^produto$/, 'artigo');
+  if (!/[a-z]/.test(base)) base = `artigo-${base}`; // /blog/2 é a segunda página da lista
+  let s = base;
+  for (let n = 2; dados.artigos.some((x) => x !== a && x.slug === s); n++) s = `${base}-${n}`;
+  return s;
+}
+
+/** Nome livre para uma foto nova do artigo: <slug>, <slug>-2, … */
+function nomeFotoArtigo(a: Artigo) {
+  let n = 1;
+  const nome = () => (n === 1 ? a.slug : `${a.slug}-${n}`);
+  while (ocupado(caminhoArtigo(nome()))) n++;
+  return caminhoArtigo(nome());
+}
+
+function previsao(a: Artigo) {
+  const corpo = blocos(a.texto)
+    .map((b) => {
+      if (b.tipo === 'subtitulo') return `<h3>${esc(b.texto)}</h3>`;
+      if (b.tipo === 'lista') return `<ul>${b.itens.map((i) => `<li>${i}</li>`).join('')}</ul>`;
+      if (b.tipo === 'foto') return `<img src="${esc(urlFoto(caminhoArtigo(b.nome)))}" alt="${esc(b.descricao)}" />`;
+      return `<p>${b.html}</p>`;
+    })
+    .join('');
+  return `
+    <div class="adm-previsao">
+      <p class="adm-ajuda">${esc(dataCurta(a.data))}</p>
+      <h2>${esc(a.titulo || '(sem título)')}</h2>
+      ${a.foto ? `<img src="${esc(urlFoto(caminhoArtigo(a.foto)))}" alt="" />` : ''}
+      ${corpo || '<p class="adm-ajuda">(sem texto)</p>'}
+    </div>`;
+}
+
+function desenharArtigos() {
+  $('[data-vista]').innerHTML = `
+    <div class="adm-cols">
+      <section class="adm-caixa">
+        <div class="adm-filtros"><button type="button" class="adm-btn adm-btn--sec" data-novo-artigo>+ Novo artigo</button></div>
+        <ul class="adm-lista">
+          ${dados.artigos.map((a, i) => `<li><button type="button" data-artigo="${i}" aria-current="${a === artigoSel}">${esc(a.titulo || '(sem título)')}<small>${a.rascunho ? 'Rascunho' : 'Publicado'} · ${esc(dataCurta(a.data))}</small></button></li>`).join('') || '<li class="adm-ajuda">Ainda não há artigos.</li>'}
+        </ul>
+      </section>
+      <section class="adm-caixa" data-editor>${artigoSel ? editorArtigo(artigoSel) : '<p class="adm-ajuda">Escolha um artigo na lista ou crie um novo.</p>'}</section>
+    </div>`;
+}
+
+function editorArtigo(a: Artigo) {
+  const escolhidos = (a.produtos ?? []).map((s) => dados.produtos.find((p) => p.slug === s));
+  return `
+    <h2 class="adm-titulo">${esc(a.titulo || 'Novo artigo')}</h2>
+    ${artigosNovos.has(a) ? '' : `<p class="adm-ajuda">Endereço: /blog/${esc(a.slug)}</p>`}
+    <label>Título <input data-a="titulo" value="${esc(a.titulo)}" maxlength="120" /></label>
+    <div class="adm-dois">
+      <label>Data <input type="date" data-a="data" value="${esc(a.data)}" /></label>
+      <label>Estado
+        <select data-a="estado">
+          <option value="rascunho" ${a.rascunho ? 'selected' : ''}>Rascunho (não aparece no site)</option>
+          <option value="publicado" ${a.rascunho ? '' : 'selected'}>Publicado</option>
+        </select>
+      </label>
+    </div>
+    <label>Foto de capa</label>
+    <div class="adm-fotos">
+      ${a.foto ? `<figure class="adm-foto" style="margin:0"><img src="${esc(urlFoto(caminhoArtigo(a.foto)))}" alt="" /></figure>` : ''}
+    </div>
+    <label class="adm-btn adm-btn--sec" style="display:inline-block;font-weight:600">${a.foto ? 'Trocar a foto de capa' : '+ Escolher foto de capa'}<input type="file" accept="image/jpeg,image/png,image/webp" data-a-capa hidden /></label>
+    <label>Resumo <span class="adm-ajuda">(aparece na lista de artigos e no Google; <span data-contador>${a.resumo.length}</span>/160)</span>
+      <textarea data-a="resumo" maxlength="160" style="min-height:70px">${esc(a.resumo)}</textarea>
+    </label>
+    <label>Texto</label>
+    <div class="adm-linha" style="margin-bottom:4px">
+      <button type="button" class="adm-mini" data-formato="subtitulo">Subtítulo</button>
+      <button type="button" class="adm-mini" data-formato="negrito"><b>N</b></button>
+      <button type="button" class="adm-mini" data-formato="lista">Lista</button>
+      <button type="button" class="adm-mini" data-formato="ligacao">Ligação</button>
+      <label class="adm-mini" style="margin:0;font-weight:400">Foto<input type="file" accept="image/jpeg,image/png,image/webp" data-a-foto-texto hidden /></label>
+    </div>
+    <textarea data-a="texto" style="min-height:320px">${esc(a.texto)}</textarea>
+    <p class="adm-ajuda">Deixe uma linha em branco entre parágrafos. Subtítulo: linha que começa por "## ". Lista: linhas que começam por "- ". Negrito: **texto**. Ligação: [texto](endereço). Numa foto, pode escrever entre os parênteses retos o que ela mostra.</p>
+    <label>Produtos deste artigo <span class="adm-ajuda">(opcional, até 4; aparecem no fim do artigo)</span></label>
+    <ul class="adm-escolhidos">
+      ${escolhidos.map((p, i) => `<li>${esc(p?.nome ?? `${a.produtos![i]} (já não existe)`)} <button type="button" class="adm-ligacao" data-tirar-produto="${i}">Tirar</button></li>`).join('')}
+    </ul>
+    ${escolhidos.length < 4 ? `
+      <input list="lista-produtos" data-juntar-produto placeholder="Procurar produto pelo nome" aria-label="Juntar produto" />
+      <datalist id="lista-produtos">${dados.produtos.map((p) => `<option value="${esc(p.nome)}"></option>`).join('')}</datalist>` : ''}
+    <div class="adm-acoes">
+      <button type="button" class="adm-btn adm-btn--sec" data-previsualizar>${previsualizar ? 'Fechar a pré-visualização' : 'Pré-visualizar'}</button>
+      <button type="button" class="adm-btn adm-btn--perigo" data-apagar-artigo>Apagar artigo</button>
+    </div>
+    ${previsualizar ? previsao(a) : ''}`;
+}
+
+function ligarArtigos() {
+  const vista = $('[data-vista]');
+  vista.querySelector<HTMLButtonElement>('[data-novo-artigo]')!.onclick = () => {
+    const a: Artigo = { slug: '', titulo: '', data: hoje(), foto: '', resumo: '', texto: '', rascunho: true };
+    dados.artigos.unshift(a);
+    artigosNovos.add(a);
+    artigoSel = a;
+    previsualizar = false;
+    marcar('artigos');
+    desenhar();
+    $<HTMLInputElement>('[data-a="titulo"]').focus();
+  };
+  vista.querySelectorAll<HTMLButtonElement>('[data-artigo]').forEach((b) => {
+    b.onclick = () => {
+      artigoSel = dados.artigos[Number(b.dataset.artigo)];
+      previsualizar = false;
+      desenhar();
+    };
+  });
+  if (!artigoSel) return;
+  const a = artigoSel;
+  const ed = $('[data-editor]');
+  const campo = <T extends HTMLElement>(n: string) => ed.querySelector<T>(`[data-a="${n}"]`)!;
+  const texto = campo<HTMLTextAreaElement>('texto');
+
+  campo<HTMLInputElement>('titulo').oninput = (e) => {
+    a.titulo = (e.target as HTMLInputElement).value;
+    if (artigosNovos.has(a)) a.slug = slugArtigo(a);
+    marcar('artigos');
+  };
+  campo<HTMLInputElement>('titulo').onchange = () => desenhar();
+  campo<HTMLInputElement>('data').onchange = (e) => {
+    a.data = (e.target as HTMLInputElement).value || hoje();
+    marcar('artigos');
+    desenhar();
+  };
+  campo<HTMLSelectElement>('estado').onchange = (e) => {
+    if ((e.target as HTMLSelectElement).value === 'rascunho') a.rascunho = true;
+    else delete a.rascunho;
+    marcar('artigos');
+    desenhar();
+  };
+  campo<HTMLTextAreaElement>('resumo').oninput = (e) => {
+    a.resumo = (e.target as HTMLTextAreaElement).value.replace(/\s*\n\s*/g, ' ');
+    ed.querySelector('[data-contador]')!.textContent = String(a.resumo.length);
+    marcar('artigos');
+  };
+  texto.oninput = () => {
+    a.texto = texto.value;
+    marcar('artigos');
+  };
+
+  // Botões de formato: mexem no texto à volta da seleção.
+  const trocar = (inicio: number, fim: number, novo: string, cursor = inicio + novo.length) => {
+    texto.setRangeText(novo, inicio, fim, 'end');
+    texto.setSelectionRange(cursor, cursor);
+    texto.focus();
+    texto.dispatchEvent(new Event('input'));
+  };
+  ed.querySelectorAll<HTMLButtonElement>('[data-formato]').forEach((b) => {
+    b.onclick = () => {
+      const { selectionStart: i, selectionEnd: f, value: v } = texto;
+      const sel = v.slice(i, f);
+      const inicioLinha = v.lastIndexOf('\n', i - 1) + 1;
+      switch (b.dataset.formato) {
+        case 'negrito':
+          return trocar(i, f, `**${sel || 'texto'}**`);
+        case 'ligacao':
+          return trocar(i, f, `[${sel || 'texto'}](https://)`);
+        case 'subtitulo':
+          return v.startsWith('## ', inicioLinha) ? undefined : trocar(inicioLinha, inicioLinha, '## ', i + 3);
+        case 'lista': {
+          const fimLinha = v.indexOf('\n', f) === -1 ? v.length : v.indexOf('\n', f);
+          const linhas = v.slice(inicioLinha, fimLinha).split('\n').map((l) => (l.startsWith('- ') ? l : `- ${l}`));
+          return trocar(inicioLinha, fimLinha, linhas.join('\n'));
+        }
+      }
+    };
+  });
+
+  const precisaTitulo = (entrada: HTMLInputElement) => {
+    if (a.titulo.trim()) {
+      if (!a.slug) a.slug = slugArtigo(a);
+      return false;
+    }
+    entrada.value = '';
+    aviso('Escreva primeiro o título do artigo.', 'erro');
+    return true;
+  };
+  const capa = ed.querySelector<HTMLInputElement>('[data-a-capa]')!;
+  capa.onchange = () => {
+    if (precisaTitulo(capa)) return;
+    receberFotos(capa, () => nomeFotoArtigo(a), (nome) => {
+      a.foto = nome;
+      marcar('artigos');
+    });
+  };
+  const fotoTexto = ed.querySelector<HTMLInputElement>('[data-a-foto-texto]')!;
+  fotoTexto.onchange = () => {
+    if (precisaTitulo(fotoTexto)) return;
+    const pos = texto.selectionEnd;
+    receberFotos(fotoTexto, () => nomeFotoArtigo(a), (nome) => {
+      const antes = a.texto.slice(0, pos).replace(/\s*$/, '');
+      const depois = a.texto.slice(pos).replace(/^\s*/, '');
+      a.texto = `${antes}${antes ? '\n\n' : ''}![](${nome})${depois ? `\n\n${depois}` : ''}`;
+      marcar('artigos');
+    });
+  };
+
+  const juntar = ed.querySelector<HTMLInputElement>('[data-juntar-produto]');
+  if (juntar) {
+    juntar.onchange = () => {
+      const p = dados.produtos.find((x) => x.nome === juntar.value.trim());
+      if (!p) return aviso('Escolha um produto da lista.', 'erro');
+      if (!(a.produtos ?? []).includes(p.slug)) a.produtos = [...(a.produtos ?? []), p.slug].slice(0, 4);
+      aviso('');
+      marcar('artigos');
+      desenhar();
+    };
+  }
+  ed.querySelectorAll<HTMLButtonElement>('[data-tirar-produto]').forEach((b) => {
+    b.onclick = () => {
+      a.produtos!.splice(Number(b.dataset.tirarProduto), 1);
+      if (!a.produtos!.length) delete a.produtos;
+      marcar('artigos');
+      desenhar();
+    };
+  });
+  ed.querySelector<HTMLButtonElement>('[data-previsualizar]')!.onclick = () => {
+    previsualizar = !previsualizar;
+    desenhar();
+  };
+  ed.querySelector<HTMLButtonElement>('[data-apagar-artigo]')!.onclick = () => {
+    if (!confirm(`Apagar o artigo "${a.titulo || 'sem título'}"?`)) return;
+    dados.artigos.splice(dados.artigos.indexOf(a), 1);
+    artigosNovos.delete(a);
+    artigoSel = null;
+    marcar('artigos');
+    desenhar();
+  };
+}
+
 // ---------- Geral ----------
 
 function desenharSenha() {
@@ -628,6 +891,7 @@ function desenhar() {
   if (secao === 'projetos') (desenharProjetos(), ligarProjetos());
   if (secao === 'testemunhos') (desenharTestemunhos(), ligarTestemunhos());
   if (secao === 'textos') (desenharTextos(), ligarTextos());
+  if (secao === 'artigos') (desenharArtigos(), ligarArtigos());
 }
 
 async function publicar() {
@@ -649,11 +913,14 @@ async function publicar() {
     if (m) (fotosRepo.produtos[m[1]] ??= []).push(m[2]);
     const p = caminho.match(/^src\/assets\/projetos\/(.+)\.jpg$/);
     if (p) fotosRepo.projetos.push(p[1]);
+    const a = caminho.match(/^src\/assets\/artigos\/(.+)\.jpg$/);
+    if (a) fotosRepo.artigos.push(a[1]);
   }
   versao = r.dados.versao;
   fotosNovas = new Map();
   alterado = new Set();
   novos = new Set();
+  artigosNovos = new Set();
   atualizarTopo();
   desenhar();
   aviso(r.dados.semAlteracoes ? 'Não havia nada para mudar.' : 'Publicado. O site fica atualizado dentro de 2 minutos.', 'ok');

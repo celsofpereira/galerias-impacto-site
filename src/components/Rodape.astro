@@ -1,10 +1,13 @@
 ---
 // Rodapé — esboço 01 aprovado (D-012).
 import Icone from './Icone.astro';
-import { categorias, porMedida, rodape, urlCategoria } from '../data/navegacao';
+import { blog, categorias, porMedida, rodape, urlCategoria } from '../data/navegacao';
+import { haBlog } from '../data/artigos';
 import { loja } from '../data/loja';
 
 const ano = new Date().getFullYear();
+// Blog a seguir a Inspiração (D-061), só com artigos publicados.
+const aLoja = haBlog ? rodape.aLoja.flatMap((l) => (l.href === '/inspiracao' ? [l, blog] : [l])) : rodape.aLoja;
 ---
 
 <footer class="rodape" id="rodape">
@@ -29,7 +32,7 @@ const ano = new Date().getFullYear();
       </nav>
       <nav aria-labelledby="rod-loja">
         <h2 id="rod-loja">A loja</h2>
-        <ul>{rodape.aLoja.map((l) => <li><a href={l.href}>{l.rotulo}</a></li>)}</ul>
+        <ul>{aLoja.map((l) => <li><a href={l.href}>{l.rotulo}</a></li>)}</ul>
       </nav>
       <div>
         <h2>Visite-nos</h2>

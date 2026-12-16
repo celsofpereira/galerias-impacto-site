@@ -13,9 +13,13 @@ interface Props {
   noindex?: boolean;
   /** Caminho canónico quando a página repete outra (ex.: o mesmo produto em duas categorias). */
   canonico?: string;
+  /** Foto para as partilhas (Facebook, WhatsApp): URL absoluto. Com ela, a página leva og:… (artigos do blog). */
+  imagem?: string;
+  /** og:type ("article" nos artigos do blog). */
+  tipo?: 'website' | 'article';
 }
 
-const { title, description, cabecalhoTransparente = false, noindex = false, canonico } = Astro.props;
+const { title, description, cabecalhoTransparente = false, noindex = false, canonico, imagem, tipo = 'website' } = Astro.props;
 const canonical = new URL(canonico ?? Astro.url.pathname, Astro.site);
 const plausibleDomain = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
 ---
@@ -30,6 +34,17 @@ const plausibleDomain = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {imagem && (
+      <>
+        <meta property="og:type" content={tipo} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={imagem} />
+        <meta property="og:locale" content="pt_PT" />
+        <meta name="twitter:card" content="summary_large_image" />
+      </>
+    )}
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

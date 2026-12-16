@@ -1,0 +1,244 @@
+---
+// Blog: página de artigo — esboço 33 aprovado (D-061). Texto da cliente (painel /admin) lido por
+// src/scripts/textoArtigo.ts; "Produtos deste artigo" opcional; um só botão laranja ("Marcar visita").
+import type { GetStaticPaths } from 'astro';
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import CartaoArtigo from '../../components/CartaoArtigo.astro';
+import CartaoProduto from '../../components/CartaoProduto.astro';
+import { type Artigo, artigos, dataLegivel, outrosArtigos, produtosDoArtigo } from '../../data/artigos';
+import { categorias, marcarVisita } from '../../data/navegacao';
+import { fotoArtigo, fotoCartao } from '../../data/fotos';
+import { blocos } from '../../scripts/textoArtigo';
+
+export const getStaticPaths = (() => artigos.map((artigo) => ({ params: { slug: artigo.slug }, props: { artigo } }))) satisfies GetStaticPaths;
+
+const { artigo } = Astro.props as { artigo: Artigo };
+const capa = fotoArtigo(artigo.foto);
+const partilha = await getImage({ src: capa, width: 1200, format: 'jpg' });
+const imagem = new URL(partilha.src, Astro.site).href;
+const corpo = blocos(artigo.texto);
+const produtos = produtosDoArtigo(artigo);
+const outros = outrosArtigos(artigo);
+const rotuloSub = (cat: string, sub: string) =>
+  categorias.find((c) => c.slug === cat)?.subcategorias.find((s) => s.slug === sub)?.rotulo ?? '';
+
+const dadosEstruturados = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: artigo.titulo,
+  description: artigo.resumo,
+  datePublished: artigo.data,
+  image: imagem,
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+  author: { '@type': 'Organization', name: 'Galerias Impacto' },
+  publisher: { '@type': 'Organization', name: 'Galerias Impacto' },
+};
+---
+
+<Base title={`${artigo.titulo} - Galerias Impacto`} description={artigo.resumo} imagem={imagem} tipo="article">
+  <main>
+    <div class="contentor">
+      <nav class="migalhas" aria-label="Migalhas">
+        <a href="/">Início</a> <span aria-hidden="true">›</span> <a href="/blog">Blog</a> <span aria-hidden="true">›</span>
+        <span aria-current="page">{artigo.titulo}</span>
+      </nav>
+
+      <article class="artigo">
+        <header class="artigo__topo">
+          <time class="artigo__data" datetime={artigo.data}>{dataLegivel(artigo.data)}</time>
+          <h1>{artigo.titulo}</h1>
+        </header>
+        <Image class="artigo__capa" src={capa} alt="" widths={[600, 900, 1200, 1600]} sizes="(min-width: 1000px) 960px, 100vw" loading="eager" />
+
+        <div class="artigo__texto">
+          {corpo.map((b) =>
+            b.tipo === 'subtitulo' ? (
+              <h2>{b.texto}</h2>
+            ) : b.tipo === 'lista' ? (
+              <ul>{b.itens.map((i) => <li set:html={i} />)}</ul>
+            ) : b.tipo === 'foto' ? (
+              <figure>
+                <Image src={fotoArtigo(b.nome)} alt={b.descricao} widths={[600, 900, 1360]} sizes="(min-width: 760px) 680px, 100vw" loading="lazy" />
+              </figure>
+            ) : (
+              <p set:html={b.html} />
+            ),
+          )}
+        </div>
+      </article>
+    </div>
+
+    {produtos.length > 0 && (
+      <section class="seccao seccao--alt" aria-labelledby="produtos-titulo">
+        <div class="contentor">
+          <h2 id="produtos-titulo" class="seccao__titulo">Produtos deste artigo</h2>
+          <div class="grelha-produtos" data-produtos>
+            {produtos.map((p, i) => (
+              <CartaoProduto
+                produto={p}
+                foto={fotoCartao(p.categoria, p.foto)}
+                foto2={p.galeria?.[0] ? fotoCartao(p.categoria, p.galeria[0]) : undefined}
+                subcategoria={rotuloSub(p.categoria, p.subcategoria)}
+                ordem={i}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section class="seccao" aria-labelledby="visita-titulo">
+      <div class="contentor">
+        <div class="cta">
+          <h2 id="visita-titulo">Quer ver estas ideias ao vivo?</h2>
+          <p>Visite a nossa loja e fale connosco: ajudamos a escolher o que fica melhor na sua casa.</p>
+          <a class="botao botao--lg botao--primario" href={marcarVisita.href}>{marcarVisita.rotulo}</a>
+        </div>
+
+        {outros.length > 0 && (
+          <div class="outros">
+            <h2 class="seccao__titulo">Outros artigos</h2>
+            <div class="grelha-artigos">{outros.map((a) => <CartaoArtigo artigo={a} nivel={3} />)}</div>
+          </div>
+        )}
+      </div>
+    </section>
+  </main>
+  <script type="application/ld+json" set:html={JSON.stringify(dadosEstruturados)} />
+</Base>
+
+<script>
+  import { ligarBotoesOrcamento } from '../../scripts/orcamento';
+
+  const grelha = document.querySelector('[data-produtos]');
+  if (grelha) ligarBotoesOrcamento(grelha);
+</script>
+
+<style>
+  .migalhas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-2);
+    padding-block: var(--espaco-4);
+    font: var(--corpo-sm);
+    color: var(--tinta-suave);
+  }
+
+  .migalhas a {
+    color: inherit;
+  }
+
+  .artigo {
+    display: grid;
+    gap: var(--espaco-6);
+    max-width: 960px;
+    margin-inline: auto;
+    padding-bottom: var(--espaco-8);
+  }
+
+  .artigo__topo {
+    display: grid;
+    gap: var(--espaco-3);
+    width: 100%;
+    max-width: var(--coluna-texto);
+    margin-inline: auto;
+  }
+
+  .artigo__data {
+    font: var(--legenda);
+    color: var(--tinta-suave);
+  }
+
+  .artigo h1 {
+    font: var(--titulo-2);
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .artigo__capa {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .artigo__texto {
+    width: 100%;
+    max-width: var(--coluna-texto);
+    margin-inline: auto;
+    font: var(--corpo);
+    overflow-wrap: break-word;
+  }
+
+  .artigo__texto > * {
+    margin: 0 0 var(--espaco-4);
+  }
+
+  .artigo__texto h2 {
+    font: var(--titulo-3);
+    margin-top: var(--espaco-6);
+  }
+
+  .artigo__texto ul {
+    padding-left: var(--espaco-5);
+  }
+
+  .artigo__texto li + li {
+    margin-top: var(--espaco-2);
+  }
+
+  .artigo__texto :global(a) {
+    color: var(--indigo);
+  }
+
+  .artigo__texto figure :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  .seccao--alt {
+    background: var(--fundo-alt);
+  }
+
+  .seccao__titulo {
+    font: var(--titulo-3);
+    margin: 0 0 var(--espaco-5);
+  }
+
+  .grelha-produtos,
+  .grelha-artigos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: var(--espaco-6);
+  }
+
+  .cta {
+    display: grid;
+    justify-items: start;
+    gap: var(--espaco-3);
+    max-width: var(--coluna-texto);
+    margin-inline: auto;
+    padding: var(--espaco-6);
+    background: var(--fundo-alt);
+  }
+
+  .cta h2 {
+    font: var(--titulo-3);
+    margin: 0;
+  }
+
+  .cta p {
+    margin: 0 0 var(--espaco-2);
+  }
+
+  .outros {
+    margin-top: var(--espaco-8);
+  }
+
+  @media (min-width: 900px) {
+    .artigo h1 {
+      font: var(--titulo-1);
+    }
+  }
+</style>

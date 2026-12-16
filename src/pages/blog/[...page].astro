@@ -1,0 +1,85 @@
+---
+// Blog: lista de artigos — esboço 33 aprovado (D-061). 12 por página: /blog, /blog/2, …
+// Sem artigos publicados, a página não é gerada (e o menu não mostra "Blog").
+import type { GetStaticPaths, Page } from 'astro';
+import Base from '../../layouts/Base.astro';
+import HeroiCurto from '../../components/HeroiCurto.astro';
+import CartaoArtigo from '../../components/CartaoArtigo.astro';
+import { type Artigo, artigos } from '../../data/artigos';
+
+export const getStaticPaths = (({ paginate }) => (artigos.length ? paginate(artigos, { pageSize: 12 }) : [])) satisfies GetStaticPaths;
+
+const { page } = Astro.props as { page: Page<Artigo> };
+const titulo = 'Ideias para a sua casa';
+const texto = 'Conselhos para escolher, combinar e cuidar dos móveis, da equipa da Galerias Impacto.';
+const paginas = Array.from({ length: page.lastPage }, (_, i) => i + 1);
+const urlPagina = (n: number) => (n === 1 ? '/blog' : `/blog/${n}`);
+---
+
+<Base
+  title={`Blog${page.currentPage > 1 ? ` (página ${page.currentPage})` : ''} - Galerias Impacto - Seixal`}
+  description={texto}
+>
+  <main>
+    <HeroiCurto titulo={titulo} migalha="Blog" texto={texto} />
+
+    <section class="seccao" aria-label="Artigos">
+      <div class="contentor">
+        <div class="grelha">
+          {page.data.map((a, i) => <CartaoArtigo artigo={a} carregar={i < 3 ? 'eager' : 'lazy'} />)}
+        </div>
+
+        {page.lastPage > 1 && (
+          <nav class="paginas" aria-label="Páginas do blog">
+            {paginas.map((n) =>
+              n === page.currentPage ? (
+                <span aria-current="page">{n}</span>
+              ) : (
+                <a href={urlPagina(n)}>{n}</a>
+              ),
+            )}
+            {page.url.next && <a href={page.url.next}>Seguinte →</a>}
+          </nav>
+        )}
+      </div>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .grelha {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: var(--espaco-7) var(--espaco-6);
+  }
+
+  .paginas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-2);
+    margin-top: var(--espaco-8);
+    font: var(--corpo-sm);
+  }
+
+  .paginas a,
+  .paginas span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding-inline: var(--espaco-4);
+    border: 1px solid var(--linha-forte);
+    color: var(--tinta);
+    text-decoration: none;
+  }
+
+  .paginas a:hover {
+    border-color: var(--indigo);
+    color: var(--indigo);
+  }
+
+  .paginas span {
+    background: var(--noite);
+    border-color: var(--noite);
+    color: var(--sobre-noite);
+  }
+</style>

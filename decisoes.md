@@ -5,6 +5,17 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-061 · 2026-12-16 · Blog: esboço 33 aprovado (completa D-060)
+**Decisão do Celso:** aprovado o [esboço 33](design/esbocos/33-blog.html) com os textos propostos.
+- "Blog" no menu entre "Projetos" e "A loja"; no rodapé, coluna "A loja", a seguir a "Inspiração".
+- Sem categorias de artigos no lançamento (acrescentam-se quando houver mais de ~10 artigos).
+- "Produtos deste artigo" no fim do artigo: opcional, até 4, escolhidos no painel.
+- Sem artigos na homepage por agora.
+- No lançamento há 1 artigo, escrito pela cliente no painel.
+- **Na construção (LT):** enquanto não houver artigos publicados, não se gera `/blog` e o item "Blog" não aparece no menu nem no rodapé, para o site nunca mostrar um blog vazio. O texto dos artigos é um Markdown reduzido (subtítulo, negrito, lista, ligação, foto), com o HTML sempre escapado; os produtos retirados do catálogo deixam de aparecer no artigo.
+
+---
+
 ### D-060 · 2026-12-16 · O site tem blog (substitui D-056)
 **Decisão do Celso:** afinal o site tem blog, pronto no lançamento.
 - **Menu:** item "Blog" próprio no menu principal (acrescenta à navegação da D-011).

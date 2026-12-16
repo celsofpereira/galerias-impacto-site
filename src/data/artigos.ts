@@ -1,0 +1,45 @@
+/*
+ * Blog (D-060, D-061, esboço 33). Os artigos estão em src/conteudo/artigos.json, escritos pela
+ * cliente no painel /admin; as fotos em src/assets/artigos/. Os rascunhos não entram no site.
+ * Sem artigos publicados não há /blog nem item "Blog" no menu e no rodapé.
+ */
+
+import lista from '../conteudo/artigos.json';
+import { produtos, type Produto } from './produtos';
+
+export interface Artigo {
+  /** Endereço: /blog/<slug>. Criado a partir do título e fixo depois de publicado. */
+  slug: string;
+  titulo: string;
+  /** AAAA-MM-DD */
+  data: string;
+  /** Foto de capa: nome do ficheiro em src/assets/artigos/ (sem extensão). */
+  foto: string;
+  /** Lista de artigos e descrição para o Google (até 160 carateres). */
+  resumo: string;
+  /** Texto no Markdown reduzido de src/scripts/textoArtigo.ts. */
+  texto: string;
+  /** "Produtos deste artigo": até 4 slugs de produto. */
+  produtos?: string[];
+  rascunho?: boolean;
+}
+
+/** Publicados, do mais recente para o mais antigo. */
+export const artigos: Artigo[] = (lista as Artigo[])
+  .filter((a) => !a.rascunho)
+  .sort((a, b) => b.data.localeCompare(a.data));
+
+export const haBlog = artigos.length > 0;
+
+export const urlArtigo = (a: Artigo) => `/blog/${a.slug}`;
+
+const formato = new Intl.DateTimeFormat('pt-PT', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+/** "12 de dezembro de 2026" */
+export const dataLegivel = (data: string) => formato.format(new Date(`${data}T00:00:00Z`));
+
+/** Produtos escolhidos que ainda existem no catálogo (um produto retirado deixa de aparecer). */
+export const produtosDoArtigo = (a: Artigo): Produto[] =>
+  (a.produtos ?? []).flatMap((slug) => produtos.find((p) => p.slug === slug) ?? []);
+
+/** Os 3 mais recentes, sem o próprio. */
+export const outrosArtigos = (a: Artigo, n = 3) => artigos.filter((x) => x.slug !== a.slug).slice(0, n);

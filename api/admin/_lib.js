@@ -21,9 +21,11 @@ export const CAMINHOS = {
   projetos: 'src/conteudo/projetos.json',
   testemunhos: 'src/conteudo/testemunhos.json',
   textos: 'src/conteudo/textos.json',
+  artigos: 'src/conteudo/artigos.json',
 };
 export const PASTA_PRODUTOS = 'src/assets/produtos/';
 export const PASTA_PROJETOS = 'src/assets/projetos/';
+export const PASTA_ARTIGOS = 'src/assets/artigos/';
 
 // ---------- Pedido e resposta ----------
 
@@ -351,10 +353,49 @@ export const validar = {
     if (!dados.horario.linhas.length) erros.push('Horário: pelo menos uma linha');
     return { dados, erros };
   },
+
+  // Blog (D-061). O texto segue o Markdown reduzido de src/scripts/textoArtigo.ts, que escapa o HTML.
+  artigos(v, existe) {
+    const erros = [];
+    const slugs = new Set();
+    const dados = lista(v, 'Artigos', 500, erros).map((a, i) => {
+      if (!a || typeof a !== 'object') return erros.push(`Artigo ${i + 1}: inválido`), null;
+      const titulo = texto(a.titulo, `Artigo ${i + 1} (título)`, 2, 120, erros);
+      const onde = titulo || `Artigo ${i + 1}`;
+      const o = { slug: String(a.slug || ''), titulo, data: String(a.data || '') };
+      // Com pelo menos uma letra: /blog/2 é a segunda página da lista.
+      if (!SLUG.test(o.slug) || o.slug.length > 90 || !/[a-z]/.test(o.slug)) erros.push(`${onde}: endereço inválido`);
+      if (slugs.has(o.slug)) erros.push(`${onde}: endereço repetido (${o.slug})`);
+      slugs.add(o.slug);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(o.data) || Number.isNaN(Date.parse(o.data))) erros.push(`${onde}: data inválida`);
+      const rascunho = a.rascunho === true;
+      o.foto = String(a.foto || '');
+      if (o.foto) {
+        if (!NOME_FOTO.test(o.foto)) erros.push(`${onde}: nome da foto de capa inválido`);
+        else if (!existe(`${PASTA_ARTIGOS}${o.foto}.jpg`)) erros.push(`${onde}: foto de capa em falta`);
+      } else if (!rascunho) erros.push(`${onde}: falta a foto de capa`);
+      o.resumo = rascunho && !a.resumo ? '' : texto(a.resumo, `${onde} (resumo)`, 10, 160, erros);
+      if (typeof a.texto !== 'string') erros.push(`${onde}: texto em falta`);
+      o.texto = String(a.texto ?? '').replace(/\r\n?/g, '\n').trim();
+      if (o.texto.length > 40000) erros.push(`${onde}: texto demasiado longo`);
+      if (!rascunho && o.texto.length < 50) erros.push(`${onde}: texto demasiado curto`);
+      for (const m of o.texto.matchAll(/^\s*!\[[^\]]*\]\(([^)]*)\)\s*$/gm)) {
+        if (!NOME_FOTO.test(m[1])) erros.push(`${onde}: nome de foto inválido no texto`);
+        else if (!existe(`${PASTA_ARTIGOS}${m[1]}.jpg`)) erros.push(`${onde}: foto em falta no texto (${m[1]})`);
+      }
+      const produtos = lista(a.produtos ?? [], `${onde} (produtos)`, 4, erros);
+      if (produtos.some((s) => typeof s !== 'string' || !SLUG.test(s))) erros.push(`${onde}: produto inválido`);
+      if (produtos.length) o.produtos = produtos;
+      if (rascunho) o.rascunho = true;
+      return o;
+    });
+    return { dados, erros };
+  },
 };
 
 /** Caminhos permitidos para fotos novas. */
 export function caminhoFotoValido(caminho) {
+  if (/^src\/assets\/artigos\/[a-z0-9]+(?:-[a-z0-9]+)*\.jpg$/.test(String(caminho))) return true;
   const m = String(caminho).match(/^src\/assets\/(?:produtos\/([a-z0-9-]+)\/([a-z0-9-]+)|projetos\/(projeto-\d+))\.jpg$/);
   if (!m) return false;
   if (m[1]) return Boolean(categorias().catalogo[m[1]]) && NOME_FOTO.test(m[2]);

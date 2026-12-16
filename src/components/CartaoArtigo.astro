@@ -1,0 +1,89 @@
+---
+// Cartão de artigo do blog — esboço 33 (D-061): foto de capa, data, título, resumo e "Ler artigo".
+import { Image } from 'astro:assets';
+import { type Artigo, dataLegivel, urlArtigo } from '../data/artigos';
+import { fotoArtigo } from '../data/fotos';
+
+interface Props {
+  artigo: Artigo;
+  /** Título de nível 2 na lista, 3 em "Outros artigos". */
+  nivel?: 2 | 3;
+  carregar?: 'eager' | 'lazy';
+}
+
+const { artigo, nivel = 2, carregar = 'lazy' } = Astro.props;
+const href = urlArtigo(artigo);
+const Titulo = (nivel === 3 ? 'h3' : 'h2') as 'h2' | 'h3';
+---
+
+<article class="cartao-artigo">
+  <a class="cartao-artigo__foto" href={href} tabindex="-1" aria-hidden="true">
+    <Image src={fotoArtigo(artigo.foto)} alt="" widths={[400, 600, 800]} sizes="(min-width: 900px) 370px, 100vw" loading={carregar} />
+  </a>
+  <time class="cartao-artigo__data" datetime={artigo.data}>{dataLegivel(artigo.data)}</time>
+  <Titulo class="cartao-artigo__titulo"><a href={href}>{artigo.titulo}</a></Titulo>
+  <p>{artigo.resumo}</p>
+  <a class="cartao-artigo__ler" href={href} aria-label={`Ler artigo: ${artigo.titulo}`}>Ler artigo →</a>
+</article>
+
+<style>
+  .cartao-artigo {
+    display: grid;
+    align-content: start;
+    gap: var(--espaco-2);
+  }
+
+  .cartao-artigo__foto {
+    display: block;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    margin-bottom: var(--espaco-2);
+    background: var(--fundo-alt);
+  }
+
+  .cartao-artigo__foto :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--duracao-entrada) var(--easing);
+  }
+
+  .cartao-artigo:hover .cartao-artigo__foto :global(img) {
+    transform: scale(1.03);
+  }
+
+  .cartao-artigo__data {
+    font: var(--legenda);
+    color: var(--tinta-suave);
+  }
+
+  .cartao-artigo__titulo {
+    font: var(--titulo-4);
+    margin: 0;
+  }
+
+  .cartao-artigo__titulo a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .cartao-artigo__titulo a:hover {
+    text-decoration: underline;
+  }
+
+  .cartao-artigo p {
+    margin: 0;
+    color: var(--tinta-suave);
+  }
+
+  .cartao-artigo__ler {
+    font: var(--botao);
+    color: var(--indigo);
+    text-decoration: none;
+    margin-top: var(--espaco-2);
+  }
+
+  .cartao-artigo__ler:hover {
+    text-decoration: underline;
+  }
+</style>

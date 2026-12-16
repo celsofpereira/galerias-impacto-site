@@ -34,6 +34,7 @@ const catalogo = {
         <button type="button" data-secao="produtos" aria-current="page">Produtos</button>
         <button type="button" data-secao="projetos">Projetos realizados</button>
         <button type="button" data-secao="testemunhos">Testemunhos</button>
+        <button type="button" data-secao="artigos">Artigos</button>
         <button type="button" data-secao="textos">Textos do site</button>
       </nav>
       <div class="adm-publicar">
@@ -119,6 +120,13 @@ const catalogo = {
       .adm-grelha .adm-foto img { height: 140px; object-fit: cover; }
       .adm-grelha select { padding: 4px; }
       .adm-cartao { background: var(--superficie); border: 1px solid var(--linha); padding: var(--espaco-4); margin-bottom: var(--espaco-3); }
+      .adm-escolhidos { margin: 0 0 var(--espaco-2); padding-left: var(--espaco-5); }
+      .adm-previsao { margin-top: var(--espaco-5); padding: var(--espaco-5); border: 1px dashed var(--linha-forte); font: var(--corpo); max-width: 760px; }
+      .adm-previsao h2 { font: var(--titulo-2); margin: 0 0 var(--espaco-4); }
+      .adm-previsao h3 { font: var(--titulo-3); margin: var(--espaco-5) 0 var(--espaco-3); }
+      .adm-previsao img { display: block; width: 100%; height: auto; margin: var(--espaco-4) 0; }
+      .adm-previsao p, .adm-previsao ul { margin: 0 0 var(--espaco-3); }
+      .adm-previsao a { color: var(--indigo); }
       .adm-acoes { display: flex; flex-wrap: wrap; gap: var(--espaco-2); margin-top: var(--espaco-4); }
     </style>
   </body>

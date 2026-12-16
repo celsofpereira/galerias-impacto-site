@@ -57,5 +57,10 @@ export const fotoCartao = (categoria: string, nome: string) => {
   return recortes[`../assets/recortes/${impressao(caminho)}.webp`]?.default ?? todas[caminho].default;
 };
 
+const artigos: Ficheiros = import.meta.glob('../assets/artigos/*.jpg', { eager: true });
+
+/** Foto de um artigo do blog (src/assets/artigos/, D-061), pelo nome do ficheiro sem extensão. */
+export const fotoArtigo = (nome: string) => artigos[encontrar([[artigos, `../assets/artigos/${nome}.jpg`]])].default;
+
 /** Se a foto é um recorte sem fundo (leva o fundo --indigo-suave por trás). */
 export const eRecorte = (foto: ImageMetadata) => foto.format === 'webp';

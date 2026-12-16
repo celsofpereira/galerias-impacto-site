@@ -64,6 +64,11 @@ A navegação completa está em **[navegacao.md](navegacao.md)** (aprovada a 202
 ### 5.4 Landing por medida (roupeiros, cozinhas, portas e chão)
 - Herói, como funciona (visita → medição → projeto → montagem), galeria de projetos, acabamentos, testemunhos, formulário curto.
 
+### 5.4a Blog (D-060, D-061, esboço 33)
+- `/blog`: herói curto ("Ideias para a sua casa"), cartões com foto de capa, data, título, resumo e "Ler artigo"; 12 por página.
+- `/blog/[artigo]`: data, título, foto de capa, texto (subtítulos, negrito, listas, ligações e fotos), "Produtos deste artigo" (opcional, até 4), bloco "Quer ver estas ideias ao vivo?" com o botão laranja "Marcar visita" e "Outros artigos" (3 mais recentes).
+- Escritos pela cliente no painel (`/admin`, ecrã "Artigos"), em `src/conteudo/artigos.json`; rascunhos não aparecem. Sem categorias no lançamento.
+
 ### 5.5 Contactos / Pedir orçamento
 - `ContactBlock` com os 4 números por departamento + WhatsApp + email.
 - Mapa (GPS 38.642084, -9.158079), "junto à Pastelaria Santa Isabel e ao parque infantil".

@@ -1,10 +1,10 @@
 // POST /api/admin/publicar → grava as alterações num só commit no GitHub; a Vercel reconstrói o site. D-057.
-// Corpo: { versao, alteracoes: { produtos?, projetos?, testemunhos?, textos? }, fotos: [{ caminho, blob }] }
+// Corpo: { versao, alteracoes: { produtos?, projetos?, testemunhos?, textos?, artigos? }, fotos: [{ caminho, blob }] }
 // `versao` é o commit que o painel leu: se alguém publicou entretanto os mesmos ficheiros, recusa (409).
 import { CAMINHOS, RAMO, caminhoFotoValido, corpo, estadoAtual, ficheirosDe, github, origemValida, responder, sessao, validar } from './_lib.js';
 
 const SHA = /^[0-9a-f]{40}$/;
-const NOMES = { produtos: 'produtos', projetos: 'projetos', testemunhos: 'testemunhos', textos: 'textos' };
+const NOMES = { produtos: 'produtos', projetos: 'projetos', testemunhos: 'testemunhos', textos: 'textos', artigos: 'artigos do blog' };
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return responder(res, 405, { erro: 'Método não permitido' });
@@ -50,7 +50,11 @@ export default async function handler(req, res) {
     const entradas = [
       ...Object.entries(ficheiros).map(([path, content]) => ({ path, mode: '100644', type: 'blob', content })),
       ...[...novas]
-        .filter(([caminho]) => usadas.includes(`"${caminho.split('/').pop().slice(0, -4)}"`))
+        .filter(([caminho]) => {
+          const nome = caminho.split('/').pop().slice(0, -4);
+          // nos produtos e projetos o nome vem entre aspas; no texto dos artigos, como ](nome)
+          return usadas.includes(`"${nome}"`) || usadas.includes(`](${nome})`);
+        })
         .map(([path, sha]) => ({ path, mode: '100644', type: 'blob', sha })),
     ];
 

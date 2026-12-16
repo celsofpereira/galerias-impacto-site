@@ -60,7 +60,7 @@ Todas as listagens têm subcategoria (chips), ordenação (novidades, nome) e pe
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ Orçamento gratuito · Entrega e montagem grátis até 30 km │ Seg–sáb 09h–13h e 15h–19h · 212 588 975 │  ← barra de topo
 ├──────────────────────────────────────────────────────────────────────────────┤
-│ LOGO   Produtos ▾  Por medida ▾  Inspiração  Projetos  A loja ▾  [🔍 Procurar…]  ♡ Orçamento (2)  [Marcar visita] │
+│ LOGO   Produtos ▾  Por medida ▾  Inspiração  Projetos  Blog  A loja ▾  [🔍 Procurar…]  ♡ Orçamento (2)  [Marcar visita] │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -70,6 +70,7 @@ Todas as listagens têm subcategoria (chips), ordenação (novidades, nome) e pe
 | **Por medida** | Mega-menu pequeno | Roupeiros · Cozinhas · Portas e chão, com foto · "Como funciona" (os 4 passos) · botão "Pedir orçamento". |
 | **Inspiração** | Link | `/inspiracao` (ambientes com produtos clicáveis) ❓ P-16 |
 | **Projetos** | Link | `/projetos` ❓ P-16 |
+| **Blog** | Link | `/blog` (D-060, D-061). Só aparece quando há pelo menos um artigo publicado; também no menu do telemóvel, na mesma posição. |
 | **A loja** | Dropdown | Sobre nós · Serviços · Perguntas frequentes · Contactos e horário |
 | **Promoções** | Link condicional | Só aparece quando há uma campanha ativa, ligado no CMS (Q5). |
 | Pesquisa | Campo | Sugestões ao escrever: categorias primeiro, depois produtos. |
@@ -113,7 +114,8 @@ O botão de WhatsApp continua fixo em todas as páginas (spec §6.2).
 | Quartos | Roupeiros por medida | Pedir orçamento | Sobre nós | Morada (spec §7.3) |
 | Colchões | Cozinhas por medida | Entrega e montagem | Projetos | Horário completo |
 | Salas de estar | Portas e chão | Assistência técnica | Inspiração | Os 4 telefones por departamento |
-| Salas de jantar | Como funciona | Perguntas frequentes | Contactos | WhatsApp · email |
+| Salas de jantar | Como funciona | Perguntas frequentes | Blog (D-061, com artigos publicados) | WhatsApp · email |
+| | | | Contactos | |
 | Sofás | | | | Como chegar (Google Maps) |
 | Entrada e arrumação | | | | Instagram · Facebook (P-13) |
 
@@ -140,6 +142,7 @@ Faixa final: © 2026 Galerias Impacto · Termos e Condições · Política de Pr
 ├─ /promocoes                             Só com campanha ativa (Q5)
 ├─ /inspiracao  + /inspiracao/[ambiente]  ❓ P-16
 ├─ /projetos    + /projetos/[projeto]     ❓ P-16
+├─ /blog        + /blog/2, …  + /blog/[artigo]   Blog (D-061): 12 artigos por página
 ├─ /pesquisa?q=                           Resultados da pesquisa
 ├─ /orcamento                             Lista de orçamento + formulário (Q1)
 │  └─ /orcamento/enviado                  Confirmação (evento de conversão)

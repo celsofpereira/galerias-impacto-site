@@ -5,12 +5,14 @@ import {
   categorias,
   porMedida,
   aLoja,
+  blog,
   orcamento,
   marcarVisita,
   urlCategoria,
   urlSubcategoria,
 } from '../data/navegacao';
 import { loja, servicos } from '../data/loja';
+import { haBlog } from '../data/artigos';
 
 interface Props {
   /** Transparente sobre o herói (só na homepage). */
@@ -114,6 +116,7 @@ const fotosMedida: Record<string, string | undefined> = {
 
         <li class="nav__item"><a class="nav__link" href="/inspiracao">Inspiração</a></li>
         <li class="nav__item"><a class="nav__link" href="/projetos">Projetos</a></li>
+        {haBlog && <li class="nav__item"><a class="nav__link" href={blog.href}>{blog.rotulo}</a></li>}
 
         <li class="nav__item nav__item--rel" data-menu>
           <button class="nav__link" type="button" aria-expanded="false" aria-controls="menu-loja">
@@ -174,6 +177,7 @@ const fotosMedida: Record<string, string | undefined> = {
         <li><button type="button" data-ir="medida">Por medida <Icone nome="chevron-direita" /></button></li>
         <li><a href="/inspiracao">Inspiração</a></li>
         <li><a href="/projetos">Projetos</a></li>
+        {haBlog && <li><a href={blog.href}>{blog.rotulo}</a></li>}
         <li><button type="button" data-ir="loja">A loja <Icone nome="chevron-direita" /></button></li>
       </ul>
       <div class="gaveta__pe">
@@ -1028,6 +1032,21 @@ const fotosMedida: Record<string, string | undefined> = {
 
     .nav__link {
       padding-inline: var(--espaco-2);
+    }
+  }
+
+  /* Ecrãs grandes: com o item "Blog" (D-061) a linha fica mais apertada. */
+  @media (min-width: 1440px) {
+    .cabecalho__in {
+      gap: var(--espaco-4);
+    }
+
+    .nav__link {
+      padding-inline: var(--espaco-2);
+    }
+
+    .pesquisa input {
+      width: 150px;
     }
   }
 </style>
