@@ -14,7 +14,7 @@ O que falta decidir, receber ou fazer. Quando um ponto fica resolvido, regista-s
 | P-02 | **Aprovação da mockup da homepage** (v2) | Cliente | Registar a data e as alterações pedidas. |
 | P-04 | **Catálogo:** quantos produtos e categorias? Há exportação ou ficheiro? | Cliente | Define o modelo de dados e o esforço de migração. |
 | P-05 | **Domínio:** está nas Páginas Amarelas | Cliente | A Ana dá ao Celso os dados das Páginas Amarelas para passar o domínio para as Galerias Impacto. Resolver a situação com as Páginas Amarelas. O alojamento já está decidido (Netlify, D-010). |
-| P-37 | **Backoffice próprio** para o cliente gerir o site (D-057, esboço 32; substitui o Sanity da D-045) | LT | Feito: `/admin`, `api/admin/*`, conteúdo em `src/conteudo/`. Variáveis na Vercel da Galerias e contas criadas (loja galeriasimpacto1@gmail.com e LT celsofpereira.lt@gmail.com, 2026-12-16); entrada e leitura do conteúdo testadas no site em testes. **Falta:** teste real de "Publicar" e entregar a palavra-passe à loja (com um guia de uso). |
+| P-37 | **Backoffice próprio** para o cliente gerir o site (D-057, esboço 32; substitui o Sanity da D-045) | LT | Feito: `/admin`, `api/admin/*`, conteúdo em `src/conteudo/`. Variáveis na Vercel da Galerias e contas criadas (loja galeriasimpacto1@gmail.com e LT celsofpereira.lt@gmail.com, 2026-12-16); entrada, leitura e "Publicar" testados no site em testes (2026-12-16: um rascunho publicado e apagado, commits bd9ec23 e be745c1). Guia para a loja: [Guia do painel do site Galerias Impacto](https://claude.ai/artifact/CkTxX92KYyhRa6ogPXjUrp). **Falta:** entregar à loja a palavra-passe e o guia (em PDF). |
 
 ## 🟠 Necessários antes do lançamento
 
