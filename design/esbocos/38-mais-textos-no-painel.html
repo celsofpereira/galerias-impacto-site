@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-PT" data-theme="light"><head><meta charset="utf-8"><title>Esboço 38 — Mais textos no painel</title>
+<link rel="stylesheet" href="esboco.css">
+<style>
+  .ecra { background: var(--fundo-alt); box-shadow: var(--sombra-2); overflow: hidden; font: var(--corpo-sm); }
+  .corpo { padding: var(--espaco-6); display: grid; gap: var(--espaco-5); max-width: 860px; }
+  .tit h2 { font: var(--titulo-2); margin: 0; }
+  .cartao { background: var(--superficie); border: 1px solid var(--linha); padding: var(--espaco-5); display: grid; gap: var(--espaco-3); }
+  .cartao h3 { font: var(--titulo-4); margin: 0; }
+  .ajuda { color: var(--tinta-suave); font: var(--legenda); }
+  .campo { display: grid; gap: 6px; }
+  .campo label { font-weight: 600; }
+  .inp { padding: 12px 14px; border: 1px solid var(--linha-forte); background: var(--superficie); }
+  .inp--area { min-height: 72px; }
+  .dois { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-4); }
+  .interruptor { display: flex; align-items: center; gap: var(--espaco-3); font-weight: 600; }
+  .int { width: 44px; height: 26px; border-radius: 13px; background: var(--indigo); position: relative; flex: none; }
+  .int::after { content: ""; position: absolute; width: 20px; height: 20px; border-radius: 50%; background: var(--superficie); top: 3px; right: 3px; }
+  .b { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 var(--espaco-4); font: var(--botao); font-size: 15px; border: 2px solid var(--indigo); color: var(--indigo); background: var(--superficie); }
+  .lig { color: var(--indigo); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .perigo { color: var(--erro); font-weight: 600; text-decoration: underline; }
+  .grupo { border-top: 1px solid var(--linha); padding-top: var(--espaco-3); display: grid; gap: var(--espaco-2); }
+  .grupo h4 { font: var(--titulo-5, 600 16px/1.3 var(--fonte)); margin: 0; }
+  .perg { border: 1px solid var(--linha); background: var(--superficie); }
+  .perg summary { padding: 10px 14px; font-weight: 600; display: flex; gap: var(--espaco-3); align-items: center; }
+  .perg summary small { margin-left: auto; font-weight: 400; color: var(--tinta-suave); }
+  .perg .dentro { padding: 0 14px 14px; display: grid; gap: var(--espaco-3); }
+  .acoes { display: flex; gap: var(--espaco-3); align-items: center; flex-wrap: wrap; }
+  .tag { font: var(--sobretitulo); letter-spacing: .06em; text-transform: uppercase; padding: 4px 8px; border-radius: var(--raio-1); background: var(--fundo-alt); color: var(--tinta-suave); border: 1px solid var(--linha); }
+  .chip { display: inline-flex; gap: 6px; padding: 4px 10px; border: 1px solid var(--linha-forte); background: var(--fundo); font: var(--legenda); }
+  /* Site */
+  .site { background: var(--fundo); border: 1px solid var(--linha); }
+  .aviso-site { background: var(--laranja-suave); color: var(--tinta); display: flex; align-items: center; justify-content: center; gap: var(--espaco-3); padding: 10px var(--espaco-5); font: 500 15px/1.4 var(--fonte); text-align: center; }
+  .aviso-site a { color: var(--tinta); font-weight: 600; text-decoration: underline; }
+  .aviso-site .fechar { margin-left: var(--espaco-3); font-size: 18px; color: var(--tinta-suave); }
+  .cab-site { background: var(--noite); color: var(--sobre-noite); padding: 14px var(--espaco-5); display: flex; justify-content: space-between; align-items: center; font: 500 15px/1 var(--fonte); }
+  .cab-site img { width: 120px; }
+  .tel { max-width: 390px; }
+  .hist { padding: var(--espaco-6); display: grid; grid-template-columns: 1fr 1.4fr; gap: var(--espaco-6); }
+  .hist h3 { font: var(--titulo-3); margin: 0; }
+  .sobretit { font: var(--sobretitulo); text-transform: uppercase; letter-spacing: .08em; color: var(--laranja-texto); }
+</style></head>
+<body><div class="doc">
+
+<header>
+  <h1>Esboço 38 — Mais textos no painel</h1>
+  <p class="estado">Para aprovação · 2026-12-16 · Altera a D-058 (só o topo da página inicial e o horário eram editáveis). Pedido do Celso: a loja passa a mudar também as perguntas frequentes, um aviso temporário no topo do site e o texto de apresentação de "Sobre nós". Tudo no ecrã "Textos do site" do painel, com o mesmo "Publicar".</p>
+  <div class="legenda-origens" style="margin-top:12px"><span><span class="o s">S</span> texto do site (atual ou aprovado)</span><span><span class="o a">A</span> já no painel</span><span><span class="o p">P</span> proposta nova, por aprovar</span></div>
+</header>
+
+<!-- 1. Ecrã Textos do site -->
+<section class="bloco">
+  <h3>1. Painel · "Textos do site" (ordem dos cartões)</h3>
+  <p class="nota">Cinco cartões, de cima para baixo: Topo da página inicial (já existe), <b>Aviso no topo do site</b>, Horário da loja (já existe), <b>Sobre nós</b> e <b>Perguntas frequentes</b>. Os três novos estão abaixo.</p>
+</section>
+
+<!-- 2. Aviso -->
+<section class="bloco">
+  <h3>2. Aviso no topo do site</h3>
+  <p class="nota">Para férias, feriados ou uma campanha. Desligado, não aparece. Com data de fim, desaparece sozinho nesse dia, sem ser preciso voltar ao painel.</p>
+  <div class="ecra"><div class="corpo">
+    <div class="cartao">
+      <h3>Aviso no topo do site <span class="o p">P</span></h3>
+      <p class="ajuda">Uma frase numa faixa por cima do menu, em todas as páginas. Use para férias, feriados ou uma campanha. <span class="o p">P</span></p>
+      <div class="interruptor"><span class="int"></span>Mostrar o aviso <span class="o p">P</span></div>
+      <div class="campo"><label>Texto <span class="ajuda">(até 120 caracteres)</span> <span class="o p">P</span></label><div class="inp">Estamos de férias de 10 a 24 de agosto. Voltamos a 25!</div></div>
+      <div class="dois">
+        <div class="campo"><label>Ligação <span class="ajuda">(opcional)</span> <span class="o p">P</span></label><div class="inp">Nenhuma ▾</div><span class="ajuda">Uma página do site: Contactos, Marcar visita, Pedir orçamento, uma categoria… <span class="o p">P</span></span></div>
+        <div class="campo"><label>Desligar no dia <span class="ajuda">(opcional)</span> <span class="o p">P</span></label><div class="inp">25/08/2027</div></div>
+      </div>
+    </div>
+  </div></div>
+  <p class="nota" style="margin-top:16px">No site: faixa laranja-clara com texto escuro (nunca texto branco sobre laranja). O visitante pode fechá-la com ✕; volta a aparecer na visita seguinte.</p>
+  <div class="site">
+    <div class="aviso-site">Estamos de férias de 10 a 24 de agosto. Voltamos a 25! <a>Contactos</a><span class="fechar">✕</span></div>
+    <div class="cab-site"><img src="../../public/img/logo-negativo.png" alt=""><span>Quartos · Salas · Sofás · Colchões · Por medida · Projetos · Blog · A loja</span></div>
+  </div>
+  <div class="site tel" style="margin-top:16px">
+    <div class="aviso-site" style="font-size:14px">Estamos de férias de 10 a 24 de agosto. Voltamos a 25! <span class="fechar">✕</span></div>
+    <div class="cab-site"><img src="../../public/img/logo-negativo.png" alt=""><span>☰</span></div>
+  </div>
+</section>
+
+<!-- 3. Sobre nós -->
+<section class="bloco">
+  <h3>3. Sobre nós</h3>
+  <p class="nota">O bloco de apresentação da página "Sobre nós" (hoje com o texto do site atual). O resto da página (números, serviços, testemunhos) não muda.</p>
+  <div class="ecra"><div class="corpo">
+    <div class="cartao">
+      <h3>Sobre nós <span class="o p">P</span></h3>
+      <p class="ajuda">O texto de apresentação da página "Sobre nós". Deixe uma linha em branco entre parágrafos. <span class="o p">P</span></p>
+      <div class="campo"><label>Título <span class="ajuda">(até 80 caracteres)</span> <span class="o p">P</span></label><div class="inp">Galerias Impacto - Móveis Mobiliário e Design <span class="o s">S</span></div></div>
+      <div class="campo"><label>Texto <span class="ajuda">(até 4 parágrafos)</span> <span class="o p">P</span></label><div class="inp inp--area">A empresa Galerias Impacto - Móveis Mobiliário e Design surge em 1990 e desde logo se impôs no mercado… <span class="o s">S</span><br><br>Colocamos ao seu dispor vários artigos de mobiliário… <span class="o s">S</span></div></div>
+      <a class="lig">Ver a página ↗</a>
+    </div>
+  </div></div>
+  <div class="site" style="margin-top:16px">
+    <div class="hist">
+      <div><p class="sobretit">Sobre nós</p><h3>Galerias Impacto - Móveis Mobiliário e Design</h3></div>
+      <div><p>A empresa Galerias Impacto - Móveis Mobiliário e Design surge em 1990 e desde logo se impôs no mercado devido à qualidade dos seus produtos e à excelência dos serviços prestados…</p><p>Colocamos ao seu dispor vários artigos de mobiliário…</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Perguntas frequentes -->
+<section class="bloco">
+  <h3>4. Perguntas frequentes</h3>
+  <p class="nota">Os 3 temas ficam fixos (Entrega e montagem, Orçamentos, Visitar a loja). Em cada tema a loja muda, junta, ordena e retira perguntas. As 3 respostas que vêm da morada e do horário ficam automáticas: mudam sozinhas quando se muda o horário. Ao publicar, a página e o resumo para o Google atualizam-se.</p>
+  <div class="ecra"><div class="corpo">
+    <div class="cartao">
+      <h3>Perguntas frequentes <span class="o p">P</span></h3>
+      <p class="ajuda">Carregue numa pergunta para a mudar. <span class="o p">P</span></p>
+      <div class="grupo">
+        <h4>Entrega e montagem <span class="o s">S</span></h4>
+        <details class="perg" open>
+          <summary>A entrega é grátis? <span class="o s">S</span><small>Subir · Descer</small></summary>
+          <div class="dentro">
+            <div class="campo"><label>Pergunta <span class="o p">P</span></label><div class="inp">A entrega é grátis?</div></div>
+            <div class="campo"><label>Resposta <span class="o p">P</span></label><div class="inp inp--area">Sim, para distâncias até 30 km da loja, em Corroios. Fazemos chegar os seus móveis até à sua morada no dia e hora pretendidos.</div></div>
+            <div class="campo"><label>Ligações por baixo da resposta <span class="ajuda">(opcional, até 3)</span> <span class="o p">P</span></label>
+              <div class="acoes"><span class="chip">Contactos ✕</span><span class="lig">+ Juntar ligação</span></div>
+              <span class="ajuda">Escolhidas de uma lista de páginas do site. <span class="o p">P</span></span></div>
+            <div class="acoes"><span class="perigo">Retirar pergunta</span> <span class="o p">P</span></div>
+          </div>
+        </details>
+        <details class="perg"><summary>E se eu morar a mais de 30 km? <span class="o s">S</span><small>Subir · Descer</small></summary></details>
+        <details class="perg"><summary>A montagem tem custos? <span class="o s">S</span><small>Subir · Descer</small></summary></details>
+        <span class="b" style="justify-self:start">+ Nova pergunta <span class="o p">P</span></span>
+      </div>
+      <div class="grupo">
+        <h4>Visitar a loja <span class="o s">S</span></h4>
+        <details class="perg"><summary>Onde fica a loja? <span class="o s">S</span><span class="tag">Automática</span><small>Subir · Descer</small></summary></details>
+        <details class="perg" open><summary>Qual é o horário? <span class="o s">S</span><span class="tag">Automática</span><small>Subir · Descer</small></summary>
+          <div class="dentro"><p class="ajuda">A resposta é feita a partir do horário e da morada, por isso não se escreve aqui. Para a mudar, mude o "Horário da loja". <span class="o p">P</span></p></div></details>
+        <span class="b" style="justify-self:start">+ Nova pergunta <span class="o p">P</span></span>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<section class="bloco">
+  <h3>Para decidir</h3>
+  <ol class="decidir">
+    <li class="pergunta">Aviso: faixa laranja-clara por cima do menu, com ✕ para o visitante fechar e data opcional para desligar sozinho?</li>
+    <li class="pergunta">Sobre nós: a loja muda o título e o texto (até 4 parágrafos) do bloco de apresentação, e o resto da página fica igual?</li>
+    <li class="pergunta">Perguntas frequentes: temas fixos, perguntas livres, ligações escolhidas de uma lista e as 3 respostas da morada e do horário automáticas?</li>
+    <li class="pergunta">Os textos novos marcados com <span class="o p">P</span>.</li>
+  </ol>
+</section>
+
+</div></body></html>

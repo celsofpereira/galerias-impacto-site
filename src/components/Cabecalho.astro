@@ -13,6 +13,7 @@ import {
 } from '../data/navegacao';
 import { loja, servicos } from '../data/loja';
 import { haBlog } from '../data/artigos';
+import textos from '../conteudo/textos.json';
 
 interface Props {
   /** Transparente sobre o herói (só na homepage). */
@@ -22,6 +23,10 @@ interface Props {
 const { transparente = false } = Astro.props;
 const geral = loja.telefones[0];
 
+// Aviso temporário no topo do site, ligado no painel (D-066, esboço 38).
+const aviso = textos.aviso as { ligado: boolean; texto: string; ligacao: { rotulo: string; href: string } | null; ate: string };
+const mostrarAviso = aviso.ligado && aviso.texto.trim() !== '';
+
 const fotosMedida: Record<string, string | undefined> = {
   '/roupeiros-por-medida': '/img/projeto-closet.jpg',
   '/cozinhas-por-medida': '/img/cozinha.jpg',
@@ -30,6 +35,46 @@ const fotosMedida: Record<string, string | undefined> = {
 ---
 
 <header class:list={['cabecalho', { 'cabecalho--transparente': transparente }]} data-cabecalho>
+  {
+    mostrarAviso && (
+      <div class="aviso-topo" data-aviso-topo data-ate={aviso.ate || undefined} data-texto={aviso.texto}>
+        <div class="contentor aviso-topo__in">
+          <p>
+            {aviso.texto}
+            {aviso.ligacao && (
+              <>
+                {' '}
+                <a href={aviso.ligacao.href}>{aviso.ligacao.rotulo}</a>
+              </>
+            )}
+          </p>
+          <button type="button" class="aviso-topo__fechar" aria-label="Fechar o aviso" data-fechar-aviso>
+            ✕
+          </button>
+        </div>
+      </div>
+    )
+  }
+  {
+    mostrarAviso && (
+      <script is:inline>
+        // Antes de pintar: some no dia de "desligar" (hora de Portugal no browser) ou se o visitante o fechou nesta visita.
+        (function () {
+          var el = document.querySelector('[data-aviso-topo]');
+          if (!el) return;
+          var d = new Date();
+          var hoje = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+          var fechado = false;
+          try { fechado = sessionStorage.getItem('aviso-fechado') === el.dataset.texto; } catch (e) {}
+          if ((el.dataset.ate && hoje >= el.dataset.ate) || fechado) el.hidden = true;
+          el.querySelector('[data-fechar-aviso]').addEventListener('click', function () {
+            el.hidden = true;
+            try { sessionStorage.setItem('aviso-fechado', el.dataset.texto); } catch (e) {}
+          });
+        })();
+      </script>
+    )
+  }
   <div class="barra-topo">
     <div class="contentor barra-topo__in">
       <p class="barra-topo__servicos">
@@ -436,6 +481,48 @@ const fotosMedida: Record<string, string | undefined> = {
   .cabecalho--solido {
     background: var(--noite);
     box-shadow: var(--sombra-1);
+  }
+
+  /* Aviso temporário (D-066): laranja-claro com texto escuro, nunca branco sobre laranja */
+  .aviso-topo {
+    background: var(--laranja-suave);
+    color: var(--tinta);
+  }
+
+  .aviso-topo[hidden] {
+    display: none;
+  }
+
+  .aviso-topo__in {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--espaco-3);
+    padding-block: var(--espaco-2);
+  }
+
+  .aviso-topo p {
+    font: 500 15px/1.4 var(--fonte);
+    text-align: center;
+  }
+
+  .aviso-topo a {
+    color: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .aviso-topo__fechar {
+    flex: none;
+    min-width: 44px;
+    min-height: 44px;
+    margin-block: calc(-1 * var(--espaco-2));
+    background: none;
+    border: 0;
+    color: var(--tinta-suave);
+    font-size: 18px;
+    cursor: pointer;
   }
 
   /* Barra de topo */

@@ -1,0 +1,91 @@
+[
+  {
+    "id": "entrega-e-montagem",
+    "perguntas": [
+      {
+        "pergunta": "A entrega é grátis?",
+        "resposta": "Sim, para distâncias até 30 km da loja, em Corroios. Fazemos chegar os seus móveis até à sua morada no dia e hora pretendidos."
+      },
+      {
+        "pergunta": "E se eu morar a mais de 30 km?",
+        "resposta": "Também entregamos, em qualquer ponto do país, com viaturas próprias. O custo da entrega fica indicado no orçamento."
+      },
+      {
+        "pergunta": "A montagem tem custos?",
+        "resposta": "Não. Os nossos técnicos especializados montam a sua mobília em perfeitas condições, sem custos adicionais."
+      },
+      {
+        "pergunta": "O que faço se um móvel tiver um problema depois da montagem?",
+        "resposta": "Contacte-nos: resolvemos o problema gratuitamente durante os primeiros 2 anos. Válido apenas para mobiliário fornecido pelas Galerias Impacto.",
+        "ligacoes": [
+          {
+            "rotulo": "Contactos",
+            "href": "/contactos"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "orcamentos",
+    "perguntas": [
+      {
+        "pergunta": "Os orçamentos são gratuitos?",
+        "resposta": "Sim. Fazemos orçamentos gratuitos para todos os nossos produtos, incluindo a entrega, montagem e assistência técnica, e também para soluções por medida."
+      },
+      {
+        "pergunta": "Porque é que o site não mostra preços?",
+        "resposta": "Muitos dos nossos móveis podem ser ajustados em medidas, cores e acabamentos, por isso preparamos um orçamento para cada pedido. Junte os produtos que lhe interessam à lista de orçamento e envie-nos o pedido."
+      },
+      {
+        "pergunta": "Como peço um orçamento?",
+        "resposta": "Pode juntar produtos à lista de orçamento e enviar o pedido pelo site, ligar-nos, enviar uma mensagem pelo WhatsApp ou visitar a loja.",
+        "ligacoes": [
+          {
+            "rotulo": "Lista de orçamento",
+            "href": "/orcamento"
+          },
+          {
+            "rotulo": "Contactos",
+            "href": "/contactos"
+          }
+        ]
+      },
+      {
+        "pergunta": "Fazem móveis por medida?",
+        "resposta": "Sim: roupeiros, cozinhas, portas e chão por medida.",
+        "ligacoes": [
+          {
+            "rotulo": "Roupeiros por medida",
+            "href": "/roupeiros-por-medida"
+          },
+          {
+            "rotulo": "Cozinhas por medida",
+            "href": "/cozinhas-por-medida"
+          },
+          {
+            "rotulo": "Portas e chão",
+            "href": "/portas-e-chao"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "visitar-a-loja",
+    "perguntas": [
+      {
+        "pergunta": "Onde fica a loja?",
+        "auto": "morada"
+      },
+      {
+        "pergunta": "Qual é o horário?",
+        "auto": "horario"
+      },
+      {
+        "pergunta": "Preciso de marcar a visita?",
+        "auto": "visita"
+      }
+    ]
+  }
+]

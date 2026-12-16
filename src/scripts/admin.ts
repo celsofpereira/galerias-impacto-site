@@ -28,6 +28,19 @@ interface Testemunho {
 interface Textos {
   inicio: { sobretitulo: string; titulo: string; apoio: string };
   horario: { linhas: string[]; notaOrcamentos: string };
+  aviso: { ligado: boolean; texto: string; ligacao: Ligacao | null; ate: string };
+  sobre: { titulo: string; paragrafos: string[] };
+}
+interface Ligacao {
+  rotulo: string;
+  href: string;
+}
+/** Pergunta frequente: escrita pela loja, ou automática (feita da morada e do horário). */
+interface Pergunta {
+  pergunta: string;
+  resposta?: string;
+  ligacoes?: Ligacao[];
+  auto?: 'morada' | 'horario' | 'visita';
 }
 interface Artigo {
   slug: string;
@@ -49,11 +62,14 @@ interface Dados {
   testemunhos: Testemunho[];
   textos: Textos;
   artigos: Artigo[];
+  perguntas: { id: string; perguntas: Pergunta[] }[];
 }
 type Secao = keyof Dados;
 interface Catalogo {
   categorias: { slug: string; rotulo: string; subcategorias: { slug: string; rotulo: string }[] }[];
   tiposProjeto: { id: string; nome: string }[];
+  paginas: Ligacao[];
+  temas: Record<string, string>;
 }
 
 const catalogo: Catalogo = JSON.parse(document.getElementById('catalogo')!.textContent!);
@@ -124,7 +140,11 @@ function atualizarTopo() {
   estado.textContent = n ? `Alterações por publicar: ${[...alterado].map((s) => nomeSecao[s]).join(', ')}` : '✓ Tudo publicado';
   $<HTMLButtonElement>('[data-publicar]').disabled = !n;
   $('[data-descartar]').hidden = !n;
-  document.querySelectorAll<HTMLElement>('[data-ponto]').forEach((el) => (el.hidden = !alterado.has(el.dataset.ponto as Secao)));
+  document.querySelectorAll<HTMLElement>('[data-ponto]').forEach((el) => {
+    // As perguntas frequentes editam-se no ecrã "Textos do site".
+    const s = el.dataset.ponto as Secao;
+    el.hidden = !alterado.has(s) && !(s === 'textos' && alterado.has('perguntas'));
+  });
   document.querySelectorAll<HTMLElement>('[data-conta]').forEach((el) => {
     const lista = dados[el.dataset.conta as Secao];
     el.textContent = Array.isArray(lista) ? String(lista.length) : '';
@@ -137,6 +157,7 @@ const nomeSecao: Record<Secao, string> = {
   testemunhos: 'Testemunhos',
   textos: 'Textos do site',
   artigos: 'Artigos do blog',
+  perguntas: 'Perguntas frequentes',
 };
 
 // ---------- Pedidos ----------
@@ -753,10 +774,51 @@ function ligarTestemunhos() {
   });
 }
 
-// ---------- Textos ----------
+// ---------- Textos (D-058; aviso, Sobre nós e perguntas frequentes: D-066, esboço 38) ----------
+
+/** Pergunta aberta no ecrã de textos ("grupo:índice"), para continuar aberta depois de redesenhar. */
+let perguntaAberta = '';
+
+const opcoesPaginas = (atual: string) =>
+  `<option value="">Escolher uma página…</option>` +
+  catalogo.paginas.map((p) => `<option value="${esc(p.href)}" ${p.href === atual ? 'selected' : ''}>${esc(p.rotulo)}</option>`).join('');
+
+function desenharPergunta(p: Pergunta, g: number, i: number, total: number) {
+  const id = `${g}:${i}`;
+  const mover = `
+    <button type="button" class="adm-btn adm-btn--sm" data-p-mover="${id}" data-dir="-1" ${i === 0 ? 'disabled' : ''}>Subir</button>
+    <button type="button" class="adm-btn adm-btn--sm" data-p-mover="${id}" data-dir="1" ${i === total - 1 ? 'disabled' : ''}>Descer</button>`;
+  if (p.auto) {
+    return `<details class="adm-perg" data-p="${id}" ${perguntaAberta === id ? 'open' : ''}>
+      <summary><span>${esc(p.pergunta)}</span><span class="adm-tag">Automática</span></summary>
+      <div class="adm-perg-dentro">
+        <p class="adm-ajuda">A resposta é feita a partir do horário e da morada, por isso não se escreve aqui. Para a mudar, mude o "Horário da loja".</p>
+        <div class="adm-linha">${mover}</div>
+      </div>
+    </details>`;
+  }
+  const ligacoes = p.ligacoes ?? [];
+  return `<details class="adm-perg" data-p="${id}" ${perguntaAberta === id ? 'open' : ''}>
+    <summary><span>${esc(p.pergunta) || '<i>Pergunta nova</i>'}</span></summary>
+    <div class="adm-perg-dentro">
+      <label>Pergunta <input data-p-campo="pergunta" value="${esc(p.pergunta)}" maxlength="200" /></label>
+      <label>Resposta <textarea data-p-campo="resposta" maxlength="1500">${esc(p.resposta)}</textarea></label>
+      <div>
+        <p class="adm-rotulo">Ligações por baixo da resposta (opcional, até 3)</p>
+        <ul class="adm-chips">${ligacoes
+          .map((l, k) => `<li>${esc(l.rotulo)} <button type="button" class="adm-ligacao" data-p-tirar-lig="${k}" aria-label="Tirar a ligação ${esc(l.rotulo)}">✕</button></li>`)
+          .join('')}</ul>
+        ${ligacoes.length < 3 ? `<label class="sr-only" for="lig-${g}-${i}">Juntar ligação</label><select id="lig-${g}-${i}" data-p-juntar-lig>${opcoesPaginas('').replace('Escolher uma página…', '+ Juntar ligação')}</select>` : ''}
+        <p class="adm-ajuda">Escolhidas de uma lista de páginas do site.</p>
+      </div>
+      <div class="adm-linha">${mover}<button type="button" class="adm-ligacao adm-perigo" data-p-tirar="${id}" style="margin-left:auto">Retirar pergunta</button></div>
+    </div>
+  </details>`;
+}
 
 function desenharTextos() {
-  const { inicio, horario } = dados.textos;
+  const { inicio, horario, aviso: av, sobre } = dados.textos;
+  const grupos = dados.perguntas;
   $('[data-vista]').innerHTML = `
     <div class="adm-tit"><h1>Textos do site</h1></div>
     <div style="display:grid;gap:var(--espaco-4);max-width:820px">
@@ -767,17 +829,49 @@ function desenharTextos() {
         <label>Frase <input data-x="inicio.apoio" value="${esc(inicio.apoio)}" maxlength="160" /></label>
       </section>
       <section class="adm-cartao">
+        <h2>Aviso no topo do site</h2>
+        <p class="adm-ajuda">Uma frase numa faixa por cima do menu, em todas as páginas. Use para férias, feriados ou uma campanha.</p>
+        <label class="adm-interruptor"><input type="checkbox" role="switch" data-x="aviso.ligado" ${av.ligado ? 'checked' : ''} /> Mostrar o aviso</label>
+        <label>Texto <span class="adm-ajuda">(até 120 caracteres)</span><input data-x="aviso.texto" value="${esc(av.texto)}" maxlength="120" /></label>
+        <div class="adm-dois">
+          <label>Ligação <span class="adm-ajuda">(opcional)</span><select data-x="aviso.ligacao">${opcoesPaginas(av.ligacao?.href ?? '').replace('Escolher uma página…', 'Sem ligação')}</select>
+            <span class="adm-ajuda">Uma página do site: Contactos, Marcar visita, Pedir orçamento, uma categoria…</span></label>
+          <label>Desligar no dia <span class="adm-ajuda">(opcional)</span><input type="date" data-x="aviso.ate" value="${esc(av.ate)}" /></label>
+        </div>
+      </section>
+      <section class="adm-cartao">
         <h2>Horário da loja</h2>
         <p class="adm-ajuda">Aparece no rodapé, nos contactos e na página "Visite-nos". A primeira linha é a principal.</p>
         <label>Horário <span class="adm-ajuda">(uma linha por frase, até 5)</span><textarea data-x="horario.linhas">${esc(horario.linhas.join('\n'))}</textarea></label>
         <label>Nota para orçamentos <textarea data-x="horario.notaOrcamentos" maxlength="300">${esc(horario.notaOrcamentos)}</textarea></label>
       </section>
+      <section class="adm-cartao">
+        <h2>Sobre nós</h2>
+        <p class="adm-ajuda">O texto de apresentação da página "Sobre nós". Deixe uma linha em branco entre parágrafos.</p>
+        <label>Título <span class="adm-ajuda">(até 80 caracteres)</span><input data-x="sobre.titulo" value="${esc(sobre.titulo)}" maxlength="80" /></label>
+        <label>Texto <span class="adm-ajuda">(até 4 parágrafos)</span><textarea data-x="sobre.paragrafos" rows="10">${esc(sobre.paragrafos.join('\n\n'))}</textarea></label>
+        <a class="adm-ligacao" href="/sobre" target="_blank" rel="noopener">Ver a página ↗</a>
+      </section>
+      <section class="adm-cartao">
+        <h2>Perguntas frequentes</h2>
+        <p class="adm-ajuda">Carregue numa pergunta para a mudar.</p>
+        ${grupos
+          .map(
+            (gr, g) => `<div class="adm-grupo">
+              <h3>${esc(catalogo.temas[gr.id] ?? gr.id)}</h3>
+              ${gr.perguntas.map((p, i) => desenharPergunta(p, g, i, gr.perguntas.length)).join('')}
+              ${gr.perguntas.length < 20 ? `<button type="button" class="adm-btn adm-btn--sm" data-p-nova="${g}" style="justify-self:start">+ Nova pergunta</button>` : ''}
+            </div>`,
+          )
+          .join('')}
+      </section>
     </div>`;
 }
 
 function ligarTextos() {
-  $('[data-vista]').querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-x]').forEach((el) => {
-    el.oninput = () => {
+  const vista = $('[data-vista]');
+  vista.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>('[data-x]').forEach((el) => {
+    const mudou = () => {
       const t = dados.textos;
       switch (el.dataset.x) {
         case 'inicio.sobretitulo': t.inicio.sobretitulo = el.value; break;
@@ -785,8 +879,97 @@ function ligarTextos() {
         case 'inicio.apoio': t.inicio.apoio = el.value; break;
         case 'horario.linhas': t.horario.linhas = el.value.split('\n').map((l) => l.trim()).filter(Boolean); break;
         case 'horario.notaOrcamentos': t.horario.notaOrcamentos = el.value; break;
+        case 'aviso.ligado': t.aviso.ligado = (el as HTMLInputElement).checked; break;
+        case 'aviso.texto': t.aviso.texto = el.value; break;
+        case 'aviso.ligacao': {
+          const p = catalogo.paginas.find((x) => x.href === el.value);
+          t.aviso.ligacao = p ? { rotulo: p.rotulo, href: p.href } : null;
+          break;
+        }
+        case 'aviso.ate': t.aviso.ate = el.value; break;
+        case 'sobre.titulo': t.sobre.titulo = el.value; break;
+        case 'sobre.paragrafos': t.sobre.paragrafos = el.value.split(/\n\s*\n/).map((p) => p.replace(/\s*\n\s*/g, ' ').trim()).filter(Boolean); break;
       }
       marcar('textos');
+    };
+    if (el instanceof HTMLInputElement && el.type === 'checkbox') el.onchange = mudou;
+    else if (el instanceof HTMLSelectElement) el.onchange = mudou;
+    else el.oninput = mudou;
+  });
+
+  const pergunta = (id: string) => {
+    const [g, i] = id.split(':').map(Number);
+    return { lista: dados.perguntas[g].perguntas, i, p: dados.perguntas[g].perguntas[i] };
+  };
+  vista.querySelectorAll<HTMLDetailsElement>('[data-p]').forEach((d) => {
+    const id = d.dataset.p!;
+    d.ontoggle = () => {
+      if (d.open) perguntaAberta = id;
+      else if (perguntaAberta === id) perguntaAberta = '';
+    };
+    d.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-p-campo]').forEach((el) => {
+      el.oninput = () => {
+        const { p } = pergunta(id);
+        if (el.dataset.pCampo === 'pergunta') {
+          p.pergunta = el.value;
+          d.querySelector('summary > span')!.textContent = el.value || 'Pergunta nova';
+        } else p.resposta = el.value;
+        marcar('perguntas');
+      };
+    });
+    d.querySelectorAll<HTMLButtonElement>('[data-p-tirar-lig]').forEach((b) => {
+      b.onclick = () => {
+        const { p } = pergunta(id);
+        p.ligacoes!.splice(Number(b.dataset.pTirarLig), 1);
+        if (!p.ligacoes!.length) delete p.ligacoes;
+        marcar('perguntas');
+        desenhar();
+      };
+    });
+    const juntar = d.querySelector<HTMLSelectElement>('[data-p-juntar-lig]');
+    if (juntar)
+      juntar.onchange = () => {
+        const pag = catalogo.paginas.find((x) => x.href === juntar.value);
+        if (!pag) return;
+        const { p } = pergunta(id);
+        (p.ligacoes ??= []).push({ rotulo: pag.rotulo, href: pag.href });
+        marcar('perguntas');
+        desenhar();
+      };
+  });
+  vista.querySelectorAll<HTMLButtonElement>('[data-p-mover]').forEach((b) => {
+    b.onclick = () => {
+      const { lista, i } = pergunta(b.dataset.pMover!);
+      const j = i + Number(b.dataset.dir);
+      [lista[i], lista[j]] = [lista[j], lista[i]];
+      const g = b.dataset.pMover!.split(':')[0];
+      if (perguntaAberta === b.dataset.pMover) perguntaAberta = `${g}:${j}`;
+      marcar('perguntas');
+      desenhar();
+    };
+  });
+  vista.querySelectorAll<HTMLButtonElement>('[data-p-tirar]').forEach((b) => {
+    b.onclick = () => {
+      if (!confirm('Retirar esta pergunta?')) return;
+      const { lista, i } = pergunta(b.dataset.pTirar!);
+      lista.splice(i, 1);
+      perguntaAberta = '';
+      marcar('perguntas');
+      desenhar();
+    };
+  });
+  vista.querySelectorAll<HTMLButtonElement>('[data-p-nova]').forEach((b) => {
+    b.onclick = () => {
+      const g = Number(b.dataset.pNova);
+      // Entra antes das automáticas, para não ficar no meio delas.
+      const lista = dados.perguntas[g].perguntas;
+      const primeiraAuto = lista.findIndex((p) => p.auto);
+      const i = primeiraAuto === -1 ? lista.length : primeiraAuto;
+      lista.splice(i, 0, { pergunta: '', resposta: '' });
+      perguntaAberta = `${g}:${i}`;
+      marcar('perguntas');
+      desenhar();
+      document.querySelector<HTMLInputElement>(`[data-p="${g}:${i}"] [data-p-campo="pergunta"]`)?.focus();
     };
   });
 }

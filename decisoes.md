@@ -5,6 +5,15 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-066 · 2026-12-16 · Painel: perguntas frequentes, aviso no topo e texto "Sobre nós" (esboço 38; altera D-058)
+**Decisão do Celso:** "Textos do site" só tinha o topo da página inicial e o horário. Escolhidos mais três textos e aprovado o [esboço 38](design/esbocos/38-mais-textos-no-painel.html) ("Aprovo" nos três e "Aprovo todos" os textos).
+- **Aviso no topo do site:** uma frase numa faixa laranja-clara por cima do menu, em todas as páginas, com ligação opcional a uma página do site (escolhida de uma lista) e data opcional para desligar sozinho. O visitante fecha-o no ✕ e não o volta a ver nessa visita. Desligado por omissão. Dados em `src/conteudo/textos.json` (`aviso`).
+- **Sobre nós:** a loja muda o título e o texto (até 4 parágrafos) do bloco de apresentação; o resto da página fica igual. `textos.json` (`sobre`), com o texto do site atual.
+- **Perguntas frequentes:** passam para `src/conteudo/perguntas.json`. Os 3 temas ficam fixos; em cada tema a loja muda, junta, ordena e retira perguntas (até 20), com até 3 ligações escolhidas de uma lista de páginas do site. As 3 respostas feitas da morada e do horário ("Onde fica a loja?", "Qual é o horário?", "Preciso de marcar a visita?") ficam automáticas e não se escrevem no painel.
+- Tudo no ecrã "Textos do site", com o mesmo "Publicar". As funções do painel só aceitam ligações para páginas do próprio site.
+
+---
+
 ### D-065 · 2026-12-16 · Painel: recuperar a palavra-passe por email (esboço 37; completa D-059 e D-064)
 **Decisão do Celso:** "Esqueceu-se da palavra-passe? Fale com a LT." não faz sentido. Aprovado o [esboço 37](design/esbocos/37-recuperar-palavra-passe.html) ("Aprovo, faz" e "Aprovo todos" os textos).
 - No ecrã de entrada, "Esqueceu-se da palavra-passe?" pede o email e envia uma ligação para escolher outra. A resposta é sempre a mesma, haja ou não conta; no máximo 3 pedidos por hora para cada email.

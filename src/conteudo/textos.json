@@ -4,6 +4,12 @@
     "titulo": "Apaixone-se pela sua casa",
     "apoio": "Visite-nos em Corroios, garantimos a melhor qualidade‑preço!"
   },
+  "aviso": {
+    "ligado": false,
+    "texto": "",
+    "ligacao": null,
+    "ate": ""
+  },
   "horario": {
     "linhas": [
       "Segunda a sábado, das 09h às 13h e das 15h às 19h.",
@@ -11,5 +17,12 @@
       "Em julho e agosto, ao sábado, encerramos às 13h."
     ],
     "notaOrcamentos": "Para orçamentos de roupeiros e/ou cozinhas, pedimos que chegue sempre com o mínimo de 1h de antecedência em relação aos horários de fecho!"
+  },
+  "sobre": {
+    "titulo": "Galerias Impacto - Móveis Mobiliário e Design",
+    "paragrafos": [
+      "A empresa Galerias Impacto - Móveis Mobiliário e Design surge em 1990 e desde logo se impôs no mercado devido à qualidade dos seus produtos e à excelência dos serviços prestados. Atualmente a empresa possui um espaço moderno e atrativo onde pode apreciar vários tipos de móveis para quarto e sala, sofás, colchões e artigos de decoração.",
+      "Colocamos ao seu dispor vários artigos de mobiliário, nomeadamente mobiliário diverso, estofos, roupeiros por medida, cozinhas, chão, ripados e colchoaria."
+    ]
   }
 }

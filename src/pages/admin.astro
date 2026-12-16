@@ -6,8 +6,9 @@
  */
 import '../styles/global.css';
 import { getImage } from 'astro:assets';
-import { categorias } from '../data/navegacao';
+import { categorias, porMedida, aLoja, blog, marcarVisita } from '../data/navegacao';
 import { categorias as tiposProjeto } from '../data/projetos';
+import { temas } from '../data/perguntas';
 import fotoCozinha from '../assets/heroi/heroi-02-cozinha.jpg';
 
 const catalogo = {
@@ -17,6 +18,21 @@ const catalogo = {
     subcategorias: c.subcategorias.filter((s) => !s.href).map((s) => ({ slug: s.slug, rotulo: s.rotulo })),
   })),
   tiposProjeto: tiposProjeto.map((t) => ({ id: t.id, nome: t.nome })),
+  temas,
+  // Páginas que as perguntas frequentes e o aviso podem ligar (D-066): só páginas do próprio site.
+  paginas: [
+    { rotulo: 'Contactos', href: '/contactos' },
+    marcarVisita,
+    { rotulo: 'Lista de orçamento', href: '/orcamento' },
+    ...porMedida,
+    ...categorias.map((c) => ({ rotulo: c.rotulo, href: `/${c.slug}` })),
+    { rotulo: 'Projetos', href: '/projetos' },
+    { rotulo: 'Inspiração', href: '/inspiracao' },
+    blog,
+    ...aLoja,
+    { rotulo: 'Entrega e montagem', href: '/servicos#entrega-e-montagem' },
+    { rotulo: 'Assistência técnica', href: '/servicos#assistencia-tecnica' },
+  ].filter((l, i, todas) => todas.findIndex((x) => x.href === l.href) === i),
 };
 const fotoEntrada = await getImage({ src: fotoCozinha, width: 1100, format: 'webp' });
 
@@ -232,6 +248,21 @@ const secoes = [
       .adm-cartao--perigo { border-color: var(--erro-suave); }
       .adm-cartao--perigo p { color: var(--tinta-suave); margin: 0 0 var(--espaco-3); }
       .adm-dois { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 var(--espaco-4); }
+      /* Perguntas frequentes no ecrã de textos (D-066) */
+      .adm-grupo { display: grid; gap: var(--espaco-2); border-top: 1px solid var(--linha); padding-top: var(--espaco-4); margin-top: var(--espaco-4); }
+      .adm-grupo h3 { font: var(--corpo); font-weight: 700; margin: 0 0 var(--espaco-1); }
+      .adm-perg { border: 1px solid var(--linha); background: var(--superficie); }
+      .adm-perg summary { display: flex; gap: var(--espaco-3); align-items: center; justify-content: space-between; padding: 12px var(--espaco-4); font-weight: 600; cursor: pointer; }
+      .adm-perg[open] summary { border-bottom: 1px solid var(--linha); }
+      .adm-perg-dentro { padding: var(--espaco-4); }
+      .adm-perg-dentro .adm-linha { margin-top: var(--espaco-2); }
+      .adm-rotulo { font-weight: 600; margin: 0 0 6px; }
+      .adm-chips { list-style: none; margin: 0 0 var(--espaco-2); padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+      .adm-chips li { display: inline-flex; align-items: center; gap: 2px; padding: 2px 4px 2px 10px; border: 1px solid var(--linha-forte); background: var(--fundo); font: var(--legenda); }
+      .adm-chips:empty { display: none; }
+      .adm-perg-dentro select { max-width: 320px; }
+      .adm-perigo { color: var(--erro); }
+      .adm label > .adm-ajuda:last-child { display: block; margin: 6px 0 0; }
       .adm-tres { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0 var(--espaco-3); }
       .adm-linha { display: flex; flex-wrap: wrap; gap: var(--espaco-2); align-items: center; }
       .adm-tags { display: flex; flex-wrap: wrap; gap: 6px; }

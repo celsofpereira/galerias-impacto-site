@@ -8,6 +8,8 @@ import VisiteNos from '../components/VisiteNos.astro';
 import { marcarVisita } from '../data/navegacao';
 import { produtos } from '../data/produtos';
 import fachada from '../assets/visita/fachada.jpg';
+// O título e o texto de apresentação mudam-se no painel (D-066, esboço 38).
+import textos from '../conteudo/textos.json';
 
 // A foto da fachada só tem 604px: fica ao lado do texto, sem ampliar.
 const numeros = [
@@ -65,18 +67,10 @@ const servicos = [
         <header data-entrada>
           <span class="traco" aria-hidden="true"></span>
           <p class="sobretitulo">Sobre nós</p>
-          <h2 class="historia__titulo" id="historia-titulo">Galerias Impacto - Móveis Mobiliário e Design</h2>
+          <h2 class="historia__titulo" id="historia-titulo">{textos.sobre.titulo}</h2>
         </header>
         <div class="historia__texto" data-entrada style="--atraso: 120ms">
-          <p>
-            A empresa Galerias Impacto - Móveis Mobiliário e Design surge em 1990 e desde logo se impôs no mercado devido à qualidade dos
-            seus produtos e à excelência dos serviços prestados. Atualmente a empresa possui um espaço moderno e atrativo onde pode apreciar
-            vários tipos de móveis para quarto e sala, sofás, colchões e artigos de decoração.
-          </p>
-          <p>
-            Colocamos ao seu dispor vários artigos de mobiliário, nomeadamente mobiliário diverso, estofos, roupeiros por medida, cozinhas,
-            chão, ripados e colchoaria.
-          </p>
+          {textos.sobre.paragrafos.map((p) => <p>{p}</p>)}
         </div>
       </div>
     </section>

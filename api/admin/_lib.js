@@ -22,6 +22,7 @@ export const CAMINHOS = {
   testemunhos: 'src/conteudo/testemunhos.json',
   textos: 'src/conteudo/textos.json',
   artigos: 'src/conteudo/artigos.json',
+  perguntas: 'src/conteudo/perguntas.json',
 };
 export const PASTA_PRODUTOS = 'src/assets/produtos/';
 export const PASTA_PROJETOS = 'src/assets/projetos/';
@@ -297,6 +298,14 @@ function texto(v, campo, min, max, erros) {
   return t;
 }
 
+/** Ligação para uma página do próprio site: { rotulo, href } com href "/…". */
+function ligacaoInterna(l, campo, erros) {
+  if (!l || typeof l !== 'object') return erros.push(`${campo}: inválida`), null;
+  const href = String(l.href || '');
+  if (!/^\/[a-z0-9\-/]*(#[a-z0-9-]+)?$/.test(href) || href.length > 120) erros.push(`${campo}: endereço inválido`);
+  return { rotulo: texto(l.rotulo, `${campo} (nome)`, 2, 60, erros), href };
+}
+
 function lista(v, campo, max, erros) {
   if (!Array.isArray(v)) return erros.push(`${campo}: tem de ser uma lista`), [];
   if (v.length > max) erros.push(`${campo}: demasiados (máx. ${max})`);
@@ -383,6 +392,51 @@ export const validar = {
       },
     };
     if (!dados.horario.linhas.length) erros.push('Horário: pelo menos uma linha');
+
+    // Aviso no topo do site e "Sobre nós" (D-066, esboço 38).
+    const av = v.aviso && typeof v.aviso === 'object' ? v.aviso : {};
+    dados.aviso = { ligado: av.ligado === true, texto: '', ligacao: null, ate: '' };
+    if (dados.aviso.ligado || av.texto) dados.aviso.texto = texto(av.texto ?? '', 'Aviso no topo do site (texto)', dados.aviso.ligado ? 5 : 0, 120, erros);
+    if (av.ligacao) dados.aviso.ligacao = ligacaoInterna(av.ligacao, 'Aviso no topo do site (ligação)', erros);
+    if (av.ate) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(av.ate) || Number.isNaN(Date.parse(av.ate))) erros.push('Aviso no topo do site: data inválida');
+      else dados.aviso.ate = av.ate;
+    }
+    const so = v.sobre && typeof v.sobre === 'object' ? v.sobre : {};
+    dados.sobre = {
+      titulo: texto(so.titulo, 'Sobre nós (título)', 2, 80, erros),
+      paragrafos: lista(so.paragrafos ?? [], 'Sobre nós (texto)', 4, erros).map((t, j) => texto(t, `Sobre nós (parágrafo ${j + 1})`, 10, 1500, erros)),
+    };
+    if (!dados.sobre.paragrafos.length) erros.push('Sobre nós: falta o texto');
+    return { dados, erros };
+  },
+
+  // Perguntas frequentes (D-066, esboço 38): temas fixos; as 3 respostas automáticas vêm da morada e do horário.
+  perguntas(v) {
+    const erros = [];
+    const temas = ['entrega-e-montagem', 'orcamentos', 'visitar-a-loja'];
+    if (!Array.isArray(v) || v.length !== temas.length || v.some((g, i) => g?.id !== temas[i])) {
+      return { dados: null, erros: ['Perguntas frequentes: os temas não podem mudar'] };
+    }
+    const autos = [];
+    const dados = v.map((g) => ({
+      id: g.id,
+      perguntas: lista(g.perguntas, `Perguntas frequentes (${g.id})`, 20, erros).map((p, j) => {
+        const onde = `Pergunta ${j + 1} de "${g.id}"`;
+        if (!p || typeof p !== 'object') return erros.push(`${onde}: inválida`), null;
+        const pergunta = texto(p.pergunta, `${onde} (pergunta)`, 5, 200, erros);
+        if (p.auto !== undefined) {
+          if (!['morada', 'horario', 'visita'].includes(p.auto)) erros.push(`${pergunta}: resposta automática inválida`);
+          autos.push(p.auto);
+          return { pergunta, auto: p.auto };
+        }
+        const o = { pergunta, resposta: texto(p.resposta, `${pergunta || onde} (resposta)`, 10, 1500, erros) };
+        const ligacoes = lista(p.ligacoes ?? [], `${pergunta} (ligações)`, 3, erros).map((l) => ligacaoInterna(l, `${pergunta} (ligação)`, erros));
+        if (ligacoes.length) o.ligacoes = ligacoes;
+        return o;
+      }),
+    }));
+    if (autos.length !== 3 || new Set(autos).size !== 3) erros.push('Perguntas frequentes: as 3 respostas automáticas (morada, horário, visita) têm de ficar');
     return { dados, erros };
   },
 
