@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-PT" data-theme="light"><head><meta charset="utf-8"><title>Esboço 36 — Painel redesenhado</title>
+<link rel="stylesheet" href="esboco.css">
+<style>
+  /* Moldura de ecrã */
+  .ecra { background: var(--fundo-alt); box-shadow: var(--sombra-2); overflow: hidden; font: var(--corpo-sm); }
+  .ecra--app { display: grid; grid-template-columns: 248px 1fr; min-height: 640px; }
+
+  /* Barra lateral */
+  .lado { background: var(--noite); color: var(--sobre-noite); display: flex; flex-direction: column; padding: var(--espaco-5) 0; }
+  .lado img { width: 150px; margin: 0 var(--espaco-5) var(--espaco-2); }
+  .lado .sub { font: var(--legenda); opacity: .75; margin: 0 var(--espaco-5) var(--espaco-6); }
+  .lado nav a { display: flex; align-items: center; gap: var(--espaco-3); padding: 12px var(--espaco-5); color: inherit; text-decoration: none; font: 500 16px/1.3 var(--fonte); border-left: 4px solid transparent; }
+  .lado nav a small { margin-left: auto; font: var(--legenda); opacity: .7; }
+  .lado nav a.atual { background: color-mix(in srgb, var(--sobre-noite) 10%, transparent); border-left-color: var(--laranja); font-weight: 600; }
+  .lado nav a .pt { width: 8px; height: 8px; border-radius: 50%; background: var(--laranja); }
+  .ic { width: 20px; text-align: center; opacity: .9; }
+  .lado .pe { margin-top: auto; padding: var(--espaco-5) var(--espaco-5) 0; border-top: 1px solid color-mix(in srgb, var(--sobre-noite) 20%, transparent); display: grid; gap: var(--espaco-2); font: var(--legenda); }
+  .lado .pe a { color: inherit; }
+
+  /* Área principal */
+  .main { display: flex; flex-direction: column; min-width: 0; }
+  .barra { display: flex; align-items: center; gap: var(--espaco-4); padding: var(--espaco-3) var(--espaco-6); background: var(--superficie); border-bottom: 1px solid var(--linha); min-height: 72px; }
+  .barra .estado-pub { display: flex; align-items: center; gap: var(--espaco-2); font: 500 16px/1.3 var(--fonte); }
+  .barra .acoes { margin-left: auto; display: flex; gap: var(--espaco-3); align-items: center; }
+  .ok { color: var(--sucesso); }
+  .pend { color: var(--laranja-texto); }
+  .b { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 var(--espaco-5); font: var(--botao); border: 2px solid var(--indigo); color: var(--indigo); background: var(--superficie); white-space: nowrap; }
+  .b--pub { background: var(--laranja); border-color: var(--laranja); color: var(--sobre-laranja); }
+  .b--pub[aria-disabled="true"] { background: var(--fundo-alt); border-color: var(--linha); color: var(--tinta-suave); }
+  .b--ind { background: var(--indigo); color: var(--sobre-noite); }
+  .b--perigo { border-color: var(--erro); color: var(--erro); }
+  .b--sm { min-height: 40px; padding: 0 var(--espaco-4); font-size: 15px; }
+  .lig { color: var(--indigo); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .corpo { padding: var(--espaco-6); display: grid; gap: var(--espaco-5); align-content: start; }
+  .tit { display: flex; align-items: end; gap: var(--espaco-4); flex-wrap: wrap; }
+  .tit h2 { font: var(--titulo-2); margin: 0; }
+  .tit p { color: var(--tinta-suave); flex-basis: 100%; }
+  .tit .b { margin-left: auto; }
+  .cartao { background: var(--superficie); border: 1px solid var(--linha); padding: var(--espaco-5); display: grid; gap: var(--espaco-3); }
+  .cartao h3 { font: var(--titulo-4); margin: 0; }
+
+  /* Filtros */
+  .filtros { display: flex; gap: var(--espaco-2); flex-wrap: wrap; align-items: center; }
+  .filtro { padding: 8px 14px; border: 1px solid var(--linha-forte); background: var(--superficie); font: 500 15px/1 var(--fonte); }
+  .filtro.on { background: var(--indigo); border-color: var(--indigo); color: var(--sobre-noite); }
+  .procura { margin-left: auto; min-width: 260px; padding: 10px 14px; border: 1px solid var(--linha-forte); background: var(--superficie); color: var(--tinta-suave); }
+
+  /* Lista de produtos */
+  .linhas { background: var(--superficie); border: 1px solid var(--linha); }
+  .linha { display: grid; grid-template-columns: 72px 1fr auto auto; gap: var(--espaco-4); align-items: center; padding: 10px var(--espaco-4); border-top: 1px solid var(--linha); }
+  .linha:first-child { border-top: 0; }
+  .linha img { width: 72px; height: 54px; object-fit: contain; background: var(--fundo); }
+  .linha b { font-weight: 600; display: block; }
+  .linha small { color: var(--tinta-suave); font: var(--legenda); }
+  .linha .abrir { color: var(--indigo); font-weight: 600; }
+  .tag { font: var(--sobretitulo); letter-spacing: .06em; text-transform: uppercase; padding: 4px 8px; border-radius: var(--raio-1); background: var(--indigo-suave); color: var(--indigo); }
+  .tag--novo { background: var(--laranja-suave); color: var(--laranja-texto); }
+  .tag--ok { background: var(--sucesso-suave); color: var(--sucesso); }
+  .tag--rasc { background: var(--fundo-alt); color: var(--tinta-suave); border: 1px solid var(--linha); }
+  .tag--alt { background: var(--laranja-suave); color: var(--laranja-texto); }
+
+  /* Editor */
+  .voltar { color: var(--indigo); font-weight: 600; }
+  .editor { display: grid; grid-template-columns: 1fr 300px; gap: var(--espaco-5); align-items: start; }
+  .campo { display: grid; gap: 6px; }
+  .campo label { font-weight: 600; }
+  .campo .ajuda { color: var(--tinta-suave); font: var(--legenda); }
+  .inp { padding: 12px 14px; border: 1px solid var(--linha-forte); background: var(--superficie); min-height: 24px; }
+  .inp--area { min-height: 96px; }
+  .dois { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-4); }
+  .fotos { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--espaco-3); }
+  .foto { border: 1px solid var(--linha); background: var(--fundo); position: relative; }
+  .foto img { width: 100%; aspect-ratio: 4/3; object-fit: contain; display: block; }
+  .foto .princ { position: absolute; top: 8px; left: 8px; }
+  .foto .acoes-f { display: flex; justify-content: space-between; padding: 6px 8px; border-top: 1px solid var(--linha); font: var(--legenda); color: var(--indigo); font-weight: 600; }
+  .juntar { border: 2px dashed var(--linha-forte); display: grid; place-items: center; text-align: center; color: var(--indigo); font-weight: 600; padding: var(--espaco-4); }
+  .interruptor { display: flex; align-items: center; gap: var(--espaco-3); }
+  .int { width: 44px; height: 26px; border-radius: 13px; background: var(--indigo); position: relative; flex: none; }
+  .int::after { content: ""; position: absolute; width: 20px; height: 20px; border-radius: 50%; background: var(--superficie); top: 3px; right: 3px; }
+  .int--off { background: var(--linha-forte); }
+  .int--off::after { right: auto; left: 3px; }
+  .ver-site { display: grid; gap: var(--espaco-2); }
+  .ver-site img { width: 100%; aspect-ratio: 4/3; object-fit: contain; background: var(--fundo); border: 1px solid var(--linha); }
+  .perigo { border-color: var(--erro-suave); }
+
+  /* Entrada */
+  .entrada { display: grid; grid-template-columns: 1fr 1fr; min-height: 560px; background: var(--fundo); }
+  .entrada .imagem { position: relative; background: var(--noite); }
+  .entrada .imagem img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .85; }
+  .entrada .imagem p { position: absolute; left: var(--espaco-6); bottom: var(--espaco-6); right: var(--espaco-6); color: var(--sobre-noite); font: var(--titulo-3); text-shadow: 0 2px 12px rgba(0,0,0,.5); } /* permitido: sombra do texto sobre a foto */
+  .entrada .form { display: grid; align-content: center; justify-items: start; gap: var(--espaco-4); padding: var(--espaco-7); max-width: 420px; }
+  .entrada .form img { width: 170px; }
+  .entrada h2 { font: var(--titulo-2); margin: 0; }
+  .entrada .form .campo { width: 100%; }
+  .entrada .b { width: 100%; }
+  .mostrar { position: relative; }
+  .mostrar span { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--indigo); font-weight: 600; font: var(--legenda); }
+
+  /* Início */
+  .atalhos { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--espaco-4); }
+  .atalho { background: var(--superficie); border: 1px solid var(--linha); padding: var(--espaco-5); display: grid; gap: var(--espaco-2); border-top: 4px solid var(--indigo); }
+  .atalho b { font: var(--titulo-4); }
+  .atalho span { color: var(--tinta-suave); }
+  .numeros { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--espaco-3); }
+  .num { background: var(--superficie); border: 1px solid var(--linha); padding: var(--espaco-4); }
+  .num b { display: block; font: var(--titulo-2); color: var(--noite); }
+
+  /* Estados da barra */
+  .estados { display: grid; gap: var(--espaco-3); }
+  .estados .barra { box-shadow: var(--sombra-1); }
+  .aviso-ok { background: var(--sucesso-suave); color: var(--sucesso); border-left: 4px solid var(--sucesso); padding: var(--espaco-3) var(--espaco-4); font-weight: 500; }
+  .aviso-erro { background: var(--erro-suave); color: var(--erro); border-left: 4px solid var(--erro); padding: var(--espaco-3) var(--espaco-4); }
+  .aviso-erro ul { margin: 6px 0 0; padding-left: 20px; color: var(--tinta); }
+
+  /* Artigos */
+  .artigos { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--espaco-4); }
+  .art { background: var(--superficie); border: 1px solid var(--linha); }
+  .art img { width: 100%; aspect-ratio: 3/2; object-fit: cover; display: block; }
+  .art div { padding: var(--espaco-4); display: grid; gap: 6px; }
+  .art .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .art .novo-art { height: 100%; }
+
+  .novo { outline: 3px dashed var(--laranja); outline-offset: 4px; }
+  ol.decidir { display: grid; gap: var(--espaco-3); padding-left: 20px; margin: 0; }
+</style></head>
+<body><div class="doc">
+
+<header>
+  <h1>Esboço 36 — Painel redesenhado</h1>
+  <p class="estado">Para aprovação · 2026-12-16 · Substitui o desenho do esboço 32 (D-057). O funcionamento fica igual: mudar, depois "Publicar". O Celso não gostou do painel atual: escuro (seguia o computador), sem marca, entrada pobre e ecrãs pouco claros. Pedidos: redesenho completo e tema sempre claro.</p>
+  <div class="legenda-origens" style="margin-top:12px"><span><span class="o a">A</span> já aprovado (textos do painel atual, esboço 32)</span><span><span class="o p">P</span> proposta nova, por aprovar</span></div>
+</header>
+
+<section class="bloco">
+  <h3>Ideias do redesenho</h3>
+  <ul class="nota" style="max-width:none">
+    <li><b>Sempre claro</b>, com a barra lateral azul-noite e o logótipo: parece da Galerias Impacto, em qualquer computador.</li>
+    <li><b>Barra lateral com as secções</b>, os números de cada uma e um ponto laranja onde há alterações por publicar. Por baixo: "Ver o site", palavra-passe e sair.</li>
+    <li><b>Barra de cima só para o estado e o "Publicar"</b>: diz sempre se está tudo publicado ou o que falta publicar. "Publicar" é o único botão laranja do painel.</li>
+    <li><b>Listas com fotos</b> e um ecrã inteiro para editar (com "← Voltar à lista"), em vez de lista e editor apertados lado a lado.</li>
+    <li><b>Letra e botões maiores</b>, interruptores em vez de caixas de marcar, avisos de erro que dizem o campo e o que fazer.</li>
+    <li>Novo ecrã <b>Início</b> com atalhos para o que a loja mais faz.</li>
+  </ul>
+</section>
+
+<!-- 1. Entrada -->
+<section class="bloco">
+  <h3>1. Entrada</h3>
+  <p class="nota">Foto de um projeto da loja à esquerda; à direita, o logótipo e o formulário. "Mostrar" deixa ver a palavra-passe escrita (ajuda quem escreve devagar). No telemóvel, a foto desaparece.</p>
+  <div class="ecra">
+    <div class="entrada">
+      <div class="imagem"><img src="../../src/assets/projetos/projeto-37.jpg" alt=""><p>Painel da loja <span class="o p">P</span></p></div>
+      <div class="form">
+        <img src="../../public/img/logo.png" alt="Galerias Impacto">
+        <h2>Entrar no painel <span class="o p">P</span></h2>
+        <p style="color:var(--tinta-suave)">Para mudar produtos, projetos, testemunhos, artigos e textos do site. <span class="o p">P</span></p>
+        <div class="campo"><label>Email <span class="o a">A</span></label><div class="inp">loja@…</div></div>
+        <div class="campo"><label>Palavra-passe <span class="o a">A</span></label><div class="inp mostrar">••••••••••••<span>Mostrar</span></div><span class="ajuda">"Mostrar" <span class="o p">P</span></span></div>
+        <span class="b b--ind">Entrar <span class="o a">A</span></span>
+        <p style="color:var(--tinta-suave);font:var(--legenda)">Esqueceu-se da palavra-passe? Fale com a LT. <span class="o p">P</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Início -->
+<section class="bloco">
+  <h3>2. Início <span class="o p">P</span> (ecrã novo)</h3>
+  <p class="nota">O primeiro ecrã depois de entrar: atalhos para o que se faz mais vezes e os números de cada secção.</p>
+  <div class="ecra ecra--app novo">
+    <aside class="lado">
+      <img src="../../public/img/logo-negativo.png" alt="Galerias Impacto">
+      <p class="sub">Painel da loja <span class="o p">P</span></p>
+      <nav>
+        <a class="atual"><span class="ic">⌂</span>Início <span class="o p">P</span></a>
+        <a><span class="ic">▦</span>Produtos <small>385</small></a>
+        <a><span class="ic">▣</span>Projetos realizados <small>87</small></a>
+        <a><span class="ic">❝</span>Testemunhos <small>12</small></a>
+        <a><span class="ic">✎</span>Artigos do blog <small>2</small></a>
+        <a><span class="ic">≡</span>Textos do site</a>
+      </nav>
+      <div class="pe"><a>Ver o site ↗ <span class="o p">P</span></a><span>loja@galeriasimpacto…</span><a>Palavra-passe</a><a>Sair</a></div>
+    </aside>
+    <div class="main">
+      <div class="barra"><span class="estado-pub ok">✓ Tudo publicado <span class="o p">P</span></span><span class="acoes"><span class="b b--pub" aria-disabled="true">Publicar</span></span></div>
+      <div class="corpo">
+        <div class="tit"><h2>Bom dia <span class="o p">P</span></h2><p>O que quer mudar hoje? <span class="o p">P</span></p></div>
+        <div class="atalhos">
+          <div class="atalho"><b>+ Juntar um produto</b><span>Nome, categoria, fotos e características. <span class="o p">P</span></span></div>
+          <div class="atalho"><b>+ Escrever um artigo</b><span>Ideias ou uma casa de cliente, para o blog. <span class="o p">P</span></span></div>
+          <div class="atalho"><b>Mudar o horário</b><span>Para feriados, férias ou o verão. <span class="o p">P</span></span></div>
+        </div>
+        <div class="numeros">
+          <div class="num"><b>385</b>produtos</div>
+          <div class="num"><b>87</b>projetos</div>
+          <div class="num"><b>12</b>testemunhos</div>
+          <div class="num"><b>2</b>artigos</div>
+          <div class="num"><b>16 dez.</b>última publicação <span class="o p">P</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Produtos: lista -->
+<section class="bloco">
+  <h3>3. Produtos — lista</h3>
+  <p class="nota">Categorias como botões (com o número de produtos), procura pelo nome e uma linha por produto com a foto. O produto alterado e ainda por publicar fica marcado. Nos Projetos realizados, a lista é uma grelha de fotos com o mesmo formato.</p>
+  <div class="ecra ecra--app">
+    <aside class="lado">
+      <img src="../../public/img/logo-negativo.png" alt="Galerias Impacto">
+      <p class="sub">Painel da loja</p>
+      <nav>
+        <a><span class="ic">⌂</span>Início</a>
+        <a class="atual"><span class="ic">▦</span>Produtos <span class="pt"></span><small>385</small></a>
+        <a><span class="ic">▣</span>Projetos realizados <small>87</small></a>
+        <a><span class="ic">❝</span>Testemunhos <small>12</small></a>
+        <a><span class="ic">✎</span>Artigos do blog <small>2</small></a>
+        <a><span class="ic">≡</span>Textos do site</a>
+      </nav>
+      <div class="pe"><a>Ver o site ↗</a><a>Palavra-passe</a><a>Sair</a></div>
+    </aside>
+    <div class="main">
+      <div class="barra"><span class="estado-pub pend">● 1 alteração por publicar: Produtos <span class="o p">P</span></span><span class="acoes"><a class="lig">Descartar</a><span class="b b--pub">Publicar</span></span></div>
+      <div class="corpo">
+        <div class="tit"><h2>Produtos</h2><span class="b b--ind b--sm">+ Novo produto <span class="o a">A</span></span><p>Carregue num produto para o mudar. A ordem é a do site. <span class="o p">P</span></p></div>
+        <div class="filtros">
+          <span class="filtro">Todos (385)</span><span class="filtro">Quartos (76)</span><span class="filtro">Colchões (55)</span><span class="filtro">Salas de estar (27)</span><span class="filtro">Salas de jantar (71)</span><span class="filtro on">Sofás (91)</span><span class="filtro">Entrada e arrumação (65)</span>
+          <span class="procura">Procurar pelo nome <span class="o a">A</span></span>
+        </div>
+        <div class="linhas">
+          <div class="linha"><img src="../../src/assets/produtos/sofas/sofa-zeller.jpg" alt=""><div><b>Sofá Zeller</b><small>Sofás › Chaiselongs e sofás de canto</small></div><span class="tag tag--alt">Alterado <span class="o p">P</span></span><span class="abrir">Mudar →</span></div>
+          <div class="linha"><img src="../../src/assets/produtos/sofas/sofa-trevor.jpg" alt=""><div><b>Sofá Trevor</b><small>Sofás › Sofás-cama</small></div><span class="tag tag--novo">Novidade</span><span class="abrir">Mudar →</span></div>
+          <div class="linha"><img src="../../src/assets/produtos/sofas/sofa-stuart.jpg" alt=""><div><b>Sofá Stuart</b><small>Sofás › Chaiselongs e sofás de canto</small></div><span></span><span class="abrir">Mudar →</span></div>
+          <div class="linha"><img src="../../src/assets/produtos/sofas/sofa-argo.jpg" alt=""><div><b>Sofá Argo 3 lugares com 2 pufes</b><small>Sofás › Sofás de 3 e 2 lugares</small></div><span></span><span class="abrir">Mudar →</span></div>
+          <div class="linha"><img src="../../src/assets/produtos/sofas/sofa-robson.jpg" alt=""><div><b>Sofá Robson</b><small>Sofás › Chaiselongs e sofás de canto</small></div><span></span><span class="abrir">Mudar →</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Produto: editor -->
+<section class="bloco">
+  <h3>4. Produto — editor</h3>
+  <p class="nota">Ecrã inteiro, com os campos em cartões por assunto. À direita, como fica o cartão do produto no site e o endereço com "Ver no site". "Retirar do site" fica no fim, separado, e pede confirmação. As fotos mudam de ordem arrastando; os botões ◀ ▶ continuam para quem não arrasta.</p>
+  <div class="ecra ecra--app">
+    <aside class="lado">
+      <img src="../../public/img/logo-negativo.png" alt="Galerias Impacto">
+      <p class="sub">Painel da loja</p>
+      <nav>
+        <a><span class="ic">⌂</span>Início</a>
+        <a class="atual"><span class="ic">▦</span>Produtos <span class="pt"></span><small>385</small></a>
+        <a><span class="ic">▣</span>Projetos realizados <small>87</small></a>
+        <a><span class="ic">❝</span>Testemunhos <small>12</small></a>
+        <a><span class="ic">✎</span>Artigos do blog <small>2</small></a>
+        <a><span class="ic">≡</span>Textos do site</a>
+      </nav>
+      <div class="pe"><a>Ver o site ↗</a><a>Palavra-passe</a><a>Sair</a></div>
+    </aside>
+    <div class="main">
+      <div class="barra"><span class="estado-pub pend">● 1 alteração por publicar: Produtos</span><span class="acoes"><a class="lig">Descartar</a><span class="b b--pub">Publicar</span></span></div>
+      <div class="corpo">
+        <a class="voltar">← Voltar aos produtos <span class="o p">P</span></a>
+        <div class="tit"><h2>Sofá Zeller</h2></div>
+        <div class="editor">
+          <div style="display:grid;gap:var(--espaco-4)">
+            <div class="cartao">
+              <h3>Nome e categoria <span class="o p">P</span></h3>
+              <div class="campo"><label>Nome</label><div class="inp">Sofá Zeller</div></div>
+              <div class="dois">
+                <div class="campo"><label>Categoria</label><div class="inp">Sofás ▾</div></div>
+                <div class="campo"><label>Subcategoria</label><div class="inp">Chaiselongs e sofás de canto ▾</div></div>
+              </div>
+            </div>
+            <div class="cartao">
+              <h3>Fotos</h3>
+              <p class="ajuda" style="color:var(--tinta-suave)">A primeira é a principal. Arraste para mudar a ordem. <span class="o p">P</span></p>
+              <div class="fotos">
+                <div class="foto"><span class="tag tag--ok princ">Principal</span><img src="../../src/assets/produtos/sofas/sofa-zeller.jpg" alt=""><div class="acoes-f"><span>◀</span><span>Tirar</span><span>▶</span></div></div>
+                <div class="foto"><img src="../../src/assets/produtos/sofas/sofa-zeller-2.jpg" alt=""><div class="acoes-f"><span>◀</span><span>Tirar</span><span>▶</span></div></div>
+                <div class="juntar">+ Juntar fotos<br><small style="font-weight:400;color:var(--tinta-suave)">ou arraste-as para aqui <span class="o p">P</span></small></div>
+              </div>
+            </div>
+            <div class="cartao">
+              <h3>Características</h3>
+              <div class="campo"><span class="ajuda">Uma por linha (medidas, materiais, cores).</span><div class="inp inp--area" style="color:var(--tinta-suave)">(sem características: o site atual não as tem para este sofá)</div></div>
+            </div>
+            <div class="cartao">
+              <h3>No site <span class="o p">P</span></h3>
+              <div class="interruptor"><span class="int int--off"></span><span>Mostrar a etiqueta "Novidade"</span></div>
+            </div>
+            <div class="cartao perigo">
+              <h3>Retirar do site</h3>
+              <p style="color:var(--tinta-suave)">O produto sai do catálogo e dos artigos onde aparece. <span class="o p">P</span></p>
+              <span class="b b--perigo b--sm" style="justify-self:start">Retirar do site</span>
+            </div>
+          </div>
+          <div class="cartao ver-site">
+            <h3>Como aparece no site <span class="o p">P</span></h3>
+            <img src="../../src/assets/produtos/sofas/sofa-zeller.jpg" alt="">
+            <b>Sofá Zeller</b>
+            <small style="color:var(--tinta-suave)">Chaiselongs e sofás de canto</small>
+            <a class="lig">Ver no site ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Publicar -->
+<section class="bloco">
+  <h3>5. Publicar — os estados da barra</h3>
+  <p class="nota">A barra diz sempre em que ponto está. Os erros aparecem por baixo dela, com o nome do produto ou artigo e um link para o campo.</p>
+  <div class="estados">
+    <div class="barra"><span class="estado-pub ok">✓ Tudo publicado <span class="o p">P</span></span><span class="acoes"><span class="b b--pub" aria-disabled="true">Publicar</span></span></div>
+    <div class="barra"><span class="estado-pub pend">● 3 alterações por publicar: Produtos, Artigos do blog <span class="o p">P</span></span><span class="acoes"><a class="lig">Descartar</a><span class="b b--pub">Publicar</span></span></div>
+    <div class="barra"><span class="estado-pub">A publicar… <span class="o a">A</span></span><span class="acoes"><span class="b b--pub" aria-disabled="true">A publicar…</span></span></div>
+    <div class="aviso-ok">✓ Publicado. O site fica atualizado dentro de 2 minutos. <span class="o a">A</span> <a class="lig" style="color:inherit">Ver o site ↗</a></div>
+    <div class="aviso-erro"><b>Há campos por corrigir</b> <span class="o a">A</span><ul><li>Sofá Zeller: falta a foto principal — <a class="lig">ir para o produto</a> <span class="o p">P</span></li><li>Casa de cliente: resumo demasiado curto — <a class="lig">ir para o artigo</a></li></ul></div>
+  </div>
+</section>
+
+<!-- 6. Artigos -->
+<section class="bloco">
+  <h3>6. Artigos do blog — lista</h3>
+  <p class="nota">Cartões com a capa, o estado (Rascunho ou Publicado) e o tipo. O editor de artigo passa a ter o mesmo formato do editor de produto (cartões: Título e estado, Capa e resumo, Texto, Casa de cliente, Produtos), com a pré-visualização ao lado em vez de por baixo. Testemunhos e Textos do site ficam com cartões iguais.</p>
+  <div class="ecra" style="padding:var(--espaco-6)">
+    <div class="tit" style="margin-bottom:var(--espaco-4)"><h2>Artigos do blog</h2><span class="b b--ind b--sm">+ Novo artigo <span class="o a">A</span></span></div>
+    <div class="artigos">
+      <div class="art"><img src="../../src/assets/artigos/artigo-de-exemplo.jpg" alt=""><div><span class="tags"><span class="tag tag--ok">Publicado</span><span class="tag">Ideias</span></span><b>Artigo de exemplo</b><small style="color:var(--tinta-suave)">16 de dezembro de 2026</small></div></div>
+      <div class="art"><img src="../../src/assets/artigos/casa-de-cliente-de-exemplo.jpg" alt=""><div><span class="tags"><span class="tag tag--ok">Publicado</span><span class="tag">Casa de cliente</span></span><b>Casa de cliente de exemplo</b><small style="color:var(--tinta-suave)">15 de dezembro de 2026</small></div></div>
+      <div class="art"><div class="juntar novo-art" style="min-height:240px">+ Novo artigo<br><small style="font-weight:400;color:var(--tinta-suave)">Começa como rascunho <span class="o p">P</span></small></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="bloco">
+  <h3>Para decidir</h3>
+  <ol class="decidir">
+    <li class="pergunta">Aprova o desenho geral: barra lateral azul-noite com o logótipo, tema sempre claro e "Publicar" laranja na barra de cima?</li>
+    <li class="pergunta">O ecrã <b>Início</b> com atalhos entra, ou o painel abre logo nos Produtos?</li>
+    <li class="pergunta">Nas fotos: arrastar para mudar a ordem e arrastar fotos do computador para o painel (os botões ◀ ▶ ficam)?</li>
+    <li class="pergunta">Os textos novos marcados com <span class="o p">P</span> (por exemplo "Tudo publicado", "Voltar aos produtos", "Como aparece no site", "Bom dia / O que quer mudar hoje?").</li>
+  </ol>
+</section>
+
+</div></body></html>

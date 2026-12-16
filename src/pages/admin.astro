@@ -64,6 +64,7 @@ const catalogo = {
     </script>
 
     <style is:global>
+      .adm [hidden] { display: none !important; } /* o display das classes não pode anular o hidden */
       .adm { background: var(--fundo-alt); color: var(--tinta); font: var(--corpo-sm); min-height: 100vh; }
       .adm button { font: inherit; cursor: pointer; }
       .adm input, .adm select, .adm textarea { font: inherit; color: inherit; border: 1px solid var(--linha-forte); background: var(--superficie); padding: 8px 10px; width: 100%; }
