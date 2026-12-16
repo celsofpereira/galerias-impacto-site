@@ -887,9 +887,10 @@ const fotosMedida: Record<string, string | undefined> = {
     border-color: var(--laranja);
   }
 
+  /* Foco: em vez do contorno à volta, a linha de baixo fica laranja e mais grossa (D-070) */
   .pesquisa:focus-within {
-    outline: 2px solid var(--foco);
-    outline-offset: 2px;
+    border-bottom-width: 2px;
+    margin-bottom: -1px;
   }
 
   /* Sugestões da pesquisa (D-037) */
