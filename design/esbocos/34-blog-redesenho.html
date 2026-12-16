@@ -1,0 +1,124 @@
+<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esboço 34 — Blog redesenhado</title>
+<link rel="stylesheet" href="esboco.css">
+<style>
+  .quadro { background: var(--fundo); }
+  .topo-site { background: var(--noite); color: var(--sobre-noite); font: 600 15px/1 var(--fonte); padding: 22px var(--espaco-5); display:flex; gap: var(--espaco-5); }
+  .topo-site b { color: var(--laranja); }
+  /* Lista */
+  .heroi-blog { background: var(--noite); color: var(--sobre-noite); }
+  .heroi-blog .contentor { padding-block: var(--espaco-6) var(--espaco-7); display:grid; gap: var(--espaco-2); }
+  .heroi-blog .sobre { color: var(--laranja); margin: 0; }
+  .heroi-blog h2 { font: var(--titulo-1); margin: 0; }
+  .heroi-blog p { color: var(--sobre-noite); opacity: .85; max-width: 560px; }
+  .destaque { display:grid; grid-template-columns: 7fr 5fr; gap: var(--espaco-7); align-items:center; padding-block: var(--espaco-8) var(--espaco-7); }
+  .destaque img { width:100%; aspect-ratio: 4/3; object-fit: cover; display:block; }
+  .destaque .data { font: var(--sobretitulo); letter-spacing:.08em; text-transform:uppercase; color: var(--laranja-texto); }
+  .destaque h3 { font: var(--titulo-1); margin: var(--espaco-3) 0 var(--espaco-4); }
+  .destaque p { font: var(--corpo-lg); color: var(--tinta-suave); }
+  .ler { display:inline-flex; gap: 8px; margin-top: var(--espaco-5); font: var(--botao); color: var(--indigo); border-bottom: 2px solid var(--laranja); padding-bottom: 4px; }
+  .mais { border-top: 1px solid var(--linha); padding-block: var(--espaco-7) var(--espaco-8); }
+  .mais h3 { font: var(--titulo-3); margin: 0 0 var(--espaco-5); }
+  .grelha3 { display:grid; grid-template-columns: repeat(3,1fr); gap: var(--espaco-6); }
+  .cartao img, .cartao .ph { width:100%; aspect-ratio: 3/2; object-fit: cover; display:block; margin-bottom: var(--espaco-3); }
+  .cartao .ph { padding:0; display:grid; place-items:center; }
+  .cartao .data { font: var(--legenda); color: var(--tinta-suave); }
+  .cartao h4 { font: var(--titulo-4); margin: 4px 0 6px; }
+  .cartao p { color: var(--tinta-suave); }
+  /* Artigo */
+  .cab-artigo { background: var(--noite); color: var(--sobre-noite); padding-bottom: 160px; }
+  .cab-artigo .in { max-width: 880px; margin: 0 auto; padding: var(--espaco-5) var(--espaco-5) 0; display:grid; gap: var(--espaco-3); }
+  .migalhas { font: var(--corpo-sm); opacity: .8; }
+  .cab-artigo .data { font: var(--sobretitulo); letter-spacing:.08em; text-transform:uppercase; color: var(--laranja); margin-top: var(--espaco-4); }
+  .cab-artigo h2 { font: var(--display); margin: 0; }
+  .cab-artigo .entrada { font: var(--corpo-lg); opacity: .85; max-width: 680px; }
+  .capa { max-width: 1040px; margin: -130px auto 0; padding: 0 var(--espaco-5); }
+  .capa img { width:100%; aspect-ratio: 16/9; object-fit: cover; display:block; box-shadow: var(--sombra-2); }
+  .texto { max-width: var(--coluna-texto); margin: 0 auto; padding: var(--espaco-7) var(--espaco-5) var(--espaco-8); font: var(--corpo); }
+  .texto > * { margin: 0 0 var(--espaco-5); }
+  .texto h3 { font: var(--titulo-3); margin-top: var(--espaco-7); }
+  .texto h3::before { content:""; display:block; width: 48px; height: 3px; background: var(--laranja); margin-bottom: var(--espaco-3); }
+  .texto ul { padding-left: 1.2em; } .texto li::marker { color: var(--laranja); }
+  .texto a { color: var(--indigo); text-decoration-color: var(--laranja); text-underline-offset: 3px; }
+  .produtos { background: var(--fundo-alt); padding-block: var(--espaco-8); }
+  .produtos h3 { font: var(--titulo-3); margin: 0 0 var(--espaco-5); }
+  .grelha4 { display:grid; grid-template-columns: repeat(4,1fr); gap: var(--espaco-5); }
+  .grelha4 div { background: var(--superficie); border:1px solid var(--linha); padding: var(--espaco-3); font: var(--corpo-sm); }
+  .grelha4 .ph { aspect-ratio: 1; padding: 0; margin-bottom: 8px; display:grid; place-items:center; }
+  .cta { background: var(--noite); color: var(--sobre-noite); }
+  .cta .contentor { padding-block: var(--espaco-8); display:grid; grid-template-columns: 1fr auto; gap: var(--espaco-6); align-items:center; }
+  .cta h3 { font: var(--titulo-2); margin: 0 0 var(--espaco-2); }
+  .cta p { opacity: .85; }
+</style></head><body><div class="doc">
+
+<header><h1>Esboço 34 — Blog redesenhado (lista em destaque e página de artigo)</h1>
+<p class="estado">Aprovado · 2026-12-16 (D-062) · P-53. Pedido do Celso: o blog do esboço 33 (D-061) estava feio. Direção escolhida: <b>artigo em destaque</b>. Textos iguais aos já aprovados no esboço 33; não há texto novo, exceto "Mais artigos" <span class="o p">P</span>. Foto: a do artigo de exemplo.</p>
+<p class="legenda-origens"><span><span class="o a">A</span> aprovado (esboço 33, D-061)</span><span><span class="o p">P</span> proposta</span></p></header>
+
+<h2 class="pagina-titulo">/blog — lista</h2>
+<section class="bloco">
+<div class="quadro">
+  <div class="topo-site">GALERIAS IMPACTO · Produtos · Por medida · Inspiração · Projetos · <b>Blog</b> · A loja</div>
+  <div class="heroi-blog"><div class="contentor">
+    <p class="sobre">Blog <span class="o a">A</span></p>
+    <h2>Ideias para a sua casa <span class="o a">A</span></h2>
+    <p>Conselhos para escolher, combinar e cuidar dos móveis, da equipa da Galerias Impacto. <span class="o a">A</span></p>
+  </div></div>
+  <div class="contentor">
+    <article class="destaque">
+      <img src="../../src/assets/artigos/artigo-de-exemplo.jpg" alt="">
+      <div>
+        <span class="data">16 de dezembro de 2026</span>
+        <h3>Artigo de exemplo</h3>
+        <p>Artigo de exemplo para ver o blog no site. A loja substitui-o pelo primeiro artigo, no painel.</p>
+        <span class="ler">Ler artigo → <span class="o a">A</span></span>
+      </div>
+    </article>
+    <div class="mais">
+      <h3>Mais artigos <span class="o p">P</span></h3>
+      <div class="grelha3">
+        <div class="cartao"><div class="ph">foto</div><span class="data">3 de dezembro de 2026</span><h4>Título do artigo</h4><p>Resumo do artigo.</p></div>
+        <div class="cartao"><div class="ph">foto</div><span class="data">20 de novembro de 2026</span><h4>Título do artigo</h4><p>Resumo do artigo.</p></div>
+        <div class="cartao"><div class="ph">foto</div><span class="data">8 de novembro de 2026</span><h4>Título do artigo</h4><p>Resumo do artigo.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="nota" style="margin-top:8px">O artigo mais recente ocupa a largura toda: foto grande (4:3) à esquerda, data em sobretítulo laranja, título grande, resumo e "Ler artigo" sublinhado a laranja. "Mais artigos" só aparece quando há mais de um (com 1 artigo, a página acaba no destaque, sem buracos). Na página 2 e seguintes não há destaque, só a grelha. Topo azul-noite mais baixo que o atual. No telemóvel: foto por cima, texto por baixo; grelha numa coluna.</p>
+</section>
+
+<h2 class="pagina-titulo">/blog/artigo — página de artigo</h2>
+<section class="bloco">
+<div class="quadro">
+  <div class="topo-site">GALERIAS IMPACTO · Produtos · Por medida · Inspiração · Projetos · <b>Blog</b> · A loja</div>
+  <div class="cab-artigo"><div class="in">
+    <span class="migalhas">Início › Blog › Artigo de exemplo</span>
+    <span class="data">16 de dezembro de 2026</span>
+    <h2>Artigo de exemplo</h2>
+    <p class="entrada">Artigo de exemplo para ver o blog no site. A loja substitui-o pelo primeiro artigo, no painel.</p>
+  </div></div>
+  <div class="capa"><img src="../../src/assets/artigos/artigo-de-exemplo.jpg" alt=""></div>
+  <div class="texto">
+    <p>Este artigo serve só para ver como fica o blog no site. Antes do lançamento, a loja apaga-o no painel (Artigos › Apagar artigo) e publica o primeiro artigo.</p>
+    <h3>Como escrever um artigo no painel</h3>
+    <ul><li>Escolha uma foto de capa e escreva um resumo curto.</li><li>Use <b>Subtítulo</b> para dividir o texto em partes.</li><li>Junte até 4 produtos, que aparecem no fim do artigo.</li></ul>
+    <p>Veja também os nossos <a href="#">roupeiros por medida</a>.</p>
+  </div>
+  <div class="produtos"><div class="contentor">
+    <h3>Produtos deste artigo <span class="o a">A</span></h3>
+    <div class="grelha4"><div><div class="ph">foto</div>Sofá Stuart</div><div><div class="ph">foto</div>Sofá Trevor</div></div>
+    <p class="nota" style="margin-top:8px">Os cartões de produto de sempre (com "Adicionar ao orçamento"), em grelha de 4.</p>
+  </div></div>
+  <div class="cta"><div class="contentor">
+    <div><h3>Quer ver estas ideias ao vivo? <span class="o a">A</span></h3><p>Visite a nossa loja e fale connosco: ajudamos a escolher o que fica melhor na sua casa. <span class="o a">A</span></p></div>
+    <span class="btn btn--laranja">Marcar visita</span>
+  </div></div>
+  <div class="contentor mais" style="border:0">
+    <h3>Outros artigos <span class="o a">A</span></h3>
+    <p class="nota">Grelha de 3 como na lista (só com mais artigos).</p>
+  </div>
+</div>
+<p class="nota" style="margin-top:8px">O cabeçalho do artigo é azul-noite, com data, título grande e o resumo como entrada; a foto de capa sobe por cima da faixa, mais larga que o texto. No texto, cada subtítulo leva o traço laranja da marca, as listas têm marcas laranja e as ligações sublinhado laranja. "Quer ver estas ideias ao vivo?" passa a faixa azul-noite de largura total, com o único botão laranja. No telemóvel, a foto sobe menos (um terço) e o título fica no tamanho dos títulos 1.</p>
+</section>
+
+</div></body></html>

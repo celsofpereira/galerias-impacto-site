@@ -1,52 +1,192 @@
 ---
-// Blog: lista de artigos — esboço 33 aprovado (D-061). 12 por página: /blog, /blog/2, …
+// Blog: lista de artigos — esboço 34 aprovado (D-062; textos do esboço 33, D-061). 12 por página: /blog, /blog/2, …
+// Na primeira página, o artigo mais recente fica em destaque; os outros em grelha ("Mais artigos").
 // Sem artigos publicados, a página não é gerada (e o menu não mostra "Blog").
 import type { GetStaticPaths, Page } from 'astro';
+import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import HeroiCurto from '../../components/HeroiCurto.astro';
 import CartaoArtigo from '../../components/CartaoArtigo.astro';
-import { type Artigo, artigos } from '../../data/artigos';
+import { type Artigo, artigos, dataLegivel, urlArtigo } from '../../data/artigos';
+import { fotoArtigo } from '../../data/fotos';
 
 export const getStaticPaths = (({ paginate }) => (artigos.length ? paginate(artigos, { pageSize: 12 }) : [])) satisfies GetStaticPaths;
 
 const { page } = Astro.props as { page: Page<Artigo> };
 const titulo = 'Ideias para a sua casa';
 const texto = 'Conselhos para escolher, combinar e cuidar dos móveis, da equipa da Galerias Impacto.';
+const primeira = page.currentPage === 1;
+const destaque = primeira ? page.data[0] : undefined;
+const resto = primeira ? page.data.slice(1) : page.data;
 const paginas = Array.from({ length: page.lastPage }, (_, i) => i + 1);
 const urlPagina = (n: number) => (n === 1 ? '/blog' : `/blog/${n}`);
 ---
 
 <Base
-  title={`Blog${page.currentPage > 1 ? ` (página ${page.currentPage})` : ''} - Galerias Impacto - Seixal`}
+  title={`Blog${primeira ? '' : ` (página ${page.currentPage})`} - Galerias Impacto - Seixal`}
   description={texto}
 >
   <main>
-    <HeroiCurto titulo={titulo} migalha="Blog" texto={texto} />
-
-    <section class="seccao" aria-label="Artigos">
-      <div class="contentor">
-        <div class="grelha">
-          {page.data.map((a, i) => <CartaoArtigo artigo={a} carregar={i < 3 ? 'eager' : 'lazy'} />)}
-        </div>
-
-        {page.lastPage > 1 && (
-          <nav class="paginas" aria-label="Páginas do blog">
-            {paginas.map((n) =>
-              n === page.currentPage ? (
-                <span aria-current="page">{n}</span>
-              ) : (
-                <a href={urlPagina(n)}>{n}</a>
-              ),
-            )}
-            {page.url.next && <a href={page.url.next}>Seguinte →</a>}
-          </nav>
-        )}
+    <section class="topo">
+      <div class="contentor topo__in">
+        <p class="topo__sobre">Blog</p>
+        <h1 class="topo__titulo">{titulo}</h1>
+        <p class="topo__texto">{texto}</p>
       </div>
     </section>
+
+    <div class="contentor">
+      {destaque && (
+        <article class="destaque">
+          <a class="destaque__foto" href={urlArtigo(destaque)} tabindex="-1" aria-hidden="true">
+            <Image src={fotoArtigo(destaque.foto)} alt="" widths={[600, 900, 1200]} sizes="(min-width: 1100px) 680px, 100vw" loading="eager" />
+          </a>
+          <div class="destaque__texto">
+            <time class="destaque__data" datetime={destaque.data}>{dataLegivel(destaque.data)}</time>
+            <h2 class="destaque__titulo"><a href={urlArtigo(destaque)}>{destaque.titulo}</a></h2>
+            <p class="destaque__resumo">{destaque.resumo}</p>
+            <a class="destaque__ler" href={urlArtigo(destaque)} aria-label={`Ler artigo: ${destaque.titulo}`}>Ler artigo →</a>
+          </div>
+        </article>
+      )}
+
+      {resto.length > 0 && (
+        <section class:list={['mais', { 'mais--so': !destaque }]} aria-labelledby={destaque ? 'mais-titulo' : undefined} aria-label={destaque ? undefined : 'Artigos'}>
+          {destaque && <h2 id="mais-titulo" class="mais__titulo">Mais artigos</h2>}
+          <div class="grelha">
+            {resto.map((a) => <CartaoArtigo artigo={a} nivel={destaque ? 3 : 2} />)}
+          </div>
+        </section>
+      )}
+
+      {page.lastPage > 1 && (
+        <nav class="paginas" aria-label="Páginas do blog">
+          {paginas.map((n) =>
+            n === page.currentPage ? <span aria-current="page">{n}</span> : <a href={urlPagina(n)}>{n}</a>,
+          )}
+          {page.url.next && <a href={page.url.next}>Seguinte →</a>}
+        </nav>
+      )}
+    </div>
   </main>
 </Base>
 
 <style>
+  .topo {
+    color: var(--sobre-noite);
+    background: var(--noite);
+  }
+
+  .topo__in {
+    display: grid;
+    gap: var(--espaco-2);
+    padding-block: var(--espaco-6) var(--espaco-7);
+  }
+
+  .topo__sobre {
+    margin: 0;
+    font: var(--sobretitulo);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--laranja);
+  }
+
+  .topo__titulo {
+    margin: 0;
+    font: var(--titulo-2);
+  }
+
+  .topo__texto {
+    margin: 0;
+    max-width: 560px;
+    color: color-mix(in srgb, var(--sobre-noite) 85%, transparent);
+  }
+
+  /* Destaque: o artigo mais recente */
+  .destaque {
+    display: grid;
+    gap: var(--espaco-5);
+    padding-block: var(--espaco-7);
+  }
+
+  .destaque__foto {
+    display: block;
+    overflow: hidden;
+    background: var(--fundo-alt);
+  }
+
+  .destaque__foto :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: transform var(--duracao-entrada) var(--easing);
+  }
+
+  .destaque:hover .destaque__foto :global(img) {
+    transform: scale(1.02);
+  }
+
+  .destaque__texto {
+    display: grid;
+    justify-items: start;
+    align-content: center;
+    gap: var(--espaco-3);
+  }
+
+  .destaque__data {
+    font: var(--sobretitulo);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--laranja-texto);
+  }
+
+  .destaque__titulo {
+    margin: 0;
+    font: var(--titulo-2);
+    overflow-wrap: anywhere;
+  }
+
+  .destaque__titulo a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .destaque__resumo {
+    margin: 0;
+    font: var(--corpo-lg);
+    color: var(--tinta-suave);
+  }
+
+  .destaque__ler {
+    margin-top: var(--espaco-3);
+    padding-bottom: var(--espaco-1);
+    font: var(--botao);
+    color: var(--indigo);
+    text-decoration: none;
+    border-bottom: 2px solid var(--laranja);
+  }
+
+  .destaque__ler:hover,
+  .destaque__titulo a:hover {
+    color: var(--laranja-texto);
+  }
+
+  /* Mais artigos */
+  .mais {
+    padding-block: var(--espaco-7) var(--espaco-8);
+    border-top: 1px solid var(--linha);
+  }
+
+  .mais--so {
+    border-top: 0;
+  }
+
+  .mais__titulo {
+    margin: 0 0 var(--espaco-5);
+    font: var(--titulo-3);
+  }
+
   .grelha {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
@@ -57,7 +197,7 @@ const urlPagina = (n: number) => (n === 1 ? '/blog' : `/blog/${n}`);
     display: flex;
     flex-wrap: wrap;
     gap: var(--espaco-2);
-    margin-top: var(--espaco-8);
+    padding-bottom: var(--espaco-8);
     font: var(--corpo-sm);
   }
 
@@ -81,5 +221,25 @@ const urlPagina = (n: number) => (n === 1 ? '/blog' : `/blog/${n}`);
     background: var(--noite);
     border-color: var(--noite);
     color: var(--sobre-noite);
+  }
+
+  @media (min-width: 900px) {
+    .topo__titulo {
+      font: var(--titulo-1);
+    }
+
+    .destaque {
+      grid-template-columns: 7fr 5fr;
+      gap: var(--espaco-7);
+      padding-block: var(--espaco-8) var(--espaco-7);
+    }
+
+    .destaque__titulo {
+      font: var(--titulo-1);
+    }
+
+    .destaque__texto {
+      gap: var(--espaco-4);
+    }
   }
 </style>

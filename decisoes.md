@@ -5,6 +5,14 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-062 · 2026-12-16 · Blog redesenhado: artigo em destaque (esboço 34; altera o desenho da D-061)
+**Decisão do Celso:** aprovado o [esboço 34](design/esbocos/34-blog-redesenho.html). O desenho do esboço 33 estava feio (um cartão pequeno perdido na página).
+- **Lista:** topo azul-noite mais baixo com "Blog" em sobretítulo; o artigo mais recente em destaque a toda a largura (foto 4:3 à esquerda, data, título grande, resumo, "Ler artigo" sublinhado a laranja); "Mais artigos" em grelha de 3, só com mais de um artigo. Nas páginas 2 e seguintes, só a grelha.
+- **Artigo:** cabeçalho azul-noite (data, título, resumo como entrada) com a foto de capa a subir por cima; subtítulos com o traço laranja, listas com marcas laranja; produtos numa faixa cinzenta; "Quer ver estas ideias ao vivo?" em faixa azul-noite com o único botão laranja.
+- Textos do esboço 33; novo só "Mais artigos" (aprovado com o esboço).
+
+---
+
 ### D-061 · 2026-12-16 · Blog: esboço 33 aprovado (completa D-060)
 **Decisão do Celso:** aprovado o [esboço 33](design/esbocos/33-blog.html) com os textos propostos.
 - "Blog" no menu entre "Projetos" e "A loja"; no rodapé, coluna "A loja", a seguir a "Inspiração".

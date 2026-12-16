@@ -1,5 +1,5 @@
 ---
-// Blog: página de artigo — esboço 33 aprovado (D-061). Texto da cliente (painel /admin) lido por
+// Blog: página de artigo — esboço 34 aprovado (D-062; textos do esboço 33, D-061). Texto da cliente (painel /admin) lido por
 // src/scripts/textoArtigo.ts; "Produtos deste artigo" opcional; um só botão laranja ("Marcar visita").
 import type { GetStaticPaths } from 'astro';
 import { Image, getImage } from 'astro:assets';
@@ -38,39 +38,42 @@ const dadosEstruturados = {
 
 <Base title={`${artigo.titulo} - Galerias Impacto`} description={artigo.resumo} imagem={imagem} tipo="article">
   <main>
-    <div class="contentor">
-      <nav class="migalhas" aria-label="Migalhas">
-        <a href="/">Início</a> <span aria-hidden="true">›</span> <a href="/blog">Blog</a> <span aria-hidden="true">›</span>
-        <span aria-current="page">{artigo.titulo}</span>
-      </nav>
-
-      <article class="artigo">
-        <header class="artigo__topo">
-          <time class="artigo__data" datetime={artigo.data}>{dataLegivel(artigo.data)}</time>
-          <h1>{artigo.titulo}</h1>
-        </header>
-        <Image class="artigo__capa" src={capa} alt="" widths={[600, 900, 1200, 1600]} sizes="(min-width: 1000px) 960px, 100vw" loading="eager" />
-
-        <div class="artigo__texto">
-          {corpo.map((b) =>
-            b.tipo === 'subtitulo' ? (
-              <h2>{b.texto}</h2>
-            ) : b.tipo === 'lista' ? (
-              <ul>{b.itens.map((i) => <li set:html={i} />)}</ul>
-            ) : b.tipo === 'foto' ? (
-              <figure>
-                <Image src={fotoArtigo(b.nome)} alt={b.descricao} widths={[600, 900, 1360]} sizes="(min-width: 760px) 680px, 100vw" loading="lazy" />
-              </figure>
-            ) : (
-              <p set:html={b.html} />
-            ),
-          )}
+    <article>
+      <header class="cabeca">
+        <div class="cabeca__in">
+          <nav class="migalhas" aria-label="Migalhas">
+            <a href="/">Início</a> <span aria-hidden="true">›</span> <a href="/blog">Blog</a> <span aria-hidden="true">›</span>
+            <span aria-current="page">{artigo.titulo}</span>
+          </nav>
+          <time class="cabeca__data" datetime={artigo.data}>{dataLegivel(artigo.data)}</time>
+          <h1 class="cabeca__titulo">{artigo.titulo}</h1>
+          <p class="cabeca__entrada">{artigo.resumo}</p>
         </div>
-      </article>
-    </div>
+      </header>
+
+      <div class="capa">
+        <Image src={capa} alt="" widths={[600, 900, 1200, 1600]} sizes="(min-width: 1100px) 1000px, 100vw" loading="eager" />
+      </div>
+
+      <div class="texto">
+        {corpo.map((b) =>
+          b.tipo === 'subtitulo' ? (
+            <h2>{b.texto}</h2>
+          ) : b.tipo === 'lista' ? (
+            <ul>{b.itens.map((i) => <li set:html={i} />)}</ul>
+          ) : b.tipo === 'foto' ? (
+            <figure>
+              <Image src={fotoArtigo(b.nome)} alt={b.descricao} widths={[600, 900, 1360]} sizes="(min-width: 760px) 680px, 100vw" loading="lazy" />
+            </figure>
+          ) : (
+            <p set:html={b.html} />
+          ),
+        )}
+      </div>
+    </article>
 
     {produtos.length > 0 && (
-      <section class="seccao seccao--alt" aria-labelledby="produtos-titulo">
+      <section class="produtos" aria-labelledby="produtos-titulo">
         <div class="contentor">
           <h2 id="produtos-titulo" class="seccao__titulo">Produtos deste artigo</h2>
           <div class="grelha-produtos" data-produtos>
@@ -88,22 +91,24 @@ const dadosEstruturados = {
       </section>
     )}
 
-    <section class="seccao" aria-labelledby="visita-titulo">
-      <div class="contentor">
-        <div class="cta">
-          <h2 id="visita-titulo">Quer ver estas ideias ao vivo?</h2>
-          <p>Visite a nossa loja e fale connosco: ajudamos a escolher o que fica melhor na sua casa.</p>
-          <a class="botao botao--lg botao--primario" href={marcarVisita.href}>{marcarVisita.rotulo}</a>
+    <section class="cta" aria-labelledby="visita-titulo">
+      <div class="contentor cta__in">
+        <div>
+          <h2 id="visita-titulo" class="cta__titulo">Quer ver estas ideias ao vivo?</h2>
+          <p class="cta__texto">Visite a nossa loja e fale connosco: ajudamos a escolher o que fica melhor na sua casa.</p>
         </div>
-
-        {outros.length > 0 && (
-          <div class="outros">
-            <h2 class="seccao__titulo">Outros artigos</h2>
-            <div class="grelha-artigos">{outros.map((a) => <CartaoArtigo artigo={a} nivel={3} />)}</div>
-          </div>
-        )}
+        <a class="botao botao--lg botao--primario" href={marcarVisita.href}>{marcarVisita.rotulo}</a>
       </div>
     </section>
+
+    {outros.length > 0 && (
+      <section class="outros" aria-labelledby="outros-titulo">
+        <div class="contentor">
+          <h2 id="outros-titulo" class="seccao__titulo">Outros artigos</h2>
+          <div class="grelha-artigos">{outros.map((a) => <CartaoArtigo artigo={a} nivel={3} />)}</div>
+        </div>
+      </section>
+    )}
   </main>
   <script type="application/ld+json" set:html={JSON.stringify(dadosEstruturados)} />
 </Base>
@@ -115,130 +120,201 @@ const dadosEstruturados = {
   if (grelha) ligarBotoesOrcamento(grelha);
 </script>
 
+
 <style>
+  /* Cabeçalho azul-noite; a foto de capa sobe por cima da faixa */
+  .cabeca {
+    color: var(--sobre-noite);
+    background: var(--noite);
+    padding-bottom: var(--sobe);
+  }
+
+  .cabeca__in {
+    display: grid;
+    gap: var(--espaco-3);
+    max-width: 880px;
+    margin-inline: auto;
+    padding: var(--espaco-4) var(--espaco-4) var(--espaco-6);
+  }
+
   .migalhas {
     display: flex;
     flex-wrap: wrap;
     gap: var(--espaco-2);
-    padding-block: var(--espaco-4);
     font: var(--corpo-sm);
-    color: var(--tinta-suave);
+    color: color-mix(in srgb, var(--sobre-noite) 80%, transparent);
   }
 
   .migalhas a {
     color: inherit;
   }
 
-  .artigo {
-    display: grid;
-    gap: var(--espaco-6);
-    max-width: 960px;
-    margin-inline: auto;
-    padding-bottom: var(--espaco-8);
+  .cabeca__data {
+    margin-top: var(--espaco-4);
+    font: var(--sobretitulo);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--laranja);
   }
 
-  .artigo__topo {
-    display: grid;
-    gap: var(--espaco-3);
-    width: 100%;
-    max-width: var(--coluna-texto);
-    margin-inline: auto;
-  }
-
-  .artigo__data {
-    font: var(--legenda);
-    color: var(--tinta-suave);
-  }
-
-  .artigo h1 {
-    font: var(--titulo-2);
+  .cabeca__titulo {
     margin: 0;
+    font: var(--titulo-1);
     overflow-wrap: anywhere;
   }
 
-  .artigo__capa {
+  .cabeca__entrada {
+    margin: 0;
+    max-width: var(--coluna-texto);
+    font: var(--corpo-lg);
+    color: color-mix(in srgb, var(--sobre-noite) 85%, transparent);
+  }
+
+  article {
+    --sobe: 80px;
+  }
+
+  .capa {
+    max-width: 1040px;
+    margin: calc(-1 * var(--sobe)) auto 0;
+    padding-inline: var(--espaco-4);
+  }
+
+  .capa :global(img) {
+    display: block;
     width: 100%;
     height: auto;
     aspect-ratio: 16 / 9;
     object-fit: cover;
+    box-shadow: var(--sombra-2);
   }
 
-  .artigo__texto {
-    width: 100%;
-    max-width: var(--coluna-texto);
+  /* Texto */
+  .texto {
+    max-width: calc(var(--coluna-texto) + 2 * var(--espaco-4));
     margin-inline: auto;
+    padding: var(--espaco-7) var(--espaco-4) var(--espaco-8);
     font: var(--corpo);
     overflow-wrap: break-word;
   }
 
-  .artigo__texto > * {
-    margin: 0 0 var(--espaco-4);
+  .texto > * {
+    margin: 0 0 var(--espaco-5);
   }
 
-  .artigo__texto h2 {
+  .texto > :last-child {
+    margin-bottom: 0;
+  }
+
+  .texto h2 {
+    margin-top: var(--espaco-7);
     font: var(--titulo-3);
-    margin-top: var(--espaco-6);
   }
 
-  .artigo__texto ul {
-    padding-left: var(--espaco-5);
+  .texto h2::before {
+    content: '';
+    display: block;
+    width: 48px;
+    height: 3px;
+    margin-bottom: var(--espaco-3);
+    background: var(--laranja);
   }
 
-  .artigo__texto li + li {
+  .texto ul {
+    padding-left: 1.2em;
+  }
+
+  .texto li + li {
     margin-top: var(--espaco-2);
   }
 
-  .artigo__texto :global(a) {
-    color: var(--indigo);
+  .texto li::marker {
+    color: var(--laranja);
   }
 
-  .artigo__texto figure :global(img) {
+  .texto :global(a) {
+    color: var(--indigo);
+    text-decoration-color: var(--laranja);
+    text-underline-offset: 3px;
+  }
+
+  .texto figure :global(img) {
+    display: block;
     width: 100%;
     height: auto;
   }
 
-  .seccao--alt {
+  .seccao__titulo {
+    margin: 0 0 var(--espaco-5);
+    font: var(--titulo-3);
+  }
+
+  .produtos {
+    padding-block: var(--espaco-8);
     background: var(--fundo-alt);
   }
 
-  .seccao__titulo {
-    font: var(--titulo-3);
-    margin: 0 0 var(--espaco-5);
-  }
-
-  .grelha-produtos,
-  .grelha-artigos {
+  .grelha-produtos {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
-    gap: var(--espaco-6);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+    gap: var(--espaco-5);
   }
 
+  /* Faixa com o único botão laranja */
   .cta {
+    color: var(--sobre-noite);
+    background: var(--noite);
+  }
+
+  .cta__in {
     display: grid;
     justify-items: start;
-    gap: var(--espaco-3);
-    max-width: var(--coluna-texto);
-    margin-inline: auto;
-    padding: var(--espaco-6);
-    background: var(--fundo-alt);
+    gap: var(--espaco-5);
+    padding-block: var(--espaco-8);
   }
 
-  .cta h2 {
-    font: var(--titulo-3);
-    margin: 0;
-  }
-
-  .cta p {
+  .cta__titulo {
     margin: 0 0 var(--espaco-2);
+    font: var(--titulo-2);
+  }
+
+  .cta__texto {
+    margin: 0;
+    max-width: 560px;
+    color: color-mix(in srgb, var(--sobre-noite) 85%, transparent);
   }
 
   .outros {
-    margin-top: var(--espaco-8);
+    padding-block: var(--espaco-8);
+  }
+
+  .grelha-artigos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: var(--espaco-7) var(--espaco-6);
   }
 
   @media (min-width: 900px) {
-    .artigo h1 {
-      font: var(--titulo-1);
+    article {
+      --sobe: 140px;
+    }
+
+    .cabeca__in {
+      padding-inline: var(--espaco-5);
+    }
+
+    .cabeca__titulo {
+      font: var(--display);
+    }
+
+    .capa {
+      padding-inline: var(--espaco-5);
+    }
+
+    .cta__in {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: var(--espaco-7);
     }
   }
 </style>
