@@ -5,6 +5,14 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-072 · 2026-12-16 · Ficha do Google da loja e GPS corrigido
+**Decisão do Celso:** enviou o link da ficha do Google (https://maps.app.goo.gl/etwDr86WfSEpm5Kz5) e escolheu usar as coordenadas da ficha no texto visível.
+- **Ficha:** `https://maps.google.com/?cid=17077925761342185118`, em `loja.fichaGoogle`; entra nos dados estruturados como `hasMap` e `sameAs`.
+- **GPS:** passa a 38.641995, -9.158027 (marcador da ficha) no rodapé, no "Visite-nos" e nos dados estruturados. As coordenadas do site atual ficavam ~45 m ao lado. Atualiza a spec §7.3.
+- O P-34 fica só com o nome exato da rua.
+
+---
+
 ### D-071 · 2026-12-16 · Faixa de serviços: ícones redesenhados num círculo pêssego (esboço 42)
 **Decisão do Celso:** "estes ícones também estão feios" (faixa de serviços da página inicial). No [esboço 42](design/esbocos/42-icones-servicos.html): versão B.
 - **Ícones novos** de orçamento (prancheta), entrega (carrinha), montagem (chave inglesa) e assistência (escudo com visto), mais simples e de cantos arredondados. Mudam em todo o site (cabeçalho, página de serviços, página de produto), porque vêm todos do `Icone.astro`.

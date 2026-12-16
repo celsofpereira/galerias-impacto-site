@@ -25,7 +25,7 @@ const dados = {
     addressCountry: 'PT',
   },
   geo: { '@type': 'GeoCoordinates', latitude: loja.gps.lat, longitude: loja.gps.lng },
-  hasMap: loja.comoChegar,
+  hasMap: loja.fichaGoogle,
   openingHoursSpecification: loja.horario.estruturado.flatMap((h) =>
     h.periodos.map(([opens, closes]) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.dias, opens, closes })),
   ),
@@ -33,7 +33,7 @@ const dados = {
     ...loja.telefones.map((t) => ({ '@type': 'ContactPoint', telephone: t.tel, contactType: t.departamentos.join(', '), availableLanguage: 'Portuguese' })),
     { '@type': 'ContactPoint', telephone: loja.whatsapp.numero.replace(/\s/g, ''), contactType: 'WhatsApp', availableLanguage: 'Portuguese' },
   ],
-  sameAs: loja.redes.map((r) => r.href),
+  sameAs: [loja.fichaGoogle, ...loja.redes.map((r) => r.href)],
 };
 ---
 

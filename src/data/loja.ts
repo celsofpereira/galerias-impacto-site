@@ -22,7 +22,8 @@ export const loja = {
   nome: 'Galerias Impacto',
   // nº e 9 com espaço que não parte, para não ficarem em linhas diferentes
   morada: ['Rua Cidade Lourenço Marques, nº\u00a09', 'Quinta de São Nicolau', '2855-134 Corroios, Seixal'],
-  gps: { lat: 38.642084, lng: -9.158079, texto: 'GPS: 38.642084, -9.158079' },
+  // Coordenadas do marcador da ficha do Google (as do site atual, 38.642084, -9.158079, ficavam ~45 m ao lado).
+  gps: { lat: 38.641995, lng: -9.158027, texto: 'GPS: 38.641995, -9.158027' },
   referencia: 'junto à pastelaria Santa Isabel e parque infantil',
   situacao: 'Estamos situados na Quinta de São Nicolau, em Corroios, junto à pastelaria Santa Isabel e parque infantil',
   horario: {
@@ -47,6 +48,8 @@ export const loja = {
   ],
   // Mapas pela morada + nome da loja (não pelas coordenadas GPS do site atual, que caem
   // ~45 m ao lado, na Praceta Cidade do Lobito). Nome oficial da rua: "Rua Cidade de Lourenço Marques".
+  // Ficha oficial da loja no Google (link enviado pelo Celso, P-34); o cid é o da ficha.
+  fichaGoogle: 'https://maps.google.com/?cid=17077925761342185118',
   comoChegar: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(DESTINO_MAPA)}`,
   mapaEmbed: `https://www.google.com/maps?q=${encodeURIComponent(DESTINO_MAPA)}&z=17&output=embed`,
 } as const;

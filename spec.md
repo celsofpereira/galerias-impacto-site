@@ -72,7 +72,7 @@ A navegação completa está em **[navegacao.md](navegacao.md)** (aprovada a 202
 
 ### 5.5 Contactos / Pedir orçamento
 - `ContactBlock` com os 4 números por departamento + WhatsApp + email.
-- Mapa (GPS 38.642084, -9.158079), "junto à Pastelaria Santa Isabel e ao parque infantil".
+- Mapa (GPS 38.641995, -9.158027, D-072), "junto à Pastelaria Santa Isabel e ao parque infantil".
 - Formulário: nome, telefone, o que procura, medidas aproximadas (opcional), mensagem, consentimento RGPD.
 
 ## 6. Design
@@ -147,7 +147,7 @@ BoConcept (estrutura comercial) · ELBRA (posicionamento premium) · Vitra (insp
 ### 7.3 Informação da loja (usar exatamente)
 > Copy do site atual com as revisões aprovadas a 2026-11-02 (D-012). No código: `src/data/loja.ts`.
 
-- **Morada:** Rua Cidade Lourenço Marques, nº 9 · Quinta de São Nicolau · 2855-134 Corroios, Seixal · GPS: 38.642084, -9.158079
+- **Morada:** Rua Cidade Lourenço Marques, nº 9 · Quinta de São Nicolau · 2855-134 Corroios, Seixal · GPS: 38.641995, -9.158027 (marcador da ficha do Google, D-072) · Ficha do Google: https://maps.google.com/?cid=17077925761342185118
 - **Referência:** junto à pastelaria Santa Isabel e parque infantil
 - **Horário de funcionamento**
   - Segunda a sábado, das 09h às 13h e das 15h às 19h.
