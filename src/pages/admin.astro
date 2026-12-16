@@ -60,7 +60,34 @@ const secoes = [
         </label>
         <p class="adm-erro" data-erro-entrar role="alert" hidden></p>
         <button type="submit" class="adm-btn adm-btn--pri adm-btn--largo">Entrar</button>
-        <p class="adm-ajuda">Esqueceu-se da palavra-passe? Fale com a LT.</p>
+        <button type="button" class="adm-ligacao adm-entrada__esqueci" data-esqueci>Esqueceu-se da palavra-passe?</button>
+      </form>
+      <!-- Recuperar a palavra-passe por email (esboço 37, D-065) -->
+      <form class="adm-entrada__form" data-recuperar hidden>
+        <img class="adm-entrada__logo" src="/img/logo.png" alt="Galerias Impacto" width="500" height="246" />
+        <h1>Recuperar a <span class="adm-junto">palavra-passe</span></h1>
+        <p class="adm-ajuda" data-recuperar-pedir>Escreva o email da sua conta. Enviamos uma ligação para escolher uma palavra-passe nova.</p>
+        <label data-recuperar-pedir>Email <input type="email" name="email" autocomplete="username" required /></label>
+        <p class="adm-erro" data-erro-recuperar role="alert" hidden></p>
+        <p class="adm-ok" data-ok-recuperar role="status" hidden>
+          Se este email tiver conta no painel, enviámos uma ligação. Veja a caixa de correio e também o spam. A ligação vale 30 minutos.
+        </p>
+        <button type="submit" class="adm-btn adm-btn--pri adm-btn--largo" data-recuperar-pedir>Enviar ligação</button>
+        <button type="button" class="adm-ligacao adm-entrada__esqueci" data-voltar-entrada>← Voltar à entrada</button>
+      </form>
+      <form class="adm-entrada__form" data-repor hidden>
+        <img class="adm-entrada__logo" src="/img/logo.png" alt="Galerias Impacto" width="500" height="246" />
+        <h1>Escolher nova <span class="adm-junto">palavra-passe</span></h1>
+        <p class="adm-ajuda" data-repor-campos>Conta: <span data-repor-conta></span></p>
+        <input type="email" name="email" autocomplete="username" hidden />
+        <label data-repor-campos
+          >Nova palavra-passe <span class="adm-ajuda">(pelo menos 12 caracteres)</span>
+          <input type="password" name="nova" autocomplete="new-password" minlength="12" required />
+        </label>
+        <label data-repor-campos>Repetir a nova <input type="password" name="repetir" autocomplete="new-password" minlength="12" required /></label>
+        <p class="adm-erro" data-erro-repor role="alert" hidden></p>
+        <button type="submit" class="adm-btn adm-btn--pri adm-btn--largo" data-repor-campos>Guardar e entrar</button>
+        <button type="button" class="adm-ligacao adm-entrada__esqueci" data-pedir-outra hidden>Pedir outra ligação</button>
       </form>
     </div>
 
@@ -140,6 +167,9 @@ const secoes = [
       .adm-entrada h1 { font: var(--titulo-2); margin-bottom: var(--espaco-2); }
       .adm-entrada .adm-ajuda { margin-bottom: var(--espaco-5); }
       .adm-entrada .adm-btn { margin-bottom: var(--espaco-4); }
+      .adm-entrada__esqueci { justify-self: start; }
+      .adm-junto { white-space: nowrap; }
+      .adm-ok { margin: 0 0 var(--espaco-4); padding: var(--espaco-3) var(--espaco-4); border-left: 4px solid var(--sucesso); background: var(--sucesso-suave); }
       .adm-senha { position: relative; display: block; }
       .adm-senha input { padding-right: 90px; }
       .adm-senha button { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font-size: 15px; }

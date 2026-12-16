@@ -174,6 +174,35 @@ export async function sessao(req) {
   return conta && marca(conta.hash) === marcaSessao ? email : null;
 }
 
+// ---------- Recuperar a palavra-passe (esboço 37, D-065) ----------
+
+/** Conta em vigor com este email ({ sal, hash }), ou undefined. */
+export const contaDe = async (email) => (await contas()).get(String(email || '').trim().toLowerCase());
+
+const VALIDADE_LIGACAO = 30 * 60; // 30 minutos, em segundos
+// A ligação leva uma marca da palavra-passe atual: depois de a mudar, deixa de funcionar (só serve uma vez).
+const marcaLigacao = (hash) => crypto.createHash('sha256').update(`ligacao:${hash}`).digest('base64url').slice(0, 16);
+
+/** Código da ligação enviada por email: email.fim.marca.assinatura. */
+export function criarLigacao(email, hash) {
+  const fim = Math.floor(Date.now() / 1000) + VALIDADE_LIGACAO;
+  const valor = `${Buffer.from(email).toString('base64url')}.${fim}.${marcaLigacao(hash)}`;
+  return `${valor}.${assinar(`recuperar:${valor}`)}`;
+}
+
+/** Email da conta de uma ligação válida (assinada, dentro do prazo, ainda por usar), ou null. */
+export async function lerLigacao(codigo) {
+  const [emailB64, fim, marcaRecebida, assinatura] = String(codigo || '').split('.');
+  if (!emailB64 || !fim || !marcaRecebida || !assinatura || !SEGREDO) return null;
+  const esperada = Buffer.from(assinar(`recuperar:${emailB64}.${fim}.${marcaRecebida}`));
+  const recebida = Buffer.from(assinatura);
+  if (esperada.length !== recebida.length || !crypto.timingSafeEqual(esperada, recebida)) return null;
+  if (Number(fim) < Date.now() / 1000) return null;
+  const email = Buffer.from(emailB64, 'base64url').toString();
+  const conta = await contaDe(email);
+  return conta && marcaLigacao(conta.hash) === marcaRecebida ? email : null;
+}
+
 // ---------- GitHub ----------
 
 export async function github(caminho, opcoes = {}) {

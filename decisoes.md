@@ -5,6 +5,15 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-065 · 2026-12-16 · Painel: recuperar a palavra-passe por email (esboço 37; completa D-059 e D-064)
+**Decisão do Celso:** "Esqueceu-se da palavra-passe? Fale com a LT." não faz sentido. Aprovado o [esboço 37](design/esbocos/37-recuperar-palavra-passe.html) ("Aprovo, faz" e "Aprovo todos" os textos).
+- No ecrã de entrada, "Esqueceu-se da palavra-passe?" pede o email e envia uma ligação para escolher outra. A resposta é sempre a mesma, haja ou não conta; no máximo 3 pedidos por hora para cada email.
+- A ligação (`/admin#recuperar=…`) vale 30 minutos e só serve uma vez: leva uma marca da palavra-passe atual e deixa de valer quando ela muda. A nova fica em `painel/contas.enc`, como a mudada no painel (D-059); as outras sessões terminam e a pessoa entra logo.
+- Função `api/admin/recuperar.js`; o email sai pelo fluxo n8n "[Site Galerias Impacto] Recuperar palavra-passe do painel" (webhook com o mesmo `X-Galerias-Token` dos formulários; variável `WEBHOOK_RECUPERAR` na Vercel), do Gmail da loja pela credencial SMTP da D-055.
+- Resolve também uma falha: quem tinha mudado a palavra-passe no painel não podia receber outra da LT só pela variável da Vercel.
+
+---
+
 ### D-064 · 2026-12-16 · Painel redesenhado (esboço 36; substitui o desenho do painel da D-057)
 **Decisão do Celso:** o painel antigo (escuro e sem marca) não servia. Aprovado o [esboço 36](design/esbocos/36-painel-redesenho.html) com as respostas "Entra o Início", "Sim, com arrastar" e "Aprovo todos" (os textos).
 - **Sempre claro**, com a marca: barra lateral azul-noite com o logótipo, as secções (Início, Produtos, Projetos realizados, Testemunhos, Artigos do blog, Textos do site) com contagens e um ponto laranja onde há alterações; no fundo, "Ver o site", o email, "Palavra-passe" e "Sair". No telemóvel a barra passa a separadores em cima.

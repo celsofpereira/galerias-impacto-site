@@ -1412,6 +1412,94 @@ export function iniciarPainel() {
   addEventListener('beforeunload', (e) => {
     if (alterado.size) e.preventDefault();
   });
-  // Se já houver sessão, entra direto.
-  carregar(true);
+  ligarRecuperar(form);
+  // Ligação do email para escolher nova palavra-passe (#recuperar=…), ou, se já houver sessão, entra direto.
+  const codigo = location.hash.startsWith('#recuperar=') ? decodeURIComponent(location.hash.slice(11)) : '';
+  if (codigo) {
+    history.replaceState(null, '', location.pathname); // o código não fica no endereço nem no histórico
+    abrirRepor(codigo);
+  } else carregar(true);
+}
+
+// ---------- Recuperar a palavra-passe (esboço 37, D-065) ----------
+
+/** Mostra um dos três formulários do ecrã de entrada. */
+function mostrarFormEntrada(qual: 'entrar' | 'recuperar' | 'repor') {
+  for (const f of ['entrar', 'recuperar', 'repor']) $(`[data-${f}]`).hidden = f !== qual;
+}
+
+const mostrarTodos = (seletor: string, ver: boolean) =>
+  document.querySelectorAll<HTMLElement>(seletor).forEach((el) => (el.hidden = !ver));
+
+function ligarRecuperar(entrar: HTMLFormElement) {
+  const pedir = $<HTMLFormElement>('[data-recuperar]');
+  const erro = $('[data-erro-recuperar]');
+  const ok = $('[data-ok-recuperar]');
+  $<HTMLButtonElement>('[data-esqueci]').onclick = () => {
+    const email = entrar.querySelector<HTMLInputElement>('[name="email"]')!.value;
+    pedir.querySelector<HTMLInputElement>('[name="email"]')!.value = email;
+    erro.hidden = ok.hidden = true;
+    mostrarTodos('[data-recuperar-pedir]', true);
+    mostrarFormEntrada('recuperar');
+  };
+  $<HTMLButtonElement>('[data-voltar-entrada]').onclick = () => mostrarFormEntrada('entrar');
+  pedir.onsubmit = async (e) => {
+    e.preventDefault();
+    erro.hidden = true;
+    const botao = pedir.querySelector<HTMLButtonElement>('[type="submit"]')!;
+    botao.disabled = true;
+    const r = await api('recuperar', { email: new FormData(pedir).get('email') });
+    botao.disabled = false;
+    if (!r.ok) {
+      erro.textContent = r.dados.erro ?? 'Não foi possível enviar a ligação.';
+      erro.hidden = false;
+      return;
+    }
+    mostrarTodos('[data-recuperar-pedir]', false);
+    ok.hidden = false;
+  };
+  $<HTMLButtonElement>('[data-pedir-outra]').onclick = () => {
+    erro.hidden = ok.hidden = true;
+    mostrarTodos('[data-recuperar-pedir]', true);
+    mostrarFormEntrada('recuperar');
+  };
+}
+
+async function abrirRepor(codigo: string) {
+  const form = $<HTMLFormElement>('[data-repor]');
+  const erro = $('[data-erro-repor]');
+  mostrarFormEntrada('repor');
+  const foraDePrazo = (texto: string) => {
+    mostrarTodos('[data-repor-campos]', false);
+    $('[data-pedir-outra]').hidden = false;
+    erro.textContent = texto;
+    erro.hidden = false;
+  };
+  mostrarTodos('[data-repor-campos]', false);
+  const r = await api<{ email: string }>('recuperar', { ligacao: codigo });
+  if (!r.ok) return foraDePrazo(r.dados.erro ?? 'Esta ligação já não funciona.');
+  $('[data-repor-conta]').textContent = r.dados.email;
+  form.querySelector<HTMLInputElement>('[name="email"]')!.value = r.dados.email;
+  mostrarTodos('[data-repor-campos]', true);
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    erro.hidden = true;
+    const d = new FormData(form);
+    if (d.get('nova') !== d.get('repetir')) {
+      erro.textContent = 'A nova palavra-passe e a repetição não são iguais.';
+      erro.hidden = false;
+      return;
+    }
+    const botao = form.querySelector<HTMLButtonElement>('[type="submit"]')!;
+    botao.disabled = true;
+    const g = await api<{ foraDePrazo?: boolean }>('recuperar', { ligacao: codigo, nova: d.get('nova') });
+    botao.disabled = false;
+    if (!g.ok) {
+      if (g.dados.foraDePrazo) return foraDePrazo(g.dados.erro ?? '');
+      erro.textContent = g.dados.erro ?? 'Não foi possível guardar.';
+      erro.hidden = false;
+      return;
+    }
+    carregar();
+  };
 }

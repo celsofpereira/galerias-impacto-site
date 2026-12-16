@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-PT" data-theme="light"><head><meta charset="utf-8"><title>Esboço 37 — Recuperar a palavra-passe do painel</title>
+<link rel="stylesheet" href="esboco.css">
+<style>
+  .ecra { background: var(--fundo-alt); box-shadow: var(--sombra-2); overflow: hidden; font: var(--corpo-sm); }
+  .entrada { display: grid; grid-template-columns: 1fr 1fr; min-height: 520px; background: var(--fundo); }
+  .entrada .imagem { position: relative; background: var(--noite); }
+  .entrada .imagem img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .entrada .imagem::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, color-mix(in srgb, var(--noite) 75%, transparent)); }
+  .entrada .imagem p { position: absolute; z-index: 1; left: var(--espaco-6); bottom: var(--espaco-6); right: var(--espaco-6); color: var(--sobre-noite); font: var(--titulo-3); text-shadow: 0 2px 12px rgba(0,0,0,.5); } /* permitido: sombra do texto sobre a foto */
+  .entrada .form { display: grid; align-content: center; justify-items: start; gap: var(--espaco-4); padding: var(--espaco-7); max-width: 420px; }
+  .entrada .form > img { width: 170px; }
+  .entrada h2 { font: var(--titulo-2); margin: 0; }
+  .campo { display: grid; gap: 6px; width: 100%; }
+  .campo label { font-weight: 600; }
+  .campo .ajuda { color: var(--tinta-suave); font: var(--legenda); }
+  .inp { padding: 12px 14px; border: 1px solid var(--linha-forte); background: var(--superficie); min-height: 24px; display: flex; justify-content: space-between; }
+  .inp span { color: var(--indigo); font-weight: 600; }
+  .b { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 var(--espaco-5); font: var(--botao); border: 2px solid var(--indigo); background: var(--indigo); color: var(--sobre-noite); width: 100%; box-sizing: border-box; }
+  .lig { color: var(--indigo); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .suave { color: var(--tinta-suave); }
+  .aviso-ok { border-left: 4px solid var(--sucesso); background: var(--sucesso-suave); padding: var(--espaco-3) var(--espaco-4); width: 100%; box-sizing: border-box; }
+  .aviso-erro { border-left: 4px solid var(--erro); background: var(--erro-suave); color: var(--erro); padding: var(--espaco-3) var(--espaco-4); width: 100%; box-sizing: border-box; }
+  .fila { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--espaco-4); }
+  .fila .ecra { padding: var(--espaco-5); display: grid; gap: var(--espaco-3); align-content: start; background: var(--superficie); }
+  .fila h4 { font: var(--titulo-4); margin: 0; }
+  .email { max-width: 560px; background: var(--superficie); border: 1px solid var(--linha); }
+  .email .cab { padding: var(--espaco-3) var(--espaco-5); border-bottom: 1px solid var(--linha); font: var(--legenda); color: var(--tinta-suave); display: grid; gap: 2px; }
+  .email .cab b { color: var(--tinta); }
+  .email .txt { padding: var(--espaco-5); display: grid; gap: var(--espaco-3); }
+  .email .botao-email { display: inline-block; justify-self: start; padding: 12px 20px; background: var(--indigo); color: var(--sobre-noite); font-weight: 600; text-decoration: none; }
+</style></head>
+<body><div class="doc">
+
+<header>
+  <h1>Esboço 37 — Recuperar a palavra-passe do painel</h1>
+  <p class="estado">Para aprovação · 2026-12-16 · Completa a D-064 (esboço 36). Hoje, quem se esquece da palavra-passe tem de pedir à LT uma nova. Proposta: a própria pessoa recebe por email uma ligação para escolher outra, como em qualquer site.</p>
+  <div class="legenda-origens" style="margin-top:12px"><span><span class="o a">A</span> já aprovado (esboço 36 ou painel atual)</span><span><span class="o p">P</span> proposta nova, por aprovar</span></div>
+</header>
+
+<section class="bloco">
+  <h3>Como funciona</h3>
+  <ol class="nota" style="max-width:none">
+    <li>No ecrã de entrada, a pessoa carrega em <b>"Esqueceu-se da palavra-passe?"</b> e escreve o email.</li>
+    <li>O painel envia uma ligação para esse email. O email sai pelo n8n, o mesmo serviço que já envia os pedidos do site para a loja (um ramo novo no fluxo "[Site Galerias Impacto] Pedidos do site").</li>
+    <li>A ligação abre o ecrã "Escolher nova palavra-passe". A pessoa escreve a nova duas vezes e entra logo no painel.</li>
+  </ol>
+  <p class="nota" style="max-width:none"><b>Segurança:</b></p>
+  <ul class="nota" style="max-width:none">
+    <li>A ligação vale 30 minutos e só serve uma vez: deixa de valer quando a palavra-passe muda.</li>
+    <li>A resposta é sempre a mesma, haja ou não conta com esse email, para não revelar que emails têm conta.</li>
+    <li>No máximo 3 pedidos por hora para cada email.</li>
+    <li>Ao mudar a palavra-passe, as sessões abertas noutros computadores terminam, como já acontece em "Palavra-passe".</li>
+  </ul>
+  <p class="nota" style="max-width:none">Isto também corrige uma falha de hoje: se a loja mudou a palavra-passe no painel, a LT não consegue dar-lhe uma nova só pela Vercel. Com a recuperação por email, a LT deixa de ser precisa nesse caso.</p>
+</section>
+
+<!-- 1. Entrada -->
+<section class="bloco">
+  <h3>1. Entrada (muda só a última linha)</h3>
+  <p class="nota">Em vez de "Esqueceu-se da palavra-passe? Fale com a LT.", passa a haver uma ligação.</p>
+  <div class="ecra">
+    <div class="entrada">
+      <div class="imagem"><img src="../../src/assets/heroi/heroi-02-cozinha.jpg" alt="" style="object-position:40% 50%"><p>Painel da loja <span class="o a">A</span></p></div>
+      <div class="form">
+        <img src="../../public/img/logo.png" alt="Galerias Impacto">
+        <h2>Entrar no painel <span class="o a">A</span></h2>
+        <div class="campo"><label>Email <span class="o a">A</span></label><div class="inp">loja@…</div></div>
+        <div class="campo"><label>Palavra-passe <span class="o a">A</span></label><div class="inp">••••••••••••<span>Mostrar</span></div></div>
+        <span class="b">Entrar <span class="o a">A</span></span>
+        <a class="lig">Esqueceu-se da palavra-passe? <span class="o p">P</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Pedir a ligação -->
+<section class="bloco">
+  <h3>2. Pedir a ligação</h3>
+  <p class="nota">Mesmo ecrã (foto à esquerda); muda o formulário. O email já vem preenchido se a pessoa o tinha escrito.</p>
+  <div class="fila">
+    <div class="ecra">
+      <h4>Recuperar a palavra-passe <span class="o p">P</span></h4>
+      <p class="suave">Escreva o email da sua conta. Enviamos uma ligação para escolher uma palavra-passe nova. <span class="o p">P</span></p>
+      <div class="campo"><label>Email <span class="o a">A</span></label><div class="inp">loja@…</div></div>
+      <span class="b">Enviar ligação <span class="o p">P</span></span>
+      <a class="lig">← Voltar à entrada <span class="o p">P</span></a>
+    </div>
+    <div class="ecra">
+      <h4>Depois de enviar</h4>
+      <div class="aviso-ok">Se este email tiver conta no painel, enviámos uma ligação. Veja a caixa de correio e também o spam. A ligação vale 30 minutos. <span class="o p">P</span></div>
+      <a class="lig">← Voltar à entrada <span class="o a">A</span></a>
+    </div>
+    <div class="ecra">
+      <h4>Pedidos a mais</h4>
+      <div class="aviso-erro">Já pediu várias ligações. Espere uma hora e tente outra vez. <span class="o p">P</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. O email -->
+<section class="bloco">
+  <h3>3. O email</h3>
+  <p class="nota">Texto simples, enviado do mesmo endereço que os pedidos do site.</p>
+  <div class="email">
+    <div class="cab"><span>Para: <b>loja@…</b></span><span>Assunto: <b>Nova palavra-passe do painel do site</b> <span class="o p">P</span></span></div>
+    <div class="txt">
+      <p>Pediu para mudar a palavra-passe do painel do site Galerias Impacto. <span class="o p">P</span></p>
+      <a class="botao-email">Escolher nova palavra-passe <span class="o p">P</span></a>
+      <p class="suave">A ligação vale 30 minutos e só funciona uma vez. Se não foi a pessoa que pediu, ignore este email: a palavra-passe atual continua a funcionar. <span class="o p">P</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Nova palavra-passe -->
+<section class="bloco">
+  <h3>4. Escolher nova palavra-passe</h3>
+  <p class="nota">Abre a partir da ligação do email, no mesmo ecrã com a foto. Depois de guardar, entra logo no painel (Início).</p>
+  <div class="fila">
+    <div class="ecra">
+      <h4>Escolher nova palavra-passe <span class="o p">P</span></h4>
+      <p class="suave">Conta: loja@… <span class="o p">P</span></p>
+      <div class="campo"><label>Nova palavra-passe <span class="o a">A</span></label><div class="inp">••••••••••••<span>Mostrar</span></div><span class="ajuda">(pelo menos 12 caracteres) <span class="o a">A</span></span></div>
+      <div class="campo"><label>Repetir a nova <span class="o a">A</span></label><div class="inp">••••••••••••</div></div>
+      <span class="b">Guardar e entrar <span class="o p">P</span></span>
+    </div>
+    <div class="ecra">
+      <h4>Ligação fora de prazo ou já usada</h4>
+      <div class="aviso-erro">Esta ligação já não funciona: passou de 30 minutos ou já foi usada. Peça outra. <span class="o p">P</span></div>
+      <a class="lig">Pedir outra ligação <span class="o p">P</span></a>
+    </div>
+    <div class="ecra">
+      <h4>As duas não são iguais</h4>
+      <div class="aviso-erro">A nova palavra-passe e a repetição não são iguais. <span class="o a">A</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="bloco">
+  <h3>Para decidir</h3>
+  <ol class="decidir">
+    <li class="pergunta">Aprova a recuperação por email, com ligação de 30 minutos enviada pelo n8n?</li>
+    <li class="pergunta">Os textos novos marcados com <span class="o p">P</span> (ecrãs, avisos e o email).</li>
+  </ol>
+</section>
+
+</div></body></html>
