@@ -5,6 +5,17 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-064 · 2026-12-16 · Painel redesenhado (esboço 36; substitui o desenho do painel da D-057)
+**Decisão do Celso:** o painel antigo (escuro e sem marca) não servia. Aprovado o [esboço 36](design/esbocos/36-painel-redesenho.html) com as respostas "Entra o Início", "Sim, com arrastar" e "Aprovo todos" (os textos).
+- **Sempre claro**, com a marca: barra lateral azul-noite com o logótipo, as secções (Início, Produtos, Projetos realizados, Testemunhos, Artigos do blog, Textos do site) com contagens e um ponto laranja onde há alterações; no fundo, "Ver o site", o email, "Palavra-passe" e "Sair". No telemóvel a barra passa a separadores em cima.
+- **Entrada:** foto da cozinha do herói à esquerda, formulário à direita ("Entrar no painel", mostrar/esconder a palavra-passe, "Esqueceu-se da palavra-passe? Fale com a LT.").
+- **Barra de cima** com o estado ("✓ Tudo publicado" ou "Alterações por publicar: …"), "Descartar" e "Publicar", o único botão laranja. Erros de publicação em lista, cada um com ligação ao produto ou artigo.
+- **Início:** saudação, três atalhos (juntar produto, escrever artigo, mudar o horário) e os números do site com a data da última publicação.
+- **Listas e editores em ecrã próprio:** produtos em lista com filtros por categoria e pesquisa; editor com cartões (Nome e categoria, Fotos, Características, No site, Retirar do site) e "Como aparece no site" ao lado. Artigos em cartões; editor com pré-visualização ao lado.
+- **Arrastar e largar:** para ordenar fotos e projetos e para juntar fotos do computador.
+
+---
+
 ### D-063 · 2026-12-16 · Blog: artigos "Casa de cliente" (esboço 35; completa D-062)
 **Decisão do Celso:** aprovado o [esboço 35](design/esbocos/35-blog-referencias.html), com ideias de blogs de mobiliário (Castlery, Finnish Design Shop, MOHD).
 - **Dois tipos de artigo:** "Ideias" (o de sempre) e "Casa de cliente". Cada artigo mostra uma etiqueta discreta com o tipo, que não funciona como filtro (continua sem categorias, D-061).
