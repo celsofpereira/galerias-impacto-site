@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "slug": "artigo-de-exemplo",
+    "titulo": "Artigo de exemplo",
+    "data": "2026-12-16",
+    "foto": "artigo-de-exemplo",
+    "resumo": "Artigo de exemplo para ver o blog no site. A loja substitui-o pelo primeiro artigo, no painel.",
+    "texto": "Este artigo serve só para ver como fica o blog no site. Antes do lançamento, a loja apaga-o no painel (Artigos › Apagar artigo) e publica o primeiro artigo.\n\n## Como escrever um artigo no painel\n\n- Escolha uma foto de capa e escreva um resumo curto.\n- Use **Subtítulo** para dividir o texto em partes.\n- Junte até 4 produtos, que aparecem no fim do artigo.\n\nVeja também os nossos [roupeiros por medida](/roupeiros-por-medida).",
+    "produtos": [
+      "sofa-stuart",
+      "sofa-trevor"
+    ]
+  }
+]
