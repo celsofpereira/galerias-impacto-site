@@ -29,6 +29,7 @@ Contexto e notas de trabalho que não são decisões nem pendentes.
 /politica-privacidade
 ```
 Mais 6 páginas que só estavam no sitemap do Wix (D-084): `/roupeiros-personalizados-por-medida`, `/roupeiros-standarizados`, `/cabeceiras`, `/camas-articuladas`, `/artigos-descanso`, `/bases-para-camas`.
+Mais 14 dos 301 que o Wix já tinha (Gerenciador de Redirecionamento, 12 entradas, 2026-12-17): endereços com os acentos cortados (`/colch-es`, `/sof-s`, `/pe-as-diversas`, `/promo-es`…) e `/política-de-…`, `/termos-e-condições`; mais `/politica-cookies` e `/termos-condicoes`. `/promo-es` vai para o início enquanto não há página de promoções (P-49).
 **673 páginas de produto** `/product-page/…` da loja Wix (D-084): os 301 são gerados por `node scripts/redirecionar-produtos.mjs` a partir de `design/site-atual/produtos-sitemap.xml`. Voltar a correr antes do lançamento se a loja tiver mudado nomes ou apagado produtos no painel (um 301 para um produto que já não existe dá 404).
 
 ## Site em testes (Vercel da Galerias Impacto)

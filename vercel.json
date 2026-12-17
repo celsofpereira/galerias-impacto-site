@@ -150,6 +150,76 @@
       "statusCode": 301
     },
     {
+      "source": "/cadeir-es-poltronas-poufs",
+      "destination": "/sofas/cadeiroes-poltronas-e-pufes",
+      "statusCode": 301
+    },
+    {
+      "source": "/colch-es",
+      "destination": "/colchoes",
+      "statusCode": 301
+    },
+    {
+      "source": "/mesa-de-refei-o-sala-de-jantar",
+      "destination": "/salas-de-jantar/mesas-de-refeicao",
+      "statusCode": 301
+    },
+    {
+      "source": "/pe-as-diversas",
+      "destination": "/entrada-e-arrumacao",
+      "statusCode": 301
+    },
+    {
+      "source": "/pol%C3%ADtica-de-cookies",
+      "destination": "/cookies",
+      "statusCode": 301
+    },
+    {
+      "source": "/politica-cookies",
+      "destination": "/cookies",
+      "statusCode": 301
+    },
+    {
+      "source": "/pol%C3%ADtica-de-privacidade",
+      "destination": "/privacidade",
+      "statusCode": 301
+    },
+    {
+      "source": "/promo-es",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/quarto-individual-secret-ria",
+      "destination": "/quartos",
+      "statusCode": 301
+    },
+    {
+      "source": "/sof-s",
+      "destination": "/sofas",
+      "statusCode": 301
+    },
+    {
+      "source": "/sofa-3-e-2-lug-sof-s",
+      "destination": "/sofas/sofas-3-e-2-lugares",
+      "statusCode": 301
+    },
+    {
+      "source": "/termos-e-condi%C3%A7%C3%B5es",
+      "destination": "/termos",
+      "statusCode": 301
+    },
+    {
+      "source": "/termos-condicoes",
+      "destination": "/termos",
+      "statusCode": 301
+    },
+    {
+      "source": "/transporte-e-montagem",
+      "destination": "/servicos",
+      "statusCode": 301
+    },
+    {
       "source": "/product-page/71-galerias-impacto-roupeiros-por-medida",
       "destination": "/roupeiros-por-medida",
       "statusCode": 301
