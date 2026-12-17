@@ -2,7 +2,7 @@
 
 Passar o domínio **galeriasimpacto.com** do Wix para o site novo na Vercel. Seguir pela ordem; cada passo diz quem o faz e como se confirma.
 
-**Estado do domínio (2026-12-17):** registado na **WebHS**, na conta da Galerias Impacto (vence a 09/08/2028). Os nameservers ainda são os da PTisp (`ns5/ns6.mydnspt.net`, das Páginas Amarelas): `www` → `balancer.wixdns.net` (Wix); a raiz → `23.236.62.147` (Wix). O MX aponta para o próprio domínio (o Wix não recebe email, por isso deve não haver caixas @galeriasimpacto.com: confirmar no passo 1).
+**Estado do domínio (2026-12-17):** registado na **WebHS**, na conta da Galerias Impacto (vence a 09/08/2028). Os nameservers ainda são os da PTisp (`ns5/ns6.mydnspt.net`, das Páginas Amarelas): `www` → `balancer.wixdns.net` (Wix); a raiz → `23.236.62.147` (Wix). O MX aponta para o próprio domínio, mas **não há email no domínio**: o painel do Wix diz "Sem email comercial" (2026-12-17). Os nameservers podem mudar sem tratar de MX.
 
 **Como se muda (D-085):** os nameservers passam, na WebHS, para os da Vercel. A Vercel fica a gerir o DNS e o HTTPS. A troca demora até 24-48 h a chegar a todos; nesse tempo, uns veem o Wix e outros o site novo, sem o site ficar em baixo.
 
@@ -10,11 +10,10 @@ Passar o domínio **galeriasimpacto.com** do Wix para o site novo na Vercel. Seg
 
 ## 1. Na semana antes
 
-- [ ] **Email no domínio** (Celso, com a loja): confirmar que ninguém usa um endereço @galeriasimpacto.com. Se alguém usar, pedir às Páginas Amarelas os registos MX e criá-los no DNS da Vercel antes do passo 3.
+- [x] **Email no domínio:** não há ("Sem email comercial" no painel do Wix, 2026-12-17).
 - [ ] **Domínio na Vercel** (Celso): no projeto `galerias-impacto-site`, Settings → Domains, juntar `www.galeriasimpacto.com` (principal) e `galeriasimpacto.com` (redireciona para o `www`), e escolher a opção de nameservers da Vercel. Confirmar os nameservers que a Vercel indica (normalmente `ns1.vercel-dns.com` e `ns2.vercel-dns.com`).
 - [ ] **Avisar as Páginas Amarelas** (Celso): o domínio vai deixar o Wix; não desligar o Wix nem a zona DNS da PTisp antes de 48 h depois da troca (passo 6).
 - [ ] **Painel do Wix** (Celso; Páginas Amarelas → Configurações), antes de o Wix ser desligado:
-  - **Site, domínio e SEO → Domínios:** ver se há caixas de email ligadas ao domínio (responde ao primeiro passo).
   - **Configurações de SEO → Redirecionamentos de URL:** se houver 301 antigos, passar a lista ao Claude para entrarem no `vercel.json`.
   - **Configurações de SEO → Google Search Console:** se o site já estiver ligado, anotar a conta Google dona da propriedade (serve no passo 5).
   - **Clientes e leads** e **Inbox:** exportar os contactos e as mensagens; são da loja e perdem-se com o Wix.
@@ -60,3 +59,6 @@ Passar o domínio **galeriasimpacto.com** do Wix para o site novo na Vercel. Seg
 
 - [ ] **Search Console → Páginas:** ver se aparecem erros 404. Um 404 de um endereço antigo pede um 301 novo em `vercel.json`.
 - [ ] **Search Console → Sitemaps:** o estado é "Êxito" e o número de páginas descobertas sobe.
+- [ ] **Comparar com o Wix** (Plausible e Search Console, ao fim de 30 dias): números do Wix nos 30 dias até 2026-12-17, no painel da Páginas Amarelas (plano Business Basic):
+  - 445 sessões, 350 visitantes únicos, 16 cliques para contactar;
+  - pesquisas no Google (17/11–15/12): "galerias impacto" 183 impressões e 75 cliques (posição 1,2); "galeria impacto" 20 e 5; "galerias impacto corroios" 14 e 6. Quase todo o tráfego do Google vem do nome da loja.
