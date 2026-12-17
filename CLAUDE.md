@@ -13,6 +13,7 @@ Site para **Galerias Impacto** (projeto Compasso).
 - [navegacao.md](navegacao.md) — arquitetura de navegação: catálogo, menus, rodapé, URLs e 301.
 - [decisoes.md](decisoes.md) — registo de decisões numeradas (D-0XX), mais recentes no topo.
 - [pendentes.md](pendentes.md) — o que falta decidir/receber (P-XX), por prioridade e responsável.
+- [lancamento.md](lancamento.md) — checklist do dia do lançamento (DNS, `noindex`, testes, motores de busca).
 - [memory.md](memory.md) — contexto e notas de trabalho (site atual, URLs antigos para 301).
 - [design/](design/) — materiais de design (manual de marca, moodboard, mockups, assets).
 - [CODING_STANDARDS.md](CODING_STANDARDS.md) — normas de juízo para rever um diff.

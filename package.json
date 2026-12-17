@@ -13,6 +13,7 @@
     "preview": "astro preview --port 4400",
     "check": "astro check && node scripts/regras.mjs",
     "verificar": "node scripts/verificar.mjs",
+    "testar-301": "node scripts/testar-301.mjs",
     "criar-utilizador": "node scripts/criar-utilizador.mjs",
     "recortar": "python scripts/recortar-fotos.py --rever"
   },
