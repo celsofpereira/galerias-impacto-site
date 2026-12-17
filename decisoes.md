@@ -5,6 +5,15 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-076 · 2026-12-17 · Secção "Solicite o seu orçamento" redesenhada (esboço 44, altera D-028)
+**Decisão do Celso:** "isto pode ficar mais bonito?"; ideias procuradas no 21st.dev e aprovadas no [esboço 44](design/esbocos/44-pedido-orcamento.html). Os textos não mudam.
+- **Foto por trás:** cozinha comprida (`cozinhas/inspiracao-1.jpg`, que não aparece em mais nenhum sítio da página inicial) com camada azul-noite, mais escura do lado do texto no computador e por igual no telemóvel.
+- **Coluna da esquerda:** os ✓ passam aos ícones da faixa de serviços no círculo pêssego (D-071); "Prefere ligar?" fica num bloco próprio com ícone, todo clicável. Sai o traço laranja que tinha escapado à D-069.
+- **"O que procura?":** a lista que abre passa a etiquetas (botões de opção do mesmo campo `procura`, as mesmas 10 opções); nenhuma vem marcada e o campo continua opcional.
+- **Formulário:** contorno de 1 px, laranja-escuro com halo pêssego no campo ativo, mais espaço, sombra suave, botão a toda a largura e a nota com um visto verde.
+
+---
+
 ### D-075 · 2026-12-17 · Foto que se abre: sala de jantar em vez dos ripados (altera D-074)
 **Decisão do Celso:** "parece cortada" e "tem de ser uma foto que não seja repetida" (a dos ripados também roda no herói). Passa a ser a sala de jantar com mesa branca, vitrine e aparador ripado (`produtos/salas-de-jantar/sala-de-jantar-pe-de-metal.jpg`), que não aparece em mais nenhum sítio da página inicial.
 

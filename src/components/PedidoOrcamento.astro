@@ -1,28 +1,43 @@
 ---
-// "Solicite o seu orçamento" na página inicial — esboço 12 aprovado (D-028).
-// O formulário fica à vista (pedido da cliente). Envio: P-42 (ainda com os atributos da Netlify Forms).
+// "Solicite o seu orçamento" na página inicial — esboço 12 aprovado (D-028), redesenhado no esboço 44 (D-076):
+// foto por trás, ícones no círculo pêssego, telefone num bloco próprio, "O que procura?" em etiquetas
+// (botões de opção, o mesmo campo "procura") e formulário mais leve. Sem o traço laranja (D-069).
+import { Image } from 'astro:assets';
 import { categorias, porMedida } from '../data/navegacao';
 import { loja, servicos } from '../data/loja';
 import ErroEnvio from './ErroEnvio.astro';
+import Icone from './Icone.astro';
+// Foto que não aparece em mais nenhum sítio da página inicial
+import foto from '../assets/cozinhas/inspiracao-1.jpg';
 
 const geral = loja.telefones[0];
 const opcoes = [...porMedida.map((l) => l.rotulo), ...categorias.map((c) => c.rotulo), 'Outro'];
+const vantagens = [
+  { texto: servicos[0], icone: 'orcamento' },
+  { texto: servicos[2], icone: 'entrega' },
+  { texto: servicos[1], icone: 'assistencia' },
+] as const;
 ---
 
 <section class="pedido" id="pedir-orcamento" aria-labelledby="pedido-inicio-titulo">
+  <Image src={foto} alt="" widths={[640, 1024, 1440, 2000]} sizes="100vw" loading="lazy" decoding="async" class="pedido__foto" />
   <div class="contentor pedido__in">
     <div data-entrada>
-      <span class="pedido__traco" aria-hidden="true"></span>
       <p class="pedido__sobre">Orçamento</p>
       <h2 class="pedido__titulo" id="pedido-inicio-titulo">Solicite o seu orçamento</h2>
       <p class="pedido__texto">Responderemos às suas mensagens com a maior brevidade possível.</p>
       <ul class="pedido__lista">
-        {[servicos[0], servicos[2], servicos[1]].map((s) => <li>{s}</li>)}
+        {vantagens.map((v) => (
+          <li><span class="pedido__circ"><Icone nome={v.icone} /></span>{v.texto}</li>
+        ))}
       </ul>
-      <p class="pedido__ligar">Prefere ligar?</p>
-      <a class="pedido__tel" href={`tel:${geral.tel}`}>
-        {geral.numero}
-        <small>{geral.aviso}</small>
+      <a class="pedido__ligar" href={`tel:${geral.tel}`}>
+        <span class="pedido__circ"><Icone nome="telefone" /></span>
+        <span class="pedido__ligar-txt">
+          <span class="pedido__ligar-rot">Prefere ligar?</span>
+          <span class="pedido__tel">{geral.numero}</span>
+          <small>{geral.aviso}</small>
+        </span>
       </a>
     </div>
 
@@ -32,45 +47,61 @@ const opcoes = [...porMedida.map((l) => l.rotulo), ...categorias.map((c) => c.ro
       <p class="isco" aria-hidden="true"><label>Não preencher <input name="campo-isco" tabindex="-1" autocomplete="off" /></label></p>
       <h3 class="form__titulo">Os seus dados</h3>
       <div class="form__2">
-        <label>Nome<input name="nome" autocomplete="name" placeholder="O seu nome" required /></label>
-        <label>Telefone<input name="telefone" type="tel" autocomplete="tel" placeholder="9xx xxx xxx" required /></label>
+        <label class="form__campo">Nome<input name="nome" autocomplete="name" placeholder="O seu nome" required /></label>
+        <label class="form__campo">Telefone<input name="telefone" type="tel" autocomplete="tel" placeholder="9xx xxx xxx" required /></label>
       </div>
-      <label>Email<input name="email" type="email" autocomplete="email" placeholder="o.seu@email.com" required /></label>
-      <label>O que procura?
-        <select name="procura">
-          {opcoes.map((o) => <option>{o}</option>)}
-        </select>
-      </label>
-      <label>Mensagem<textarea name="mensagem" rows="3" placeholder="Conte-nos o que precisa (medidas, cores, prazo…)"></textarea></label>
+      <label class="form__campo">Email<input name="email" type="email" autocomplete="email" placeholder="o.seu@email.com" required /></label>
+      <fieldset class="form__procura">
+        <legend>O que procura?</legend>
+        <div class="form__etiquetas">
+          {opcoes.map((o) => (
+            <label><input type="radio" name="procura" value={o} /><span>{o}</span></label>
+          ))}
+        </div>
+      </fieldset>
+      <label class="form__campo">Mensagem<textarea name="mensagem" rows="3" placeholder="Conte-nos o que precisa (medidas, cores, prazo…)"></textarea></label>
       <label class="form__consent">
         <input type="checkbox" name="consentimento" value="Sim" required />
         <span>Li e concordo com a <a href="/privacidade">política de privacidade</a>.</span>
       </label>
       <ErroEnvio />
-      <button class="botao botao--lg botao--primario" type="submit">Enviar pedido de orçamento</button>
-      <p class="form__nota">Orçamento gratuito e sem compromisso.</p>
+      <button class="botao botao--lg botao--primario form__enviar" type="submit">Enviar pedido de orçamento</button>
+      <p class="form__nota"><Icone nome="visto" tamanho={18} />Orçamento gratuito e sem compromisso.</p>
     </form>
   </div>
 </section>
 
 <style>
   .pedido {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     color: var(--sobre-noite);
     background: var(--noite);
+  }
+
+  .pedido :global(.pedido__foto) {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Camada azul-noite: por igual no telemóvel; mais escura do lado do texto no computador */
+  .pedido::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: color-mix(in srgb, var(--noite) 90%, transparent);
   }
 
   .pedido__in {
     display: grid;
     gap: var(--espaco-6);
     padding-block: var(--espaco-8);
-  }
-
-  .pedido__traco {
-    display: block;
-    width: 48px;
-    height: 3px;
-    margin-bottom: var(--espaco-4);
-    background: var(--laranja);
   }
 
   .pedido__sobre {
@@ -91,46 +122,76 @@ const opcoes = [...porMedida.map((l) => l.rotulo), ...categorias.map((c) => c.ro
 
   .pedido__lista {
     display: grid;
-    gap: var(--espaco-2);
-    margin: var(--espaco-5) 0;
+    gap: var(--espaco-4);
+    margin: var(--espaco-6) 0;
     padding: 0;
     list-style: none;
+  }
+
+  .pedido__lista li {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-3);
     font: var(--corpo);
     font-weight: 500;
   }
 
-  .pedido__lista li::before {
-    content: '✓';
-    margin-right: var(--espaco-3);
-    font-weight: 700;
-    color: var(--laranja);
+  .pedido__circ {
+    display: grid;
+    flex: 0 0 48px;
+    height: 48px;
+    place-items: center;
+    color: var(--laranja-texto);
+    background: var(--laranja-suave);
+    border-radius: var(--raio-pilula);
+  }
+
+  .pedido__circ :global(.icone) {
+    stroke-width: 1.5;
   }
 
   .pedido__ligar {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-4);
+    padding: var(--espaco-4) var(--espaco-5);
+    color: inherit;
+    text-decoration: none;
+    background: color-mix(in srgb, var(--noite) 60%, transparent);
+    border: 1px solid color-mix(in srgb, var(--sobre-noite) 25%, transparent);
+    transition: border-color 200ms var(--easing);
+  }
+
+  .pedido__ligar:hover {
+    border-color: var(--sobre-noite);
+  }
+
+  .pedido__ligar-txt {
+    display: grid;
+    gap: 2px;
+  }
+
+  .pedido__ligar-rot {
     font: var(--corpo-sm);
     opacity: 0.85;
   }
 
   .pedido__tel {
-    display: block;
-    margin-top: var(--espaco-1);
-    font: 600 28px/1.2 var(--fonte);
-    text-decoration: none;
+    font: 600 26px/1.2 var(--fonte);
   }
 
-  .pedido__tel small {
-    display: block;
-    margin-top: var(--espaco-1);
+  .pedido__ligar small {
     font: var(--legenda);
     opacity: 0.75;
   }
 
   .form {
     display: grid;
-    gap: var(--espaco-4);
+    gap: var(--espaco-5);
     padding: var(--espaco-5) var(--espaco-4);
     color: var(--tinta);
     background: var(--superficie);
+    box-shadow: var(--sombra-2);
   }
 
   .form__titulo {
@@ -142,15 +203,15 @@ const opcoes = [...porMedida.map((l) => l.rotulo), ...categorias.map((c) => c.ro
     gap: var(--espaco-4);
   }
 
-  .form label {
+  .form__campo,
+  .form__procura legend {
     display: block;
-    font: var(--corpo);
+    font: var(--corpo-sm);
     font-weight: 600;
   }
 
-  .form input:not([type='checkbox']),
-  .form select,
-  .form textarea {
+  .form__campo input,
+  .form__campo textarea {
     display: block;
     width: 100%;
     min-height: var(--altura-botao);
@@ -159,20 +220,82 @@ const opcoes = [...porMedida.map((l) => l.rotulo), ...categorias.map((c) => c.ro
     font: var(--corpo);
     color: var(--tinta);
     background: var(--superficie);
-    border: 2px solid var(--linha-forte);
+    border: 1px solid var(--linha-forte);
     border-radius: var(--raio-1);
+    transition: border-color 150ms var(--easing), box-shadow 150ms var(--easing);
   }
 
-  .form .form__consent {
+  .form__campo input:focus,
+  .form__campo textarea:focus {
+    outline: none;
+    border-color: var(--foco);
+    box-shadow: 0 0 0 3px var(--laranja-suave);
+  }
+
+  .form__procura {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .form__procura legend {
+    margin-bottom: var(--espaco-2);
+    padding: 0;
+  }
+
+  .form__etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-2);
+  }
+
+  .form__etiquetas label {
+    position: relative;
+  }
+
+  .form__etiquetas input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .form__etiquetas span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 var(--espaco-3);
+    font: var(--corpo-sm);
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid var(--linha-forte);
+    border-radius: var(--raio-1);
+    transition: background 150ms var(--easing), border-color 150ms var(--easing);
+  }
+
+  .form__etiquetas span:hover {
+    border-color: var(--laranja-texto);
+  }
+
+  .form__etiquetas input:checked + span {
+    background: var(--laranja-suave);
+    border-color: var(--laranja-texto);
+  }
+
+  .form__etiquetas input:focus-visible + span {
+    outline: 2px solid var(--foco);
+    outline-offset: 2px;
+  }
+
+  .form__consent {
     display: flex;
     gap: var(--espaco-3);
-    font-weight: 400;
+    font: var(--corpo-sm);
   }
 
   .form__consent input {
-    flex: 0 0 24px;
-    height: 24px;
-    margin: 0;
+    flex: 0 0 20px;
+    height: 20px;
+    margin: 2px 0 0;
     accent-color: var(--laranja);
   }
 
@@ -180,10 +303,22 @@ const opcoes = [...porMedida.map((l) => l.rotulo), ...categorias.map((c) => c.ro
     color: var(--indigo);
   }
 
+  .form__enviar {
+    width: 100%;
+  }
+
   .form__nota {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--espaco-2);
     font: var(--corpo-sm);
-    text-align: center;
     color: var(--tinta-suave);
+  }
+
+  .form__nota :global(.icone) {
+    color: var(--sucesso);
+    stroke-width: 2;
   }
 
   .isco {
@@ -198,9 +333,19 @@ const opcoes = [...porMedida.map((l) => l.rotulo), ...categorias.map((c) => c.ro
   }
 
   @media (min-width: 900px) {
+    .pedido::before {
+      background: linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--noite) 94%, transparent) 0%,
+        color-mix(in srgb, var(--noite) 86%, transparent) 45%,
+        color-mix(in srgb, var(--noite) 55%, transparent) 100%
+      );
+    }
+
     .pedido__in {
-      grid-template-columns: 1fr 1.25fr;
+      grid-template-columns: 1fr 1.2fr;
       gap: var(--espaco-8);
+      align-items: center;
       padding-block: var(--espaco-9);
     }
 
@@ -209,7 +354,7 @@ const opcoes = [...porMedida.map((l) => l.rotulo), ...categorias.map((c) => c.ro
     }
 
     .form {
-      padding: var(--espaco-6);
+      padding: var(--espaco-7) var(--espaco-6);
     }
   }
 </style>

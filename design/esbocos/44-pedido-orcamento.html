@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-PT" data-theme="light"><head><meta charset="utf-8"><title>Esboço 44 — Secção "Solicite o seu orçamento"</title>
+<link rel="stylesheet" href="esboco.css">
+<style>
+  /* Secção com foto por trás (ideia 1) */
+  .pedido { position: relative; isolation: isolate; color: var(--sobre-noite); background: var(--noite); overflow: hidden; }
+  .pedido__foto { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+  .pedido::before { content: ''; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--noite) 94%, transparent) 0%, color-mix(in srgb, var(--noite) 86%, transparent) 45%, color-mix(in srgb, var(--noite) 55%, transparent) 100%); }
+  .pedido__in { display: grid; grid-template-columns: 1fr 1.2fr; gap: var(--espaco-8); align-items: center; padding-block: var(--espaco-9); }
+
+  .pedido__sobre { margin-bottom: var(--espaco-2); font: var(--sobretitulo-frase); color: var(--laranja); }
+  .pedido__titulo { margin: 0 0 var(--espaco-4); font: var(--titulo-1); }
+  .pedido__texto { font: var(--corpo-lg); opacity: .9; }
+
+  /* Esquerda com ícones (ideia 3) */
+  .pedido__lista { display: grid; gap: var(--espaco-4); margin: var(--espaco-6) 0; padding: 0; list-style: none; }
+  .pedido__lista li { display: flex; align-items: center; gap: var(--espaco-3); font: var(--corpo); font-weight: 500; }
+  .circ { flex: 0 0 48px; height: 48px; display: grid; place-items: center; border-radius: var(--raio-pilula); color: var(--laranja-texto); background: var(--laranja-suave); }
+  .circ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .ligar { display: flex; align-items: center; gap: var(--espaco-4); padding: var(--espaco-4) var(--espaco-5);
+    border: 1px solid color-mix(in srgb, var(--sobre-noite) 25%, transparent); color: inherit; text-decoration: none; background: color-mix(in srgb, var(--noite) 60%, transparent); }
+  .ligar__txt { display: grid; gap: 2px; }
+  .ligar__rot { font: var(--corpo-sm); opacity: .85; }
+  .ligar__num { font: 600 26px/1.2 var(--fonte); }
+  .ligar small { font: var(--legenda); opacity: .75; }
+
+  /* Formulário mais leve (ideia 4) */
+  .form { display: grid; gap: var(--espaco-5); padding: var(--espaco-7) var(--espaco-6); color: var(--tinta); background: var(--superficie); box-shadow: var(--sombra-2); }
+  .form__titulo { font: var(--titulo-3); margin: 0; }
+  .form__2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-4); }
+  .form label.campo { display: block; font: var(--corpo-sm); font-weight: 600; }
+  .form input:not([type='checkbox'], [type='radio']), .form textarea {
+    display: block; width: 100%; box-sizing: border-box; min-height: var(--altura-botao); margin-top: var(--espaco-2); padding: var(--espaco-2) var(--espaco-3);
+    font: var(--corpo); color: var(--tinta); background: var(--superficie); border: 1px solid var(--linha-forte); border-radius: var(--raio-1);
+    transition: border-color 150ms var(--easing), box-shadow 150ms var(--easing); }
+  .form input:focus, .form textarea:focus { outline: none; border-color: var(--foco); box-shadow: 0 0 0 3px var(--laranja-suave); }
+
+  /* Etiquetas clicáveis (ideia 2): continuam a ser um só campo "procura" (botões de opção) */
+  .procura { border: 0; margin: 0; padding: 0; }
+  .procura legend { padding: 0; margin-bottom: var(--espaco-2); font: var(--corpo-sm); font-weight: 600; }
+  .etiquetas { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
+  .etiquetas input { position: absolute; opacity: 0; pointer-events: none; }
+  .etiquetas span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--espaco-3); font: var(--corpo-sm); font-weight: 500;
+    border: 1px solid var(--linha-forte); border-radius: var(--raio-1); cursor: pointer; transition: background 150ms var(--easing), border-color 150ms var(--easing); }
+  .etiquetas span:hover { border-color: var(--laranja-texto); }
+  .etiquetas input:checked + span { color: var(--tinta); background: var(--laranja-suave); border-color: var(--laranja-texto); }
+  .etiquetas input:focus-visible + span { outline: 2px solid var(--foco); outline-offset: 2px; }
+
+  .consent { display: flex; gap: var(--espaco-3); font: var(--corpo-sm); }
+  .consent input { flex: 0 0 20px; height: 20px; margin: 2px 0 0; accent-color: var(--laranja); }
+  .consent a { color: var(--indigo); }
+  .btn--laranja { border-radius: var(--raio-botao); width: 100%; cursor: pointer; }
+  .nota-form { display: flex; justify-content: center; align-items: center; gap: var(--espaco-2); font: var(--corpo-sm); color: var(--tinta-suave); }
+  .nota-form svg { width: 18px; height: 18px; fill: none; stroke: var(--sucesso); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Telemóvel (390 px) */
+  .tele { width: 390px; margin: 0 auto; }
+  .tele .pedido__in { grid-template-columns: 1fr; gap: var(--espaco-6); padding-block: var(--espaco-8); }
+  .tele .pedido::before { background: color-mix(in srgb, var(--noite) 90%, transparent); }
+  .tele .pedido__titulo { font: var(--titulo-2); }
+  .tele .form { padding: var(--espaco-5) var(--espaco-4); }
+  .tele .form__2 { grid-template-columns: 1fr; }
+  .tele .contentor { padding-inline: var(--espaco-4); }
+</style>
+</head>
+<body>
+<div class="doc">
+  <header>
+    <h1>Esboço 44 — Secção "Solicite o seu orçamento" (página inicial)</h1>
+    <p class="estado">Para aprovação. Junta as quatro ideias escolhidas: 1 · foto por trás, 2 · etiquetas clicáveis, 3 · esquerda com ícones, 4 · formulário mais leve.</p>
+  </header>
+
+  <div class="legenda-origens">
+    <span><span class="o s">site</span> texto do site atual / já no nosso site</span>
+    <span><span class="o p">proposta</span> texto novo para aprovar</span>
+  </div>
+
+  <section class="bloco">
+    <h3>O que muda</h3>
+    <ul class="nota">
+      <li><b>Sai</b> o traço laranja por cima de "Orçamento" (D-069 já tinha tirado os traços; este escapou).</li>
+      <li><b>Foto por trás:</b> cozinha comprida (<code>cozinhas/inspiracao-1.jpg</code>), que não aparece em mais lado nenhum da página inicial, com camada azul-noite: mais escura à esquerda (texto) e mais clara à direita.</li>
+      <li><b>Esquerda:</b> os ✓ passam a ícones no círculo pêssego da faixa de serviços (os mesmos desenhos da D-071); o telefone fica num bloco próprio com ícone e é todo clicável.</li>
+      <li><b>"O que procura?"</b> deixa de ser lista que abre e passa a etiquetas (as mesmas 10 opções de hoje). Escolhe-se uma; nenhuma vem marcada. O pedido continua a chegar igual à loja (campo "procura").</li>
+      <li><b>Formulário:</b> contorno de 1 px (era 2 px), laranja-escuro com halo pêssego no campo ativo, mais espaço, sombra suave, botão a toda a largura e a nota com um visto verde.</li>
+      <li><b>Nenhum texto novo:</b> todos os textos são os de hoje.</li>
+    </ul>
+  </section>
+
+  <section class="bloco">
+    <h3>Computador</h3>
+    <div class="quadro">
+      <section class="pedido">
+        <img class="pedido__foto" src="../../src/assets/cozinhas/inspiracao-1.jpg" alt="">
+        <div class="contentor pedido__in">
+          <div>
+            <p class="pedido__sobre">Orçamento <span class="o s">site</span></p>
+            <h2 class="pedido__titulo">Solicite o seu orçamento <span class="o s">site</span></h2>
+            <p class="pedido__texto">Responderemos às suas mensagens com a maior brevidade possível. <span class="o s">site</span></p>
+            <ul class="pedido__lista">
+              <li><span class="circ"><svg viewBox="0 0 24 24"><path d="M9 2.5h6a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1ZM16 4.5h2a2 2 0 0 1 2 2V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2h2M9 12h6M9 16.5h4"/></svg></span>Orçamentos gratuitos <span class="o s">site</span></li>
+              <li><span class="circ"><svg viewBox="0 0 24 24"><path d="M14 17.5V6a1.5 1.5 0 0 0-1.5-1.5h-9A1.5 1.5 0 0 0 2 6v10.5a1 1 0 0 0 1 1h1.5M14 17.5H9.5M14 8.5h3.6a1 1 0 0 1 .8.4l3.4 4.3a1 1 0 0 1 .2.6v2.7a1 1 0 0 1-1 1h-1M4.75 17.5a2.25 2.25 0 1 0 4.5 0 2.25 2.25 0 1 0-4.5 0ZM14.75 17.5a2.25 2.25 0 1 0 4.5 0 2.25 2.25 0 1 0-4.5 0Z"/></svg></span>Transporte em viaturas próprias <span class="o s">site</span></li>
+              <li><span class="circ"><svg viewBox="0 0 24 24"><path d="M12 21.5s7.5-3.2 7.5-9.5V5.5L12 2.5l-7.5 3V12c0 6.3 7.5 9.5 7.5 9.5ZM9 12l2.2 2.2L15.5 10"/></svg></span>Assistência técnica ao cliente <span class="o s">site</span></li>
+            </ul>
+            <a class="ligar" href="#">
+              <span class="circ"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg></span>
+              <span class="ligar__txt">
+                <span class="ligar__rot">Prefere ligar? <span class="o s">site</span></span>
+                <span class="ligar__num">212 588 975</span>
+                <small>(Custo de chamada para rede fixa nacional)</small>
+              </span>
+            </a>
+          </div>
+
+          <form class="form" onsubmit="return false">
+            <h3 class="form__titulo">Os seus dados <span class="o s">site</span></h3>
+            <div class="form__2">
+              <label class="campo">Nome<input placeholder="O seu nome"></label>
+              <label class="campo">Telefone<input placeholder="9xx xxx xxx"></label>
+            </div>
+            <label class="campo">Email<input placeholder="o.seu@email.com"></label>
+            <fieldset class="procura">
+              <legend>O que procura?</legend>
+              <div class="etiquetas">
+                <label><input type="radio" name="p1"><span>Roupeiros por medida</span></label>
+                <label><input type="radio" name="p1"><span>Cozinhas por medida</span></label>
+                <label><input type="radio" name="p1"><span>Portas e chão</span></label>
+                <label><input type="radio" name="p1"><span>Quartos</span></label>
+                <label><input type="radio" name="p1"><span>Colchões</span></label>
+                <label><input type="radio" name="p1"><span>Salas de estar</span></label>
+                <label><input type="radio" name="p1"><span>Salas de jantar</span></label>
+                <label><input type="radio" name="p1"><span>Sofás</span></label>
+                <label><input type="radio" name="p1"><span>Entrada e arrumação</span></label>
+                <label><input type="radio" name="p1"><span>Outro</span></label>
+              </div>
+            </fieldset>
+            <label class="campo">Mensagem<textarea rows="3" placeholder="Conte-nos o que precisa (medidas, cores, prazo…)"></textarea></label>
+            <label class="consent"><input type="checkbox"><span>Li e concordo com a <a href="#">política de privacidade</a>.</span></label>
+            <button class="btn btn--laranja">Enviar pedido de orçamento</button>
+            <p class="nota-form"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Orçamento gratuito e sem compromisso.</p>
+          </form>
+        </div>
+      </section>
+    </div>
+    <p class="nota" style="margin-top:12px">Experimente: clique numa etiqueta e num campo para ver o estado ativo.</p>
+  </section>
+
+  <section class="bloco">
+    <h3>Telemóvel (390 px)</h3>
+    <p class="nota">Tudo numa coluna; a foto fica por trás de toda a secção com a camada mais escura por igual. Nome e Telefone passam a um por linha.</p>
+    <div class="quadro tele">
+      <section class="pedido">
+        <img class="pedido__foto" src="../../src/assets/cozinhas/inspiracao-1.jpg" alt="">
+        <div class="contentor pedido__in">
+          <div>
+            <p class="pedido__sobre">Orçamento</p>
+            <h2 class="pedido__titulo">Solicite o seu orçamento</h2>
+            <p class="pedido__texto">Responderemos às suas mensagens com a maior brevidade possível.</p>
+            <ul class="pedido__lista">
+              <li><span class="circ"><svg viewBox="0 0 24 24"><path d="M9 2.5h6a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1ZM16 4.5h2a2 2 0 0 1 2 2V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2h2M9 12h6M9 16.5h4"/></svg></span>Orçamentos gratuitos</li>
+              <li><span class="circ"><svg viewBox="0 0 24 24"><path d="M14 17.5V6a1.5 1.5 0 0 0-1.5-1.5h-9A1.5 1.5 0 0 0 2 6v10.5a1 1 0 0 0 1 1h1.5M14 17.5H9.5M14 8.5h3.6a1 1 0 0 1 .8.4l3.4 4.3a1 1 0 0 1 .2.6v2.7a1 1 0 0 1-1 1h-1M4.75 17.5a2.25 2.25 0 1 0 4.5 0 2.25 2.25 0 1 0-4.5 0ZM14.75 17.5a2.25 2.25 0 1 0 4.5 0 2.25 2.25 0 1 0-4.5 0Z"/></svg></span>Transporte em viaturas próprias</li>
+              <li><span class="circ"><svg viewBox="0 0 24 24"><path d="M12 21.5s7.5-3.2 7.5-9.5V5.5L12 2.5l-7.5 3V12c0 6.3 7.5 9.5 7.5 9.5ZM9 12l2.2 2.2L15.5 10"/></svg></span>Assistência técnica ao cliente</li>
+            </ul>
+            <a class="ligar" href="#">
+              <span class="circ"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg></span>
+              <span class="ligar__txt">
+                <span class="ligar__rot">Prefere ligar?</span>
+                <span class="ligar__num">212 588 975</span>
+                <small>(Custo de chamada para rede fixa nacional)</small>
+              </span>
+            </a>
+          </div>
+
+          <form class="form" onsubmit="return false">
+            <h3 class="form__titulo">Os seus dados</h3>
+            <div class="form__2">
+              <label class="campo">Nome<input placeholder="O seu nome"></label>
+              <label class="campo">Telefone<input placeholder="9xx xxx xxx"></label>
+            </div>
+            <label class="campo">Email<input placeholder="o.seu@email.com"></label>
+            <fieldset class="procura">
+              <legend>O que procura?</legend>
+              <div class="etiquetas">
+                <label><input type="radio" name="p2"><span>Roupeiros por medida</span></label>
+                <label><input type="radio" name="p2"><span>Cozinhas por medida</span></label>
+                <label><input type="radio" name="p2"><span>Portas e chão</span></label>
+                <label><input type="radio" name="p2"><span>Quartos</span></label>
+                <label><input type="radio" name="p2"><span>Colchões</span></label>
+                <label><input type="radio" name="p2"><span>Salas de estar</span></label>
+                <label><input type="radio" name="p2"><span>Salas de jantar</span></label>
+                <label><input type="radio" name="p2"><span>Sofás</span></label>
+                <label><input type="radio" name="p2"><span>Entrada e arrumação</span></label>
+                <label><input type="radio" name="p2"><span>Outro</span></label>
+              </div>
+            </fieldset>
+            <label class="campo">Mensagem<textarea rows="3" placeholder="Conte-nos o que precisa (medidas, cores, prazo…)"></textarea></label>
+            <label class="consent"><input type="checkbox"><span>Li e concordo com a <a href="#">política de privacidade</a>.</span></label>
+            <button class="btn btn--laranja">Enviar pedido de orçamento</button>
+            <p class="nota-form"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Orçamento gratuito e sem compromisso.</p>
+          </form>
+        </div>
+      </section>
+    </div>
+  </section>
+</div>
+</body>
+</html>
