@@ -271,7 +271,7 @@ const fotosMedida: Record<string, string | undefined> = {
 
 <script>
   import { EVENTO, lerOrcamento } from '../scripts/orcamento';
-  import { palavras, bate, bateAlguma } from '../data/pesquisa';
+  import { palavras, bate, bateAlguma, ordenarPorRelevancia } from '../data/pesquisa';
 
   const cabecalho = document.querySelector<HTMLElement>('[data-cabecalho]')!;
 
@@ -397,7 +397,7 @@ const fotosMedida: Record<string, string | undefined> = {
       const { c, p } = await carregar();
       if (caixa.value.trim() !== q) return; // entretanto mudou
       const cats = c.filter((r) => (r.t === undefined ? bateAlguma(consulta, r.k) : bate(consulta, r.k))).slice(0, 2);
-      const todos = p.filter((r) => bate(consulta, r.k));
+      const todos = ordenarPorRelevancia(consulta, p.filter((r) => bate(consulta, r.k)), (r) => [r.n, r.s]);
       if (!cats.length && !todos.length) return fechar();
       let n = 0;
       const op = (href: string, html: string, classe = '') =>

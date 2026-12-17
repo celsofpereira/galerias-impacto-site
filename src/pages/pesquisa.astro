@@ -52,7 +52,7 @@ const POR_PAGINA = 24;
           <h2 class="bloco__titulo"><span data-total>0</span> <span data-total-rotulo>produtos</span></h2>
           <div class="grelha" data-grelha>
             {resultadosProdutos.map(({ produto: p, sub, chave }, i) => (
-              <div class="item" data-chave={chave} hidden>
+              <div class="item" data-chave={chave} data-nome={p.nome} data-sub={sub} hidden>
                 <CartaoProduto
                   produto={p}
                   foto={foto(p.categoria, p.foto)}
@@ -87,7 +87,7 @@ const POR_PAGINA = 24;
 </Base>
 
 <script>
-  import { palavras, bate, bateAlguma } from '../data/pesquisa';
+  import { palavras, bate, bateAlguma, ordenarPorRelevancia } from '../data/pesquisa';
   import { ligarBotoesOrcamento } from '../scripts/orcamento';
 
   const q = (new URLSearchParams(location.search).get('q') ?? '').trim();
@@ -112,7 +112,13 @@ const POR_PAGINA = 24;
     document.querySelector<HTMLElement>('[data-bloco-categorias]')!.hidden = !medida.length && !cats.length;
 
     // Produtos, 24 de cada vez
-    const itens = [...grelha.querySelectorAll<HTMLElement>('[data-chave]')].filter((el) => bate(consulta, el.dataset.chave!));
+    // Mais relevantes primeiro (cama → camas antes dos sofás-cama); a grelha segue a mesma ordem
+    const itens = ordenarPorRelevancia(
+      consulta,
+      [...grelha.querySelectorAll<HTMLElement>('[data-chave]')].filter((el) => bate(consulta, el.dataset.chave!)),
+      (el) => [el.dataset.nome!, el.dataset.sub!],
+    );
+    grelha.prepend(...itens);
     const mais = document.querySelector<HTMLButtonElement>('[data-mais]')!;
     const maisCaixa = document.querySelector<HTMLElement>('[data-mais-caixa]')!;
     const porPagina = Number(mais.dataset.porPagina);

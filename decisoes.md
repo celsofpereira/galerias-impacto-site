@@ -5,6 +5,11 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-078 · 2026-12-17 · Pesquisa: produtos ordenados por relevância (altera D-037)
+**Decisão do Celso:** ao pesquisar "cama" apareciam primeiro sofás-cama, porque os resultados seguiam a ordem do catálogo. Nas sugestões do cabeçalho e na página /pesquisa os produtos passam a vir por relevância: primeiro os da subcategoria igual à pesquisa (cama → Camas), depois os que têm o nome a começar pela palavra, depois os que a têm inteira no nome e por fim os restantes (ex.: sofás-cama). Dentro de cada nível mantém-se a ordem do catálogo. Quais produtos aparecem não muda.
+
+---
+
 ### D-077 · 2026-12-17 · Cartão do formulário de orçamento: campos com ícone e rótulo que sobe, etiquetas em pílula (esboço 45c, versão X; altera D-076)
 **Decisão do Celso:** "este form podia ficar mais bonito"; referências do 21st.dev ([esboço 45b](design/esbocos/45b-referencias-21st.html)) combinadas no [esboço 45c](design/esbocos/45c-formulario-combinado.html), versão X escolhida. Textos iguais.
 - **Campos:** caixa com sombra leve e cantos de 6 px, ícone à esquerda (pessoa, telefone, envelope, balão) e o nome do campo dentro; ao escrever, o nome sobe e encolhe, fica laranja-escuro com o ícone e aparece o exemplo.
