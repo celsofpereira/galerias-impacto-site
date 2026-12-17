@@ -34,6 +34,7 @@ O que falta decidir, receber ou fazer. Quando um ponto fica resolvido, regista-s
 | P-39 | **API para proposta de automatização** | Cliente + LT | Aguarda-se a API para preparar a proposta. |
 | P-26 | **Marcas:** com que marcas trabalha a loja (por exemplo, Molaflex)? | Cliente | Para o filtro "Marca" nos colchões (navegacao.md Q6). |
 | P-27 | **"Em exposição na loja":** a loja consegue manter esta etiqueta atualizada? | Cliente | Se não conseguir, a etiqueta e o filtro saem (navegacao.md Q7). |
+| P-55 | **Marca "Possível spam" no assunto do email** | LT | O site já marca os pedidos com ligações no que a pessoa escreve (`possivelSpam: true` e uma linha "Atenção" no início do email, `api/contacto.js`). Falta, no fluxo n8n "[Site Galerias Impacto] Pedidos do site", juntar ao assunto `{{ $json.body.possivelSpam ? '[Possível spam] ' : '' }}` (o caminho exato depende do nó Webhook) e decidir se a lead vai para o Go Data quando é spam. |
 | P-50 | **Dados legais em falta:** nome legal da empresa e NIPC (Termos e Condições); entidade de resolução alternativa de litígios (RAL, Lei 144/2015); confirmar que a secção "Decisões automatizadas" pode sair da Política de Privacidade; validação jurídica das 3 páginas. | Cliente | As páginas já existem (D-038), com "[… a confirmar]" no lugar dos dados. Alterar em `src/data/legal.ts`. |
 
 ## ⚪ Podem esperar
