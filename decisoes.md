@@ -5,6 +5,11 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-075 · 2026-12-17 · Foto que se abre: sala de jantar em vez dos ripados (altera D-074)
+**Decisão do Celso:** "parece cortada" e "tem de ser uma foto que não seja repetida" (a dos ripados também roda no herói). Passa a ser a sala de jantar com mesa branca, vitrine e aparador ripado (`produtos/salas-de-jantar/sala-de-jantar-pe-de-metal.jpg`), que não aparece em mais nenhum sítio da página inicial.
+
+---
+
 ### D-074 · 2026-12-17 · Página inicial: divisões com número de produtos, foto que se abre ao descer e testemunhos em colunas (esboço 43)
 **Decisão do Celso:** ideias procuradas no 21st.dev e aprovadas no [esboço 43](design/esbocos/43-efeitos-e-seccoes.html). Só a estrutura e o movimento vêm de lá; cores, letra, cantos e textos são os do site.
 - **Descobrir por divisão:** por baixo do nome, o número de produtos da categoria (contado a partir de `produtos.json`, texto proposto "N produtos"); roupeiros e cozinhas mantêm a etiqueta "Por medida". Com rato, no computador: a foto aproxima-se devagar e sobe "Ver produtos →" ("Ver soluções →" nos de medida), textos propostos e aprovados. Sai a barra laranja que crescia na base.

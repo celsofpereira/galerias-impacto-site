@@ -2,11 +2,12 @@
 // Foto que se abre ao descer — esboço 43 aprovado (D-074). Pausa visual na página inicial, sem texto.
 // Só CSS (animação ligada ao scroll); sem suporte ou com "reduzir movimento", a foto aparece inteira.
 import { Image } from 'astro:assets';
-import foto from '../assets/heroi/heroi-06-ripados.jpg';
+// Foto que não aparece em mais nenhum sítio da página inicial (D-075)
+import foto from '../assets/produtos/salas-de-jantar/sala-de-jantar-pe-de-metal.jpg';
 ---
 
 <div class="abre">
-  <Image src={foto} alt="" widths={[640, 1024, 1440, 1920]} sizes="100vw" loading="lazy" decoding="async" class="abre__foto" />
+  <Image src={foto} alt="" widths={[640, 1024, 1440, 1600]} sizes="100vw" loading="lazy" decoding="async" class="abre__foto" />
 </div>
 
 <style>
