@@ -2,6 +2,7 @@
 // "Solicite o seu orçamento" na página inicial — esboço 12 aprovado (D-028), redesenhado no esboço 44 (D-076):
 // foto por trás, ícones no círculo pêssego, telefone num bloco próprio, "O que procura?" em etiquetas
 // (botões de opção, o mesmo campo "procura") e formulário mais leve. Sem o traço laranja (D-069).
+// Cartão do formulário do esboço 45c, versão X (D-077): ícone e rótulo que sobe dentro de cada campo, etiquetas em pílula.
 import { Image } from 'astro:assets';
 import { categorias, porMedida } from '../data/navegacao';
 import { loja, servicos } from '../data/loja';
@@ -47,19 +48,19 @@ const vantagens = [
       <p class="isco" aria-hidden="true"><label>Não preencher <input name="campo-isco" tabindex="-1" autocomplete="off" /></label></p>
       <h3 class="form__titulo">Os seus dados</h3>
       <div class="form__2">
-        <label class="form__campo">Nome<input name="nome" autocomplete="name" placeholder="O seu nome" required /></label>
-        <label class="form__campo">Telefone<input name="telefone" type="tel" autocomplete="tel" placeholder="9xx xxx xxx" required /></label>
+        <label class="form__campo"><input name="nome" autocomplete="name" placeholder="O seu nome" required /><span class="form__rot">Nome</span><Icone nome="pessoa" tamanho={20} /></label>
+        <label class="form__campo"><input name="telefone" type="tel" autocomplete="tel" placeholder="9xx xxx xxx" required /><span class="form__rot">Telefone</span><Icone nome="telefone" tamanho={20} /></label>
       </div>
-      <label class="form__campo">Email<input name="email" type="email" autocomplete="email" placeholder="o.seu@email.com" required /></label>
+      <label class="form__campo"><input name="email" type="email" autocomplete="email" placeholder="o.seu@email.com" required /><span class="form__rot">Email</span><Icone nome="email" tamanho={20} /></label>
       <fieldset class="form__procura">
         <legend>O que procura?</legend>
         <div class="form__etiquetas">
           {opcoes.map((o) => (
-            <label><input type="radio" name="procura" value={o} /><span>{o}</span></label>
+            <label><input type="radio" name="procura" value={o} /><span><Icone nome="visto" tamanho={16} />{o}</span></label>
           ))}
         </div>
       </fieldset>
-      <label class="form__campo">Mensagem<textarea name="mensagem" rows="3" placeholder="Conte-nos o que precisa (medidas, cores, prazo…)"></textarea></label>
+      <label class="form__campo"><textarea name="mensagem" rows="3" placeholder="Conte-nos o que precisa (medidas, cores, prazo…)"></textarea><span class="form__rot">Mensagem</span><Icone nome="mensagem" tamanho={20} /></label>
       <label class="form__consent">
         <input type="checkbox" name="consentimento" value="Sim" required />
         <span>Li e concordo com a <a href="/privacidade">política de privacidade</a>.</span>
@@ -187,14 +188,15 @@ const vantagens = [
 
   .form {
     display: grid;
-    gap: var(--espaco-5);
-    padding: var(--espaco-5) var(--espaco-4);
+    gap: var(--espaco-4);
+    padding: var(--espaco-6) var(--espaco-4) var(--espaco-5);
     color: var(--tinta);
     background: var(--superficie);
     box-shadow: var(--sombra-2);
   }
 
   .form__titulo {
+    margin-bottom: var(--espaco-2);
     font: var(--titulo-3);
   }
 
@@ -203,50 +205,99 @@ const vantagens = [
     gap: var(--espaco-4);
   }
 
-  .form__campo,
-  .form__procura legend {
+  /* Campo com ícone e rótulo dentro: o rótulo sobe e encolhe ao escrever; o exemplo só aparece com o campo ativo */
+  .form__campo {
+    position: relative;
     display: block;
-    font: var(--corpo-sm);
-    font-weight: 600;
   }
 
   .form__campo input,
   .form__campo textarea {
     display: block;
     width: 100%;
-    min-height: var(--altura-botao);
-    margin-top: var(--espaco-2);
-    padding: var(--espaco-2) var(--espaco-3);
+    min-height: 58px;
+    padding: 24px var(--espaco-3) 6px 46px;
     font: var(--corpo);
     color: var(--tinta);
     background: var(--superficie);
     border: 1px solid var(--linha-forte);
-    border-radius: var(--raio-1);
+    border-radius: var(--raio-botao);
+    box-shadow: var(--sombra-1);
+    resize: vertical;
     transition: border-color 150ms var(--easing), box-shadow 150ms var(--easing);
   }
 
-  .form__campo input:focus,
-  .form__campo textarea:focus {
+  .form__campo textarea {
+    padding-top: 28px;
+  }
+
+  .form__campo :is(input, textarea)::placeholder {
+    color: transparent;
+    transition: color 150ms var(--easing);
+  }
+
+  .form__campo :is(input, textarea):focus {
     outline: none;
     border-color: var(--foco);
     box-shadow: 0 0 0 3px var(--laranja-suave);
   }
 
+  .form__campo :is(input, textarea):focus::placeholder {
+    color: var(--tinta-suave);
+  }
+
+  .form__rot {
+    position: absolute;
+    top: 18px;
+    left: 46px;
+    font: var(--corpo);
+    color: var(--tinta-suave);
+    pointer-events: none;
+    transform-origin: left top;
+    transition: transform 180ms var(--easing), color 150ms var(--easing);
+  }
+
+  .form__campo :is(input, textarea):focus ~ .form__rot,
+  .form__campo :is(input, textarea):not(:placeholder-shown) ~ .form__rot {
+    transform: translateY(-11px) scale(0.75);
+  }
+
+  .form__campo :global(.icone) {
+    position: absolute;
+    top: 19px;
+    left: 14px;
+    color: var(--tinta-suave);
+    stroke-width: 1.6;
+    pointer-events: none;
+    transition: color 150ms var(--easing);
+  }
+
+  .form__campo :is(input, textarea):focus ~ .form__rot,
+  .form__campo :is(input, textarea):focus ~ :global(.icone) {
+    color: var(--laranja-texto);
+  }
+
   .form__procura {
-    margin: 0;
+    margin: var(--espaco-2) 0 0;
     padding: 0;
     border: 0;
   }
 
   .form__procura legend {
-    margin-bottom: var(--espaco-2);
+    margin-bottom: var(--espaco-3);
     padding: 0;
+    font: var(--corpo-sm);
+    font-weight: 600;
   }
 
+  /* Etiquetas em pílula numa caixa cinza-clara; a escolhida ganha um visto que entra a deslizar */
   .form__etiquetas {
     display: flex;
     flex-wrap: wrap;
     gap: var(--espaco-2);
+    padding: var(--espaco-3);
+    background: var(--fundo-alt);
+    border-radius: var(--raio-2);
   }
 
   .form__etiquetas label {
@@ -263,22 +314,37 @@ const vantagens = [
     display: inline-flex;
     align-items: center;
     min-height: 40px;
-    padding: 0 var(--espaco-3);
+    padding: 0 var(--espaco-4);
     font: var(--corpo-sm);
     font-weight: 500;
     cursor: pointer;
-    border: 1px solid var(--linha-forte);
-    border-radius: var(--raio-1);
-    transition: background 150ms var(--easing), border-color 150ms var(--easing);
+    background: var(--superficie);
+    border: 1px solid var(--linha);
+    border-radius: var(--raio-pilula); /* permitido: etiquetas em pílula (esboço 45c, D-077) */
+    transition: background 180ms var(--easing), border-color 180ms var(--easing), padding 180ms var(--easing);
   }
 
   .form__etiquetas span:hover {
-    border-color: var(--laranja-texto);
+    border-color: var(--linha-forte);
+  }
+
+  .form__etiquetas span :global(.icone) {
+    width: 0;
+    stroke-width: 2.5;
+    opacity: 0;
+    transition: width 180ms var(--easing), margin 180ms var(--easing), opacity 180ms var(--easing);
   }
 
   .form__etiquetas input:checked + span {
+    padding-left: var(--espaco-3);
     background: var(--laranja-suave);
     border-color: var(--laranja-texto);
+  }
+
+  .form__etiquetas input:checked + span :global(.icone) {
+    width: 16px;
+    margin-right: 6px;
+    opacity: 1;
   }
 
   .form__etiquetas input:focus-visible + span {
@@ -289,6 +355,7 @@ const vantagens = [
   .form__consent {
     display: flex;
     gap: var(--espaco-3);
+    margin-top: var(--espaco-2);
     font: var(--corpo-sm);
   }
 
@@ -305,20 +372,31 @@ const vantagens = [
 
   .form__enviar {
     width: 100%;
+    margin-top: var(--espaco-2);
   }
 
   .form__nota {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--espaco-2);
+    padding-top: var(--espaco-3);
     font: var(--corpo-sm);
     color: var(--tinta-suave);
+    text-align: center;
+    border-top: 1px solid var(--linha);
   }
 
   .form__nota :global(.icone) {
+    margin-right: var(--espaco-2);
+    vertical-align: -3px;
     color: var(--sucesso);
     stroke-width: 2;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .form__campo :is(input, textarea),
+    .form__rot,
+    .form__etiquetas span,
+    .form__etiquetas span :global(.icone) {
+      transition: none;
+    }
   }
 
   .isco {
@@ -354,7 +432,7 @@ const vantagens = [
     }
 
     .form {
-      padding: var(--espaco-7) var(--espaco-6);
+      padding: var(--espaco-7) var(--espaco-6) var(--espaco-6);
     }
   }
 </style>

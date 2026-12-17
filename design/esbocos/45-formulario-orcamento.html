@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-PT" data-theme="light"><head><meta charset="utf-8"><title>Esboço 45 — Cartão do formulário de orçamento</title>
+<link rel="stylesheet" href="esboco.css">
+<style>
+  .palco { background: var(--noite); padding: var(--espaco-7) var(--espaco-5); display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--espaco-6); align-items: start; }
+  .var-tit { color: var(--sobre-noite); font: var(--titulo-4); margin: 0 0 var(--espaco-2); }
+  .var-desc { color: var(--sobre-noite); opacity: .8; font: var(--corpo-sm); margin: 0 0 var(--espaco-4); min-height: 66px; }
+
+  .form { display: grid; gap: var(--espaco-5); padding: var(--espaco-6) var(--espaco-5); color: var(--tinta); background: var(--superficie); box-shadow: var(--sombra-2); }
+  .form h3 { font: var(--titulo-3); margin: 0; }
+  .form__2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-3); }
+  .campo { display: block; font: var(--corpo-sm); font-weight: 600; }
+  .campo input, .campo textarea { display: block; width: 100%; box-sizing: border-box; margin-top: var(--espaco-2); padding: var(--espaco-2) var(--espaco-3); min-height: var(--altura-botao); font: var(--corpo); color: var(--tinta); }
+  fieldset { border: 0; margin: 0; padding: 0; }
+  legend { padding: 0; margin-bottom: var(--espaco-2); font: var(--corpo-sm); font-weight: 600; }
+  .etq { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
+  .etq input { position: absolute; opacity: 0; pointer-events: none; }
+  .etq span { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 var(--espaco-3); font: var(--corpo-sm); font-weight: 500; cursor: pointer; border-radius: var(--raio-1); transition: all 150ms var(--easing); }
+  .etq svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; display: none; }
+  .etq input:checked + span svg { display: block; }
+  .consent { display: flex; gap: var(--espaco-3); font: var(--corpo-sm); }
+  .consent input { flex: 0 0 20px; height: 20px; margin: 2px 0 0; accent-color: var(--laranja); }
+  .consent a { color: var(--indigo); }
+  .enviar { width: 100%; min-height: 56px; font: var(--botao); color: var(--sobre-laranja); background: var(--laranja); border: 0; border-radius: var(--raio-botao); cursor: pointer; }
+  .nota { display: flex; justify-content: center; align-items: center; gap: 8px; font: var(--corpo-sm); color: var(--tinta-suave); text-align: center; }
+  .nota svg { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--sucesso); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* A · Campos cinzentos (preenchidos) */
+  .A .campo input, .A .campo textarea { background: var(--fundo-alt); border: 1px solid transparent; border-radius: var(--raio-1); }
+  .A .campo input:hover, .A .campo textarea:hover { border-color: var(--linha); }
+  .A .campo input:focus, .A .campo textarea:focus { outline: none; background: var(--superficie); border-color: var(--foco); box-shadow: 0 0 0 3px var(--laranja-suave); }
+  .A .etq span { background: var(--fundo-alt); border: 1px solid transparent; }
+  .A .etq span:hover { border-color: var(--linha-forte); }
+  .A .etq input:checked + span { background: var(--laranja-suave); border-color: var(--laranja-texto); color: var(--tinta); }
+
+  /* B · Rótulos dentro do campo */
+  .B .campo { position: relative; font-weight: 500; }
+  .B .campo span { position: absolute; left: 13px; top: 8px; font: var(--legenda); color: var(--tinta-suave); pointer-events: none; }
+  .B .campo input, .B .campo textarea { margin-top: 0; padding: 26px var(--espaco-3) 8px; min-height: 60px; border: 1px solid var(--linha); border-radius: var(--raio-1); background: var(--superficie); }
+  .B .campo input:focus, .B .campo textarea:focus { outline: none; border-color: var(--foco); box-shadow: 0 0 0 3px var(--laranja-suave); }
+  .B .campo:focus-within span { color: var(--laranja-texto); }
+  .B .etq span { border: 1px solid var(--linha); background: var(--superficie); }
+  .B .etq span:hover { border-color: var(--linha-forte); }
+  .B .etq input:checked + span { background: var(--noite); border-color: var(--noite); color: var(--sobre-noite); }
+
+  /* C · Só linha por baixo */
+  .C .campo input, .C .campo textarea { padding-inline: 0; background: transparent; border: 0; border-bottom: 1px solid var(--linha-forte); border-radius: 0; }
+  .C .campo input:focus, .C .campo textarea:focus { outline: none; border-bottom: 2px solid var(--foco); }
+  .C .etq span { border: 1px solid var(--linha); background: var(--superficie); }
+  .C .etq span:hover { border-color: var(--laranja-texto); }
+  .C .etq input:checked + span { background: var(--laranja-suave); border-color: var(--laranja-texto); color: var(--tinta); }
+</style>
+</head>
+<body>
+<div class="doc">
+  <header>
+    <h1>Esboço 45 — Cartão do formulário de orçamento (página inicial)</h1>
+    <p class="estado">Para escolher. Três maneiras de deixar o cartão "Os seus dados" mais bonito. Os textos, os campos e o resto da secção ficam iguais ao que está publicado (D-076). Experimente clicar nos campos e nas etiquetas.</p>
+  </header>
+
+  <div class="quadro palco">
+    <!-- template repetido 3 vezes com classe A/B/C -->
+    <div class="A">
+      <p class="var-tit">A · Campos cinzentos</p>
+      <p class="var-desc">Campos com fundo cinza-claro e sem contorno; ficam brancos com contorno laranja quando se escreve. Etiquetas também cinzentas; a escolhida fica pêssego com um visto. Mais macio e moderno.</p>
+      <form class="form" onsubmit="return false"></form>
+    </div>
+    <div class="B">
+      <p class="var-tit">B · Rótulos dentro do campo</p>
+      <p class="var-desc">O nome de cada campo passa para dentro da caixa, em pequeno. Cartão mais compacto e arrumado. A etiqueta escolhida fica azul-noite com um visto.</p>
+      <form class="form" onsubmit="return false"></form>
+    </div>
+    <div class="C">
+      <p class="var-tit">C · Só linha por baixo</p>
+      <p class="var-desc">Os campos perdem a caixa e ficam só com uma linha por baixo, que engrossa a laranja ao escrever. Mais leve e elegante, estilo revista.</p>
+      <form class="form" onsubmit="return false"></form>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Preenche os três cartões com o mesmo formulário (só para o esboço).
+  const opcoes = ['Roupeiros por medida','Cozinhas por medida','Portas e chão','Quartos','Colchões','Salas de estar','Salas de jantar','Sofás','Entrada e arrumação','Outro'];
+  const visto = '<svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>';
+  document.querySelectorAll('.form').forEach((f, i) => {
+    const B = f.parentElement.classList.contains('B');
+    const campo = (r, ph, tag = 'input') => B
+      ? `<label class="campo"><span>${r}</span>${tag === 'input' ? `<input placeholder="${ph}">` : `<textarea rows="3" placeholder="${ph}"></textarea>`}</label>`
+      : `<label class="campo">${r}${tag === 'input' ? `<input placeholder="${ph}">` : `<textarea rows="3" placeholder="${ph}"></textarea>`}</label>`;
+    f.innerHTML = `
+      <h3>Os seus dados</h3>
+      <div class="form__2">${campo('Nome','O seu nome')}${campo('Telefone','9xx xxx xxx')}</div>
+      ${campo('Email','o.seu@email.com')}
+      <fieldset><legend>O que procura?</legend><div class="etq">
+        ${opcoes.map((o, j) => `<label><input type="radio" name="p${i}" ${j === 0 ? 'checked' : ''}><span>${visto}${o}</span></label>`).join('')}
+      </div></fieldset>
+      ${campo('Mensagem','Conte-nos o que precisa (medidas, cores, prazo…)','textarea')}
+      <label class="consent"><input type="checkbox"><span>Li e concordo com a <a href="#">política de privacidade</a>.</span></label>
+      <button class="enviar">Enviar pedido de orçamento</button>
+      <p class="nota">${visto}Orçamento gratuito e sem compromisso.</p>`;
+  });
+</script>
+</body>
+</html>

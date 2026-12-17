@@ -5,6 +5,14 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-077 · 2026-12-17 · Cartão do formulário de orçamento: campos com ícone e rótulo que sobe, etiquetas em pílula (esboço 45c, versão X; altera D-076)
+**Decisão do Celso:** "este form podia ficar mais bonito"; referências do 21st.dev ([esboço 45b](design/esbocos/45b-referencias-21st.html)) combinadas no [esboço 45c](design/esbocos/45c-formulario-combinado.html), versão X escolhida. Textos iguais.
+- **Campos:** caixa com sombra leve e cantos de 6 px, ícone à esquerda (pessoa, telefone, envelope, balão) e o nome do campo dentro; ao escrever, o nome sobe e encolhe, fica laranja-escuro com o ícone e aparece o exemplo.
+- **"O que procura?":** etiquetas em pílula numa caixa cinza-clara; a escolhida fica pêssego com um visto que entra a deslizar. As pílulas são uma exceção aos cantos retos, como o botão do WhatsApp.
+- **Nota final** "Orçamento gratuito e sem compromisso." separada por uma linha fina.
+
+---
+
 ### D-076 · 2026-12-17 · Secção "Solicite o seu orçamento" redesenhada (esboço 44, altera D-028)
 **Decisão do Celso:** "isto pode ficar mais bonito?"; ideias procuradas no 21st.dev e aprovadas no [esboço 44](design/esbocos/44-pedido-orcamento.html). Os textos não mudam.
 - **Foto por trás:** cozinha comprida (`cozinhas/inspiracao-1.jpg`, que não aparece em mais nenhum sítio da página inicial) com camada azul-noite, mais escura do lado do texto no computador e por igual no telemóvel.
