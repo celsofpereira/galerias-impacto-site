@@ -103,23 +103,11 @@ export const aLoja: Link[] = [
   { rotulo: 'Contactos e horário', href: '/contactos' },
 ];
 
-/** Itens de topo do cabeçalho, pela ordem em que aparecem. */
-export const menuPrincipal = [
-  { rotulo: 'Produtos', tipo: 'mega' },
-  { rotulo: 'Por medida', tipo: 'mega-medida' },
-  { rotulo: 'Inspiração', tipo: 'link', href: '/inspiracao' },
-  { rotulo: 'Projetos', tipo: 'link', href: '/projetos' },
-  { rotulo: 'Blog', tipo: 'link', href: '/blog' }, // D-061: só aparece com artigos publicados
-  { rotulo: 'A loja', tipo: 'dropdown' },
-] as const;
-
 /** Só aparece no menu quando há campanha ativa (ligado no CMS). */
 export const promocoes: Link = { rotulo: 'Promoções', href: '/promocoes' };
 
 /** Blog (D-060, D-061): no menu entre Projetos e A loja e no rodapé a seguir a Inspiração, só com artigos publicados. */
 export const blog: Link = { rotulo: 'Blog', href: '/blog' };
-
-export const comoFunciona: Link = { rotulo: 'Como funciona', href: '/roupeiros-por-medida#como-funciona' };
 
 export const orcamento: Link = { rotulo: 'Orçamento', href: '/orcamento' };
 export const marcarVisita: Link = { rotulo: 'Marcar visita', href: '/contactos#visita' };

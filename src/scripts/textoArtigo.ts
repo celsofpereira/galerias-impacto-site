@@ -67,7 +67,3 @@ export function blocos(texto: string): Bloco[] {
   }
   return saida;
 }
-
-/** Nomes das fotos usadas no texto. */
-export const fotosDoTexto = (texto: string) =>
-  blocos(texto).flatMap((b) => (b.tipo === 'foto' ? [b.nome] : []));

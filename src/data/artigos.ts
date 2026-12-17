@@ -64,17 +64,6 @@ export const tempoLeitura = (a: Artigo) => {
 export const quemCliente = (a: Artigo) =>
   [a.testemunho?.autor, a.ficha?.feito, a.ficha?.onde].filter((x) => x && x.trim()).join(' · ');
 
-/** O início do testemunho (frases inteiras até ~60 carateres), para o cartão da faixa "Casas dos nossos clientes". */
-export const fraseCurta = (texto: string) => {
-  const frases = texto.trim().match(/[^.!?]+[.!?]+(?=\s|$)|[^.!?]+$/g) ?? [texto];
-  let curta = '';
-  for (const f of frases) {
-    curta = `${curta} ${f.trim()}`.trim();
-    if (curta.length >= 60) break;
-  }
-  return curta.length > 140 ? `${curta.slice(0, 137).trimEnd()}…` : curta;
-};
-
 export const urlArtigo = (a: Artigo) => `/blog/${a.slug}`;
 
 const formato = new Intl.DateTimeFormat('pt-PT', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
