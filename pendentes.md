@@ -11,7 +11,6 @@ O que falta decidir, receber ou fazer. Quando um ponto fica resolvido, regista-s
 
 | # | Pendente | Responsável | Notas |
 |---|---|---|---|
-| P-05 | **Domínio:** está nas Páginas Amarelas | LT | O Celso trata diretamente com as Páginas Amarelas a passagem do domínio para as Galerias Impacto (2026-12-17). O alojamento é a Vercel (D-027). |
 | P-37 | **Backoffice próprio** para o cliente gerir o site (D-057, esboço 32; substitui o Sanity da D-045) | LT | Feito: `/admin`, `api/admin/*`, conteúdo em `src/conteudo/`. Contas da loja (galeriasimpacto1@gmail.com) e da LT criadas; entrada e "Publicar" testados no site em testes. Painel redesenhado (D-064), recuperar a palavra-passe por email (D-065, `WEBHOOK_RECUPERAR` definida na Vercel e testada, 2026-12-16) e mais textos editáveis (D-066). Sem guia para a loja (decisão do Celso, 2026-12-16). **Falta:** entregar à loja a palavra-passe, **só no fim, como último passo antes do lançamento** (decisão do Celso, 2026-12-16). |
 
 ## 🟠 Necessários antes do lançamento
@@ -67,6 +66,7 @@ Notas que não bloqueiam a construção. Resolvem-se todas no fim, numa só rond
 
 | # | Pendente | Decisão |
 |---|---|---|
+| P-05 | Domínio nas Páginas Amarelas | D-085: o domínio está na WebHS, na conta da Galerias Impacto; no lançamento, os nameservers passam para a Vercel ([lancamento.md](lancamento.md)). |
 | P-11 | Confirmar os 4 passos do processo por medida | D-082: confirmados (visita à loja → medição → projeto e orçamento → montagem). |
 | P-13 | Endereço do Facebook | D-082: facebook.com/galeriasimpactoo, no rodapé e nos dados para o Google. |
 | P-26 | Marcas para o filtro dos colchões | D-082: não se faz o filtro por marca. |

@@ -5,6 +5,15 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-085 · 2026-12-17 · Domínio na WebHS; DNS na Vercel no lançamento (resolve P-05)
+**Decisão do Celso** (com a captura do painel da WebHS):
+- O domínio **galeriasimpacto.com** já está registado na **WebHS**, na conta da Galerias Impacto: ativo, vence a 09/08/2028, 18,45 € por ano por Referência Multibanco.
+- Os nameservers ainda são os da PTisp (`ns5/ns6.mydnspt.net`, das Páginas Amarelas), que apontam para o Wix.
+- No lançamento, os nameservers mudam na WebHS para os da **Vercel** (`ns1/ns2.vercel-dns.com`): a Vercel passa a gerir o DNS e o HTTPS, sem depender das Páginas Amarelas no dia. As Páginas Amarelas só desligam o Wix no fim, 48 h depois da troca.
+- Passo a passo em [lancamento.md](lancamento.md).
+
+---
+
 ### D-084 · 2026-12-17 · 301 das páginas de produto e de 6 páginas do site antigo (completa a lista de memory.md)
 **Proposta da LT, ao preparar o lançamento (P-43):** o sitemap do site atual (Wix) tem 673 páginas de produto (`/product-page/…`) e 6 páginas que não estavam na lista dos 301; todas davam 404 no site novo e perdiam-se no Google.
 - **6 páginas:** roupeiros personalizados e standarizados → Roupeiros por medida; cabeceiras → Camas; camas articuladas e bases para camas → Bases e estrados; artigos de descanso → Colchões.
