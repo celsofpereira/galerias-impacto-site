@@ -2,7 +2,7 @@
 // Barra de cookies e Meta Pixel (esboço 39, D-067; altera a D-038).
 // Só existe com PUBLIC_META_PIXEL_ID definido: sem pixel, o site não guarda cookies e não precisa de barra.
 // O pixel só carrega depois de "Aceitar". A escolha fica 6 meses no navegador;
-// "Preferências de cookies" no rodapé volta a abrir a barra.
+// "Preferências de cookies" no rodapé volta a abrir a barra. Com "Aceitar", o mapa do Google também carrega sozinho (D-079).
 const pixel = import.meta.env.PUBLIC_META_PIXEL_ID;
 ---
 
@@ -20,18 +20,8 @@ const pixel = import.meta.env.PUBLIC_META_PIXEL_ID;
   type Fbq = ((...args: unknown[]) => void) & { callMethod?: (...a: unknown[]) => void; queue: unknown[]; loaded: boolean; version: string; push: unknown };
   const w = window as unknown as { fbq?: Fbq; _fbq?: Fbq };
 
-  const CHAVE = 'consentimento-cookies';
-  const VALIDADE = 182 * 24 * 3600 * 1000; // 6 meses
-
+  import { CHAVE, EVENTO_ACEITE, escolha } from '../scripts/consentimento';
   const barra = document.querySelector<HTMLElement>('[data-barra-cookies]');
-
-  function escolha(): 'aceitar' | 'recusar' | null {
-    try {
-      const v = JSON.parse(localStorage.getItem(CHAVE) ?? 'null');
-      if (v && Date.now() - v.em < VALIDADE && (v.valor === 'aceitar' || v.valor === 'recusar')) return v.valor;
-    } catch {}
-    return null;
-  }
 
   /** Código base do Meta Pixel (fbevents.js), só depois de aceitar. */
   function carregarPixel(id: string) {
@@ -73,8 +63,10 @@ const pixel = import.meta.env.PUBLIC_META_PIXEL_ID;
         const antes = escolha();
         localStorage.setItem(CHAVE, JSON.stringify({ valor, em: Date.now() }));
         mostrar(false);
-        if (valor === 'aceitar') carregarPixel(id);
-        else if (antes === 'aceitar') {
+        if (valor === 'aceitar') {
+          carregarPixel(id);
+          document.dispatchEvent(new Event(EVENTO_ACEITE)); // o mapa do "Visite-nos" carrega logo (D-079)
+        } else if (antes === 'aceitar') {
           // Retirar o consentimento: apaga o cookie do pixel e recarrega sem ele
           document.cookie = `_fbp=; Max-Age=0; path=/; domain=${location.hostname.replace(/^www\./, '.')}`;
           document.cookie = '_fbp=; Max-Age=0; path=/';

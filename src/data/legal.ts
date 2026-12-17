@@ -163,7 +163,7 @@ export const cookies: PaginaLegal = {
           tabela: {
             cabecalho: ['O quê', 'Para quê', 'Quando'],
             linhas: [
-              ['Mapa do Google', 'Mostrar onde fica a loja', 'Só depois de carregar em "Mostrar mapa". O Google pode então guardar cookies próprios.'],
+              ['Mapa do Google', 'Mostrar onde fica a loja', 'Só depois de carregar em "Mostrar mapa" ou de aceitar os cookies. O Google pode então guardar cookies próprios.'],
               ['Lista de orçamento (armazenamento local)', 'Lembrar os produtos que juntou ao orçamento', 'Quando carrega em "Adicionar ao orçamento". Fica só no seu navegador.'],
               ['Estatísticas (Plausible)', 'Contar visitas de forma anónima', 'Sem cookies e sem dados pessoais.'],
               ['Meta Pixel (Facebook e Instagram)', 'Medir os nossos anúncios e mostrá-los a quem já visitou o site', 'Só depois de carregar em "Aceitar". Guarda os cookies _fbp e fr durante até 3 meses.'],
@@ -176,7 +176,7 @@ export const cookies: PaginaLegal = {
       id: 'mapa',
       titulo: 'Mapa do Google',
       blocos: [
-        'Nas páginas Contactos e Visite-nos, o mapa só aparece quando carrega em "Mostrar mapa". A partir desse momento aplica-se a <a href="https://policies.google.com/privacy?hl=pt-PT" target="_blank" rel="noopener">política de privacidade da Google</a>.',
+        'Nas páginas Contactos e Visite-nos, o mapa só aparece quando carrega em "Mostrar mapa" ou, se aceitou os cookies, logo ao abrir a página. A partir desse momento aplica-se a <a href="https://policies.google.com/privacy?hl=pt-PT" target="_blank" rel="noopener">política de privacidade da Google</a>.',
       ],
     },
     {

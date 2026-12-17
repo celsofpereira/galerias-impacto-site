@@ -72,18 +72,23 @@ const geral = loja.telefones[0];
 
 <script>
   import { loja } from '../data/loja';
+  import { EVENTO_ACEITE, escolha } from '../scripts/consentimento';
 
-  document.querySelectorAll<HTMLElement>('[data-mapa]').forEach((mapa) => {
-    mapa.querySelector('[data-mostrar-mapa]')?.addEventListener('click', () => {
-      const iframe = document.createElement('iframe');
-      iframe.src = loja.mapaEmbed;
-      iframe.title = 'Mapa: Galerias Impacto em Corroios';
-      iframe.loading = 'lazy';
-      iframe.referrerPolicy = 'no-referrer-when-downgrade';
-      mapa.replaceChildren(iframe);
-      iframe.focus();
-    });
-  });
+  // O mapa do Google só carrega com "Mostrar mapa" ou, para quem aceitou os cookies, logo ao abrir (D-079)
+  const mapas = [...document.querySelectorAll<HTMLElement>('[data-mapa]')];
+  const carregar = (mapa: HTMLElement, focar: boolean) => {
+    if (mapa.querySelector('iframe')) return;
+    const iframe = document.createElement('iframe');
+    iframe.src = loja.mapaEmbed;
+    iframe.title = 'Mapa: Galerias Impacto em Corroios';
+    iframe.loading = 'lazy';
+    iframe.referrerPolicy = 'no-referrer-when-downgrade';
+    mapa.replaceChildren(iframe);
+    if (focar) iframe.focus();
+  };
+  mapas.forEach((mapa) => mapa.querySelector('[data-mostrar-mapa]')?.addEventListener('click', () => carregar(mapa, true)));
+  if (escolha() === 'aceitar') mapas.forEach((mapa) => carregar(mapa, false));
+  document.addEventListener(EVENTO_ACEITE, () => mapas.forEach((mapa) => carregar(mapa, false)));
 </script>
 
 <style>

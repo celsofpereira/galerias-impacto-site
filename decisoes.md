@@ -5,6 +5,11 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-079 · 2026-12-17 · Mapa do Google carrega sozinho para quem aceitou os cookies (altera a regra do mapa só ao clicar)
+**Decisão do Celso:** quem já carregou em "Aceitar" na barra de cookies (D-067) vê o mapa do "Visite-nos" logo ao abrir a página, e também no momento em que aceita; quem recusou ou ainda não escolheu continua a ver "Mostrar mapa". Sem Meta Pixel não há barra, por isso o mapa fica só com o botão. Política de Cookies atualizada com os textos propostos e aprovados (tabela e secção "Mapa do Google").
+
+---
+
 ### D-078 · 2026-12-17 · Pesquisa: produtos ordenados por relevância (altera D-037)
 **Decisão do Celso:** ao pesquisar "cama" apareciam primeiro sofás-cama, porque os resultados seguiam a ordem do catálogo. Nas sugestões do cabeçalho e na página /pesquisa os produtos passam a vir por relevância: primeiro os da subcategoria igual à pesquisa (cama → Camas), depois os que têm o nome a começar pela palavra, depois os que a têm inteira no nome e por fim os restantes (ex.: sofás-cama). Dentro de cada nível mantém-se a ordem do catálogo. Quais produtos aparecem não muda.
 
