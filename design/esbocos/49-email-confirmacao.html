@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-PT" data-theme="light"><head><meta charset="utf-8"><title>Esboço 49 — Email de confirmação para quem faz um pedido no site</title>
+<link rel="stylesheet" href="esboco.css">
+<style>
+  /* Pré-visualização do email numa caixa de correio */
+  .caixa { background: var(--fundo-alt); padding: var(--espaco-6) var(--espaco-4); }
+  .cabecalho-mail { max-width: 600px; margin: 0 auto var(--espaco-3); font: var(--corpo-sm); color: var(--tinta-suave); display: grid; gap: 2px; }
+  .cabecalho-mail b { color: var(--tinta); font-weight: 600; }
+  .mail { max-width: 600px; margin: 0 auto; background: var(--superficie); border: 1px solid var(--linha); }
+  .mail__topo { background: var(--noite); padding: 20px 32px; }
+  .mail__topo img { height: 44px; display: block; }
+  .mail__corpo { padding: 32px; color: var(--tinta); font: var(--corpo); }
+  .mail__corpo h2 { font: var(--titulo-3); margin: 0 0 var(--espaco-3); }
+  .mail__corpo p { margin: 0 0 var(--espaco-3); }
+  .mail__caixa { background: var(--fundo-alt); padding: 20px 24px; margin: var(--espaco-4) 0; display: grid; gap: 4px; font: var(--corpo-sm); }
+  .mail__caixa strong { font: 600 15px/1.4 var(--fonte); margin-bottom: 4px; }
+  .mail__tel { display: grid; gap: 2px; margin: var(--espaco-4) 0 0; font: var(--corpo-sm); }
+  .mail__tel a { font: 600 17px/1.4 var(--fonte); color: var(--indigo); text-decoration: none; }
+  .mail__tel small { color: var(--tinta-suave); font-size: 12px; }
+  .mail__botao { display: inline-block; margin-top: var(--espaco-4); padding: 12px 20px; border-radius: 6px; border: 1.5px solid var(--indigo); color: var(--indigo); font: var(--botao); text-decoration: none; }
+  .mail__rodape { border-top: 1px solid var(--linha); padding: 20px 32px; font: 12px/1.5 var(--fonte); color: var(--tinta-suave); }
+  .movel { width: 390px; margin: 0 auto; }
+  .movel .mail__corpo, .movel .mail__topo, .movel .mail__rodape { padding-left: 20px; padding-right: 20px; }
+  .regras { max-width: 960px; display: grid; gap: 6px; font: var(--corpo-sm); padding-left: 18px; margin: 0; }
+</style></head>
+<body>
+<main class="esboco">
+  <header>
+    <h1>Esboço 49 — Email de confirmação para quem faz um pedido no site</h1>
+    <p class="nota">Hoje quem pede só vê a página "Pedido enviado". Proposta: um email automático, curto e sempre igual, enviado pelo fluxo n8n "[Site Galerias Impacto] Pedidos do site" logo a seguir ao email para a loja. Serve para os quatro formulários (orçamento, pedido de orçamento, contactos e páginas por medida).</p>
+    <p class="legenda-origens"><span><span class="o s">S</span> site atual</span><span><span class="o a">A</span> já aprovado (página "Pedido enviado", esboço 10, D-024; botão "Como chegar" do rodapé)</span><span><span class="o p">P</span> proposta por aprovar</span></p>
+  </header>
+
+  <section class="bloco">
+    <h3>1 · O email, no computador</h3>
+    <div class="caixa">
+      <div class="cabecalho-mail">
+        <span><b>De:</b> Galerias Impacto &lt;galeriasimpacto1@gmail.com&gt; <span class="o p">P</span></span>
+        <span><b>Para:</b> o email que a pessoa escreveu no formulário</span>
+        <span><b>Assunto:</b> Recebemos o seu pedido · Galerias Impacto <span class="o p">P</span></span>
+      </div>
+      <div class="mail">
+        <div class="mail__topo"><img src="../../public/img/logo-negativo.png" alt="Galerias Impacto"></div>
+        <div class="mail__corpo">
+          <p>Olá Maria, <span class="o p">P</span></p>
+          <h2>Obrigado! Recebemos o seu pedido. <span class="o a">A</span></h2>
+          <p>Responderemos às suas mensagens com a maior brevidade possível. <span class="o a">A</span></p>
+          <div class="mail__caixa">
+            <strong>Enquanto espera, visite-nos! <span class="o a">A</span></strong>
+            <span>Rua Cidade Lourenço Marques, nº 9 · Quinta de São Nicolau · 2855-134 Corroios, Seixal <span class="o s">S</span></span>
+            <span>Segunda a sábado, das 09h às 13h e das 15h às 19h. <span class="o s">S</span></span>
+            <span>Domingos e feriados: encerrado. <span class="o s">S</span></span>
+          </div>
+          <div class="mail__tel">
+            <span>Se preferir, ligue-nos: <span class="o p">P</span></span>
+            <a href="#">212 588 975</a>
+            <small>(Custo de chamada para rede fixa nacional) <span class="o s">S</span></small>
+          </div>
+          <a class="mail__botao" href="#">Como chegar <span class="o a">A</span></a>
+        </div>
+        <div class="mail__rodape">
+          Recebeu este email porque fez um pedido em galeriasimpacto.com. Se não foi o próprio, pode ignorá-lo. Para nos responder, basta responder a este email. <span class="o p">P</span>
+        </div>
+      </div>
+    </div>
+    <p class="nota" style="margin-top:12px">"Olá Maria": só o primeiro nome que a pessoa escreveu. "Como chegar" abre o Google Maps com a morada da loja (o mesmo botão da página Contactos). O logótipo é o que já está no site (<code>/img/logo-negativo.png</code>).</p>
+  </section>
+
+  <section class="bloco">
+    <h3>2 · No telemóvel</h3>
+    <div class="caixa movel">
+      <div class="mail">
+        <div class="mail__topo"><img src="../../public/img/logo-negativo.png" alt="Galerias Impacto"></div>
+        <div class="mail__corpo">
+          <p>Olá Maria,</p>
+          <h2>Obrigado! Recebemos o seu pedido.</h2>
+          <p>Responderemos às suas mensagens com a maior brevidade possível.</p>
+          <div class="mail__caixa">
+            <strong>Enquanto espera, visite-nos!</strong>
+            <span>Rua Cidade Lourenço Marques, nº 9 · Quinta de São Nicolau · 2855-134 Corroios, Seixal</span>
+            <span>Segunda a sábado, das 09h às 13h e das 15h às 19h.</span>
+            <span>Domingos e feriados: encerrado.</span>
+          </div>
+          <div class="mail__tel"><span>Se preferir, ligue-nos:</span><a href="#">212 588 975</a><small>(Custo de chamada para rede fixa nacional)</small></div>
+          <a class="mail__botao" href="#">Como chegar</a>
+        </div>
+        <div class="mail__rodape">Recebeu este email porque fez um pedido em galeriasimpacto.com. Se não foi o próprio, pode ignorá-lo. Para nos responder, basta responder a este email.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco">
+    <h3>3 · Regras (não se veem no email)</h3>
+    <ul class="regras">
+      <li><b>Nunca repete a mensagem da pessoa</b> nem os produtos pedidos: assim ninguém consegue usar o formulário para mandar o seu texto a terceiros em nome da Galerias.</li>
+      <li><b>Não sai</b> quando o pedido vem marcado como possível spam (ligações no texto, como já acontece no email da loja).</li>
+      <li>Sai depois do email da loja e da lead no Go Data: se a confirmação falhar, o pedido não se perde.</li>
+      <li>Remetente: o Gmail da Galerias, com o nome "Galerias Impacto"; quem responder escreve para a loja. Se a loja vier a ter email no domínio, muda-se só o remetente.</li>
+      <li>Leva também versão em texto simples (para quem não vê imagens nem cores).</li>
+    </ul>
+  </section>
+</main>
+</body></html>

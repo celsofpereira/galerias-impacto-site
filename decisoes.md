@@ -5,6 +5,14 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-086 · 2026-12-17 · Email de confirmação para quem faz um pedido no site (esboço 49, completa D-054 e D-055)
+**Decisão do Celso:** "Aprovo tudo" no [esboço 49](design/esbocos/49-email-confirmacao.html). Quem pede pelo site (os quatro formulários) recebe um email automático, curto e sempre igual.
+- **Textos novos aprovados:** assunto "Recebemos o seu pedido · Galerias Impacto"; "Olá [primeiro nome],"; "Se preferir, ligue-nos:"; rodapé "Recebeu este email porque fez um pedido em galeriasimpacto.com. Se não foi o próprio, pode ignorá-lo. Para nos responder, basta responder a este email." O resto vem da página "Pedido enviado" (D-024) e dos dados da loja.
+- **Regras:** nunca repete a mensagem nem os produtos da pessoa (para ninguém usar o formulário para mandar texto a terceiros em nome da loja); não sai quando o pedido vem marcado como possível spam; sai depois da lead no Go Data e do email da loja; remetente "Galerias Impacto" com o Gmail da loja, por isso as respostas vão para a loja.
+- **Onde:** no fluxo n8n "[Site Galerias Impacto] Pedidos do site"; o site não muda. Configuração dos nós, HTML e texto em [n8n/email-confirmacao.md](n8n/email-confirmacao.md). Por fazer no n8n: P-57.
+
+---
+
 ### D-085 · 2026-12-17 · Domínio na WebHS; DNS na Vercel no lançamento (resolve P-05)
 **Decisão do Celso** (com a captura do painel da WebHS):
 - O domínio **galeriasimpacto.com** já está registado na **WebHS**, na conta da Galerias Impacto: ativo, vence a 09/08/2028, 18,45 € por ano por Referência Multibanco.
