@@ -28,6 +28,8 @@ Contexto e notas de trabalho que não são decisões nem pendentes.
 /cozinhas-por-medida  /roupeiros-por-medida  /portas-e-chao  /transporte-montagem
 /politica-privacidade
 ```
+Mais 6 páginas que só estavam no sitemap do Wix (D-084): `/roupeiros-personalizados-por-medida`, `/roupeiros-standarizados`, `/cabeceiras`, `/camas-articuladas`, `/artigos-descanso`, `/bases-para-camas`.
+**673 páginas de produto** `/product-page/…` da loja Wix (D-084): os 301 são gerados por `node scripts/redirecionar-produtos.mjs` a partir de `design/site-atual/produtos-sitemap.xml`. Voltar a correr antes do lançamento se a loja tiver mudado nomes ou apagado produtos no painel (um 301 para um produto que já não existe dá 404).
 
 ## Site em testes (Vercel da Galerias Impacto)
 - **https://galerias-impacto-site-rosy.vercel.app** (projeto `galerias-impacto/galerias-impacto-site`, D-052).

@@ -4,7 +4,9 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "functions": {
-    "api/admin/*.js": { "includeFiles": "src/data/{navegacao,projetos}.ts" }
+    "api/admin/*.js": {
+      "includeFiles": "src/data/{navegacao,projetos}.ts"
+    }
   },
   "redirects": [
     {
@@ -115,6 +117,3401 @@
     {
       "source": "/pedir-orcamento",
       "destination": "/orcamento",
+      "statusCode": 301
+    },
+    {
+      "source": "/roupeiros-personalizados-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/roupeiros-standarizados",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/cabeceiras",
+      "destination": "/quartos/camas",
+      "statusCode": 301
+    },
+    {
+      "source": "/camas-articuladas",
+      "destination": "/colchoes/bases-e-estrados",
+      "statusCode": 301
+    },
+    {
+      "source": "/artigos-descanso",
+      "destination": "/colchoes",
+      "statusCode": 301
+    },
+    {
+      "source": "/bases-para-camas",
+      "destination": "/colchoes/bases-e-estrados",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/71-galerias-impacto-roupeiros-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cadeir%C3%A3o-cupido",
+      "destination": "/sofas/cadeiroes-poltronas-e-pufes/cadeirao-cupido",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cadeir%C3%A3o-bent",
+      "destination": "/sofas/cadeiroes-poltronas-e-pufes/cadeirao-bent",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cabides-34",
+      "destination": "/entrada-e-arrumacao/bengaleiros-e-cabides/cabides-34",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cabeceira-estofada-elegance",
+      "destination": "/quartos/camas",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/consola-42",
+      "destination": "/entrada-e-arrumacao/consolas/consola-42",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sof%C3%A1-bobby-canto",
+      "destination": "/sofas/chaiselongs-e-sofas-de-canto/sofa-de-canto-bobby",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/consola-32",
+      "destination": "/entrada-e-arrumacao/consolas/consola-32",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/r-570690m-v2-e",
+      "destination": "/salas-de-jantar/vitrines/vitrine-ref-r-570690m-v2-e",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-casal-stratum-2-decap%C3%A9",
+      "destination": "/quartos/quartos-completos/quarto-casal-stratum-2-decape",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cadeira-viena",
+      "destination": "/salas-de-jantar/cadeiras",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sala-jantar-prisma",
+      "destination": "/salas-de-jantar/salas-de-jantar-completas/sala-de-jantar-prisma",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/m%C3%B3naco-quarto-cerejeira",
+      "destination": "/quartos",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/83-galerias-impacto-aproveitamento-de-nicho",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/consola-elipse",
+      "destination": "/entrada-e-arrumacao/consolas/consola-elipse",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sala-de-jantar",
+      "destination": "/salas-de-jantar/salas-de-jantar-completas/sala-de-jantar",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/estante-toronto",
+      "destination": "/salas-de-estar/estantes/estante-toronto",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-casal-safira-p%C3%A9-x-cama-fly-01",
+      "destination": "/quartos/quartos-completos/quarto-casal-safira-pe-x-cama-fly-01",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/46-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/madrid-sala-estar-nogueira",
+      "destination": "/salas-de-estar/salas-de-estar-completas/sala-de-estar-madrid-nogueira",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/roupeiros-por-medida-6",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/madrid-nogueira",
+      "destination": "/pesquisa?q=madrid+nogueira",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cadeir%C3%A3o-star",
+      "destination": "/sofas/cadeiroes-poltronas-e-pufes/cadeirao-star",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-de-casal-avantgarde-av01lt",
+      "destination": "/quartos/quartos-completos/quarto-de-casal-avantgarde-av01lt",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/roupeira-por-medida-22",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/viena-est%C3%BAdio-cinza-branco",
+      "destination": "/salas-de-estar",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sala-de-estar-oriental",
+      "destination": "/salas-de-estar/salas-de-estar-completas/sala-de-estar-oriental",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sof%C3%A1-riga-3-2-chaise",
+      "destination": "/sofas",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/roupeiro-por-medida-2",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cabeceira-estofada-jones-com-ou-sem-laterais",
+      "destination": "/quartos/camas",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sof%C3%A1-army-3-2-chaise",
+      "destination": "/sofas",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-casal-lure-02-p%C3%A9-em-x",
+      "destination": "/quartos/quartos-completos/quarto-casal-lure-02-pe-em-x",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/madrid-quarto-nogueira",
+      "destination": "/quartos",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/mesa-extensivel-toronto",
+      "destination": "/salas-de-jantar/mesas-de-refeicao/mesa-extensivel-toronto",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-casal-genova-ii",
+      "destination": "/quartos/quartos-completos/quarto-casal-genova-ii",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sala-de-estar-96",
+      "destination": "/salas-de-estar",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sof%C3%A1-zeller",
+      "destination": "/sofas/chaiselongs-e-sofas-de-canto/sofa-zeller",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sala-de-jantar-toronto-1",
+      "destination": "/salas-de-jantar/salas-de-jantar-completas/sala-de-jantar-toronto",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/carrinho-bar-ch%C3%A1",
+      "destination": "/pesquisa?q=carrinho+bar+cha",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sala-de-jantar-boloado",
+      "destination": "/salas-de-jantar",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/roupeiros-por-medida-5",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/64-vitrine-biblioteca-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/viena-quarto-cinza-branco",
+      "destination": "/quartos/quartos-completos/quarto-de-casal-viena-cinza-branco",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-saturno",
+      "destination": "/quartos/quartos-completos/quarto-saturno",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sala-de-jantar-jord%C3%A2nia",
+      "destination": "/salas-de-jantar/salas-de-jantar-completas/sala-de-jantar-jordania",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/m%C3%B3vel-57",
+      "destination": "/entrada-e-arrumacao/moveis-de-entrada/movel-57",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/84-galerias-impacto-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/tapi",
+      "destination": "/pesquisa?q=tapi",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/36-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-guess-com-estofo",
+      "destination": "/quartos/quartos-completos/quarto-guess-com-estofo",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cabeceira-estofada-myra",
+      "destination": "/quartos/camas/cabeceira-estofada-myra",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-juvenil-26",
+      "destination": "/quartos",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/m%C3%B3vel-66",
+      "destination": "/entrada-e-arrumacao/moveis-de-entrada/movel-66",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quartocasal-kiko-01-s-gv",
+      "destination": "/quartos",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/47-roupeiro-por-medida-em-u",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cadeiras-ref-213",
+      "destination": "/salas-de-jantar/cadeiras",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/mov%C3%A9l-hall",
+      "destination": "/entrada-e-arrumacao/moveis-de-entrada/movel-hall",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/consolas-79",
+      "destination": "/entrada-e-arrumacao",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/vitrine-oval-elipse",
+      "destination": "/salas-de-jantar/vitrines/vitrine-oval-elipse",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sof%C3%A1-s%C3%ADrio-3-2-1-lug-canto",
+      "destination": "/sofas",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-casal-54",
+      "destination": "/quartos",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sala-jantar-omera",
+      "destination": "/salas-de-jantar/salas-de-jantar-completas/sala-de-jantar-omera",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/m%C3%B3vel-64",
+      "destination": "/entrada-e-arrumacao/moveis-de-entrada/movel-64",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cadeira-p%C3%A9rola",
+      "destination": "/salas-de-jantar/cadeiras/cadeira-perola",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/chiado-hall-branco",
+      "destination": "/entrada-e-arrumacao/moveis-de-entrada/chiado-hall-branco",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sof%C3%A1-amaz%C3%B3nia-3-2-chaise-canto",
+      "destination": "/sofas",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/roupeiro-por-medida-31",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cabide-joe-moldura-reta-brilhante",
+      "destination": "/entrada-e-arrumacao/bengaleiros-e-cabides/cabide-joe-moldura-reta-brilhante",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-casal-noruega-1",
+      "destination": "/quartos/quartos-completos/quarto-casal-noruega",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sof%C3%A1-ozil",
+      "destination": "/sofas/sofas-cama/sofa-ozil",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/73-galerias-impacto-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cadeira-sagres",
+      "destination": "/salas-de-jantar/cadeiras/cadeira-sagres",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cadeira-ancora",
+      "destination": "/salas-de-jantar/cadeiras/cadeira-ancora",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/m%C3%B3vel-62",
+      "destination": "/entrada-e-arrumacao/moveis-de-entrada/movel-62",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/m%C3%B3vel-63",
+      "destination": "/entrada-e-arrumacao/moveis-de-entrada/movel-63",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/56-roupeiro-por-medida-vidro-fosco-espelho",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sof%C3%A1-george-3-2-lug-cha%C3%ADse-canto",
+      "destination": "/sofas",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/lourini-viena-sala-jantar-cinza-branco",
+      "destination": "/salas-de-jantar",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/m%C3%B3veis-41",
+      "destination": "/entrada-e-arrumacao/moveis-de-entrada/moveis-41",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cadeira-rio",
+      "destination": "/salas-de-jantar/cadeiras/cadeira-rio",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cadeir%C3%A3o-giro",
+      "destination": "/sofas/cadeiroes-poltronas-e-pufes/cadeirao-giro",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sof%C3%A1-stuart",
+      "destination": "/sofas/chaiselongs-e-sofas-de-canto/sofa-stuart",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/70-galerias-impacto-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/madrid-sala-jantar-nogueira",
+      "destination": "/salas-de-jantar/salas-de-jantar-completas/sala-de-jantar-madrid-nogueira",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/roupeiros-por-medida-3",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/mesa-de-refei%C3%A7%C3%A3o-89",
+      "destination": "/salas-de-jantar/mesas-de-refeicao/mesa-de-refeicao-89",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sala-de-estar-94",
+      "destination": "/salas-de-estar",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/49-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/50-roupeiro-por-medida-para-embutir-cama",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cama-taylor",
+      "destination": "/quartos/camas/cama-taylor",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cadeir%C3%A3o-connor",
+      "destination": "/sofas/cadeiroes-poltronas-e-pufes/cadeirao-connor",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/80-galerias-impacto-roupeiro-e-closet-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/colch%C3%A3o-viskoroller",
+      "destination": "/colchoes",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/consola-31",
+      "destination": "/entrada-e-arrumacao/consolas/consola-31",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/chiado-quarto-branco",
+      "destination": "/quartos",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/48-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/consola-50",
+      "destination": "/entrada-e-arrumacao/consolas/consola-50",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sala-de-estar-elipse-marte",
+      "destination": "/salas-de-estar/salas-de-estar-completas/sala-de-estar-elipse-marte",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sof%C3%A1-alice-3-2-lug",
+      "destination": "/sofas",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sof%C3%A1-livia",
+      "destination": "/sofas/sofas-3-e-2-lugares/sofa-livia",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-de-casal-kiko-02-s-gv",
+      "destination": "/quartos/quartos-completos/quarto-de-casal-kiko-02-s-gv",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sof%C3%A1-lord",
+      "destination": "/sofas/sofas-cama/sofa-lord",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/viena-faia",
+      "destination": "/pesquisa?q=viena+faia",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/44-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-casal-dubai-1",
+      "destination": "/quartos/quartos-completos/quarto-casal-dubai",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sommier-vintage",
+      "destination": "/colchoes",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/m%C3%B3vel-60",
+      "destination": "/entrada-e-arrumacao/moveis-de-entrada/movel-60",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/aparador-led-4-portas",
+      "destination": "/salas-de-jantar/aparadores/aparador-led-4-portas",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/m%C3%B3vel-55",
+      "destination": "/entrada-e-arrumacao/moveis-de-entrada/movel-55",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-de-casal-avantgard-av01sm",
+      "destination": "/quartos/quartos-completos/quarto-de-casal-avantgard-av01sm",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/roupeiro-por-medida-24",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-de-casal-avantgard-av01lm",
+      "destination": "/quartos/quartos-completos/quarto-de-casal-avantgard-av01lm",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-casal-55",
+      "destination": "/quartos",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/chiado-hall-branco-2",
+      "destination": "/entrada-e-arrumacao/moveis-de-entrada/chiado-hall-branco",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/85-galerias-impacto-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cadeira-serpa",
+      "destination": "/salas-de-jantar/cadeiras/cadeira-serpa",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/consolas-33",
+      "destination": "/entrada-e-arrumacao/consolas/consolas-33",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-casal-kelly-cama-01-com-camiseiros",
+      "destination": "/quartos/quartos-completos/quarto-casal-kelly-cama-01-com-camiseiros",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cadeira-madrid",
+      "destination": "/salas-de-jantar/cadeiras/cadeira-madrid",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/r-541814r-e",
+      "destination": "/salas-de-jantar/aparadores/aparador-ref-r-541814r-e",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/m%C3%B3vel-11",
+      "destination": "/entrada-e-arrumacao/moveis-de-entrada/movel-11",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/roupeiros-por-medida-4",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/consolas-72",
+      "destination": "/entrada-e-arrumacao",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-de-casal-toronto",
+      "destination": "/quartos/quartos-completos/quarto-de-casal-toronto",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/60-roupeiro-estante-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/40-v%C3%A3o-de-portas",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cabeceira-e-estofa-luxe",
+      "destination": "/quartos/camas",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cama-quarto-juvenil-430",
+      "destination": "/quartos/camas",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sala-de-estar-93",
+      "destination": "/salas-de-estar",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/colch%C3%A3o-molaflex-myra",
+      "destination": "/colchoes",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sof%C3%A1-robson",
+      "destination": "/sofas/chaiselongs-e-sofas-de-canto/sofa-robson",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sala-de-jantar-mango",
+      "destination": "/salas-de-jantar/salas-de-jantar-completas/sala-de-jantar-mango",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sof%C3%A1-monika-3-2",
+      "destination": "/sofas",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-de-casal-martina-02",
+      "destination": "/quartos/quartos-completos/quarto-de-casal-martina-02",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/madrid-sala-estar-carvalho",
+      "destination": "/salas-de-estar/salas-de-estar-completas/sala-de-estar-madrid-carvalho",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/79-galerias-impacto-roupeiros-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/roupeira-por-medida-17",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/roupeira-por-medida-19",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/estante-invicto-iii",
+      "destination": "/salas-de-estar/estantes/estante-invicto-iii",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sala-de-jantar-1",
+      "destination": "/salas-de-jantar/salas-de-jantar-completas/sala-de-jantar",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sala-de-estar-toronto-1",
+      "destination": "/salas-de-estar/salas-de-estar-completas/sala-de-estar-toronto",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/r-541824m-e",
+      "destination": "/salas-de-jantar/aparadores/aparador-ref-r-541824m-e",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/mov%C3%A9l-bar-toronto",
+      "destination": "/salas-de-jantar/vitrines/movel-bar-toronto",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-r-n-faixa-vertical",
+      "destination": "/quartos/quartos-completos/quarto-r-n-faixa-vertical",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sala-de-estar-elipse-neptuno",
+      "destination": "/salas-de-estar/salas-de-estar-completas/sala-de-estar-elipse-neptuno",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/viena-pessoa-faia",
+      "destination": "/quartos",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-casal-46",
+      "destination": "/quartos",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/beliche-fa-01-branco-1",
+      "destination": "/quartos/camas",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-casal-verona",
+      "destination": "/quartos/quartos-completos/quarto-casal-verona",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-de-casal-monaco",
+      "destination": "/quartos/quartos-completos/quarto-de-casal-monaco",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/base-tv-toronto",
+      "destination": "/salas-de-estar/bases-de-tv/base-tv-toronto",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/23-estante",
+      "destination": "/salas-de-estar",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/play-quarto-azul",
+      "destination": "/quartos",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/40-roupeiro-por-medida-sot%C3%A3o",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/consolos-71",
+      "destination": "/entrada-e-arrumacao",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sala-de-jantar-madrid-branco-stone",
+      "destination": "/salas-de-jantar",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sof%C3%A1-kenzo",
+      "destination": "/sofas/sofas-cama/sofa-kenzo",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sala-de-jantar-toronto",
+      "destination": "/salas-de-jantar/salas-de-jantar-completas/sala-de-jantar-toronto",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-casal-52",
+      "destination": "/quartos",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cabeceira-estofada-gomo",
+      "destination": "/quartos/camas",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/aparador-melbourne",
+      "destination": "/salas-de-jantar/aparadores/aparador-melbourne",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/m%C3%B3vel-18",
+      "destination": "/entrada-e-arrumacao/moveis-de-entrada/movel-18",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/m%C3%B3veis-61",
+      "destination": "/entrada-e-arrumacao/moveis-de-entrada/moveis-61",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sala-de-jantar-eclipse-jupiter",
+      "destination": "/salas-de-jantar",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-de-casal-fly-cama-02-branco",
+      "destination": "/quartos/quartos-completos/quarto-de-casal-fly-cama-02-branco",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sof%C3%A1-uno-hotel",
+      "destination": "/sofas/sofas-cama/sofa-uno-hotel",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/play-beliche",
+      "destination": "/quartos/camas",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sof%C3%A1-3-2-1-lug",
+      "destination": "/sofas",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sala-de-estar-97",
+      "destination": "/salas-de-estar",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/75-galerias-impacto-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/38-roupeiro-por-medida-sot%C3%A3o",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/aparador-101",
+      "destination": "/salas-de-jantar/aparadores/aparador-101",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-de-casal-life-02",
+      "destination": "/quartos/quartos-completos/quarto-de-casal-life-02",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/candeeiros-39",
+      "destination": "/entrada-e-arrumacao/bengaleiros-e-cabides",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/68-galerias-impacto-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/roupeira-por-medida-16",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/r-570996-e",
+      "destination": "/salas-de-jantar/vitrines/vitrine-ref-r-570996-e",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/chiado-mesa-aberta-branco",
+      "destination": "/salas-de-jantar/mesas-de-refeicao/mesa-chiado-aberta-branco",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/65-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/viena-pessoa-cinza-branco",
+      "destination": "/quartos",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sala-de-estar-elipse-plut%C3%A3o",
+      "destination": "/salas-de-estar/salas-de-estar-completas/sala-de-estar-elipse-plutao",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-casal-onda",
+      "destination": "/quartos/quartos-completos/quarto-casal-onda",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cadeira-elena",
+      "destination": "/salas-de-jantar/cadeiras/cadeira-elena",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sala-de-jantar-eclipse-urano",
+      "destination": "/salas-de-jantar",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/41-roupeiro-por-medida-sot%C3%A3o",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/53-escada-e-corrim%C3%A3o-revestido-a-madeira",
+      "destination": "/portas-e-chao",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/roupeira-por-medida-21",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/m%C3%B3vel-54",
+      "destination": "/entrada-e-arrumacao/moveis-de-entrada/movel-54",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/aparador-toronto",
+      "destination": "/salas-de-jantar/aparadores/aparador-toronto",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sala-de-jantar-aparador-leds",
+      "destination": "/salas-de-jantar/aparadores/sala-de-jantar-aparador-leds",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sala-jantar-fly-comp-07cadeiras-estofadas-t6",
+      "destination": "/salas-de-jantar/cadeiras",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/c%C3%B3moda-quarto-casal-52",
+      "destination": "/quartos/comodas",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/m%C3%B3veis-69",
+      "destination": "/entrada-e-arrumacao",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/69-galerias-impacto-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sala-de-estar-87",
+      "destination": "/salas-de-estar/salas-de-estar-completas/sala-de-estar-87",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/r-580688r-e",
+      "destination": "/salas-de-jantar/aparadores/aparador-ref-r-580688r-e",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-casal-48",
+      "destination": "/quartos",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-de-casal-osiris-1-cama-2",
+      "destination": "/quartos/quartos-completos/quarto-de-casal-osiris-1-cama-2",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/consola-68",
+      "destination": "/entrada-e-arrumacao",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/bar-mango",
+      "destination": "/entrada-e-arrumacao/moveis-de-entrada/bar-mango",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/m%C3%B3vel-13",
+      "destination": "/entrada-e-arrumacao",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/consola-48",
+      "destination": "/entrada-e-arrumacao/consolas/consola-48",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cadeira-vintage",
+      "destination": "/salas-de-jantar/cadeiras/cadeira-vintage",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/roupeiro-por-medida-30",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sof%C3%A1-luna-3-2-lug-cha%C3%ADse-c-2-poufs",
+      "destination": "/sofas/cadeiroes-poltronas-e-pufes",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/consola-51",
+      "destination": "/entrada-e-arrumacao/consolas/consola-51",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/consola-38",
+      "destination": "/entrada-e-arrumacao/consolas/consola-38",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sof%C3%A1-alvin-3-2-chaiselong",
+      "destination": "/sofas",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/estante-invicto",
+      "destination": "/salas-de-estar/estantes/estante-invicto",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sala-de-estar-elipse-saturno",
+      "destination": "/salas-de-estar/salas-de-estar-completas/sala-de-estar-elipse-saturno",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-juvenil",
+      "destination": "/quartos",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/77-galerias-impacto-roupeiros-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-casal-prisma",
+      "destination": "/quartos/quartos-completos/quarto-casal-prisma",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/63-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sala-de-jantar-88",
+      "destination": "/salas-de-jantar/salas-de-jantar-completas/sala-de-jantar-88",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/aparador-102",
+      "destination": "/salas-de-jantar/aparadores/aparador-102",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/roupeira-por-medida-19-1",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/m%C3%B3vel-24",
+      "destination": "/entrada-e-arrumacao/moveis-de-entrada/movel-24",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sof%C3%A1-daytona-chaise-canto",
+      "destination": "/sofas/chaiselongs-e-sofas-de-canto/sofa-daytona-chaise-canto",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-de-casal-premium-02-cama-02",
+      "destination": "/quartos/quartos-completos/quarto-de-casal-premium-02-cama-02",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/r-570692r-e",
+      "destination": "/salas-de-jantar/vitrines/vitrine-ref-r-570692r-e",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/54-roupeiro-por-medida-imagem-personalisada",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sof%C3%A1-cha%C3%ADse-eros",
+      "destination": "/sofas/chaiselongs-e-sofas-de-canto/sofa-chaise-eros",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/estante-saturno-ii",
+      "destination": "/salas-de-estar/estantes/estante-saturno-ii",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/espelho-vertical-toronto",
+      "destination": "/entrada-e-arrumacao",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/m%C3%B3vel-45",
+      "destination": "/entrada-e-arrumacao",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-de-casal-faro-1",
+      "destination": "/quartos/quartos-completos/quarto-de-casal-faro-1",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cadeira-floren%C3%A7a",
+      "destination": "/salas-de-jantar/cadeiras/cadeira-florenca",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/57-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/consolas-23",
+      "destination": "/entrada-e-arrumacao/consolas/consolas-23",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-venus",
+      "destination": "/quartos/quartos-completos/quarto-venus",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/59-roupeiro-de-canto-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/76-galerias-impacto-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-nobre",
+      "destination": "/quartos/quartos-completos/quarto-nobre",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/consolas-21",
+      "destination": "/entrada-e-arrumacao",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/m%C3%B3vel-40",
+      "destination": "/entrada-e-arrumacao",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/roupeira-por-medida-18",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/55-roupeiro-por-medida-imagem-personalizada",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/consola-49",
+      "destination": "/entrada-e-arrumacao/consolas/consola-49",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-individual-martina",
+      "destination": "/quartos",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/chiado-sala-estar-branca",
+      "destination": "/salas-de-estar/salas-de-estar-completas/sala-de-estar-chiado-branca",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cadeir%C3%A3o-stick",
+      "destination": "/sofas/cadeiroes-poltronas-e-pufes/cadeirao-stick",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/consola-36",
+      "destination": "/entrada-e-arrumacao/consolas/consola-36",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cama-quarto-juvenil",
+      "destination": "/quartos/camas",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/m%C3%B3vel-74",
+      "destination": "/entrada-e-arrumacao",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-casal-50",
+      "destination": "/quartos",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/m%C3%B3vel-19",
+      "destination": "/entrada-e-arrumacao/moveis-de-entrada/movel-19",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/roupeiro-por-medida-28",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/play-quarto-rosa",
+      "destination": "/quartos",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sof%C3%A1-megan-3-2-1-lugar-chaise",
+      "destination": "/sofas",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/74-galerias-impacto-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-casal-dubai",
+      "destination": "/quartos/quartos-completos/quarto-casal-dubai",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/r-571385-e",
+      "destination": "/salas-de-jantar/aparadores/aparador-ref-r-571385-e",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/roupeiros-por-medida-2",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-de-casal-veneza",
+      "destination": "/quartos/quartos-completos/quarto-de-casal-veneza",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/m%C3%B3vel-59",
+      "destination": "/entrada-e-arrumacao/moveis-de-entrada/movel-59",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-casal-kiko-02-c-gavet%C3%B5es",
+      "destination": "/quartos/quartos-completos/quarto-casal-kiko-02-c-gavetoes",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-individual-faro",
+      "destination": "/quartos",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sala-de-estar-95",
+      "destination": "/salas-de-estar",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/r-541810z-e",
+      "destination": "/salas-de-jantar/aparadores/aparador-ref-r-541810z-e",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/consolas-75",
+      "destination": "/entrada-e-arrumacao",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cadeir%C3%A3o-dover",
+      "destination": "/sofas/cadeiroes-poltronas-e-pufes/cadeirao-dover",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/viena-sala-estar-cinza-branco",
+      "destination": "/salas-de-estar/salas-de-estar-completas/sala-de-estar-viena-cinza-branco",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-de-casal-avantgarde-av01st",
+      "destination": "/quartos/quartos-completos/quarto-de-casal-avantgarde-av01st",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sof%C3%A1-argo-3-lug-c-2-poufs",
+      "destination": "/sofas/cadeiroes-poltronas-e-pufes",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sala-jantar-boleada",
+      "destination": "/salas-de-jantar/salas-de-jantar-completas/sala-de-jantar-boleada",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sala-de-jantar-faro-2",
+      "destination": "/salas-de-jantar/salas-de-jantar-completas/sala-de-jantar-faro-2",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/m%C3%B3veis-diversos",
+      "destination": "/entrada-e-arrumacao/moveis-de-entrada/moveis-diversos",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sof%C3%A1-calvin-c-cha%C3%ADse-e-2-poufs",
+      "destination": "/sofas/cadeiroes-poltronas-e-pufes",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sof%C3%A1-damon3-2-cha%C3%ADse",
+      "destination": "/sofas",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-de-casal-osiris-1-cama-3",
+      "destination": "/quartos/quartos-completos/quarto-de-casal-osiris-1-cama-3",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/82-galerias-impacto-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-casal-53",
+      "destination": "/quartos",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/39-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/m%C3%B3vel-52",
+      "destination": "/entrada-e-arrumacao/moveis-de-entrada/movel-52",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sala-de-jantar-invicto",
+      "destination": "/salas-de-jantar/salas-de-jantar-completas/sala-de-jantar-invicto",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-de-casal-premium-01-cama-02-c-leds",
+      "destination": "/quartos/quartos-completos/quarto-de-casal-premium-01-cama-02-c-leds",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/consolas-44",
+      "destination": "/entrada-e-arrumacao",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cabeceira-estofada-kristal",
+      "destination": "/quartos/camas",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/play-est%C3%BAdio-faia",
+      "destination": "/salas-de-estar",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cama-de-casal-cherry",
+      "destination": "/quartos/camas/cama-de-casal-cherry",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/52-bancada-c-rodas-dupla-face",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/consola-53",
+      "destination": "/entrada-e-arrumacao/consolas/consola-53",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/m%C3%B3vel-26",
+      "destination": "/entrada-e-arrumacao/moveis-de-entrada/movel-26",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/m%C3%B3vel-58",
+      "destination": "/entrada-e-arrumacao/moveis-de-entrada/movel-58",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/consolas-46",
+      "destination": "/entrada-e-arrumacao",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/roupeiros-por-medida-8",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/roupeiros-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/66-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/51-roupeiro-por-medida-electrificado-para-embutir-cama",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/vitrine-toronto",
+      "destination": "/salas-de-jantar/vitrines/vitrine-toronto",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/madrid-hall-carvalho",
+      "destination": "/entrada-e-arrumacao/moveis-de-entrada/madrid-hall-carvalho",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/m%C3%B3vel-15",
+      "destination": "/entrada-e-arrumacao/moveis-de-entrada/movel-15",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/consola-43",
+      "destination": "/entrada-e-arrumacao/consolas/consola-43",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/chiado-cama-de-casal",
+      "destination": "/quartos/camas",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/78-galerias-impacto-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sof%C3%A1-karol-canto-modular-xxl-chaise-3-2-lug-terminal",
+      "destination": "/sofas",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cadeira-paris",
+      "destination": "/salas-de-jantar/cadeiras/cadeira-paris",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/80-galerias-impacto-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/aparador-100",
+      "destination": "/salas-de-jantar/aparadores/aparador-100",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cama-majestic",
+      "destination": "/quartos/camas/cama-majestic",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sof%C3%A1-flash-3-2-c-terminal",
+      "destination": "/sofas",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/consola-30",
+      "destination": "/entrada-e-arrumacao/consolas/consola-30",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-casal-skyline-3",
+      "destination": "/quartos/quartos-completos/quarto-casal-skyline-3",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/colch%C3%A3o-super-ortop%C3%A9dico",
+      "destination": "/colchoes",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-casal-safira-p%C3%A9-x-cama-4",
+      "destination": "/quartos/quartos-completos/quarto-casal-safira-pe-x-cama-4",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cama-messila",
+      "destination": "/quartos/camas",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/roupeiro-por-medida-32",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/r-541884m-v2-e",
+      "destination": "/salas-de-jantar/aparadores/aparador-ref-r-541884m-v2-e",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-swatch",
+      "destination": "/quartos/quartos-completos/quarto-swatch",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sala-de-estar-toronto",
+      "destination": "/salas-de-estar/salas-de-estar-completas/sala-de-estar-toronto",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/roupeiro-por-medida-1",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-de-casal-boleado",
+      "destination": "/quartos/quartos-completos/quarto-de-casal-boleado",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sof%C3%A1-de-canto-marli-c-terminal",
+      "destination": "/sofas",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-de-casal-osiris-5",
+      "destination": "/quartos/quartos-completos/quarto-de-casal-osiris-5",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/roupeiros-por-medida-1",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cadeira-bona",
+      "destination": "/salas-de-jantar/cadeiras/cadeira-bona",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/viena-quarto-faia",
+      "destination": "/quartos/quartos-completos/quarto-de-casal-viena-faia",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/45-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cadeir%C3%A3o-mil%C3%A3o",
+      "destination": "/salas-de-jantar/cadeiras/cadeirao-milao",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-invicto-ii",
+      "destination": "/quartos/quartos-completos/quarto-invicto-ii",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/casal-fly-01-cama-estofada",
+      "destination": "/quartos/quartos-completos/casal-fly-01-cama-estofada",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/m%C3%B3vel-65",
+      "destination": "/entrada-e-arrumacao/moveis-de-entrada/movel-65",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/roupeira-por-medida-13",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cadeira-moon",
+      "destination": "/salas-de-jantar/cadeiras/cadeira-moon",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/72-galerias-impacto-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/r-541383m-e",
+      "destination": "/salas-de-jantar/aparadores/aparador-ref-r-541383m-e",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/aparador-elipse-star",
+      "destination": "/salas-de-jantar/aparadores/aparador-elipse-star",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cabeceira-estofada-edna",
+      "destination": "/quartos/camas",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-invicto",
+      "destination": "/quartos/quartos-completos/quarto-invicto",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cadeir%C3%A3o-fredy",
+      "destination": "/sofas/cadeiroes-relax-e-elevatorios/cadeirao-fredy",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/roupeiro-3-portas-com-espelho",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/61-vitrine-por-medida",
+      "destination": "/salas-de-jantar/vitrines",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/licoreiro-elipse",
+      "destination": "/salas-de-jantar/vitrines/licoreiro-elipse",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-de-casal-faro-2",
+      "destination": "/quartos/quartos-completos/quarto-de-casal-faro-2",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/m%C3%B3vel-56",
+      "destination": "/entrada-e-arrumacao/moveis-de-entrada/movel-56",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/43-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sof%C3%A1-cadmus-3-lug",
+      "destination": "/sofas",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sala-de-jantar-avantgard-av104-d",
+      "destination": "/salas-de-jantar/salas-de-jantar-completas/sala-de-jantar-avantgard-av104-d",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sala-de-jantar-oceano",
+      "destination": "/salas-de-jantar/salas-de-jantar-completas/sala-de-jantar-oceano",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-de-casal-rubi",
+      "destination": "/quartos/quartos-completos/quarto-de-casal-rubi",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cadeira-stella",
+      "destination": "/salas-de-jantar/cadeiras/cadeira-stella",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/67-galerias-impacto-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sala-de-jantar-viana",
+      "destination": "/salas-de-jantar/salas-de-jantar-completas/sala-de-jantar-viana",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cadeira-saturno",
+      "destination": "/salas-de-jantar/cadeiras/cadeira-saturno",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sof%C3%A1-mistik-3-2-1-lugar",
+      "destination": "/sofas",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sof%C3%A1-philip",
+      "destination": "/sofas/sofas-cama/sofa-philip",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cadeira-roma",
+      "destination": "/salas-de-jantar/cadeiras/cadeira-roma",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-casal-paris",
+      "destination": "/quartos/quartos-completos/quarto-casal-paris",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/0",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cadeira-utopia",
+      "destination": "/salas-de-jantar/cadeiras/cadeira-utopia",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-juvenil-394",
+      "destination": "/quartos",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sof%C3%A1-orly-3-2-chaise",
+      "destination": "/sofas",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sala-de-jantar-94",
+      "destination": "/salas-de-jantar/salas-de-jantar-completas/sala-de-jantar-94",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sof%C3%A1-kleber-3-2-lug-cha%C3%ADse",
+      "destination": "/sofas",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/chiado-hall-branco-1",
+      "destination": "/entrada-e-arrumacao/moveis-de-entrada/chiado-hall-branco",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cadeir%C3%A3o-loyd",
+      "destination": "/sofas/cadeiroes-poltronas-e-pufes/cadeirao-loyd",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sommier-articulado",
+      "destination": "/colchoes",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sof%C3%A1-trevor",
+      "destination": "/sofas/sofas-cama/sofa-trevor",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sala-de-estar-92",
+      "destination": "/salas-de-estar/salas-de-estar-completas/sala-de-estar-92",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sommier-fixo",
+      "destination": "/colchoes",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-de-casal",
+      "destination": "/quartos",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/12-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/r-570927m-e",
+      "destination": "/salas-de-jantar/aparadores/aparador-ref-r-570927m-e",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/colch%C3%A3o-zurique",
+      "destination": "/colchoes",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/secret%C3%A1ria-399",
+      "destination": "/pesquisa?q=secretaria+399",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/mesa-de-jantar-r-541891r-e",
+      "destination": "/salas-de-jantar/mesas-de-refeicao/mesa-de-jantar-r-541891r-e",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-casal-r-3717",
+      "destination": "/quartos",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/m%C3%B3vel-35",
+      "destination": "/entrada-e-arrumacao",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/beliche-fa-01-cerejo",
+      "destination": "/quartos/camas",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-de-casal-premium-02-1-cama-03",
+      "destination": "/quartos/quartos-completos/quarto-de-casal-premium-02-1-cama-03",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cama-sophie",
+      "destination": "/quartos/camas/cama-sophie",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/roupeiro-3-portas-sem-espelho",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/58-closet-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sof%C3%A1-deryl-3-lug-cha%C3%ADse-canto",
+      "destination": "/sofas",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-casal-viana",
+      "destination": "/quartos/quartos-completos/quarto-casal-viana",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/viena-cinza-branco",
+      "destination": "/pesquisa?q=viena+cinza+branco",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/florenca-sala-estar-branca",
+      "destination": "/salas-de-estar/salas-de-estar-completas/sala-de-estar-florenca-branca",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-casal-kiko-01-c-gavet%C3%B5es",
+      "destination": "/quartos/quartos-completos/quarto-casal-kiko-01-c-gavetoes",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/consolas-73",
+      "destination": "/entrada-e-arrumacao",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/florenca-sala-jantar-branco",
+      "destination": "/salas-de-jantar/salas-de-jantar-completas/sala-de-jantar-florenca-branco",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/viena-sala-jantar-cinza-branco",
+      "destination": "/salas-de-jantar/salas-de-jantar-completas/sala-de-jantar-viena-cinza-branco",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/m%C3%B3vel-12",
+      "destination": "/entrada-e-arrumacao/moveis-de-entrada/movel-12",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cadeir%C3%A3o-kent",
+      "destination": "/sofas/cadeiroes-poltronas-e-pufes/cadeirao-kent",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/62-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sof%C3%A1-3-2-lug-c-terminal",
+      "destination": "/sofas",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sommier-new",
+      "destination": "/colchoes",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cadeir%C3%A3o-lion",
+      "destination": "/sofas/cadeiroes-poltronas-e-pufes/cadeirao-lion",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/11-biblioteca-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sof%C3%A1-dennis-3-2-canto",
+      "destination": "/sofas/chaiselongs-e-sofas-de-canto/sofa-dennis",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/mesa-de-centro-toronto",
+      "destination": "/salas-de-estar/mesas-de-centro/mesa-de-centro-toronto",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-casal-kelly-cama-01-com-camiseiros-1",
+      "destination": "/quartos/quartos-completos/quarto-casal-kelly-cama-01-com-camiseiros",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-de-casal-omera",
+      "destination": "/quartos/quartos-completos/quarto-de-casal-omera",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/madrid-sala-jantar-carvalho",
+      "destination": "/salas-de-jantar/salas-de-jantar-completas/sala-de-jantar-madrid-carvalho",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/consola-25",
+      "destination": "/entrada-e-arrumacao/consolas/consola-25",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sala-jantar-cadeira-costa-aberta",
+      "destination": "/salas-de-jantar/cadeiras",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/secret%C3%A1ria-est%C3%BAdio",
+      "destination": "/salas-de-estar",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/consolas-37",
+      "destination": "/entrada-e-arrumacao/consolas/consolas-37",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-de-casal-faro-2-1",
+      "destination": "/quartos/quartos-completos/quarto-de-casal-faro-2",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-de-casal-premium-01-cama-01",
+      "destination": "/quartos/quartos-completos/quarto-de-casal-premium-01-cama-01",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/169-roupeiro-por-medida-com-tocador-e-ilumina%C3%A7%C3%A3o-galerias-impacto",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/138-galerias-impacto-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/porta-euro",
+      "destination": "/portas-e-chao",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/porta-multiusos",
+      "destination": "/portas-e-chao",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/188-galerias-impacto-roupeiro-portas-ripado",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/107-galerias-impacto-balc%C3%A3o-de-atendimento",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/130-galerias-impacto-expositor-com-ilumina%C3%A7%C3%A3o",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/124-galerias-impacto-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/101-galerias-impacto-roupeiros-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/5-galerias-impacto-cozinha",
+      "destination": "/cozinhas-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/colch%C3%A3o-eternity-multi",
+      "destination": "/colchoes/colchoes/colchao-eternity-multi",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/10-galerias-impacto-cozinha",
+      "destination": "/cozinhas-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/4-galerias-impacto-cozinha",
+      "destination": "/cozinhas-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/157-roupeiro-por-medida-galerias-impacto",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/4-galerias-impacto-aparador",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/3-galerias-impacto-sapateira",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/118-galerias-impacto-estante",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/103-galerias-impacto-roupeiros-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/98-galerias-impacto-roupeiros-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/colch%C3%A3o-wbx-steel",
+      "destination": "/colchoes/colchoes/colchao-wbx-steel",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/115-galerias-impacto-estante",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/193-roupeiro-por-medida-galerias-impacto",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/young",
+      "destination": "/colchoes/colchoes/young",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/9-galerias-impacto-cozinha",
+      "destination": "/cozinhas-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/160-roupeiro-por-medida-galerias-impacto",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/3-galerias-impacto-aparador",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/08-galerias-impacto-ripado",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/selection-airvex",
+      "destination": "/colchoes/colchoes/selection-airvex",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/148-roupeiro-sapateira-c-ripado",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/porta-premium",
+      "destination": "/portas-e-chao",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/06-galerias-impacto-ripado",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/105-galerias-impacto-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cadeir%C3%A3o-neptuno",
+      "destination": "/sofas/cadeiroes-poltronas-e-pufes/cadeirao-neptuno",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/89-galerias-impacto-escadaria",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/119-galerias-impacto-expositor-vitrine",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/match-mira",
+      "destination": "/colchoes/colchoes/match-mira",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/109-galerias-impacto-estante",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/porta-hi-tech",
+      "destination": "/portas-e-chao",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/94-galerias-impacto-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/116-galerias-impacto-estante-com-secret%C3%A1ria",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cabeceira-vit%C3%B3ria",
+      "destination": "/quartos/camas/cabeceira-vitoria",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/102-galerias-impacto-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/196-roupeiro-por-medida-galerias-impacto",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/porta-magma",
+      "destination": "/portas-e-chao",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/120-galerias-impacto-estante",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/183-roupeiro-por-medida-galerias-impacto",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/139-galerias-impacto-closet",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/181-roupeiro-por-medida-s%C3%B3t%C3%A3o-galerias-impacto",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/132-galerias-impacto-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/106-galerias-impacto-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/colch%C3%A3o-mira",
+      "destination": "/colchoes/colchoes/colchao-mira",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/porta-crossplane",
+      "destination": "/portas-e-chao",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/194-roupeiro-por-medida-portas-tripartidas-galerias-impacto",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/197-roupeiro-por-medida-galerias-impacto",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/15-galerias-impacto-cozinha",
+      "destination": "/cozinhas-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cama-casinha",
+      "destination": "/quartos/camas",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/172-roupeiro-por-medida-galerias-impacto",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/176-roupeiro-por-medida-galerias-impacto",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/92-galerias-impacto-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/porta-bal%C3%ADstica",
+      "destination": "/portas-e-chao",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/almofada-soft",
+      "destination": "/colchoes/almofadas-protetores-e-toppers/almofada-soft",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/193-roupeiro-por-medida-galerias-impacto-1",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/09-galerias-impacto-ripados",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/11-galerias-impacto-ripados",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/153-roupeiro-por-medida-galerias-impacto",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/127-galerias-impacto-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/colch%C3%A3o-infinity-pocket",
+      "destination": "/colchoes",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/colch%C3%A3o-vital-pocket",
+      "destination": "/colchoes/colchoes/colchao-vital-pocket",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/143-galerias-impacto-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/177-roupeiro-por-medida-galerias-impacto",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/pouf-mou",
+      "destination": "/sofas/cadeiroes-poltronas-e-pufes",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/4-galerias-impacto-base-de-tv",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/match-moon",
+      "destination": "/colchoes/colchoes/match-moon",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/porta-power",
+      "destination": "/portas-e-chao",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/123-galerias-impacto-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/1-galerias-impacto-aparador-base-de-tv",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/colch%C3%A3o-gravity-pocket",
+      "destination": "/colchoes/colchoes/colchao-gravity-pocket",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/colch%C3%A3o-hydra",
+      "destination": "/colchoes/colchoes/colchao-hydra",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/2-galerias-impacto-cama",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-odessa",
+      "destination": "/quartos",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/6-galerias-impacto-cozinha",
+      "destination": "/cozinhas-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/edred%C3%A3o-eco-anti-%C3%A1caros",
+      "destination": "/colchoes/almofadas-protetores-e-toppers/edredao-eco-anti-acaros",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/almofada-bras%C3%ADlia",
+      "destination": "/colchoes/almofadas-protetores-e-toppers/almofada-brasilia",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/colch%C3%A3o-wbx-air",
+      "destination": "/colchoes/colchoes/colchao-wbx-air",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/163-roupeiro-por-medida-galerias-impacto",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/122-galerias-impacto-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/consola-odessa",
+      "destination": "/entrada-e-arrumacao/consolas/consola-odessa",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/almofada-visco-prata",
+      "destination": "/colchoes/almofadas-protetores-e-toppers/almofada-visco-prata",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/portas-rc4",
+      "destination": "/portas-e-chao",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/porta-linedoor",
+      "destination": "/portas-e-chao",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/128-galerias-impacto-roupeiro-por-medida-esconso",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/146-galerias-impacto-roupeiros-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/almofada-pluma",
+      "destination": "/colchoes/almofadas-protetores-e-toppers/almofada-pluma",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/19-galerias-impacto-cozinha",
+      "destination": "/cozinhas-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/colch%C3%A3o-vital-multi",
+      "destination": "/colchoes/colchoes/colchao-vital-multi",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/6-galerias-impacto-base-de-tv",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/179-roupeiro-por-medida-com-consola-e-espelho-galerias-impacto",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/5-galerias-impacto-aparador",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/7-galerias-impacto-estante-para-livros",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/match-hydra",
+      "destination": "/colchoes/colchoes/match-hydra",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/2-galerias-impacto-aparador",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/edred%C3%A3o-eco-confort",
+      "destination": "/colchoes",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/178-despenseiro-v%C3%A3o-de-portas-galerias-impacto",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/166-roupeiro-por-medida-galerias-impacto",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/almofada-natur",
+      "destination": "/colchoes/almofadas-protetores-e-toppers/almofada-natur",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sof%C3%A1-3-lug-oxford",
+      "destination": "/sofas",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/base-wood-25-sapateira",
+      "destination": "/colchoes/bases-e-estrados/base-wood-25-sapateira",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/8-galerias-impacto-cozinha",
+      "destination": "/cozinhas-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/porta-dse",
+      "destination": "/portas-e-chao",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/porta-push",
+      "destination": "/portas-e-chao",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/195-roupeiro-por-medida-portas-tripartidas-galerias-impacto",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/150-roupeiro-por-medida-com-tv-galerias-impacto",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/porta-double",
+      "destination": "/portas-e-chao",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/05-galerias-impacto-ripado",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/c%C3%B3moda-toronto",
+      "destination": "/quartos/comodas/comoda-toronto",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/protetor-comfort",
+      "destination": "/colchoes/almofadas-protetores-e-toppers/protetor-comfort",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/111-galerias-impacto-m%C3%B3vel-wc",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sala-de-estar-mil%C3%A3o",
+      "destination": "/salas-de-estar/salas-de-estar-completas/sala-de-estar-milao",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/1-galerias-impacto-beliche",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/152-roupeiros-por-medida-galerias-impacto",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/100-galerias-impacto-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/168-roupeiro-por-medida-com-ilumina%C3%A7%C3%A3o-galerias-impacto",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/9-galerias-impacto-movel-wc",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cadeir%C3%A3o-times",
+      "destination": "/sofas/cadeiroes-poltronas-e-pufes/cadeirao-times",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/182-closet-por-medida-galerias-impacto",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/capa-para-almofada",
+      "destination": "/colchoes/almofadas-protetores-e-toppers/capa-para-almofada",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/136-galerias-impacto-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/155-roupeiro-por-medida-com-cama-embutida-galerias-impacto",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/99-galerias-impacto-roupeiros-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/162-roupeiro-por-medida-galerias-impacto",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/88-galerias-impacto-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/28-galerias-impacto-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/145-galerias-impacto-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/137-galerias-impacto-roupeiro-portas-de-abrir",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-toronto",
+      "destination": "/quartos/quartos-completos/quarto-toronto",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/134-galerias-impacto-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/171-roupeiro-por-medido-galerias-impacto",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/173-roupeiro-por-medida-galerias-impacto",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/86-galerias-impacto-roupeiro-de-canto",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/114-galerias-impacto-m%C3%B3vel-wc",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cabeceira-lisa",
+      "destination": "/quartos/camas/cabeceira-lisa",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/colch%C3%A3o-moon",
+      "destination": "/colchoes/colchoes/colchao-moon",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/97-galerias-impacto-roupeiros-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/108-galerias-impacto-roupeiro-de-canto",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/colch%C3%A3o-essential-comfort",
+      "destination": "/colchoes/colchoes/colchao-essential-comfort",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/164-roupeiro-por-medida-galerias-impacto",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/159-estante-biblioteca-por-medida-galerias-impacto",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/16-galerias-impacto-cozinha",
+      "destination": "/cozinhas-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/141-galerias-impacto-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/110-galerias-impacto-estante",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/113-galerias-impacto-balc%C3%A3o-de-atendimento",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/base-f2-duplo",
+      "destination": "/colchoes/bases-e-estrados/base-f2-duplo",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/10-galerias-impacto-escadaria",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/13-galerias-impacto-cozinha",
+      "destination": "/cozinhas-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/porta-newline",
+      "destination": "/portas-e-chao",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/14-galerias-impacto-pavimento-vin%C3%ADlico",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/almofada-thai",
+      "destination": "/colchoes/almofadas-protetores-e-toppers/almofada-thai",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/165-roupeiro-por-medida-galerias-impacto",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/2-galerias-impacto-c%C3%B3moda",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/147-galerias-impacto-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/6-galerias-impacto-aparador-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/porta-luxdoor",
+      "destination": "/portas-e-chao",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/aparador-odessa",
+      "destination": "/salas-de-jantar/aparadores/aparador-odessa",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cabeceira-elite",
+      "destination": "/quartos/camas/cabeceira-elite",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/140-galerias-impacto-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/base-articulado-somiflex",
+      "destination": "/colchoes/bases-e-estrados/base-articulado-somiflex",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/colch%C3%A3o-vital-articulado",
+      "destination": "/colchoes/colchoes/colchao-vital-articulado",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/almofada-allerban-kids",
+      "destination": "/colchoes/almofadas-protetores-e-toppers/almofada-allerban-kids",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/175-sapateira-por-medida-com-costa-e-banco-estufado-galerias-impacto",
+      "destination": "/entrada-e-arrumacao",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/13-galerias-impacto-escadas-revestidas-pavimento-vin%C3%ADlico",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/87-galerias-impacto-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/156-roupeiro-por-medida-galerias-impacto",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/12-galerias-impacto-prumos-para-escada",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/base-wood-19",
+      "destination": "/colchoes/bases-e-estrados/base-wood-19",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/base-living",
+      "destination": "/colchoes/bases-e-estrados/base-living",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/17-galerias-impacto-cozinha",
+      "destination": "/cozinhas-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sapateira-toronto",
+      "destination": "/entrada-e-arrumacao/sapateiras/sapateira-toronto",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sala-de-jantar-mil%C3%A3o-p%C3%A9-madeira",
+      "destination": "/salas-de-jantar/salas-de-jantar-completas/sala-de-jantar-milao-pe-madeira",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/3-galerias-impacto-cozinha",
+      "destination": "/cozinhas-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/selection-art",
+      "destination": "/colchoes/colchoes/selection-art",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/14-galerias-impacto-cozinha",
+      "destination": "/cozinhas-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/135-galerias-impacto-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cadeir%C3%A3o-trade",
+      "destination": "/sofas/cadeiroes-poltronas-e-pufes/cadeirao-trade",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/colch%C3%A3o-wbx-body",
+      "destination": "/colchoes/colchoes/colchao-wbx-body",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/144-galerias-impacto-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/186-biblioteca-galerias-impacto",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/151-roupeiro-por-medida-galerias-impacto",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sof%C3%A1-luna-canto-3-lug-banqueta",
+      "destination": "/sofas",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sommier-wood-lateral",
+      "destination": "/colchoes/bases-e-estrados/sommier-wood-lateral",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/174-dispenseiro-com-quadro-el%C3%A9trico-no-interior-galerias-impacto",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/161-roupeiro-por-medida-galerias-impacto",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/129-galerias-impacto-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/7-galerias-impacto-cozinha",
+      "destination": "/cozinhas-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/topper-visco-acticarbon",
+      "destination": "/colchoes/almofadas-protetores-e-toppers/topper-visco-acticarbon",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cadeir%C3%A3o-home",
+      "destination": "/sofas/cadeiroes-poltronas-e-pufes/cadeirao-home",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/154-roupeiro-por-medida-galerias-impacto",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/porta-technicdoor",
+      "destination": "/portas-e-chao",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cama-tenda",
+      "destination": "/quartos/camas",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/colch%C3%A3o-eternity-pocket",
+      "destination": "/colchoes/colchoes/colchao-eternity-pocket",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/selection-pocket",
+      "destination": "/colchoes/colchoes/selection-pocket",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cama-casinha-com-gavet%C3%A3o",
+      "destination": "/quartos/camas",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sala-de-jantar-odessa",
+      "destination": "/salas-de-jantar/salas-de-jantar-completas/sala-de-jantar-odessa",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/158-despenseiro-arruma%C3%A7%C3%A3o-v%C3%A3o-de-escada-galerias-impacto",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sala-de-jantar-p%C3%A9-de-metal",
+      "destination": "/salas-de-jantar/salas-de-jantar-completas/sala-de-jantar-pe-de-metal",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/180-roupeiro-por-medida-esconso-galerias-impacto",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/sala-de-estar-odessa",
+      "destination": "/salas-de-estar/salas-de-estar-completas/sala-de-estar-odessa",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/1-galerias-impacto-cozinha-vintage",
+      "destination": "/cozinhas-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/topper-visco",
+      "destination": "/colchoes/almofadas-protetores-e-toppers/topper-visco",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/young-inf",
+      "destination": "/colchoes/colchoes/young-inf",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/07-galerias-impacto-ripado",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/colch%C3%A3o-essential-firm",
+      "destination": "/colchoes/colchoes/colchao-essential-firm",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/170-roupeiro-por-medida-galerias-impacto",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/126-galerias-impacto-roupeiro-por-medida-vitrine-para-vinoteca",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/3-galerias-impacto-base-de-tv",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/184-roupeiro-por-medida-galerias-impacto",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/90-galerias-impacto-porta-interior",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/protetor-tencel-essential",
+      "destination": "/colchoes/almofadas-protetores-e-toppers/protetor-tencel-essential",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/1-galerias-impacto-base-tv",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/149-biblioteca-galerias-impacto",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/colch%C3%A3o-vital-airvex",
+      "destination": "/colchoes/colchoes/colchao-vital-airvex",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/191-galerias-impacto-arm%C3%A1rio-arquivo-e-secret%C3%A1ria-para-escrit%C3%B3rio",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/camiseiro-toronto",
+      "destination": "/entrada-e-arrumacao",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/167-roupeiro-por-medida-galerias-impacto",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/2-galerias-impacto-sapateira",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/topper",
+      "destination": "/colchoes/almofadas-protetores-e-toppers/topper",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/quarto-de-casal-duarte",
+      "destination": "/quartos/quartos-completos/quarto-de-casal-duarte",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/base-laminex",
+      "destination": "/colchoes/bases-e-estrados/base-laminex",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/11-galerias-impacto-cozinha",
+      "destination": "/cozinhas-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/117-galerias-impacto-expositor",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/colch%C3%A3o-mystic-multi",
+      "destination": "/colchoes/colchoes/colchao-mystic-multi",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/16-galerias-impacto-ripado-v%C3%A3o-de-escada",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/colch%C3%A3o-match-orion",
+      "destination": "/colchoes",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/104-galerias-impacto-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/almofada-ecofiber-1",
+      "destination": "/colchoes/almofadas-protetores-e-toppers/almofada-ecofiber",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/189-galerias-impacto-roupeiro-com-secretaria",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/porta-ecodoor",
+      "destination": "/portas-e-chao",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/15-galerias-impacto-porta-exterior",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/18-galerias-impacto-cozinha",
+      "destination": "/cozinhas-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/185-roupeiro-por-medida-com-tv-embutida-galerias-impacto",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/2-galerias-impacto-cozinha",
+      "destination": "/cozinhas-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/91-galerias-impacto-estante-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/1-galerias-impacto-c%C3%B3moda",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cadeir%C3%A3o-vienna",
+      "destination": "/sofas/cadeiroes-poltronas-e-pufes/cadeirao-vienna",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/colch%C3%A3o-orion",
+      "destination": "/colchoes/colchoes/colchao-orion",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cama-toronto",
+      "destination": "/quartos/camas/cama-toronto",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/04-galerias-impacto-ripado",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/1-galerias-impacto-sapateira",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/base-wood",
+      "destination": "/colchoes/bases-e-estrados/base-wood-25",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/121-galerias-impacto-m%C3%B3vel-wc",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/porta-fixo",
+      "destination": "/portas-e-chao",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/96-galerias-impacto-garrafeira-bar-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/133-galerias-impacto-despenseiro-v%C3%A3o-de-escada",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/topper-duo",
+      "destination": "/colchoes/almofadas-protetores-e-toppers/topper-duo",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/cabeceira-deco",
+      "destination": "/quartos/camas/cabeceira-deco",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/25-galerias-impacto-roupeiros-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/142-galerias-impacto-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/colch%C3%A3o-essential-adapt",
+      "destination": "/colchoes/colchoes/colchao-essential-adapt",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/aparador-brise",
+      "destination": "/salas-de-jantar/aparadores/aparador-brise",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/131-galerias-impacto-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/3-galerias-impacto-estante-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/125-galerias-impacto-m%C3%B3vel-bar-vitrine",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/95-galerias-impacto-roupeiros-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/112-galerias-impacto-estante",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/12-galerias-impacto-cozinhas",
+      "destination": "/cozinhas-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/colch%C3%A3o-levity-airvex",
+      "destination": "/colchoes/colchoes/colchao-levity-airvex",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/187-roupeiro-por-medida-galerias-impacto",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/2-galerias-impacto-base-de-tv",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/selection-multiel%C3%A1stic",
+      "destination": "/colchoes/colchoes/selection-multielastic",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/93-galerias-impacto-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/190-galerias-impacto-arm%C3%A1rio-em-v%C3%A3o-de-escada-com-estante-e-ilumina%C3%A7%C3%A3o",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/mesa-de-cabeceira-toronto",
+      "destination": "/quartos/mesas-de-cabeceira/mesa-de-cabeceira-toronto",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/27-galerias-impacto-roupeiro-por-medida",
+      "destination": "/roupeiros-por-medida",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-page/protetor-tencel-kids",
+      "destination": "/colchoes/almofadas-protetores-e-toppers/protetor-tencel-kids",
       "statusCode": 301
     }
   ],

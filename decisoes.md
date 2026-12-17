@@ -5,6 +5,14 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-084 · 2026-12-17 · 301 das páginas de produto e de 6 páginas do site antigo (completa a lista de memory.md)
+**Proposta da LT, ao preparar o lançamento (P-43):** o sitemap do site atual (Wix) tem 673 páginas de produto (`/product-page/…`) e 6 páginas que não estavam na lista dos 301; todas davam 404 no site novo e perdiam-se no Google.
+- **6 páginas:** roupeiros personalizados e standarizados → Roupeiros por medida; cabeceiras → Camas; camas articuladas e bases para camas → Bases e estrados; artigos de descanso → Colchões.
+- **673 produtos**, gerados por `scripts/redirecionar-produtos.mjs` (cópia do sitemap em `design/site-atual/produtos-sitemap.xml`): 291 vão para o mesmo produto no site novo (pelo nome, também com as palavras por outra ordem ou a referência do fornecedor); 376 vão para a categoria certa pelas palavras do nome (roupeiro, cozinha, porta, sofá, cadeira…); 6 sem pista vão para a pesquisa do site com o nome (ex.: "Viena Faia", que existe em quarto, sala e entrada).
+- Os produtos que a loja tinha no Wix e não passaram para o site novo (D-022, D-030) não ganham página: o 301 leva à categoria, onde há produtos parecidos e "Pedir orçamento".
+
+---
+
 ### D-083 · 2026-12-17 · Página 404 com foto de sala sob véu azul-noite (altera D-081)
 **Decisão do Celso:** o fundo de grelha e brilho "não tem nada a ver com a marca das galerias"; escolheu "Foto com véu".
 - Sai a grelha fina e o brilho quente da D-081. Entra uma foto de ambiente real (`inspiracao/sala-estar-milao.jpg`) a ocupar o ecrã todo, sob um véu azul-noite a 88%, como no bloco de pedido de orçamento (D-076).
