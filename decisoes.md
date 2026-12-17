@@ -5,6 +5,14 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-083 · 2026-12-17 · Página 404 com foto de sala sob véu azul-noite (altera D-081)
+**Decisão do Celso:** o fundo de grelha e brilho "não tem nada a ver com a marca das galerias"; escolheu "Foto com véu".
+- Sai a grelha fina e o brilho quente da D-081. Entra uma foto de ambiente real (`inspiracao/sala-estar-milao.jpg`) a ocupar o ecrã todo, sob um véu azul-noite a 88%, como no bloco de pedido de orçamento (D-076).
+- O cartão "Talvez procure" ganha um fundo azul-noite mais firme com desfoque, para a foto não competir com as ligações.
+- O resto da D-081 mantém-se (textos, pesquisa, botões, grupos de ligações, resposta 404).
+
+---
+
 ### D-082 · 2026-12-17 · Respostas do Celso a pendentes da loja (P-05, P-11, P-13, P-26, P-32, P-34, P-46)
 **Decisão do Celso** (ao preparar a mensagem para a Ana):
 - **Domínio (P-05):** o Celso trata diretamente com as Páginas Amarelas; sai da lista da Ana.

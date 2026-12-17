@@ -2,9 +2,11 @@
 // Página não encontrada — esboço 48 aprovado (D-081, substitui o esquema do esboço 26/D-043).
 // Título e frase: D-043. "Talvez procure" e "Voltar ao início": propostas aprovadas no esboço 48.
 // A Vercel serve o 404.html com o código 404 em qualquer endereço que não exista (o endereço não muda).
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import CampoPesquisa from '../components/CampoPesquisa.astro';
 import Icone from '../components/Icone.astro';
+import foto from '../assets/inspiracao/sala-estar-milao.jpg';
 import { aLoja, categorias, porMedida, rodape, urlCategoria, type Link } from '../data/navegacao';
 
 const porHref = (lista: Link[], href: string) => lista.find((l) => l.href === href)!;
@@ -25,6 +27,7 @@ const grupos: { titulo: string; links: Link[] }[] = [
 
 <Base title="Página não encontrada - Galerias Impacto - Seixal" description="A página que procura não existe ou mudou de endereço." noindex>
   <main class="p404">
+    <Image src={foto} alt="" widths={[640, 1024, 1440, 2000]} sizes="100vw" decoding="async" class="p404__foto" />
     <div class="contentor p404__grelha">
       <div class="p404__texto">
         <div class="p404__numero" aria-hidden="true">404</div>
@@ -63,40 +66,34 @@ const grupos: { titulo: string; links: Link[] }[] = [
 </Base>
 
 <style>
-  /* Azul-noite com grelha fina e um brilho quente no canto (esboço 48); nada se mexe. */
+  /* Foto real de ambiente com a camada azul-noite (como em "Solicite o seu orçamento", D-076; D-083). */
   .p404 {
     position: relative;
+    isolation: isolate;
     overflow: hidden;
     padding-block: var(--espaco-8);
     background: var(--noite);
     color: var(--sobre-noite);
   }
 
+  .p404 :global(.p404__foto) {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
   .p404::before {
     content: '';
     position: absolute;
     inset: 0;
-    pointer-events: none;
-    background-image:
-      linear-gradient(color-mix(in srgb, var(--sobre-noite) 5%, transparent) 1px, transparent 1px),
-      linear-gradient(90deg, color-mix(in srgb, var(--sobre-noite) 5%, transparent) 1px, transparent 1px);
-    background-size: 56px 56px;
-  }
-
-  .p404::after {
-    content: '';
-    position: absolute;
-    top: -260px;
-    left: -220px;
-    width: 640px;
-    height: 640px;
-    pointer-events: none;
-    background: radial-gradient(circle, color-mix(in srgb, var(--laranja) 28%, transparent), transparent 65%);
+    z-index: -1;
+    background: color-mix(in srgb, var(--noite) 88%, transparent);
   }
 
   .p404__grelha {
-    position: relative;
-    z-index: 1;
     display: grid;
     gap: var(--espaco-7);
     align-items: center;
@@ -136,8 +133,9 @@ const grupos: { titulo: string; links: Link[] }[] = [
 
   .talvez {
     padding: var(--espaco-5);
-    background: color-mix(in srgb, var(--sobre-noite) 6%, transparent);
+    background: color-mix(in srgb, var(--noite) 82%, transparent);
     border: 1px solid color-mix(in srgb, var(--sobre-noite) 14%, transparent);
+    backdrop-filter: blur(8px);
   }
 
   .talvez__titulo {
