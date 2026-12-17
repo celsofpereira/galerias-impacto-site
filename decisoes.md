@@ -5,6 +5,18 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-087 · 2026-12-17 · Início do painel com números (esboço 50)
+**Decisão do Celso:** "Tudo, como está" no [esboço 50](design/esbocos/50-painel-inicio-metricas.html), depois de pedir um início "menos pobre", com métricas e inspiração no 21st.
+- **O que mostra:** escolha do período (7 dias, 30 dias, 12 meses); os três atalhos de antes; quatro cartões (Visitas ao site, Pedidos pelo site, Cliques para ligar ou WhatsApp, Catálogo completo); "Visitas e pedidos por dia" e "De onde vêm os pedidos"; "Produtos mais vistos"; "Por completar" (com "Ver", que abre a lista de produtos já filtrada) e "Últimas publicações". Sai a fila de números (já estão na barra lateral).
+- **De onde vêm os números** (`api/admin/metricas.js`; cada fonte falha sozinha e o painel mostra o resto):
+  - catálogo e "Por completar": do próprio conteúdo; "Últimas publicações": commits "Painel: …" no GitHub;
+  - pedidos: o fluxo n8n dos pedidos grava na tabela "Galerias Impacto - Pedidos do site (contagens)" só o dia, a origem, o formulário e a marca de spam (sem dados pessoais); o fluxo "[Site Galerias Impacto] Métricas do painel" devolve-os ao painel com o mesmo token dos formulários (variável `WEBHOOK_METRICAS`). Os possíveis spam não contam. Começa a contar quando o fluxo dos pedidos for publicado;
+  - visitas, cliques e páginas mais vistas: Plausible Stats API v2 (`PLAUSIBLE_API_KEY`), só depois do lançamento; até lá aparece "As visitas aparecem aqui depois do lançamento."
+- **Ajuste ao esboço:** visitas e pedidos ficam em duas faixas na mesma caixa, com o mesmo eixo de datas, em vez da linha e das barras sobrepostas: têm ordens de grandeza muito diferentes e um gráfico com duas escalas engana.
+- **Textos pequenos novos** (estados sem dados): "Depois do lançamento.", "Ainda sem dados.", "Não foi possível ler agora.", "Nenhum pedido neste período.", "Ainda sem visitas neste período.", "Ainda nada publicado pelo painel.", "Está tudo completo.", e os filtros "Sem características" e "Só com uma foto" na lista de produtos.
+
+---
+
 ### D-086 · 2026-12-17 · Email de confirmação para quem faz um pedido no site (esboço 49, completa D-054 e D-055)
 **Decisão do Celso:** "Aprovo tudo" no [esboço 49](design/esbocos/49-email-confirmacao.html). Quem pede pelo site (os quatro formulários) recebe um email automático, curto e sempre igual.
 - **Textos novos aprovados:** assunto "Recebemos o seu pedido · Galerias Impacto"; "Olá [primeiro nome],"; "Se preferir, ligue-nos:"; rodapé "Recebeu este email porque fez um pedido em galeriasimpacto.com. Se não foi o próprio, pode ignorá-lo. Para nos responder, basta responder a este email." O resto vem da página "Pedido enviado" (D-024) e dos dados da loja.

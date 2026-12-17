@@ -70,6 +70,22 @@ interface Catalogo {
   tiposProjeto: { id: string; nome: string }[];
   paginas: Ligacao[];
   temas: Record<string, string>;
+  medida: Ligacao[];
+}
+interface Serie {
+  serie: number[];
+  total: number;
+  anterior: number;
+}
+interface Metricas {
+  periodo: Periodo;
+  rotulos: string[];
+  mensal: boolean;
+  publicacoes: { resumo: string; data: string }[];
+  pedidos: (Serie & { origens: { origem: string; n: number }[] }) | null;
+  pedidosErro: boolean;
+  visitas: { visitas: Serie; cliques: Serie; paginas: { caminho: string; visitantes: number }[] } | null;
+  visitasErro: boolean;
 }
 
 const catalogo: Catalogo = JSON.parse(document.getElementById('catalogo')!.textContent!);
@@ -89,8 +105,12 @@ let secao: Vista = 'inicio';
 /** Produtos e artigos mexidos desde a última publicação (etiqueta "Alterado" nas listas). */
 let produtosAlterados = new Set<Produto>();
 let artigosAlterados = new Set<Artigo>();
-/** Data da última alteração ao conteúdo no GitHub (ecrã Início). */
-let ultimaAtualizacao: string | null = null;
+/** Ecrã Início: período escolhido e números já lidos de /api/admin/metricas (por período). */
+type Periodo = 7 | 30 | 365;
+let periodo: Periodo = 30;
+let metricas = new Map<Periodo, Metricas | 'erro'>();
+/** Filtro da lista de produtos vindo de "Por completar" no Início. */
+let filtroFalta: '' | 'caracteristicas' | 'fotos' = '';
 let filtroCategoria = '';
 let pesquisa = '';
 let selecionado: Produto | null = null;
@@ -175,7 +195,7 @@ async function api<T>(caminho: string, corpo?: unknown): Promise<{ ok: boolean; 
 
 /** `silencioso`: na abertura da página, sem sessão fica simplesmente o ecrã de entrada. */
 async function carregar(silencioso = false) {
-  const r = await api<{ email: string; repo: string; versao: string; atualizado: string | null; dados: Dados; fotos: typeof fotosRepo }>('conteudo');
+  const r = await api<{ email: string; repo: string; versao: string; dados: Dados; fotos: typeof fotosRepo }>('conteudo');
   if (r.estado === 401) return silencioso ? undefined : mostrarEntrar();
   if (!r.ok) return aviso(r.dados.erro ?? 'Erro ao carregar.', 'erro');
   repo = r.dados.repo;
@@ -190,7 +210,7 @@ async function carregar(silencioso = false) {
   artigoSel = null;
   produtosAlterados = new Set();
   artigosAlterados = new Set();
-  ultimaAtualizacao = r.dados.atualizado;
+  metricas = new Map();
   $('[data-email]').textContent = r.dados.email;
   $('[data-entrada]').hidden = true;
   $('[data-app]').hidden = false;
@@ -205,6 +225,7 @@ function mostrarEntrar() {
 /** Muda de ecrã e volta ao topo da página. */
 function ir(v: Vista) {
   secao = v;
+  if (v !== 'produtos') filtroFalta = '';
   ecraSenha = false;
   aviso('');
   desenhar();
@@ -361,6 +382,12 @@ function slugUnico(base: string, proprio: Produto) {
 }
 
 const fotosDe = (p: Produto) => (p.foto ? [p.foto, ...(p.galeria ?? [])] : []);
+/** O que falta aos produtos (Início › Por completar e o filtro da lista). */
+const falta = {
+  caracteristicas: { rotulo: 'Sem características', teste: (p: Produto) => !p.caracteristicas?.length },
+  fotos: { rotulo: 'Só com uma foto', teste: (p: Produto) => fotosDe(p).length <= 1 },
+};
+const eExemplo = (a: Artigo) => /exemplo/.test(a.slug);
 function definirFotos(p: Produto, fotos: string[]) {
   p.foto = fotos[0] ?? '';
   if (fotos.length > 1) p.galeria = fotos.slice(1);
@@ -370,7 +397,10 @@ function definirFotos(p: Produto, fotos: string[]) {
 function desenharProdutos() {
   if (selecionado) return desenharEditorProduto(selecionado);
   const lista = dados.produtos.filter(
-    (p) => (!filtroCategoria || p.categoria === filtroCategoria) && (!pesquisa || p.nome.toLowerCase().includes(pesquisa.toLowerCase())),
+    (p) =>
+      (!filtroCategoria || p.categoria === filtroCategoria) &&
+      (!pesquisa || p.nome.toLowerCase().includes(pesquisa.toLowerCase())) &&
+      (!filtroFalta || falta[filtroFalta].teste(p)),
   );
   const filtro = (slug: string, rotulo: string, n: number) =>
     `<button type="button" class="adm-filtro" data-cat="${slug}" aria-pressed="${filtroCategoria === slug}">${esc(rotulo)} (${n})</button>`;
@@ -383,6 +413,7 @@ function desenharProdutos() {
     <div class="adm-filtros">
       ${filtro('', 'Todos', dados.produtos.length)}
       ${catalogo.categorias.map((c) => filtro(c.slug, c.rotulo, dados.produtos.filter((p) => p.categoria === c.slug).length)).join('')}
+      ${filtroFalta ? `<button type="button" class="adm-filtro" data-tirar-falta aria-pressed="true" aria-label="Tirar o filtro ${esc(falta[filtroFalta].rotulo)}">${esc(falta[filtroFalta].rotulo)} ✕</button>` : ''}
       <input type="search" class="adm-procura" data-pesquisa placeholder="Procurar pelo nome" value="${esc(pesquisa)}" aria-label="Procurar pelo nome" />
     </div>
     <ul class="adm-linhas">
@@ -500,6 +531,8 @@ function ligarProdutos() {
       nova.setSelectionRange(nova.value.length, nova.value.length);
     };
     vista.querySelector<HTMLButtonElement>('[data-novo-produto]')!.onclick = novoProduto;
+    const tirarFalta = vista.querySelector<HTMLButtonElement>('[data-tirar-falta]');
+    if (tirarFalta) tirarFalta.onclick = () => ((filtroFalta = ''), desenhar());
     vista.querySelectorAll<HTMLButtonElement>('[data-produto]').forEach((b) => {
       b.onclick = () => {
         selecionado = dados.produtos[Number(b.dataset.produto)];
@@ -1387,30 +1420,241 @@ function ligarArtigos() {
 
 // ---------- Geral ----------
 
+// ---------- Início (esboço 50, D-087) ----------
+
+const MESES = ['jan.', 'fev.', 'mar.', 'abr.', 'mai.', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'];
+const NOME_PERIODO: Record<Periodo, string> = { 7: '7 dias', 30: '30 dias', 365: '12 meses' };
+const num = (n: number) => n.toLocaleString('pt-PT');
+
+/** "17 dez." para um dia, "dez." para um mês (AAAA-MM). */
+function rotuloData(r: string) {
+  const [, m, d] = r.split('-');
+  return d ? `${Number(d)} ${MESES[Number(m) - 1]}` : `${MESES[Number(m) - 1]} ${r.slice(2, 4)}`;
+}
+
+function quando(iso: string) {
+  const d = new Date(iso);
+  const hoje = new Date();
+  const dias = Math.round((new Date(hoje.toDateString()).getTime() - new Date(d.toDateString()).getTime()) / 864e5);
+  if (dias <= 0) return 'hoje';
+  if (dias === 1) return 'ontem';
+  if (dias < 7) return `há ${dias} dias`;
+  return `${d.getDate()} ${MESES[d.getMonth()]}`;
+}
+
+/** Linha pequena de tendência dos cartões. */
+function tendencia(serie: number[], cor: string) {
+  if (serie.length < 2) return '';
+  const max = Math.max(...serie, 1);
+  const pts = serie.map((v, i) => `${((i / (serie.length - 1)) * 96).toFixed(1)},${(29 - (v / max) * 26).toFixed(1)}`).join(' ');
+  return `<svg class="adm-kpi__linha" viewBox="0 0 96 32" aria-hidden="true"><polyline fill="none" stroke="var(${cor})" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${pts}"/></svg>`;
+}
+
+/** Etiqueta de variação face ao período anterior: em percentagem ou em número de pedidos. */
+function variacao(s: Serie, emNumero = false) {
+  const face = `face aos ${NOME_PERIODO[periodo]} anteriores`;
+  if (!s.anterior && !s.total) return '';
+  if (emNumero) {
+    const d = s.total - s.anterior;
+    if (!d) return `<span class="adm-var">Igual aos ${NOME_PERIODO[periodo]} anteriores</span>`;
+    return `<span class="adm-var adm-var--${d > 0 ? 'sobe' : 'desce'}" title="${face}">${d > 0 ? '↗' : '↘'} ${num(Math.abs(d))} a ${d > 0 ? 'mais' : 'menos'}</span>`;
+  }
+  if (!s.anterior) return '';
+  const p = Math.round(((s.total - s.anterior) / s.anterior) * 100);
+  if (!p) return `<span class="adm-var">Igual aos ${NOME_PERIODO[periodo]} anteriores</span>`;
+  return `<span class="adm-var adm-var--${p > 0 ? 'sobe' : 'desce'}">${p > 0 ? '↗' : '↘'} ${Math.abs(p)}% ${face}</span>`;
+}
+
+/**
+ * Uma faixa do gráfico "Visitas e pedidos": área (visitas) ou barras (pedidos), com a sua própria escala.
+ * Duas faixas com o mesmo eixo de datas em vez de dois eixos no mesmo gráfico.
+ */
+function faixa(m: Metricas, serie: number[], tipo: 'area' | 'barras', nome: string) {
+  const L = 600;
+  const A = 90;
+  const n = serie.length;
+  const max = Math.max(...serie, 1);
+  const passo = L / n;
+  const y = (v: number) => A - 4 - (v / max) * (A - 14);
+  const x = (i: number) => passo * i + passo / 2;
+  const dicas = serie
+    .map((v, i) => `<rect x="${(passo * i).toFixed(1)}" y="0" width="${passo.toFixed(1)}" height="${A}" fill="transparent"><title>${rotuloData(m.rotulos[i])}: ${num(v)} ${nome.toLowerCase()}</title></rect>`)
+    .join('');
+  let marcas = '';
+  if (tipo === 'area') {
+    const pts = serie.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`);
+    marcas = `<path d="M${pts[0]} L${pts.join(' L')} L${x(n - 1).toFixed(1)},${A - 4} L${x(0).toFixed(1)},${A - 4} Z" fill="var(--indigo-suave)"/>
+      <polyline fill="none" stroke="var(--indigo)" stroke-width="2" stroke-linejoin="round" points="${pts.join(' ')}"/>`;
+  } else {
+    const lb = Math.max(2, Math.min(16, passo - 2));
+    marcas = serie
+      .map((v, i) => (v ? `<rect x="${(x(i) - lb / 2).toFixed(1)}" y="${y(v).toFixed(1)}" width="${lb.toFixed(1)}" height="${(A - 4 - y(v)).toFixed(1)}" fill="var(--laranja)"/>` : ''))
+      .join('');
+  }
+  const maior = serie.indexOf(max);
+  return `<div class="adm-faixa">
+      <span class="adm-faixa__nome"><i class="adm-faixa__cor adm-faixa__cor--${tipo}"></i>${nome}<small>máximo ${num(serie[maior] ?? 0)}${serie[maior] ? ` (${rotuloData(m.rotulos[maior])})` : ''}</small></span>
+      <svg viewBox="0 0 ${L} ${A}" role="img" aria-label="${nome}: ${num(serie.reduce((a, b) => a + b, 0))} nos últimos ${NOME_PERIODO[periodo]}">
+        <line x1="0" y1="${A - 4}" x2="${L}" y2="${A - 4}" stroke="var(--linha-forte)"/>${marcas}${dicas}
+      </svg>
+    </div>`;
+}
+
+/** Nome de uma página do site para "Produtos mais vistos" (só produtos, categorias e páginas por medida). */
+function nomePagina(caminho: string) {
+  const c = caminho.replace(/\/+$/, '');
+  const [cat, sub, slug] = c.split('/').slice(1);
+  const categoria = catalogo.categorias.find((x) => x.slug === cat);
+  if (slug) return dados.produtos.find((p) => p.categoria === cat && p.subcategoria === sub && p.slug === slug)?.nome ?? null;
+  if (sub) {
+    const s = categoria?.subcategorias.find((x) => x.slug === sub);
+    return s ? `${categoria!.rotulo} › ${s.rotulo}` : null;
+  }
+  return categoria?.rotulo ?? catalogo.medida.find((l) => l.href === c)?.rotulo ?? null;
+}
+
+async function lerMetricas(p: Periodo) {
+  const r = await api<Metricas>(`metricas?periodo=${p}`);
+  if (r.estado === 401) return mostrarEntrar();
+  metricas.set(p, r.ok ? r.dados : 'erro');
+  if (secao === 'inicio' && !ecraSenha && periodo === p) desenharInicio();
+}
+
 function desenharInicio() {
   const hora = new Date().getHours();
   const saudacao = hora < 13 ? 'Bom dia' : hora < 20 ? 'Boa tarde' : 'Boa noite';
-  const meses = ['jan.', 'fev.', 'mar.', 'abr.', 'mai.', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'];
-  const d = ultimaAtualizacao ? new Date(ultimaAtualizacao) : null;
-  const ultima = d ? `${d.getDate()} ${meses[d.getMonth()]}` : '';
-  const numero = (s: Secao, n: number, rotulo: string) =>
-    `<button type="button" class="adm-num" data-ir="${s}"><b>${n}</b>${rotulo}</button>`;
+  const lido = metricas.get(periodo);
+  const m = lido && lido !== 'erro' ? lido : null;
+  if (!lido) void lerMetricas(periodo);
+  const aCarregar = !lido;
+  const ultimos = `Últimos ${NOME_PERIODO[periodo]}`;
+
+  const total = dados.produtos.length;
+  const comCaract = dados.produtos.filter((p) => !falta.caracteristicas.teste(p)).length;
+  const pct = total ? Math.round((comCaract / total) * 100) : 0;
+  const completar = [
+    { n: dados.produtos.filter(falta.caracteristicas.teste).length, texto: 'produtos sem características', ver: 'caracteristicas' },
+    { n: dados.produtos.filter(falta.fotos.teste).length, texto: 'produtos só com uma foto', ver: 'fotos' },
+    { n: dados.artigos.filter(eExemplo).length, texto: 'artigos de exemplo a apagar', ver: 'artigos' },
+  ].filter((l) => l.n);
+
+  const semVisitas = '<div class="adm-sem"><b>As visitas aparecem aqui depois do lançamento.</b>Enquanto o site está em testes, não contamos visitas.</div>';
+  const aguardar = '<span class="adm-kpi__num adm-kpi__num--espera">…</span>';
+  const traco = (sub: string) => `<span class="adm-kpi__num">—</span><span class="adm-kpi__sub">${sub}</span>`;
+
+  const kpiVisitas = aCarregar
+    ? aguardar
+    : m?.visitas
+      ? `<span class="adm-kpi__num">${num(m.visitas.visitas.total)}${tendencia(m.visitas.visitas.serie, '--indigo')}</span>${variacao(m.visitas.visitas)}`
+      : traco(m?.visitasErro || lido === 'erro' ? 'Não foi possível ler agora.' : 'Depois do lançamento.');
+  const kpiPedidos = aCarregar
+    ? aguardar
+    : m?.pedidos
+      ? `<span class="adm-kpi__num">${num(m.pedidos.total)}${tendencia(m.pedidos.serie, '--laranja')}</span>${variacao(m.pedidos, true)}`
+      : traco(m?.pedidosErro || lido === 'erro' ? 'Não foi possível ler agora.' : 'Ainda sem dados.');
+  const kpiCliques = aCarregar
+    ? aguardar
+    : m?.visitas
+      ? `<span class="adm-kpi__num">${num(m.visitas.cliques.total)}${tendencia(m.visitas.cliques.serie, '--indigo')}</span>${variacao(m.visitas.cliques)}`
+      : traco(m?.visitasErro || lido === 'erro' ? 'Não foi possível ler agora.' : 'Depois do lançamento.');
+
+  let grafico = '<p class="adm-ajuda">A carregar…</p>';
+  if (m) {
+    const partes = [];
+    if (m.visitas) partes.push(faixa(m, m.visitas.visitas.serie, 'area', 'Visitas'));
+    if (m.pedidos) partes.push(faixa(m, m.pedidos.serie, 'barras', 'Pedidos pelo site'));
+    const n = m.rotulos.length;
+    const eixo = partes.length
+      ? `<div class="adm-eixo"><span>${rotuloData(m.rotulos[0])}</span><span>${rotuloData(m.rotulos[Math.floor((n - 1) / 2)])}</span><span>${rotuloData(m.rotulos[n - 1])}</span></div>`
+      : '';
+    grafico = partes.join('') + eixo + (m.visitas ? '' : semVisitas);
+  } else if (lido === 'erro') grafico = '<p class="adm-ajuda">Não foi possível ler os números agora.</p>';
+
+  const maxOrigem = Math.max(...(m?.pedidos?.origens.map((o) => o.n) ?? [1]), 1);
+  const origens = !m
+    ? '<p class="adm-ajuda">A carregar…</p>'
+    : !m.pedidos
+      ? '<p class="adm-ajuda">Ainda sem dados.</p>'
+      : m.pedidos.origens.length
+        ? `<ul class="adm-lista">${m.pedidos.origens
+            .map((o) => `<li><span>${esc(o.origem)}</span><b>${num(o.n)}</b><span class="adm-lista__barra"><i style="width:${Math.max(2, Math.round((o.n / maxOrigem) * 100))}%"></i></span></li>`)
+            .join('')}</ul>`
+        : '<p class="adm-ajuda">Nenhum pedido neste período.</p>';
+
+  const paginas = (m?.visitas?.paginas ?? [])
+    .map((p) => ({ nome: nomePagina(p.caminho), n: p.visitantes }))
+    .filter((p): p is { nome: string; n: number } => !!p.nome)
+    .slice(0, 5);
+  const maisVistos = !m
+    ? '<p class="adm-ajuda">A carregar…</p>'
+    : !m.visitas
+      ? semVisitas
+      : paginas.length
+        ? `<ul class="adm-lista">${paginas.map((p) => `<li><span>${esc(p.nome)}</span><small>${num(p.n)} ${p.n === 1 ? 'visita' : 'visitas'}</small></li>`).join('')}</ul>`
+        : '<p class="adm-ajuda">Ainda sem visitas neste período.</p>';
+
+  const publicacoes = !m
+    ? '<p class="adm-ajuda">A carregar…</p>'
+    : m.publicacoes.length
+      ? `<ul class="adm-lista">${m.publicacoes.map((p) => `<li><span>${esc(p.resumo)}</span><small>${quando(p.data)}</small></li>`).join('')}</ul>`
+      : '<p class="adm-ajuda">Ainda nada publicado pelo painel.</p>';
+
   $('[data-vista]').innerHTML = `
-    <div class="adm-tit"><h1>${saudacao}</h1><p>O que quer mudar hoje?</p></div>
+    <div class="adm-ola">
+      <div class="adm-tit"><h1>${saudacao}</h1><p>O que quer mudar hoje?</p></div>
+      <div class="adm-periodo" role="group" aria-label="Período dos números">
+        ${([7, 30, 365] as Periodo[]).map((p) => `<button type="button" data-periodo="${p}" aria-pressed="${p === periodo}">${NOME_PERIODO[p]}</button>`).join('')}
+      </div>
+    </div>
     <div class="adm-atalhos">
       <button type="button" class="adm-atalho" data-atalho="produto"><b>+ Juntar um produto</b><span>Nome, categoria, fotos e características.</span></button>
       <button type="button" class="adm-atalho" data-atalho="artigo"><b>+ Escrever um artigo</b><span>Ideias ou uma casa de cliente, para o blog.</span></button>
       <button type="button" class="adm-atalho" data-atalho="horario"><b>Mudar o horário</b><span>Para feriados, férias ou o verão.</span></button>
     </div>
-    <div class="adm-numeros">
-      ${numero('produtos', dados.produtos.length, 'produtos')}
-      ${numero('projetos', dados.projetos.length, 'projetos')}
-      ${numero('testemunhos', dados.testemunhos.length, 'testemunhos')}
-      ${numero('artigos', dados.artigos.length, 'artigos')}
-      ${ultima ? `<div class="adm-num"><b>${esc(ultima)}</b>última publicação</div>` : ''}
+    <div class="adm-kpis" aria-live="polite">
+      <div class="adm-kpi"><span class="adm-kpi__rot">Visitas ao site</span>${kpiVisitas}</div>
+      <div class="adm-kpi"><span class="adm-kpi__rot">Pedidos pelo site</span>${kpiPedidos}</div>
+      <div class="adm-kpi"><span class="adm-kpi__rot">Cliques para ligar ou WhatsApp</span>${kpiCliques}</div>
+      <div class="adm-kpi adm-kpi--escuro"><span class="adm-kpi__rot">Catálogo completo</span>
+        <span class="adm-kpi__num">${pct}%</span>
+        <span class="adm-progresso" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Catálogo completo"><i style="width:${pct}%"></i></span>
+        <span class="adm-kpi__sub">${num(comCaract)} de ${num(total)} produtos com características</span></div>
+    </div>
+    <div class="adm-dupla">
+      <section class="adm-cartao"><h2>Visitas e pedidos por ${m?.mensal ? 'mês' : 'dia'}</h2><p class="adm-ajuda">${ultimos}</p>${grafico}</section>
+      <section class="adm-cartao"><h2>De onde vêm os pedidos</h2><p class="adm-ajuda">${ultimos}</p>${origens}</section>
+    </div>
+    <div class="adm-dupla">
+      <section class="adm-cartao"><h2>Produtos mais vistos</h2><p class="adm-ajuda">Para saber o que interessa a quem visita o site</p>${maisVistos}</section>
+      <section class="adm-cartao">
+        <h2>Por completar</h2>
+        ${completar.length
+          ? `<ul class="adm-lista adm-completar">${completar.map((l) => `<li><span class="adm-completar__n">${num(l.n)}</span><span>${l.texto}</span><button type="button" class="adm-ligacao" data-ver="${l.ver}">Ver</button></li>`).join('')}</ul>`
+          : '<p class="adm-ajuda">Está tudo completo.</p>'}
+        <h2 class="adm-h2-seg">Últimas publicações</h2>
+        ${publicacoes}
+      </section>
     </div>`;
+
   const vista = $('[data-vista]');
-  vista.querySelectorAll<HTMLButtonElement>('[data-ir]').forEach((b) => (b.onclick = () => ir(b.dataset.ir as Secao)));
+  vista.querySelectorAll<HTMLButtonElement>('[data-periodo]').forEach((b) => {
+    b.onclick = () => {
+      periodo = Number(b.dataset.periodo) as Periodo;
+      desenharInicio();
+      $<HTMLButtonElement>(`[data-periodo="${periodo}"]`).focus();
+    };
+  });
+  vista.querySelectorAll<HTMLButtonElement>('[data-ver]').forEach((b) => {
+    b.onclick = () => {
+      if (b.dataset.ver === 'artigos') return ((artigoSel = null), ir('artigos'));
+      filtroCategoria = '';
+      pesquisa = '';
+      selecionado = null;
+      ir('produtos');
+      filtroFalta = b.dataset.ver as typeof filtroFalta;
+      desenhar();
+    };
+  });
   vista.querySelectorAll<HTMLButtonElement>('[data-atalho]').forEach((b) => {
     b.onclick = () => {
       if (b.dataset.atalho === 'produto') {
@@ -1538,7 +1782,7 @@ async function publicar() {
   artigosNovos = new Set();
   produtosAlterados = new Set();
   artigosAlterados = new Set();
-  if (!r.dados.semAlteracoes) ultimaAtualizacao = new Date().toISOString();
+  if (!r.dados.semAlteracoes) metricas = new Map();
   atualizarTopo();
   desenhar();
   if (r.dados.semAlteracoes) aviso('Não havia nada para mudar.', 'ok');

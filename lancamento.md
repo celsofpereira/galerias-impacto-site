@@ -27,6 +27,7 @@ Passar o domínio **galeriasimpacto.com** do Wix para o site novo na Vercel. Seg
 
 - [ ] **Tirar o `noindex`** (Claude, P-43): em `vercel.json`, apagar o cabeçalho `X-Robots-Tag` da regra `/(.*)`. A regra `/admin(.*)` fica como está.
 - [ ] **Plausible** (Celso): na Vercel, juntar `PUBLIC_PLAUSIBLE_DOMAIN=galeriasimpacto.com` (Production). É lida no build, por isso só conta a partir da publicação seguinte.
+- [ ] **Números do painel** (Celso, D-087): no Plausible, criar uma chave da Stats API (Settings › API Keys) e juntá-la na Vercel como `PLAUSIBLE_API_KEY` (Production). Sem ela, o Início do painel continua a dizer "As visitas aparecem aqui depois do lançamento."
 - [ ] **Publicar** (Claude, com o "sim" do Celso): fazer o commit e o push das duas mudanças. Confirmar que a Vercel publicou sem erros.
 
 ## 3. Mudar o DNS

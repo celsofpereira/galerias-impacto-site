@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-PT" data-theme="light"><head><meta charset="utf-8"><title>Esboço 50 — Painel: início com métricas</title>
+<link rel="stylesheet" href="esboco.css">
+<style>
+  /* Referências */
+  .refs { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--espaco-4); }
+  .ref { background: var(--superficie); border: 1px solid var(--linha); }
+  .ref img { width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: top; display: block; background: var(--fundo-alt); }
+  .ref div { padding: 12px 14px; font: var(--corpo-sm); }
+  .ref b { display: block; font-weight: 600; margin-bottom: 2px; }
+  .ref a { color: var(--indigo); }
+
+  /* Painel */
+  .painel { display: grid; grid-template-columns: 232px 1fr; background: var(--fundo-alt); border: 1px solid var(--linha); min-height: 900px; }
+  .lado { background: var(--noite); color: var(--sobre-noite); padding: 24px 0; font: 500 15px/1 var(--fonte); }
+  .lado img { height: 40px; margin: 0 24px 6px; display: block; }
+  .lado small { display: block; margin: 0 24px 28px; opacity: .8; font-size: 13px; }
+  .lado span { display: flex; justify-content: space-between; padding: 14px 24px; }
+  .lado span.ativo { background: color-mix(in srgb, var(--sobre-noite) 8%, transparent); box-shadow: inset 3px 0 var(--laranja); }
+  .lado em { font-style: normal; opacity: .6; font-size: 13px; }
+  .area { padding: 0 32px 40px; }
+  .topo { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--linha); margin: 0 -32px 28px; padding-inline: 32px; background: var(--superficie); }
+  .topo .ok { color: var(--sucesso); font: var(--corpo-sm); }
+  .topo .btn-pub { border: 1px solid var(--linha-forte); padding: 10px 18px; border-radius: 6px; font: var(--botao); color: var(--tinta-suave); }
+  .ola { display: flex; justify-content: space-between; align-items: end; margin-bottom: 20px; }
+  .ola h2 { font: var(--titulo-2); margin: 0; }
+  .ola p { margin: 4px 0 0; color: var(--tinta-suave); }
+  .periodo { display: inline-flex; border: 1px solid var(--linha); background: var(--superficie); }
+  .periodo span { padding: 8px 14px; font: var(--corpo-sm); }
+  .periodo span.sel { background: var(--indigo); color: var(--sobre-noite); }
+
+  .acoes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+  .acao { background: var(--superficie); border: 1px solid var(--linha); border-top: 3px solid var(--indigo); padding: 18px 22px; }
+  .acao b { font: 600 17px/1.3 var(--fonte); display: block; margin-bottom: 4px; }
+  .acao span { font: var(--corpo-sm); color: var(--tinta-suave); }
+
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 16px; }
+  .kpi { background: var(--superficie); border: 1px solid var(--linha); padding: 18px 20px; display: grid; gap: 6px; }
+  .kpi .rot { font: var(--corpo-sm); color: var(--tinta-suave); display: flex; justify-content: space-between; }
+  .kpi .num { font: 600 32px/1.1 var(--fonte); display: flex; align-items: end; justify-content: space-between; }
+  .kpi svg { width: 96px; height: 32px; }
+  .var { font: 600 12px/1 var(--fonte); padding: 4px 6px; border-radius: 3px; justify-self: start; }
+  .var.sobe { background: var(--sucesso-suave); color: var(--sucesso); }
+  .var.desce { background: var(--erro-suave); color: var(--erro); }
+  .kpi .sub { font: 12px/1.4 var(--fonte); color: var(--tinta-suave); }
+  .kpi.escuro { background: var(--noite); color: var(--sobre-noite); border-color: var(--noite); }
+  .kpi.escuro .rot, .kpi.escuro .sub { color: color-mix(in srgb, var(--sobre-noite) 75%, transparent); }
+  .barra { height: 8px; background: color-mix(in srgb, var(--sobre-noite) 18%, transparent); }
+  .barra i { display: block; height: 100%; background: var(--laranja); }
+
+  .dupla { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .caixa { background: var(--superficie); border: 1px solid var(--linha); padding: 20px 22px; }
+  .caixa h4 { font: 600 16px/1.3 var(--fonte); margin: 0 0 2px; }
+  .caixa .sub { font: var(--corpo-sm); color: var(--tinta-suave); margin: 0 0 14px; }
+  .legenda { display: flex; gap: 16px; font: 12px/1 var(--fonte); color: var(--tinta-suave); margin-top: 8px; }
+  .legenda i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: -1px; }
+  .lista { list-style: none; margin: 0; padding: 0; font: var(--corpo-sm); }
+  .lista li { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 9px 0; border-bottom: 1px solid var(--linha); }
+  .lista li:last-child { border-bottom: 0; }
+  .lista .b { grid-column: 1 / -1; height: 6px; background: var(--indigo-suave); }
+  .lista .b i { display: block; height: 100%; background: var(--indigo); }
+  .lista small { color: var(--tinta-suave); }
+  .completar li { grid-template-columns: auto 1fr auto; align-items: center; }
+  .completar .n { font: 600 18px/1 var(--fonte); color: var(--laranja-texto); min-width: 44px; }
+  .completar a { color: var(--indigo); font-weight: 600; text-decoration: none; }
+  .vazio { display: grid; place-items: center; text-align: center; gap: 6px; padding: 30px 10px; color: var(--tinta-suave); font: var(--corpo-sm); background: var(--fundo-alt); }
+
+  .fontes { max-width: 980px; display: grid; gap: 8px; font: var(--corpo-sm); padding-left: 18px; margin: 0; }
+</style></head>
+<body>
+<main class="esboco">
+  <header>
+    <h1>Esboço 50 — Painel: início com métricas</h1>
+    <p class="nota">Pedido do Celso: o início do painel "está muito pobre"; juntar métricas, com inspiração no 21st. Em cima, as referências; por baixo, a proposta com números de exemplo, exceto os do catálogo, que são os reais de hoje.</p>
+    <p class="legenda-origens"><span><span class="o a">A</span> já está no painel</span><span><span class="o p">P</span> proposta por aprovar</span></p>
+  </header>
+
+  <section class="bloco">
+    <h3>1 · Referências do 21st</h3>
+    <p class="nota">O que se aproveita de cada uma está na legenda. As cores e as letras são as da marca, não as das referências.</p>
+    <div class="refs">
+      <div class="ref"><img src="https://cdn.21st.dev/uvain/revenue-charts-kpi/default/preview.1790667019181-592211b0-3aa6-4cb6-9c28-cd62c5494a2b.jpg" alt=""><div><b>Charts &amp; KPI Cards</b>Cartões com o número, a variação face ao período anterior e uma linha pequena de tendência. <a href="https://21st.dev/@uvain/components/revenue-charts-kpi">Ver no 21st</a></div></div>
+      <div class="ref"><img src="https://cdn.21st.dev/user_3BiMeRdLstFZP1r0dyBOUUwPmg9/kpi-stat-card/default/preview.1796306856731.webp" alt=""><div><b>KPI Stat Card</b>A variação numa etiqueta verde ou vermelha, fácil de ler de relance. <a href="https://21st.dev/@emiralbayrak038/components/kpi-stat-card">Ver no 21st</a></div></div>
+      <div class="ref"><img src="https://cdn.21st.dev/shadcnstore/app-1/default/preview.1790007039417-1f4477d8-e891-458c-9a9c-2e6f3409d3d2.png" alt=""><div><b>App Dashboard Layout</b>Arrumação: cartões em cima, um gráfico largo e "Atividade recente" ao lado. <a href="https://21st.dev/@shadcnstore/components/app-1">Ver no 21st</a></div></div>
+      <div class="ref"><img src="https://cdn.21st.dev/uilayout.contact/advanced-stats/default/preview.1783677974362.png" alt=""><div><b>Advanced Stats</b>Um cartão escuro com um objetivo e uma barra de progresso (aqui: catálogo completo). <a href="https://21st.dev/@uilayout.contact/components/advanced-stats">Ver no 21st</a></div></div>
+      <div class="ref"><img src="https://assets.21st.dev/cdn-cgi/image/fit=cover,gravity=top,width=1280,height=800,quality=80,format=webp/https://assets.21st.dev/sites-v1/published/06033359788e5e055454df3264e66b89a763bb740d42d5bb58bc10464a3fc8fa/03-section/original.png" alt=""><div><b>Fathom Analytics</b>Lista das páginas mais vistas com o número ao lado: serve para "Produtos mais vistos". <a href="https://21st.dev/community/sites?site=usefathom.com&amp;section=03-section">Ver no 21st</a></div></div>
+    </div>
+  </section>
+
+  <section class="bloco">
+    <h3>2 · Proposta (computador)</h3>
+    <div class="painel">
+      <nav class="lado">
+        <img src="../../public/img/logo-negativo.png" alt="Galerias Impacto"><small>Painel da loja</small>
+        <span class="ativo">⌂ Início</span><span>Produtos <em>385</em></span><span>Projetos realizados <em>87</em></span><span>Testemunhos <em>12</em></span><span>Artigos do blog <em>2</em></span><span>Textos do site</span>
+      </nav>
+      <div class="area">
+        <div class="topo"><span class="ok">✓ Tudo publicado</span><span class="btn-pub">Publicar</span></div>
+
+        <div class="ola">
+          <div><h2>Bom dia <span class="o a">A</span></h2><p>O que quer mudar hoje? <span class="o a">A</span></p></div>
+          <div class="periodo"><span>7 dias</span><span class="sel">30 dias</span><span>12 meses</span> <span class="o p">P</span></div>
+        </div>
+
+        <div class="acoes">
+          <div class="acao"><b>+ Juntar um produto</b><span>Nome, categoria, fotos e características.</span></div>
+          <div class="acao"><b>+ Escrever um artigo</b><span>Ideias ou uma casa de cliente, para o blog.</span></div>
+          <div class="acao"><b>Mudar o horário</b><span>Para feriados, férias ou o verão.</span></div>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi"><span class="rot">Visitas ao site <span class="o p">P</span></span>
+            <span class="num">1 284 <svg viewBox="0 0 96 32"><polyline fill="none" stroke="var(--indigo)" stroke-width="2" points="0,24 12,20 24,22 36,14 48,17 60,10 72,13 84,6 96,8"/></svg></span>
+            <span class="var sobe">↗ 18% face aos 30 dias anteriores</span></div>
+          <div class="kpi"><span class="rot">Pedidos pelo site <span class="o p">P</span></span>
+            <span class="num">23 <svg viewBox="0 0 96 32"><polyline fill="none" stroke="var(--laranja)" stroke-width="2" points="0,26 12,22 24,24 36,18 48,20 60,12 72,16 84,10 96,6"/></svg></span>
+            <span class="var sobe">↗ 4 a mais</span></div>
+          <div class="kpi"><span class="rot">Cliques para ligar ou WhatsApp <span class="o p">P</span></span>
+            <span class="num">41 <svg viewBox="0 0 96 32"><polyline fill="none" stroke="var(--indigo)" stroke-width="2" points="0,10 12,14 24,12 36,18 48,16 60,20 72,18 84,22 96,20"/></svg></span>
+            <span class="var desce">↘ 6% face aos 30 dias anteriores</span></div>
+          <div class="kpi escuro"><span class="rot">Catálogo completo <span class="o p">P</span></span>
+            <span class="num">10%</span>
+            <div class="barra"><i style="width:10%"></i></div>
+            <span class="sub">39 de 385 produtos com características</span></div>
+        </div>
+
+        <div class="dupla">
+          <div class="caixa">
+            <h4>Visitas e pedidos por dia <span class="o p">P</span></h4>
+            <p class="sub">Últimos 30 dias</p>
+            <svg viewBox="0 0 600 180" width="100%" height="180">
+              <g stroke="var(--linha)" stroke-width="1"><line x1="0" y1="20" x2="600" y2="20"/><line x1="0" y1="80" x2="600" y2="80"/><line x1="0" y1="140" x2="600" y2="140"/></g>
+              <path d="M0,120 L40,110 L80,116 L120,90 L160,100 L200,80 L240,96 L280,70 L320,84 L360,60 L400,74 L440,56 L480,66 L520,44 L560,52 L600,40 L600,160 L0,160 Z" fill="color-mix(in srgb, var(--indigo) 12%, transparent)"/>
+              <polyline fill="none" stroke="var(--indigo)" stroke-width="2.5" points="0,120 40,110 80,116 120,90 160,100 200,80 240,96 280,70 320,84 360,60 400,74 440,56 480,66 520,44 560,52 600,40"/>
+              <g fill="var(--laranja)"><rect x="36" y="148" width="8" height="12"/><rect x="116" y="140" width="8" height="20"/><rect x="196" y="152" width="8" height="8"/><rect x="276" y="136" width="8" height="24"/><rect x="356" y="144" width="8" height="16"/><rect x="436" y="132" width="8" height="28"/><rect x="516" y="140" width="8" height="20"/><rect x="576" y="128" width="8" height="32"/></g>
+            </svg>
+            <div class="legenda"><span><i style="background:var(--indigo)"></i>Visitas</span><span><i style="background:var(--laranja)"></i>Pedidos pelo site</span></div>
+          </div>
+          <div class="caixa">
+            <h4>De onde vêm os pedidos <span class="o p">P</span></h4>
+            <p class="sub">Últimos 30 dias</p>
+            <ul class="lista">
+              <li><span>Pedido de orçamento (produtos)</span><b>9</b><span class="b"><i style="width:39%"></i></span></li>
+              <li><span>Roupeiros por medida</span><b>6</b><span class="b"><i style="width:26%"></i></span></li>
+              <li><span>Contactos</span><b>4</b><span class="b"><i style="width:17%"></i></span></li>
+              <li><span>Cozinhas por medida</span><b>3</b><span class="b"><i style="width:13%"></i></span></li>
+              <li><span>Portas e chão</span><b>1</b><span class="b"><i style="width:4%"></i></span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="dupla">
+          <div class="caixa">
+            <h4>Produtos mais vistos <span class="o p">P</span></h4>
+            <p class="sub">Para saber o que interessa a quem visita o site</p>
+            <ul class="lista">
+              <li><span>Roupeiros por medida</span><small>212 visitas</small></li>
+              <li><span>Quarto de Casal Toronto</span><small>96 visitas</small></li>
+              <li><span>Sofá de Canto Bobby</span><small>71 visitas</small></li>
+              <li><span>Colchão Vital Multi</span><small>58 visitas</small></li>
+              <li><span>Sala de Jantar Madrid Nogueira</span><small>44 visitas</small></li>
+            </ul>
+          </div>
+          <div class="caixa">
+            <h4>Por completar <span class="o p">P</span></h4>
+            <p class="sub">Números reais de hoje</p>
+            <ul class="lista completar">
+              <li><span class="n">346</span><span>produtos sem características</span><a href="#">Ver</a></li>
+              <li><span class="n">305</span><span>produtos só com uma foto</span><a href="#">Ver</a></li>
+              <li><span class="n">2</span><span>artigos de exemplo a apagar</span><a href="#">Ver</a></li>
+            </ul>
+            <h4 style="margin-top:18px">Últimas publicações <span class="o p">P</span></h4>
+            <ul class="lista">
+              <li><span>Perguntas frequentes, aviso no topo e Sobre nós</span><small>ontem</small></li>
+              <li><span>Artigos do blog</span><small>ontem</small></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="caixa" style="margin-top:16px">
+          <h4>Antes do lançamento <span class="o p">P</span></h4>
+          <p class="sub">Como ficam os cartões de visitas enquanto o site está em testes</p>
+          <div class="vazio"><b style="color:var(--tinta)">As visitas aparecem aqui depois do lançamento.</b>Enquanto o site está em testes, não contamos visitas.</div>
+        </div>
+      </div>
+    </div>
+    <p class="nota" style="margin-top:12px">No telemóvel, os cartões e as caixas ficam uns por baixo dos outros, pela mesma ordem.</p>
+  </section>
+
+  <section class="bloco">
+    <h3>3 · De onde vem cada número</h3>
+    <ul class="fontes">
+      <li><b>Catálogo completo, Por completar e Últimas publicações:</b> do próprio site (produtos e histórico de publicações no GitHub). Funciona já, sem nada novo.</li>
+      <li><b>Pedidos pelo site e De onde vêm:</b> do n8n. O fluxo dos pedidos passa a guardar numa tabela do n8n só a data, a origem e o formulário (sem nome, email nem telefone), e um fluxo pequeno devolve as contagens ao painel, com um token. Começa a contar no dia em que for ligado.</li>
+      <li><b>Visitas, Cliques para ligar ou WhatsApp e Produtos mais vistos:</b> do Plausible, por uma chave de leitura guardada na Vercel. Só depois do lançamento, quando o Plausible for criado (P-24); até lá, os cartões mostram a mensagem da caixa "Antes do lançamento".</li>
+      <li>Os gráficos são desenhados pelo próprio painel (sem bibliotecas novas), com as cores da marca: índigo para visitas, laranja para pedidos.</li>
+    </ul>
+  </section>
+</main>
+</body></html>
