@@ -125,7 +125,8 @@ const vantagens = [
     display: grid;
     gap: var(--espaco-4);
     margin: var(--espaco-6) 0;
-    padding: 0;
+    /* Círculos e textos alinhados com os do bloco do telefone (margem interior + contorno de 1 px) */
+    padding: 0 0 0 calc(var(--espaco-5) + 1px);
     list-style: none;
   }
 
@@ -154,7 +155,7 @@ const vantagens = [
   .pedido__ligar {
     display: flex;
     align-items: center;
-    gap: var(--espaco-4);
+    gap: var(--espaco-3);
     padding: var(--espaco-4) var(--espaco-5);
     color: inherit;
     text-decoration: none;
@@ -384,6 +385,7 @@ const vantagens = [
   }
 
   .form__nota :global(.icone) {
+    display: inline-block;
     margin-right: var(--espaco-2);
     vertical-align: -3px;
     color: var(--sucesso);
