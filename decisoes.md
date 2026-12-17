@@ -5,6 +5,15 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-081 · 2026-12-17 · Página 404 mais completa (esboço 48, altera D-043)
+**Decisão do Celso:** "algo mais completo", com a 404 da LT Marketing Digital como referência; "Aprovo tudo" no [esboço 48](design/esbocos/48-pagina-404.html).
+- Ecrã azul-noite com grelha fina e brilho quente no canto; "404" grande só em contorno laranja (decorativo, escondido dos leitores de ecrã).
+- À esquerda: título e frase da D-043, campo de pesquisa, "Pedir orçamento" (laranja) e "Voltar ao início" (proposta aprovada, substitui "Contactos").
+- À direita, cartão "Talvez procure" (proposta aprovada) com as ligações de `navegacao.ts` em três grupos: Produtos (6 divisões), Por medida (3) e A loja (Inspiração, Projetos, Perguntas frequentes, Contactos e horário). Sai a faixa "Descobrir por divisão".
+- O endereço continua igual e a resposta continua a ser 404 (sem reencaminhar para /404), para o Google tirar a página dos resultados.
+
+---
+
 ### D-080 · 2026-12-17 · Blog redesenhado: filtros, destaque, casas em mosaico e artigo com coluna lateral (esboço 47, altera D-061)
 **Decisão do Celso:** "Aprovo tudo" no [esboço 47](design/esbocos/47-blog-novo.html), feito a partir das referências do 21st.dev reunidas no [esboço 46](design/esbocos/46-referencias-blog.html). Textos novos aprovados: "Todos", "N min de leitura" e "Neste artigo".
 - **Lista (/blog):** botões de filtro "Todos / Ideias / Casas de clientes" (só aparecem quando a página tem os dois tipos); artigo em destaque num cartão com moldura e sombra; as casas de clientes passam a mosaico com o título sobre a foto; cartões com tempo de leitura sobre a foto, etiqueta do tema, data com ícone e "Ler artigo".

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-PT" data-theme="light"><head><meta charset="utf-8"><title>Esboço 48 — Página não encontrada (404) mais completa</title>
+<link rel="stylesheet" href="esboco.css">
+<style>
+  .ico { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+  /* Ecrã inteiro azul-noite, com grelha fina e um brilho quente no canto (como a referência) */
+  .p404 { position: relative; overflow: hidden; background: var(--noite); color: var(--sobre-noite); padding: var(--espaco-8) 0; }
+  .p404::before { content: ''; position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(color-mix(in srgb, var(--sobre-noite) 5%, transparent) 1px, transparent 1px),
+                      linear-gradient(90deg, color-mix(in srgb, var(--sobre-noite) 5%, transparent) 1px, transparent 1px);
+    background-size: 56px 56px; }
+  .p404::after { content: ''; position: absolute; width: 640px; height: 640px; left: -220px; top: -260px; pointer-events: none;
+    background: radial-gradient(circle, color-mix(in srgb, var(--laranja) 28%, transparent), transparent 65%); }
+  .p404 .contentor { position: relative; z-index: 1; display: grid; grid-template-columns: 1.15fr 1fr; gap: var(--espaco-8); align-items: center; }
+
+  .numero { font: 700 168px/0.9 var(--fonte); letter-spacing: -0.04em; color: transparent;
+    -webkit-text-stroke: 2px color-mix(in srgb, var(--laranja) 70%, transparent); margin-bottom: var(--espaco-4); user-select: none; }
+  .p404 h2 { font: var(--titulo-1); margin: 0 0 var(--espaco-3); }
+  .p404 .frase { font: var(--corpo-lg); opacity: .9; max-width: 560px; margin: 0 0 var(--espaco-5); }
+
+  .pesq { display: flex; max-width: 560px; background: var(--superficie); padding: 4px; margin-bottom: var(--espaco-5); }
+  .pesq input { flex: 1; border: 0; font: var(--corpo); padding: 0 var(--espaco-3); color: var(--tinta); min-width: 0; }
+  .pesq button { display: inline-flex; gap: 8px; align-items: center; font: var(--botao); padding: 14px 20px; border: 0; background: var(--indigo); color: var(--sobre-indigo, var(--sobre-noite)); border-radius: var(--raio-botao, 6px); }
+  .botoes .btn { border-radius: var(--raio-botao, 6px); gap: 10px; text-decoration: none; }
+
+  /* Cartão "Talvez procure" */
+  .talvez { background: color-mix(in srgb, var(--sobre-noite) 6%, transparent); border: 1px solid color-mix(in srgb, var(--sobre-noite) 14%, transparent); padding: var(--espaco-5); backdrop-filter: blur(6px); }
+  .talvez .sob { font: var(--sobretitulo-frase); color: var(--laranja); margin: 0 0 var(--espaco-3); }
+  .talvez h4 { font: 600 13px/1 var(--fonte); color: color-mix(in srgb, var(--sobre-noite) 65%, transparent); margin: var(--espaco-4) 0 4px; }
+  .talvez h4:first-of-type { margin-top: 0; }
+  .talvez ul { list-style: none; margin: 0; padding: 0; }
+  .talvez li a { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; color: var(--sobre-noite); text-decoration: none; font: var(--corpo); border-bottom: 1px solid color-mix(in srgb, var(--sobre-noite) 12%, transparent); transition: padding 200ms var(--easing), color 200ms var(--easing); }
+  .talvez li a .ico { color: var(--laranja); }
+  .talvez li a:hover { padding-left: 6px; color: var(--laranja); }
+  .dupla { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--espaco-5); }
+
+  /* Telemóvel */
+  .movel { width: 390px; margin: 0 auto; }
+  .movel .p404 { padding: var(--espaco-6) 0; }
+  .movel .p404 .contentor { grid-template-columns: 1fr; gap: var(--espaco-6); padding: 0 var(--espaco-4); }
+  .movel .numero { font-size: 104px; }
+  .movel .botoes .btn { width: 100%; }
+  .movel .dupla { grid-template-columns: 1fr; }
+</style></head>
+<body>
+<main class="doc">
+  <header>
+    <h1>Esboço 48 — Página não encontrada (404) mais completa</h1>
+    <p class="estado">Referência: a 404 da LT Marketing Digital (número grande, texto à esquerda, lista "Talvez procure" à direita), adaptada à marca: azul-noite, um só botão laranja, cantos retos.</p>
+    <p class="legenda-origens"><span><span class="o s">S</span> site atual</span><span><span class="o a">A</span> já aprovado (D-043 ou menus do site)</span><span><span class="o p">P</span> proposta por aprovar</span></p>
+  </header>
+
+  <section class="bloco">
+    <h3>Computador</h3>
+    <p class="nota">O endereço não muda: a página continua a responder com o código 404 (o Google percebe que não existe). Sai a faixa branca "Descobrir por divisão": as divisões passam para o cartão da direita.</p>
+    <div class="quadro">
+      <section class="p404">
+        <div class="contentor">
+          <div>
+            <div class="numero" aria-hidden="true">404</div>
+            <h2>Página não encontrada <span class="o a">A</span></h2>
+            <p class="frase">A página que procura não existe ou mudou de endereço. Procure o que precisa ou comece por uma das nossas divisões. <span class="o a">A</span></p>
+            <form class="pesq" onsubmit="return false"><input placeholder="Procurar móveis…"><button><svg class="ico" viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm5-2 4 4"/></svg>Procurar</button></form>
+            <div class="botoes">
+              <a class="btn btn--laranja" href="#">Pedir orçamento <span aria-hidden="true">→</span></a>
+              <a class="btn btn--claro" href="#">Voltar ao início <span aria-hidden="true">→</span></a>
+            </div>
+            <p class="nota" style="color:inherit;opacity:.7;margin-top:12px">"Pedir orçamento" <span class="o a">A</span> · "Voltar ao início" <span class="o p">P</span> (substitui "Contactos", que passa para a lista)</p>
+          </div>
+
+          <nav class="talvez" aria-label="Talvez procure">
+            <p class="sob">Talvez procure <span class="o p">P</span></p>
+            <div class="dupla">
+              <div>
+                <h4>Produtos <span class="o a">A</span></h4>
+                <ul>
+                  <li><a href="#">Quartos <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+                  <li><a href="#">Colchões <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+                  <li><a href="#">Salas de estar <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+                  <li><a href="#">Salas de jantar <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+                  <li><a href="#">Sofás <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+                  <li><a href="#">Entrada e arrumação <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+                </ul>
+              </div>
+              <div>
+                <h4>Por medida <span class="o a">A</span></h4>
+                <ul>
+                  <li><a href="#">Roupeiros por medida <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+                  <li><a href="#">Cozinhas por medida <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+                  <li><a href="#">Portas e chão <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+                </ul>
+                <h4>A loja <span class="o a">A</span></h4>
+                <ul>
+                  <li><a href="#">Inspiração <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+                  <li><a href="#">Projetos <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+                  <li><a href="#">Perguntas frequentes <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+                  <li><a href="#">Contactos e horário <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+                </ul>
+              </div>
+            </div>
+          </nav>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="bloco">
+    <h3>Telemóvel (390 px)</h3>
+    <p class="nota">Tudo numa coluna: número mais pequeno, botões a toda a largura, a lista por baixo.</p>
+    <div class="quadro movel">
+      <section class="p404">
+        <div class="contentor">
+          <div>
+            <div class="numero" aria-hidden="true">404</div>
+            <h2>Página não encontrada</h2>
+            <p class="frase">A página que procura não existe ou mudou de endereço. Procure o que precisa ou comece por uma das nossas divisões.</p>
+            <form class="pesq" onsubmit="return false"><input placeholder="Procurar móveis…"><button><svg class="ico" viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm5-2 4 4"/></svg></button></form>
+            <div class="botoes">
+              <a class="btn btn--laranja" href="#">Pedir orçamento →</a>
+              <a class="btn btn--claro" href="#">Voltar ao início →</a>
+            </div>
+          </div>
+          <nav class="talvez">
+            <p class="sob">Talvez procure</p>
+            <div class="dupla">
+              <div><h4>Produtos</h4><ul><li><a href="#">Quartos →</a></li><li><a href="#">Colchões →</a></li><li><a href="#">… (6 divisões)</a></li></ul></div>
+              <div><h4>Por medida</h4><ul><li><a href="#">Roupeiros por medida →</a></li><li><a href="#">… (3)</a></li></ul><h4>A loja</h4><ul><li><a href="#">Inspiração →</a></li><li><a href="#">… (4)</a></li></ul></div>
+            </div>
+          </nav>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="bloco">
+    <h3>Notas</h3>
+    <ul class="nota">
+      <li>As ligações vêm de <code>src/data/navegacao.ts</code> (as mesmas do menu e do rodapé); os grupos "Produtos", "Por medida" e "A loja" são os nomes do menu.</li>
+      <li>O "404" é só decoração (contorno laranja, sem texto por cima) e fica escondido dos leitores de ecrã.</li>
+      <li>O brilho e a grelha do fundo não mexem; com <code>prefers-reduced-motion</code> nada muda.</li>
+      <li>Textos novos para aprovar: "Talvez procure" e "Voltar ao início".</li>
+    </ul>
+  </section>
+</main>
+</body></html>

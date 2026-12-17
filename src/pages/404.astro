@@ -1,76 +1,226 @@
 ---
-// Página não encontrada — esboço 26 aprovado (D-043). Título e frase: propostas aprovadas.
-// A Vercel serve o 404.html com o código 404 em qualquer endereço que não exista.
+// Página não encontrada — esboço 48 aprovado (D-081, substitui o esquema do esboço 26/D-043).
+// Título e frase: D-043. "Talvez procure" e "Voltar ao início": propostas aprovadas no esboço 48.
+// A Vercel serve o 404.html com o código 404 em qualquer endereço que não exista (o endereço não muda).
 import Base from '../layouts/Base.astro';
-import HeroiCurto from '../components/HeroiCurto.astro';
 import CampoPesquisa from '../components/CampoPesquisa.astro';
-import { categorias, porMedida, urlCategoria } from '../data/navegacao';
+import Icone from '../components/Icone.astro';
+import { aLoja, categorias, porMedida, rodape, urlCategoria, type Link } from '../data/navegacao';
 
-const divisoes = [...categorias.map((c) => ({ rotulo: c.rotulo, href: urlCategoria(c) })), ...porMedida];
+const porHref = (lista: Link[], href: string) => lista.find((l) => l.href === href)!;
+const grupos: { titulo: string; links: Link[] }[] = [
+  { titulo: 'Produtos', links: categorias.map((c) => ({ rotulo: c.rotulo, href: urlCategoria(c) })) },
+  { titulo: 'Por medida', links: porMedida },
+  {
+    titulo: 'A loja',
+    links: [
+      porHref(rodape.aLoja, '/inspiracao'),
+      porHref(rodape.aLoja, '/projetos'),
+      porHref(aLoja, '/perguntas-frequentes'),
+      porHref(aLoja, '/contactos'),
+    ],
+  },
+];
 ---
 
 <Base title="Página não encontrada - Galerias Impacto - Seixal" description="A página que procura não existe ou mudou de endereço." noindex>
-  <main>
-    <HeroiCurto
-      titulo="Página não encontrada"
-      texto="A página que procura não existe ou mudou de endereço. Procure o que precisa ou comece por uma das nossas divisões."
-    >
-      <CampoPesquisa id="pesquisa-404" />
-    </HeroiCurto>
-
-    <section class="seccao" aria-labelledby="divisoes-titulo">
-      <div class="contentor">
-        <h2 class="titulo" id="divisoes-titulo">Descobrir por divisão</h2>
-        <nav class="divisoes" aria-labelledby="divisoes-titulo">
-          {divisoes.map((d) => <a href={d.href}>{d.rotulo}</a>)}
-        </nav>
-        <div class="botoes">
+  <main class="p404">
+    <div class="contentor p404__grelha">
+      <div class="p404__texto">
+        <div class="p404__numero" aria-hidden="true">404</div>
+        <h1>Página não encontrada</h1>
+        <p class="p404__frase">A página que procura não existe ou mudou de endereço. Procure o que precisa ou comece por uma das nossas divisões.</p>
+        <CampoPesquisa id="pesquisa-404" />
+        <div class="p404__botoes">
           <a class="botao botao--lg botao--primario" href="/orcamento">Pedir orçamento</a>
-          <a class="botao botao--lg botao--contorno" href="/contactos">Contactos</a>
+          <a class="botao botao--lg botao--contorno-claro" href="/">Voltar ao início</a>
         </div>
       </div>
-    </section>
+
+      <nav class="talvez" aria-labelledby="talvez-titulo">
+        <p class="talvez__titulo" id="talvez-titulo">Talvez procure</p>
+        <div class="talvez__grupos">
+          <div>
+            <h2>{grupos[0].titulo}</h2>
+            <ul role="list">
+              {grupos[0].links.map((l) => <li><a href={l.href}>{l.rotulo}<Icone nome="seta-direita" tamanho={18} /></a></li>)}
+            </ul>
+          </div>
+          <div>
+            {grupos.slice(1).map((g) => (
+              <>
+                <h2>{g.titulo}</h2>
+                <ul role="list">
+                  {g.links.map((l) => <li><a href={l.href}>{l.rotulo}<Icone nome="seta-direita" tamanho={18} /></a></li>)}
+                </ul>
+              </>
+            ))}
+          </div>
+        </div>
+      </nav>
+    </div>
   </main>
 </Base>
 
 <style>
-  .titulo {
-    margin-bottom: var(--espaco-4);
-    font: var(--titulo-3);
+  /* Azul-noite com grelha fina e um brilho quente no canto (esboço 48); nada se mexe. */
+  .p404 {
+    position: relative;
+    overflow: hidden;
+    padding-block: var(--espaco-8);
+    background: var(--noite);
+    color: var(--sobre-noite);
   }
 
-  .divisoes {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--espaco-2);
-    margin-bottom: var(--espaco-6);
+  .p404::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--sobre-noite) 5%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--sobre-noite) 5%, transparent) 1px, transparent 1px);
+    background-size: 56px 56px;
   }
 
-  .divisoes a {
-    display: inline-flex;
+  .p404::after {
+    content: '';
+    position: absolute;
+    top: -260px;
+    left: -220px;
+    width: 640px;
+    height: 640px;
+    pointer-events: none;
+    background: radial-gradient(circle, color-mix(in srgb, var(--laranja) 28%, transparent), transparent 65%);
+  }
+
+  .p404__grelha {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: var(--espaco-7);
     align-items: center;
-    min-height: 48px;
-    padding: 0 var(--espaco-4);
-    font: var(--botao);
-    font-size: 16px;
-    color: var(--tinta);
-    text-decoration: none;
-    border: 2px solid var(--linha-forte);
   }
 
-  .divisoes a:hover {
-    border-color: var(--indigo);
+  .p404__grelha > * {
+    min-width: 0;
   }
 
-  .botoes {
+  .p404__numero {
+    margin-bottom: var(--espaco-4);
+    font: 700 clamp(104px, 14vw, 168px) / 0.9 var(--fonte);
+    letter-spacing: -0.04em;
+    color: transparent;
+    -webkit-text-stroke: 2px color-mix(in srgb, var(--laranja) 70%, transparent);
+    user-select: none;
+  }
+
+  h1 {
+    margin-bottom: var(--espaco-3);
+    font: var(--titulo-1);
+  }
+
+  .p404__frase {
+    max-width: 560px;
+    margin-bottom: var(--espaco-5);
+    font: var(--corpo-lg);
+    opacity: 0.9;
+  }
+
+  .p404__botoes {
     display: flex;
     flex-wrap: wrap;
     gap: var(--espaco-3);
+    margin-top: var(--espaco-5);
+  }
+
+  .talvez {
+    padding: var(--espaco-5);
+    background: color-mix(in srgb, var(--sobre-noite) 6%, transparent);
+    border: 1px solid color-mix(in srgb, var(--sobre-noite) 14%, transparent);
+  }
+
+  .talvez__titulo {
+    margin-bottom: var(--espaco-3);
+    font: var(--sobretitulo-frase);
+    color: var(--laranja);
+  }
+
+  .talvez__grupos {
+    display: grid;
+    column-gap: var(--espaco-5);
+  }
+
+  .talvez h2 {
+    margin: var(--espaco-4) 0 var(--espaco-1);
+    font: 600 13px / 1.2 var(--fonte);
+    color: color-mix(in srgb, var(--sobre-noite) 65%, transparent);
+  }
+
+  .talvez__grupos > div:first-child > h2:first-child {
+    margin-top: 0;
+  }
+
+  .talvez ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .talvez a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espaco-3);
+    min-height: 48px;
+    font: var(--corpo);
+    color: var(--sobre-noite);
+    text-decoration: none;
+    border-bottom: 1px solid color-mix(in srgb, var(--sobre-noite) 12%, transparent);
+    transition:
+      padding 200ms var(--easing),
+      color 200ms var(--easing);
+  }
+
+  .talvez a :global(.icone) {
+    color: var(--laranja);
+  }
+
+  .talvez a:hover {
+    padding-left: 6px;
+    color: var(--laranja);
+  }
+
+  @media (min-width: 600px) {
+    .talvez__grupos {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .talvez__grupos > div > h2:first-child {
+      margin-top: 0;
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .p404__grelha {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: var(--espaco-7);
+    }
   }
 
   @media (max-width: 559px) {
-    .botoes .botao {
+    .p404 {
+      padding-block: var(--espaco-6);
+    }
+
+    .p404__botoes .botao {
       width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .talvez a {
+      transition: none;
     }
   }
 </style>

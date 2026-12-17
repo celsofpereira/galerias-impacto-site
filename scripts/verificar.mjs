@@ -62,7 +62,8 @@ const nome = (r) => r.replace(/^\//, '').replace(/[^\w-]+/g, '_') || 'inicio';
 // Cópia de cada página com imagens "eager" e sem animação de entrada, para as capturas mostrarem tudo
 const copias = rotas.map((r) => {
   const [caminho, query] = r.split('?');
-  const html = join('dist', caminho, 'index.html');
+  // Páginas como a 404 saem como dist/404.html em vez de dist/404/index.html
+  const html = [join('dist', caminho, 'index.html'), join('dist', `${caminho}.html`)].find(existsSync) ?? join('dist', caminho, 'index.html');
   if (!existsSync(html)) {
     console.error(`Não existe ${html}: a rota está certa e o build está feito?`);
     parar(1);
