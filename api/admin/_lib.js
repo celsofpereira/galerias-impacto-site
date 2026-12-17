@@ -107,9 +107,9 @@ async function lerMudadas(fresco = false) {
 }
 
 /** Contas em vigor: as da LT, com a palavra-passe mudada no painel quando existir. */
-async function contas() {
+async function contas(fresco = false) {
   const mapa = contasDaLT();
-  const { contas: mudadas } = await lerMudadas();
+  const { contas: mudadas } = await lerMudadas(fresco);
   for (const [email, c] of Object.entries(mudadas)) if (mapa.has(email)) mapa.set(email, c);
   return mapa;
 }
@@ -178,7 +178,7 @@ export async function sessao(req) {
 // ---------- Recuperar a palavra-passe (esboço 37, D-065) ----------
 
 /** Conta em vigor com este email ({ sal, hash }), ou undefined. */
-export const contaDe = async (email) => (await contas()).get(String(email || '').trim().toLowerCase());
+export const contaDe = async (email, fresco = false) => (await contas(fresco)).get(String(email || '').trim().toLowerCase());
 
 const VALIDADE_LIGACAO = 30 * 60; // 30 minutos, em segundos
 // A ligação leva uma marca da palavra-passe atual: depois de a mudar, deixa de funcionar (só serve uma vez).
@@ -200,7 +200,8 @@ export async function lerLigacao(codigo) {
   if (esperada.length !== recebida.length || !crypto.timingSafeEqual(esperada, recebida)) return null;
   if (Number(fim) < Date.now() / 1000) return null;
   const email = Buffer.from(emailB64, 'base64url').toString();
-  const conta = await contaDe(email);
+  // Sem cache: noutro servidor a cache de 30 s ainda teria a palavra-passe antiga e a ligação voltaria a servir.
+  const conta = await contaDe(email, true);
   return conta && marcaLigacao(conta.hash) === marcaRecebida ? email : null;
 }
 
