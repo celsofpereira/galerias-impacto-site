@@ -1,9 +1,11 @@
 ---
 // "Descobrir por divisão" — esboço 03 aprovado (D-015). 8 mosaicos 3:4 (4×2 / 2 colunas no mobile).
+// Esboço 43 (D-074): número de produtos por baixo do nome e "Ver produtos →" que sobe ao passar o rato.
 import { Image } from 'astro:assets';
 import Icone from './Icone.astro';
 import CabecaSeccao from './CabecaSeccao.astro';
 import { categorias, porMedida, urlCategoria } from '../data/navegacao';
+import { produtosDaCategoria } from '../data/produtos';
 import quartos from '../assets/categorias/quartos-2.jpg';
 import colchoes from '../assets/categorias/colchoes.jpg';
 import salasDeEstar from '../assets/categorias/salas-de-estar.jpg';
@@ -25,10 +27,10 @@ const fotos: Record<string, ImageMetadata> = {
 };
 
 const mosaicos = [
-  ...categorias.map((c) => ({ rotulo: c.rotulo, href: urlCategoria(c), foto: fotos[c.slug], medida: false })),
+  ...categorias.map((c) => ({ rotulo: c.rotulo, href: urlCategoria(c), foto: fotos[c.slug], medida: false, total: produtosDaCategoria(c.slug).length })),
   ...porMedida
     .filter((m) => m.href !== '/portas-e-chao')
-    .map((m) => ({ rotulo: m.rotulo, href: m.href, foto: fotos[m.href], medida: true })),
+    .map((m) => ({ rotulo: m.rotulo, href: m.href, foto: fotos[m.href], medida: true, total: 0 })),
 ];
 ---
 
@@ -53,9 +55,13 @@ const mosaicos = [
               decoding="async"
             />
             {m.medida && <span class="mosaico__etiqueta">Por medida</span>}
-            <span class="mosaico__nome">
-              {m.rotulo}
-              <Icone nome="seta-direita" tamanho={20} class="mosaico__seta" />
+            <span class="mosaico__texto">
+              <span class="mosaico__nome">{m.rotulo}</span>
+              {m.total > 0 && <span class="mosaico__info">{m.total} produtos</span>}
+              <span class="mosaico__ver" aria-hidden="true">
+                {m.medida ? 'Ver soluções' : 'Ver produtos'}
+                <Icone nome="seta-direita" tamanho={18} />
+              </span>
             </span>
           </a>
         </li>
@@ -88,37 +94,16 @@ const mosaicos = [
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform var(--duracao-entrada) var(--easing);
+    transition: transform 700ms var(--easing);
   }
 
+  /* Escurece em baixo para o texto se ler; ao passar o rato escurece mais e sobe */
   .mosaico::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(0deg, color-mix(in srgb, var(--noite) 50%, transparent) 0%, transparent 35%);
-  }
-
-  /* Barra laranja que cresce na base ao passar o rato */
-  .mosaico::before {
-    content: '';
-    position: absolute;
-    z-index: 2;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    height: 4px;
-    background: var(--laranja);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform var(--duracao-entrada) var(--easing);
-  }
-
-  .mosaico:hover::before {
-    transform: scaleX(1);
-  }
-
-  .mosaico:hover :global(img) {
-    transform: scale(1.03);
+    background: linear-gradient(0deg, color-mix(in srgb, var(--noite) 78%, transparent) 0%, color-mix(in srgb, var(--noite) 20%, transparent) 45%, transparent 70%);
+    transition: opacity var(--duracao-entrada) var(--easing);
   }
 
   .mosaico__etiqueta {
@@ -134,29 +119,62 @@ const mosaicos = [
     background: var(--laranja);
   }
 
-  .mosaico__nome {
+  .mosaico__texto {
     position: absolute;
     z-index: 1;
     right: var(--espaco-3);
     bottom: var(--espaco-3);
     left: var(--espaco-3);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--espaco-2);
+    display: grid;
+    gap: var(--espaco-1);
+    text-shadow: 0 1px 6px color-mix(in srgb, var(--noite) 50%, transparent);
+    transition: transform var(--duracao-entrada) var(--easing);
+  }
+
+  .mosaico__nome {
     font: var(--titulo-4);
     font-size: 15px;
-    text-shadow: 0 1px 6px color-mix(in srgb, var(--noite) 50%, transparent);
   }
 
-  .mosaico__nome :global(.mosaico__seta) {
+  .mosaico__info {
+    font: var(--legenda);
+    opacity: 0.85;
+  }
+
+  /* "Ver produtos" só com rato (no telemóvel o cartão inteiro já é a ligação) */
+  .mosaico__ver {
     display: none;
-    color: var(--laranja);
-    transition: transform var(--duracao-rapida) var(--easing);
   }
 
-  .mosaico:hover :global(.mosaico__seta) {
-    transform: translateX(var(--espaco-1));
+  @media (hover: hover) and (min-width: 900px) {
+    .mosaico__texto {
+      transform: translateY(calc(var(--espaco-5) + var(--espaco-2)));
+    }
+
+    .mosaico__ver {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--espaco-2);
+      margin-top: var(--espaco-2);
+      font: var(--botao);
+      color: var(--laranja);
+      opacity: 0;
+      transition: opacity var(--duracao-entrada) var(--easing);
+    }
+
+    .mosaico:hover .mosaico__texto,
+    .mosaico:focus-visible .mosaico__texto {
+      transform: none;
+    }
+
+    .mosaico:hover .mosaico__ver,
+    .mosaico:focus-visible .mosaico__ver {
+      opacity: 1;
+    }
+
+    .mosaico:hover :global(img) {
+      transform: scale(1.06);
+    }
   }
 
   @media (min-width: 900px) {
@@ -165,15 +183,14 @@ const mosaicos = [
       gap: var(--espaco-5);
     }
 
-    .mosaico__nome {
+    .mosaico__texto {
       right: var(--espaco-4);
       bottom: var(--espaco-4);
       left: var(--espaco-4);
-      font: var(--titulo-4);
     }
 
-    .mosaico__nome :global(.mosaico__seta) {
-      display: block;
+    .mosaico__nome {
+      font: var(--titulo-4);
     }
   }
 </style>

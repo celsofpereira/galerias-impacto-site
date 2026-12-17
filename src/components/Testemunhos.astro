@@ -1,10 +1,11 @@
 ---
-// Testemunhos — esboço 07 aprovado (D-020); carrossel com os 12 do site atual (D-021).
-// Sem passagem automática: setas, contador e barra de progresso (esboço 07b, opção A), deslizar e teclado.
+// Testemunhos — os 12 do site atual (D-020, D-021), editáveis no painel.
+// Esboço 43 (D-074): três colunas desencontradas no lugar do carrossel; mostram-se 6 e o botão abre os restantes.
 import CabecaSeccao from './CabecaSeccao.astro';
 import Icone from './Icone.astro';
 import { testemunhos } from '../data/testemunhos';
 
+const VISIVEIS = 6;
 const iniciais = (nome: string) =>
   nome
     .split(' ')
@@ -14,74 +15,50 @@ const iniciais = (nome: string) =>
 ---
 
 <section class="seccao testemunhos" aria-labelledby="testemunhos-titulo">
-  <div class="contentor testemunhos__grelha">
+  <div class="contentor">
     <CabecaSeccao id="testemunhos-titulo" sobretitulo="Testemunhos" titulo="O que dizem os nossos clientes" />
 
-    <div class="carrossel" role="region" aria-roledescription="carrossel" aria-label="Testemunhos de clientes" data-carrossel data-entrada>
-      <div class="carrossel__pista" data-pista tabindex="0">
-        {testemunhos.map((t, i) => (
-          <div class="testemunho" role="group" aria-roledescription="testemunho" aria-label={`${i + 1} de ${testemunhos.length}`}>
+    <ul class="lista" id="testemunhos-lista" data-testemunhos>
+      {testemunhos.map((t, i) => (
+        <li class="testemunho" hidden={i >= VISIVEIS} data-entrada style={`--atraso: ${(i % 3) * 80}ms`}>
+          <figure>
             <blockquote class="testemunho__citacao">
               <p>{t.texto}</p>
             </blockquote>
-            <div class="autor">
+            <figcaption class="autor">
               <span class="autor__avatar" aria-hidden="true">{iniciais(t.autor)}</span>
               <span>
                 <strong class="autor__nome">{t.autor}</strong>
                 {t.contexto && <span class="autor__contexto">{t.contexto}</span>}
               </span>
-            </div>
-          </div>
-        ))}
-      </div>
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
 
-      <div class="carrossel__controlos">
-        <button class="carrossel__seta" type="button" aria-label="Testemunho anterior" data-anterior>
-          <Icone nome="seta-esquerda" />
-        </button>
-        <p class="carrossel__contador" aria-live="polite">
-          <span data-numero>01</span> <span class="carrossel__total">/ {String(testemunhos.length).padStart(2, '0')}</span>
-        </p>
-        <div class="carrossel__barra" aria-hidden="true">
-          <span data-progresso style={`width: ${100 / testemunhos.length}%`}></span>
-        </div>
-        <button class="carrossel__seta" type="button" aria-label="Testemunho seguinte" data-seguinte>
-          <Icone nome="seta-direita" />
+    {testemunhos.length > VISIVEIS && (
+      <div class="mais">
+        <button class="botao botao--contorno" type="button" aria-controls="testemunhos-lista" data-mais-testemunhos>
+          Ver mais testemunhos <Icone nome="seta-direita" tamanho={20} />
         </button>
       </div>
-    </div>
+    )}
   </div>
 </section>
 
 <script>
-  document.querySelectorAll<HTMLElement>('[data-carrossel]').forEach((carrossel) => {
-    const pista = carrossel.querySelector<HTMLElement>('[data-pista]')!;
-    const itens = [...pista.children] as HTMLElement[];
-    const numero = carrossel.querySelector<HTMLElement>('[data-numero]')!;
-    const progresso = carrossel.querySelector<HTMLElement>('[data-progresso]')!;
-    let atual = 0;
-
-    const irPara = (i: number) => {
-      atual = (i + itens.length) % itens.length;
-      pista.scrollTo({ left: itens[atual].offsetLeft - pista.offsetLeft, behavior: 'smooth' });
-    };
-
-    // O índice segue o scroll (setas, deslizar no telemóvel, teclado)
-    let espera: number | undefined;
-    pista.addEventListener('scroll', () => {
-      clearTimeout(espera);
-      espera = window.setTimeout(() => {
-        atual = Math.round(pista.scrollLeft / pista.clientWidth);
-        numero.textContent = String(atual + 1).padStart(2, '0');
-        progresso.style.width = `${((atual + 1) / itens.length) * 100}%`;
-      }, 80);
-    });
-
-    carrossel.querySelector('[data-anterior]')!.addEventListener('click', () => irPara(atual - 1));
-    carrossel.querySelector('[data-seguinte]')!.addEventListener('click', () => irPara(atual + 1));
-    pista.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') irPara(atual + 1);
-      if (e.key === 'ArrowLeft') irPara(atual - 1);
+  document.querySelectorAll<HTMLButtonElement>('[data-mais-testemunhos]').forEach((botao) => {
+    botao.addEventListener('click', () => {
+      const lista = document.getElementById(botao.getAttribute('aria-controls')!)!;
+      const escondidos = [...lista.querySelectorAll<HTMLElement>('li[hidden]')];
+      escondidos.forEach((li) => {
+        li.hidden = false;
+        li.classList.add('visivel');
+      });
+      escondidos[0]?.setAttribute('tabindex', '-1');
+      escondidos[0]?.focus();
+      botao.parentElement!.remove();
     });
   });
 </script>
@@ -91,162 +68,90 @@ const iniciais = (nome: string) =>
     background: var(--fundo-alt);
   }
 
-  .testemunhos__grelha {
+  .lista {
     display: grid;
-    gap: var(--espaco-2);
-  }
-
-  .carrossel {
-    min-width: 0;
-  }
-
-  .carrossel__pista {
-    display: flex;
+    align-items: start;
+    gap: var(--espaco-4);
     margin: 0;
     padding: 0;
-    overflow-x: auto;
     list-style: none;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    overscroll-behavior-x: contain;
-  }
-
-  .carrossel__pista::-webkit-scrollbar {
-    display: none;
   }
 
   .testemunho {
-    flex: 0 0 100%;
-    padding-top: var(--espaco-6); /* espaço para as aspas, que sobem acima da citação */
-    overflow: hidden;
-    scroll-snap-align: start;
+    padding: var(--espaco-5);
+    background: var(--fundo);
+    border: 1px solid var(--linha);
+  }
+
+  .testemunho figure {
+    margin: 0;
   }
 
   .testemunho__citacao {
-    position: relative;
     margin: 0;
-    padding-top: var(--espaco-7);
   }
 
   .testemunho__citacao::before {
     content: '“';
-    position: absolute;
-    top: -16px;
-    left: 0;
-    font: 600 96px/1 var(--fonte);
+    display: block;
+    margin-bottom: var(--espaco-3);
+    font: 600 48px/0.6 var(--fonte);
     color: var(--laranja);
   }
 
   .testemunho__citacao p {
-    font: 500 19px/1.5 var(--fonte);
+    font: var(--corpo);
   }
 
   .autor {
     display: flex;
     align-items: center;
     gap: var(--espaco-3);
-    margin-top: var(--espaco-5);
+    margin-top: var(--espaco-4);
   }
 
   .autor__avatar {
     display: grid;
     place-items: center;
-    flex: 0 0 48px;
-    height: 48px;
-    font: 600 16px/1 var(--fonte);
-    color: var(--sobre-noite);
-    background: var(--indigo);
+    flex: 0 0 40px;
+    height: 40px;
+    font: 600 14px/1 var(--fonte);
+    color: var(--laranja-texto);
+    background: var(--laranja-suave);
     border-radius: var(--raio-pilula);
   }
 
   .autor__nome {
     display: block;
-    font: var(--titulo-4);
+    font: 600 15px/1.3 var(--fonte);
   }
 
   .autor__contexto {
-    font: var(--corpo-sm);
+    font: var(--legenda);
     color: var(--tinta-suave);
   }
 
-  .carrossel__controlos {
+  .mais {
     display: flex;
-    align-items: center;
-    gap: var(--espaco-4);
-    margin-top: var(--espaco-7);
+    justify-content: center;
+    margin-top: var(--espaco-4);
   }
 
-  .carrossel__seta {
-    display: grid;
-    place-items: center;
-    flex: 0 0 var(--altura-botao);
-    height: var(--altura-botao);
-    padding: 0;
-    color: var(--tinta);
-    background: none;
-    border: 0;
-    cursor: pointer;
-    transition: color var(--duracao-rapida) var(--easing), transform var(--duracao-rapida) var(--easing);
-  }
-
-  .carrossel__seta:hover {
-    color: var(--laranja-texto);
-  }
-
-  [data-anterior]:hover {
-    transform: translateX(calc(var(--espaco-1) * -1));
-  }
-
-  [data-seguinte]:hover {
-    transform: translateX(var(--espaco-1));
-  }
-
-  .carrossel__contador {
-    min-width: 64px;
-    font: 600 15px/1 var(--fonte);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .carrossel__total {
-    font-weight: 400;
-    color: var(--tinta-suave);
-  }
-
-  .carrossel__barra {
-    position: relative;
-    flex: 1;
-    max-width: 360px;
-    height: 2px;
-    background: var(--linha);
-  }
-
-  .carrossel__barra span {
-    position: absolute;
-    inset: 0 auto 0 0;
-    background: var(--laranja);
-    transition: width var(--duracao-entrada) var(--easing);
-  }
-
-  @media (min-width: 900px) {
-    .testemunhos__grelha {
-      grid-template-columns: 1fr 2fr;
-      gap: var(--espaco-8);
-      align-items: start;
-    }
-
-    .testemunho__citacao::before {
-      top: -24px;
-      font-size: 120px;
-    }
-
-    .testemunho__citacao p {
-      font-size: 26px;
+  @media (min-width: 700px) {
+    .lista {
+      grid-template-columns: repeat(2, 1fr);
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .carrossel__pista {
-      scroll-behavior: auto;
+  @media (min-width: 1000px) {
+    .lista {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--espaco-5);
+    }
+
+    /* A coluna do meio fica mais abaixo */
+    .testemunho:nth-child(3n + 2) {
+      margin-top: var(--espaco-6);
     }
   }
 </style>

@@ -5,6 +5,14 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-074 · 2026-12-17 · Página inicial: divisões com número de produtos, foto que se abre ao descer e testemunhos em colunas (esboço 43)
+**Decisão do Celso:** ideias procuradas no 21st.dev e aprovadas no [esboço 43](design/esbocos/43-efeitos-e-seccoes.html). Só a estrutura e o movimento vêm de lá; cores, letra, cantos e textos são os do site.
+- **Descobrir por divisão:** por baixo do nome, o número de produtos da categoria (contado a partir de `produtos.json`, texto proposto "N produtos"); roupeiros e cozinhas mantêm a etiqueta "Por medida". Com rato, no computador: a foto aproxima-se devagar e sobe "Ver produtos →" ("Ver soluções →" nos de medida), textos propostos e aprovados. Sai a barra laranja que crescia na base.
+- **Foto que se abre ao descer** (`FotoQueAbre.astro`), entre "Soluções por medida" e "Inspiração": foto dos ripados, sem texto. Só CSS (animação ligada ao scroll); sem suporte no browser ou com "reduzir movimento" aparece inteira e parada.
+- **Testemunhos:** o carrossel dá lugar a três colunas (duas no tablet, uma no telemóvel), com a do meio mais abaixo, aspa laranja e a inicial num círculo pêssego. Mostram-se 6; "Ver mais testemunhos →" (proposto e aprovado) abre os restantes. Muda em todas as páginas que usam o bloco (início, Sobre nós, Serviços, Projetos). Altera o carrossel da D-021.
+
+---
+
 ### D-073 · 2026-12-16 · "Visite-nos!" sem a foto da carrinha (altera D-020)
 **Decisão do Celso:** "não gosto disto, tens de tirar a carrinha daqui". O bloco "Visite-nos!" fica só com a foto da fachada e a legenda "A nossa loja em Corroios", a ocupar a coluna toda. Muda em todas as páginas que usam o bloco.
 

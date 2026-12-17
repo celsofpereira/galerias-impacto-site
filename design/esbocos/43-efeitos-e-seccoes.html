@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-PT" data-theme="light"><head><meta charset="utf-8"><title>Esboço 43 — Efeitos e secções da página inicial</title>
+<link rel="stylesheet" href="esboco.css">
+<style>
+  .pagina { background: var(--fundo); }
+  .sec { padding: 80px 0; }
+  .cab .sobret { font: var(--sobretitulo-frase); color: var(--laranja-texto); margin: 0 0 8px; }
+  .cab h2 { font: var(--titulo-1); margin: 0 0 12px; }
+  .cab p { font: var(--corpo); color: var(--tinta-suave); max-width: 720px; margin: 0 0 40px; }
+
+  /* 1 · Foto que se abre ao descer */
+  .abre { height: 190vh; position: relative; background: var(--fundo); }
+  .abre__fixa { position: sticky; top: 0; height: 100vh; display: grid; place-items: center; overflow: hidden; }
+  .abre__foto { width: 100%; height: 100%; object-fit: cover; clip-path: inset(var(--v, 18%) var(--h, 30%) round 0); transform: scale(var(--z, 1.12)); will-change: clip-path, transform; }
+  .abre__rot { position: absolute; left: 24px; top: 24px; font: var(--legenda); background: var(--fundo); padding: 4px 8px; }
+
+  /* 2 + 3 · Descobrir por divisão, com revelar ao passar o rato */
+  .grelha { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; list-style: none; margin: 0; padding: 0; }
+  .card { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; color: var(--sobre-noite); text-decoration: none; }
+  .card img { width: 100%; height: 100%; object-fit: cover; transition: transform 700ms var(--easing); }
+  .card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, color-mix(in srgb, var(--noite) 78%, transparent) 0%, color-mix(in srgb, var(--noite) 20%, transparent) 45%, transparent 70%); transition: background 400ms var(--easing); }
+  .card__txt { position: absolute; z-index: 1; left: 20px; right: 20px; bottom: 20px; display: grid; gap: 4px; transform: translateY(30px); transition: transform 400ms var(--easing); }
+  .card__nome { font: var(--titulo-4); }
+  .card__info { font: var(--legenda); opacity: .85; }
+  .card__ver { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font: var(--botao); color: var(--laranja); opacity: 0; transition: opacity 300ms var(--easing); }
+  .card:hover img { transform: scale(1.06); }
+  .card:hover::after { background: linear-gradient(0deg, color-mix(in srgb, var(--noite) 88%, transparent) 0%, color-mix(in srgb, var(--noite) 35%, transparent) 60%, transparent 85%); }
+  .card:hover .card__txt { transform: none; }
+  .card:hover .card__ver { opacity: 1; }
+  .etiqueta { position: absolute; z-index: 1; top: 16px; left: 16px; font: 500 13px/1 var(--fonte); padding: 6px 10px; color: var(--sobre-laranja); background: var(--laranja); }
+
+  /* 4 · Testemunhos desencontrados */
+  .testes { columns: 3; column-gap: 24px; }
+  .teste { break-inside: avoid; margin: 0 0 24px; padding: 28px; background: var(--fundo); border: 1px solid var(--linha); }
+  .teste:nth-child(3n+2) { margin-top: 40px; }
+  .teste blockquote { margin: 0 0 20px; font: var(--corpo); }
+  .teste blockquote::before { content: '“'; display: block; font: 600 48px/0.6 var(--fonte); color: var(--laranja); margin-bottom: 12px; }
+  .autor { display: flex; gap: 12px; align-items: center; }
+  .av { width: 40px; height: 40px; border-radius: var(--raio-pilula); display: grid; place-items: center; background: var(--laranja-suave); color: var(--laranja-texto); font: 600 14px/1 var(--fonte); flex: none; }
+  .autor b { display: block; font: 600 15px/1.3 var(--fonte); }
+  .autor span { font: var(--legenda); color: var(--tinta-suave); }
+  .mais { display: flex; justify-content: center; margin-top: 16px; }
+  .testes.curto .teste:nth-child(n+7) { display: none; }
+  .ordem { display: flex; flex-wrap: wrap; gap: 6px; font: var(--legenda); }
+  .ordem span { padding: 4px 8px; background: var(--fundo); border: 1px solid var(--linha); }
+  .ordem .nova { border-color: var(--laranja); color: var(--laranja-texto); font-weight: 600; }
+  @media (prefers-reduced-motion: reduce) { .abre { height: auto; } .abre__fixa { position: static; height: 70vh; } .abre__foto { clip-path: none; transform: none; } }
+</style></head>
+<body><div class="doc">
+
+<header>
+  <h1>Esboço 43 — Efeitos e secções da página inicial</h1>
+  <p class="estado">Para aprovação · 2026-12-17 · Ideias escolhidas no 21st.dev: <a href="https://21st.dev/@unlumen/components/scroll-reveal-image">foto que se abre ao descer</a>, <a href="https://21st.dev/@ziegfiroyt/components/ecommerce4">cartões por categoria</a>, revelar ao passar o rato e <a href="https://21st.dev/@shaban/components/testimonials-3">testemunhos desencontrados</a>. Só a estrutura e o movimento vêm de lá; cores, letra, cantos retos e textos são os do site. Os efeitos funcionam neste ficheiro: desce a página e passa o rato nos cartões.</p>
+  <p class="legenda-origens"><span><span class="o s">S</span> texto do site atual</span><span><span class="o a">A</span> já aprovado</span><span><span class="o p">P</span> proposta</span></p>
+</header>
+
+<section class="bloco">
+  <h3>Onde fica cada peça na página inicial</h3>
+  <div class="ordem"><span>Herói</span><span>Fita</span><span>Faixa de serviços</span><span class="nova">Descobrir por divisão (novo)</span><span>Soluções por medida</span><span class="nova">Foto que se abre (nova)</span><span>Inspiração</span><span class="nova">Testemunhos (novo)</span><span>Pedido de orçamento</span><span>Fita</span><span>Visite-nos</span></div>
+</section>
+
+<section class="bloco">
+  <h3>1 e 2 · Descobrir por divisão, com revelar ao passar o rato</h3>
+  <p class="nota">Os mesmos 8 cartões de hoje, com mais informação: o nome, por baixo o número de produtos da categoria (contado automaticamente, hoje entre 27 e 91) <span class="o p">P</span>; os roupeiros e as cozinhas mantêm a etiqueta "Por medida" <span class="o a">A</span>. Ao passar o rato, a foto aproxima-se devagar, o fundo escurece e sobe "Ver produtos →" a laranja <span class="o p">P</span> (nos de medida, "Ver soluções →" <span class="o p">P</span>). No telemóvel não há rato: o "Ver produtos" não aparece e o cartão inteiro continua a ser a ligação.</p>
+  <div class="quadro pagina"><div class="sec"><div class="contentor">
+    <div class="cab"><h2>Descobrir por divisão <span class="o a">A</span></h2><p>Colocamos ao seu dispor vários artigos de mobiliário, nomeadamente mobiliário diverso, estofos, roupeiros por medida, cozinhas, chão, ripados e colchoaria. <span class="o s">S</span></p></div>
+    <ul class="grelha" id="grelha"></ul>
+  </div></div></div>
+</section>
+
+<section class="bloco">
+  <h3>3 · Foto que se abre ao descer</h3>
+  <p class="nota">Uma pausa visual entre "Soluções por medida" e "Inspiração": a foto começa recortada ao centro e abre-se até ocupar o ecrã inteiro à medida que se desce; depois a página continua. Sem texto por cima. Foto dos ripados (herói 06); pode ser outra. Para quem tem "reduzir movimento" ligado, aparece só a foto parada.</p>
+  <div class="quadro"><div class="abre" id="abre"><div class="abre__fixa"><img class="abre__foto" src="../../src/assets/heroi/heroi-06-ripados.jpg" alt=""><span class="abre__rot">desce devagar</span></div></div></div>
+</section>
+
+<section class="bloco">
+  <h3>4 · Testemunhos desencontrados</h3>
+  <p class="nota">Substitui o carrossel: os testemunhos ficam à vista em três colunas, com a coluna do meio um pouco mais abaixo, e uma aspa laranja. Sem fotos: a inicial do nome num círculo pêssego (como hoje). Mostram-se 6; o botão abre os outros 6 <span class="o p">P</span>. No telemóvel, uma coluna. Textos e nomes são os 12 do site atual <span class="o s">S</span>.</p>
+  <div class="quadro pagina" style="background:var(--fundo-alt)"><div class="sec"><div class="contentor">
+    <div class="cab"><p class="sobret">Testemunhos <span class="o a">A</span></p><h2>O que dizem os nossos clientes <span class="o a">A</span></h2></div>
+    <div class="testes curto" id="testes"></div>
+    <div class="mais"><button class="btn" id="mais" type="button" style="min-height:48px;border-width:1px;border-radius:6px;background:none;cursor:pointer">Ver mais testemunhos →</button></div> <!-- permitido: raio-botao D-069 -->
+  </div></div></div>
+</section>
+
+</div>
+<script>
+  const cards = [
+    ['Quartos', 'quartos-2', '76 produtos'], ['Colchões', 'colchoes', '55 produtos'], ['Salas de estar', 'salas-de-estar', '27 produtos'], ['Salas de jantar', 'salas-de-jantar', '71 produtos'],
+    ['Sofás', 'sofas', '91 produtos'], ['Entrada e arrumação', 'entrada-e-arrumacao', '65 produtos'], ['Roupeiros por medida', 'roupeiros-por-medida', null], ['Cozinhas por medida', 'cozinhas-por-medida', null],
+  ];
+  document.getElementById('grelha').innerHTML = cards.map(([n, f, c]) => `<li><a class="card" href="#">
+    <img src="../../src/assets/categorias/${f}.jpg" alt="">${c ? '' : '<span class="etiqueta">Por medida</span>'}
+    <span class="card__txt"><span class="card__nome">${n}</span>${c ? `<span class="card__info">${c}</span>` : ''}<span class="card__ver">${c ? 'Ver produtos' : 'Ver soluções'} →</span></span></a></li>`).join('');
+
+  const t = [{"texto":"Excelente trabalho. Acabamentos e materiais de ótima qualidade. Fiquei muito satisfeita com o meu roupeiro. Muito obrigada a toda a equipa, que para além de excelentes profissionais, são prestáveis e muito simpáticos.","autor":"Carla Sousa","contexto":"Roupeiro por medida"},{"texto":"Atendimento em loja muito atencioso e simpático, excelente comunicação e disponibilidade de ajudar. Em casa muito bons profissionais e um trabalho bem feito.","autor":"Pedro Duarte"},{"texto":"Ótimo trabalho com precisão a partir de um projeto idealizado e feito à mão. Recomendo a qualquer um.","autor":"Rui Gabriel"},{"texto":"Excelente! Desde o atendimento, o acompanhamento, a entrega da mobília. Qualidade no serviço.","autor":"Fayaz Ibraimo"},{"texto":"Adorei o trabalho executado na minha casa. Vou com toda a certeza recomendar os vossos serviços aos meus amigos e conhecidos. Obrigada pelo profissionalismo.","autor":"Anabela Anjos"},{"texto":"Serviço 5 estrelas, na hora da compra a funcionária ajudou bastante, com soluções muito eficazes, a montagem correu bem e mais tarde tive um pequeno problema de afinação, que foi resolvido rapidamente. Recomendo vivamente, roupeiros espetaculares.","autor":"Sandra Fortes","contexto":"Roupeiros por medida"},{"texto":"A relação qualidade e preço é muito boa. O atendimento e o aconselhamento na loja foram excecionais. Muito profissionalismo de todos os intervenientes. O trabalho está perfeito! Obrigado!","autor":"Rui Maia"},{"texto":"Obrigada pela assistência super profissional.","autor":"Beatriz Dinis"},{"texto":"Gostei imenso do trabalho efetuado com o cuidado de todos acabamentos. Recomendo o vosso serviço.","autor":"Sara Silva"},{"texto":"Pessoas muito corretas e sérias, aconselho.","autor":"Carlos Belchior"},{"texto":"Apesar de ter chegado fora de horas ou seja no fecho para hora de almoço, fui recebido por um colaborador, que apesar de não ter solucionado o meu problema, tudo fez para conseguir e aconselhou no que poderia fazer, obrigado pela atitude e um grande profissionalismo.","autor":"Sérgio Sapo"},{"texto":"Grandes profissionais. Os 2 roupeiros ficaram impecáveis. Boa qualidade sem nada de mal a apontar.","autor":"João Lopes","contexto":"Roupeiros por medida"}];
+  const ini = (n) => n.split(' ').map((p) => p[0]).slice(0, 2).join('');
+  document.getElementById('testes').innerHTML = t.map((x) => `<figure class="teste"><blockquote>${x.texto}</blockquote>
+    <figcaption class="autor"><span class="av">${ini(x.autor)}</span><span><b>${x.autor}</b>${x.contexto ? `<span>${x.contexto}</span>` : ''}</span></figcaption></figure>`).join('');
+  document.getElementById('mais').onclick = (e) => { document.getElementById('testes').classList.remove('curto'); e.target.remove(); };
+
+  const abre = document.getElementById('abre'), foto = abre.querySelector('img');
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function passo() {
+    const r = abre.getBoundingClientRect(), total = r.height - innerHeight;
+    const p = Math.min(1, Math.max(0, -r.top / (total * 0.8)));
+    foto.style.setProperty('--v', (18 * (1 - p)) + '%');
+    foto.style.setProperty('--h', (30 * (1 - p)) + '%');
+    foto.style.setProperty('--z', 1.12 - 0.12 * p);
+  }
+  if (!reduz) { addEventListener('scroll', passo, { passive: true }); passo(); }
+</script>
+</body></html>
