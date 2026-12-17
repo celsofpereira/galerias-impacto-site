@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-PT" data-theme="light"><head><meta charset="utf-8"><title>Esboço 46 — Referências do 21st para o blog</title>
+<link rel="stylesheet" href="esboco.css">
+<style>
+  .grelha { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--espaco-5); }
+  .ref { background: var(--fundo); box-shadow: var(--sombra-1); display: grid; grid-template-rows: auto 1fr; }
+  .ref img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: var(--superficie); border-bottom: 1px solid var(--linha); }
+  .ref div { padding: var(--espaco-4); display: grid; gap: 6px; align-content: start; }
+  .ref h3 { font: var(--titulo-4); margin: 0; }
+  .ref p { font: var(--corpo-sm); color: var(--tinta-suave); }
+  .ref a { font: var(--corpo-sm); color: var(--indigo); }
+  .grupo { display: inline-block; font: 600 12px/1 var(--fonte); padding: 4px 8px; border-radius: var(--raio-1); background: var(--laranja-suave); color: var(--laranja-texto); justify-self: start; }
+  h2.sec-t { font: var(--titulo-2); margin: 0 0 var(--espaco-2); }
+</style>
+</head>
+<body>
+<div class="doc">
+  <header>
+    <h1>Esboço 46 — Referências do 21st para o blog</h1>
+    <p class="estado">Só referências: as imagens vêm do 21st.dev (em inglês). No nosso blog ficam sempre a letra, as cores e os textos das Galerias. Cada uma tem um grupo (A a D) para escolher na pergunta.</p>
+  </header>
+
+  <section class="bloco">
+    <h3>Como está hoje</h3>
+    <ul class="nota">
+      <li><b>Lista (/blog):</b> cabeçalho azul-noite, o último artigo em destaque (foto + texto) e, por baixo, "Casas dos nossos clientes" numa grelha de cartões.</li>
+      <li><b>Artigo:</b> foto grande a meio do cabeçalho, texto numa coluna estreita, "Produtos deste artigo", faixa "Marcar visita" e "Outros artigos".</li>
+      <li><b>A corrigir de qualquer forma:</b> a data e a categoria ainda estão em MAIÚSCULAS com espaçamento ("16 DE DEZEMBRO DE 2026 · IDEIAS"); a D-069 tirou as maiúsculas dos sobretítulos.</li>
+    </ul>
+  </section>
+
+  <div><h2 class="sec-t">Lista de artigos (/blog)</h2></div>
+  <div class="grelha">
+    <article class="ref"><img src="https://cdn.21st.dev/7ovr/blog-3/default/preview.1789988336716-a32c8775-b01e-4c7f-983e-7bf80d75a347.png" alt="">
+      <div><span class="grupo">Grupo A</span><h3>1 · Destaque + filtros por tema</h3><p>Artigo mais recente num cartão largo (foto e texto lado a lado), filtros por tema ("Todos · Ideias · Casas de clientes") e grelha por baixo com o tempo de leitura sobre a foto.</p><a href="https://21st.dev/@olewandowski1/components/blog-3">Ver no 21st</a></div></article>
+
+    <article class="ref"><img src="https://cdn.21st.dev/clevision/shadcn-studio-blog-component-15/default/preview.1794988751825-9920f285-4133-4bc3-baf1-3be4b2161ff3.png" alt="">
+      <div><span class="grupo">Grupo A</span><h3>2 · Cartões com data, tema e seta</h3><p>Filtros por tema e cartões com foto de cantos suaves, data com ícone de calendário, etiqueta do tema e uma seta no canto.</p><a href="https://21st.dev/@clevision/components/shadcn-studio-blog-component-15">Ver no 21st</a></div></article>
+
+    <article class="ref"><img src="https://cdn.21st.dev/ziegfiroyt/blog25/default/preview.1789991310854-c7a53bee-839e-4f17-a94b-54126bf472e2.png" alt="">
+      <div><span class="grupo">Grupo B</span><h3>3 · Foto grande + lista ao lado</h3><p>Um artigo com foto grande à esquerda e os outros numa lista simples à direita (tema, título, resumo, data), separados por linhas finas. Muito editorial.</p><a href="https://21st.dev/@ziegfiroyt/components/blog25">Ver no 21st</a></div></article>
+
+    <article class="ref"><img src="https://cdn.21st.dev/aymanch-03/blog-posts/default/preview.1755469045974.png" alt="">
+      <div><span class="grupo">Grupo B</span><h3>4 · Mosaico com texto sobre a foto</h3><p>Um artigo grande e dois pequenos ao lado; o título fica por cima da foto, com sombreado escuro. Ideal para as "Casas dos nossos clientes".</p><a href="https://21st.dev/@aymanch-03/components/blog-posts">Ver no 21st</a></div></article>
+
+    <article class="ref"><img src="https://cdn.21st.dev/shadcnspace/blog-01/default/preview.1789987939885-edefe434-4f1b-4aa5-9ddc-22f3cdfb94f6.png" alt="">
+      <div><span class="grupo">Grupo B</span><h3>5 · Fotos altas, estilo revista</h3><p>Fotos altas de larguras diferentes, só com data e título por baixo, sem caixas à volta. Muito limpo; vive das fotos.</p><a href="https://21st.dev/@shadcnspace/components/blog-01">Ver no 21st</a></div></article>
+
+    <article class="ref"><img src="https://assets.21st.dev/cdn-cgi/image/fit=pad,background=%23f4f4f5,width=1280,height=800,quality=80,format=webp/https://assets.21st.dev/sites-v1/published/ff0ec903ab77d555a5e71d912442ffeb826b00bc82e87e3cd06026b9a33c27d4/10-section/original.png" alt="">
+      <div><span class="grupo">Grupo A</span><h3>6 · Cartões mínimos (site Mem0)</h3><p>Foto, título e "data · tema" numa linha, sem caixa nem botão. Serve para "Outros artigos" no fim de cada artigo.</p><a href="https://21st.dev/community/sites?site=mem0.ai&section=10-section">Ver no 21st</a></div></article>
+  </div>
+
+  <div><h2 class="sec-t">Página do artigo</h2></div>
+  <div class="grelha">
+    <article class="ref"><img src="https://cdn.21st.dev/7ovr/article-5/default/preview.1790080894256-22d2650a-ce68-4836-98e3-2393c6649a6f.png" alt="">
+      <div><span class="grupo">Grupo C</span><h3>7 · Artigo com barra lateral</h3><p>Texto à esquerda e, à direita, uma coluna que acompanha a leitura: cartão da loja (em vez do autor), artigos relacionados e um pequeno cartão "Marcar visita".</p><a href="https://21st.dev/@olewandowski1/components/article-5">Ver no 21st</a></div></article>
+
+    <article class="ref"><img src="https://cdn.21st.dev/hirael/toc/default/preview.1784488118775-d628fbab-89b8-465c-9b1e-fe98616e5e2c.png" alt="">
+      <div><span class="grupo">Grupo C</span><h3>8 · Índice "Neste artigo"</h3><p>Lista dos subtítulos ao lado do texto; o subtítulo que se está a ler fica marcado e um clique leva lá. Útil nos artigos mais longos.</p><a href="https://21st.dev/@mohammadshehadeh/components/toc">Ver no 21st</a></div></article>
+
+    <article class="ref" style="background:var(--fundo-alt)"><div style="padding:var(--espaco-5)"><span class="grupo">Grupo D</span><h3>9 · Pormenores (sem referência)</h3><p>• Tempo de leitura ("4 min de leitura", texto novo a aprovar), calculado sozinho.<br>• Barra fina laranja no topo que enche à medida que se lê.<br>• Data e tema sem maiúsculas (D-069).<br>• Foto de capa com o mesmo efeito de abrir ao descer da página inicial (D-074).</p></div></article>
+  </div>
+</div>
+</body>
+</html>

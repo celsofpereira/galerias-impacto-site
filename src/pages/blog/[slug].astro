@@ -2,12 +2,14 @@
 // Blog: página de artigo — esboço 34 aprovado (D-062; textos do esboço 33, D-061). Texto da cliente (painel /admin) lido por
 // src/scripts/textoArtigo.ts; "Produtos deste artigo" opcional; um só botão laranja ("Marcar visita").
 // Casa de cliente (esboço 35, D-063): ficha do projeto, galeria de fotos de projetos e testemunho do cliente.
+// Esboço 47 (D-080): tema e tempo de leitura no cabeçalho, capa que sobe ao descer e, ao lado do texto, uma coluna
+// que acompanha a leitura (índice "Neste artigo" com 2+ subtítulos, cartão da loja e "Outros artigos").
 import type { GetStaticPaths } from 'astro';
 import { Image, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import CartaoArtigo from '../../components/CartaoArtigo.astro';
+import Icone from '../../components/Icone.astro';
 import CartaoProduto from '../../components/CartaoProduto.astro';
-import { type Artigo, artigos, dataLegivel, eCasaDeCliente, etiqueta, outrosArtigos, produtosDoArtigo } from '../../data/artigos';
+import { type Artigo, artigos, dataLegivel, eCasaDeCliente, etiqueta, outrosArtigos, produtosDoArtigo, tempoLeitura, urlArtigo } from '../../data/artigos';
 import { categorias, marcarVisita } from '../../data/navegacao';
 import { fotoArtigo, fotoCartao, fotoProjeto } from '../../data/fotos';
 import { blocos } from '../../scripts/textoArtigo';
@@ -19,6 +21,9 @@ const capa = fotoArtigo(artigo.foto);
 const partilha = await getImage({ src: capa, width: 1200, format: 'jpg' });
 const imagem = new URL(partilha.src, Astro.site).href;
 const corpo = blocos(artigo.texto);
+// Subtítulos com âncora, para o índice "Neste artigo"
+const subtitulos = corpo.flatMap((b, i) => (b.tipo === 'subtitulo' ? [{ id: `parte-${i + 1}`, texto: b.texto, i }] : []));
+const idDe = (i: number) => subtitulos.find((s) => s.i === i)?.id;
 const produtos = produtosDoArtigo(artigo);
 const outros = outrosArtigos(artigo);
 const cliente = eCasaDeCliente(artigo);
@@ -56,16 +61,22 @@ const dadosEstruturados = {
             <a href="/">Início</a> <span aria-hidden="true">›</span> <a href="/blog">Blog</a> <span aria-hidden="true">›</span>
             <span aria-current="page">{artigo.titulo}</span>
           </nav>
-          <p class="cabeca__data"><time datetime={artigo.data}>{dataLegivel(artigo.data)}</time> · {etiqueta(artigo)}</p>
+          <p class="cabeca__meta">
+            <span class="tema">{etiqueta(artigo)}</span>
+            <time datetime={artigo.data}>{dataLegivel(artigo.data)}</time>
+            <span class="cabeca__tempo"><span aria-hidden="true">·</span> {tempoLeitura(artigo)}</span>
+          </p>
           <h1 class="cabeca__titulo">{artigo.titulo}</h1>
           <p class="cabeca__entrada">{artigo.resumo}</p>
         </div>
       </header>
 
-      <div class="capa">
+      <div class="capa" data-capa>
         <Image src={capa} alt="" widths={[600, 900, 1200, 1600]} sizes="(min-width: 1100px) 1000px, 100vw" loading="eager" />
       </div>
 
+      <div class="leitura">
+      <div class="leitura__principal">
       {ficha.length > 0 && (
         <div class="ficha">
           <dl class:list={['ficha__dados', `ficha__dados--${ficha.length}`]}>
@@ -82,7 +93,7 @@ const dadosEstruturados = {
       <div class="texto">
         {corpo.map((b) =>
           b.tipo === 'subtitulo' ? (
-            <h2>{b.texto}</h2>
+            <h2 id={idDe(corpo.indexOf(b))}>{b.texto}</h2>
           ) : b.tipo === 'lista' ? (
             <ul>{b.itens.map((i) => <li set:html={i} />)}</ul>
           ) : b.tipo === 'foto' ? (
@@ -109,6 +120,42 @@ const dadosEstruturados = {
           <figcaption>{[testemunho.autor, testemunho.contexto].filter(Boolean).join(' · ')}</figcaption>
         </figure>
       )}
+      </div>
+
+      <aside class="lado" aria-label="Sobre este artigo">
+        {subtitulos.length >= 2 && (
+          <nav class="indice" aria-labelledby="indice-titulo" data-indice>
+            <h2 id="indice-titulo" class="lado__titulo">Neste artigo</h2>
+            <ol>
+              {subtitulos.map((s) => <li><a href={`#${s.id}`}>{s.texto}</a></li>)}
+            </ol>
+          </nav>
+        )}
+        <div class="loja">
+          <p class="loja__titulo">Quer ver estas ideias ao vivo?</p>
+          <p class="loja__texto">Visite a nossa loja e fale connosco: ajudamos a escolher o que fica melhor na sua casa.</p>
+          <a class="botao botao--contorno-claro loja__botao" href={marcarVisita.href}>{marcarVisita.rotulo} <Icone nome="seta-direita" tamanho={18} /></a>
+        </div>
+        {outros.length > 0 && (
+          <nav class="outros" aria-labelledby="outros-titulo">
+            <h2 id="outros-titulo" class="lado__titulo">Outros artigos</h2>
+            <ul>
+              {outros.map((a) => (
+                <li>
+                  <a href={urlArtigo(a)}>
+                    <Image src={fotoArtigo(a.foto)} alt="" width={144} height={108} densities={[1, 2]} loading="lazy" />
+                    <span>
+                      <span class="outros__titulo">{a.titulo}</span>
+                      <span class="outros__meta">{dataLegivel(a.data)} · {etiqueta(a)}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+      </aside>
+      </div>
     </article>
 
     {produtos.length > 0 && (
@@ -140,14 +187,6 @@ const dadosEstruturados = {
       </div>
     </section>
 
-    {outros.length > 0 && (
-      <section class="outros" aria-labelledby="outros-titulo">
-        <div class="contentor">
-          <h2 id="outros-titulo" class="seccao__titulo">Outros artigos</h2>
-          <div class="grelha-artigos">{outros.map((a) => <CartaoArtigo artigo={a} nivel={3} />)}</div>
-        </div>
-      </section>
-    )}
   </main>
   <script type="application/ld+json" set:html={JSON.stringify(dadosEstruturados)} />
 </Base>
@@ -157,6 +196,23 @@ const dadosEstruturados = {
 
   const grelha = document.querySelector('[data-produtos]');
   if (grelha) ligarBotoesOrcamento(grelha);
+
+  // Índice "Neste artigo": marca o subtítulo que se está a ler (D-080)
+  const indice = document.querySelector<HTMLElement>('[data-indice]');
+  if (indice) {
+    const ligacoes = [...indice.querySelectorAll<HTMLAnchorElement>('a')];
+    const titulos = ligacoes.map((a) => document.getElementById(a.hash.slice(1))).filter((h): h is HTMLElement => !!h);
+    const marcar = () => {
+      const linha = 160; // abaixo do cabeçalho fixo
+      let atual = 0;
+      titulos.forEach((h, i) => {
+        if (h.getBoundingClientRect().top <= linha) atual = i;
+      });
+      ligacoes.forEach((a, i) => (i === atual ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    };
+    addEventListener('scroll', marcar, { passive: true });
+    marcar();
+  }
 </script>
 
 
@@ -188,12 +244,24 @@ const dadosEstruturados = {
     color: inherit;
   }
 
-  .cabeca__data {
+  .cabeca__tempo { white-space: nowrap; }
+  @media (max-width: 599px) { .cabeca__tempo > span { display: none; } }
+  .cabeca__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espaco-2) var(--espaco-3);
     margin: var(--espaco-4) 0 0;
-    font: var(--sobretitulo);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font: var(--corpo-sm);
+    color: color-mix(in srgb, var(--sobre-noite) 90%, transparent);
+  }
+
+  .tema {
+    padding: 5px 10px;
+    font: 500 13px/1 var(--fonte);
     color: var(--laranja);
+    background: color-mix(in srgb, var(--laranja) 22%, transparent);
+    border-radius: var(--raio-pilula); /* permitido: pílula do tema (esboço 47) */
   }
 
   .cabeca__titulo {
@@ -228,6 +296,136 @@ const dadosEstruturados = {
     box-shadow: var(--sombra-2);
   }
 
+  /* A capa sobe um pouco ao descer (só CSS; parada sem suporte ou com "reduzir movimento") */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .capa :global(img) {
+        animation: subir linear both;
+        animation-timeline: view();
+        animation-range: exit 0% exit 100%;
+      }
+
+      @keyframes subir {
+        to {
+          transform: translateY(-48px);
+        }
+      }
+    }
+  }
+
+  /* Texto e coluna lateral */
+  .leitura {
+    max-width: 1180px;
+    margin-inline: auto;
+  }
+
+  .lado {
+    display: grid;
+    gap: var(--espaco-6);
+    max-width: calc(var(--coluna-texto) + 2 * var(--espaco-4));
+    margin-inline: auto;
+    padding: 0 var(--espaco-4) var(--espaco-8);
+  }
+
+  .lado__titulo {
+    margin: 0 0 var(--espaco-3);
+    font: var(--corpo-sm);
+    font-weight: 600;
+    color: var(--tinta-suave);
+  }
+
+  .indice ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-left: 2px solid var(--linha);
+  }
+
+  .indice a {
+    display: block;
+    margin-left: -2px;
+    padding: var(--espaco-2) 0 var(--espaco-2) var(--espaco-4);
+    font: var(--corpo-sm);
+    color: var(--tinta-suave);
+    text-decoration: none;
+    border-left: 2px solid transparent;
+    transition: color 150ms var(--easing), border-color 150ms var(--easing);
+  }
+
+  .indice a:hover {
+    color: var(--tinta);
+  }
+
+  .indice a[aria-current] {
+    font-weight: 600;
+    color: var(--tinta);
+    border-left-color: var(--laranja);
+  }
+
+  .loja {
+    display: grid;
+    gap: var(--espaco-3);
+    padding: var(--espaco-5);
+    color: var(--sobre-noite);
+    background: var(--noite);
+  }
+
+  .loja__titulo {
+    margin: 0;
+    font: var(--titulo-4);
+  }
+
+  .loja__texto {
+    margin: 0;
+    font: var(--corpo-sm);
+    color: color-mix(in srgb, var(--sobre-noite) 90%, transparent);
+  }
+
+  .loja__botao {
+    justify-self: stretch;
+    justify-content: center;
+  }
+
+  .outros ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .outros a {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: var(--espaco-3);
+    align-items: center;
+    padding-block: var(--espaco-3);
+    color: inherit;
+    text-decoration: none;
+    border-top: 1px solid var(--linha);
+  }
+
+  .outros :global(img) {
+    display: block;
+    width: 72px;
+    height: 54px;
+    object-fit: cover;
+  }
+
+  .outros__titulo {
+    display: block;
+    font: 500 15px/1.35 var(--fonte);
+  }
+
+  .outros a:hover .outros__titulo {
+    color: var(--laranja-texto);
+  }
+
+  .outros__meta {
+    display: block;
+    margin-top: 2px;
+    font: var(--legenda);
+    color: var(--tinta-suave);
+  }
+
   /* Texto */
   .texto {
     max-width: calc(var(--coluna-texto) + 2 * var(--espaco-4));
@@ -248,6 +446,7 @@ const dadosEstruturados = {
   .texto h2 {
     margin-top: var(--espaco-7);
     font: var(--titulo-3);
+    scroll-margin-top: 120px;
   }
 
   .texto ul {
@@ -395,16 +594,6 @@ const dadosEstruturados = {
     color: color-mix(in srgb, var(--sobre-noite) 85%, transparent);
   }
 
-  .outros {
-    padding-block: var(--espaco-8);
-  }
-
-  .grelha-artigos {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
-    gap: var(--espaco-7) var(--espaco-6);
-  }
-
   @media (min-width: 900px) {
     article {
       --sobe: 140px;
@@ -461,6 +650,34 @@ const dadosEstruturados = {
       grid-template-columns: 1fr auto;
       align-items: center;
       gap: var(--espaco-7);
+    }
+  }
+
+  /* Computador largo: texto à esquerda e a coluna lateral fixa ao descer */
+  @media (min-width: 1100px) {
+    .leitura {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: var(--espaco-7);
+      padding-inline: var(--espaco-5);
+    }
+
+    .leitura__principal > * {
+      margin-inline: 0;
+    }
+
+    .leitura__principal .galeria,
+    .leitura__principal .citacao {
+      padding-inline: 0;
+    }
+
+    .lado {
+      position: sticky;
+      top: 120px;
+      align-self: start;
+      max-width: none;
+      margin: var(--espaco-7) 0 var(--espaco-8);
+      padding: 0;
     }
   }
 </style>

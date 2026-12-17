@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-PT" data-theme="light"><head><meta charset="utf-8"><title>Esboço 47 — Blog novo (lista e artigo)</title>
+<link rel="stylesheet" href="esboco.css">
+<style>
+  img { display: block; max-width: 100%; }
+  .ico { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font: var(--corpo-sm); color: var(--tinta-suave); }
+  .meta span { display: inline-flex; align-items: center; gap: 6px; }
+  .etq { font: 500 13px/1 var(--fonte); padding: 6px 10px; border-radius: var(--raio-pilula); background: var(--laranja-suave); color: var(--laranja-texto); }
+  .etq--cliente { background: var(--indigo-suave); color: var(--indigo); }
+  .seta { color: var(--indigo); font: var(--botao); text-decoration: none; display: inline-flex; gap: 8px; align-items: center; }
+
+  /* Cabeçalho da lista (igual ao de hoje) */
+  .cab { background: var(--noite); color: var(--sobre-noite); padding: var(--espaco-7) 0 var(--espaco-6); }
+  .cab .sob { font: var(--sobretitulo-frase); color: var(--laranja); margin-bottom: 8px; }
+  .cab h2 { font: var(--titulo-1); margin: 0 0 12px; }
+  .cab p { font: var(--corpo-lg); opacity: .9; max-width: 640px; }
+
+  /* A · filtros */
+  .filtros { display: flex; gap: 8px; margin: var(--espaco-6) 0 var(--espaco-5); }
+  .filtros button { font: 500 15px/1 var(--fonte); padding: 10px 18px; border-radius: var(--raio-pilula); border: 1px solid var(--linha); background: var(--superficie); color: var(--tinta); cursor: pointer; }
+  .filtros button[aria-pressed="true"] { background: var(--noite); border-color: var(--noite); color: var(--sobre-noite); }
+
+  /* A · destaque */
+  .destaque { display: grid; grid-template-columns: 1.3fr 1fr; background: var(--superficie); border: 1px solid var(--linha); box-shadow: var(--sombra-1); text-decoration: none; color: inherit; overflow: hidden; }
+  .destaque__foto { position: relative; overflow: hidden; }
+  .destaque__foto img { width: 100%; height: 100%; aspect-ratio: 16/11; object-fit: cover; transition: transform 600ms var(--easing); }
+  .destaque:hover img, .cartao:hover img, .mosaico a:hover img { transform: scale(1.04); }
+  .destaque__txt { padding: var(--espaco-6); display: grid; gap: var(--espaco-3); align-content: center; }
+  .destaque h3 { font: var(--titulo-2); margin: 0; }
+  .destaque p { font: var(--corpo-lg); color: var(--tinta-suave); }
+  .tempo { position: absolute; top: 14px; right: 14px; display: inline-flex; gap: 6px; align-items: center; font: 500 13px/1 var(--fonte); padding: 7px 10px; border-radius: var(--raio-pilula); background: var(--superficie); color: var(--tinta); box-shadow: var(--sombra-1); }
+
+  /* A · grelha de cartões */
+  .grelha { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--espaco-5); margin-top: var(--espaco-5); }
+  .cartao { display: grid; grid-template-rows: auto 1fr; text-decoration: none; color: inherit; background: var(--superficie); border: 1px solid var(--linha); }
+  .cartao__foto { position: relative; overflow: hidden; }
+  .cartao__foto img { width: 100%; aspect-ratio: 4/3; object-fit: cover; transition: transform 600ms var(--easing); }
+  .cartao__txt { padding: var(--espaco-4); display: grid; gap: 10px; align-content: start; }
+  .cartao h4 { font: var(--titulo-4); margin: 0; }
+  .cartao p { font: var(--corpo-sm); color: var(--tinta-suave); }
+  .cartao__pe { display: flex; justify-content: space-between; align-items: center; }
+  .circulo { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid var(--linha); border-radius: var(--raio-pilula); color: var(--indigo); transition: background 200ms var(--easing); }
+  .cartao:hover .circulo { background: var(--laranja-suave); border-color: var(--laranja-texto); }
+
+  /* B · mosaico das casas de clientes */
+  .casas { background: var(--fundo-alt); padding: var(--espaco-8) 0; margin-top: var(--espaco-8); }
+  .casas .sob { font: var(--sobretitulo-frase); color: var(--laranja-texto); margin-bottom: 8px; }
+  .casas h3 { font: var(--titulo-2); margin: 0 0 8px; }
+  .casas > .contentor > p { color: var(--tinta-suave); margin-bottom: var(--espaco-5); }
+  .mosaico { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: var(--espaco-4); height: 520px; }
+  .mosaico a { position: relative; overflow: hidden; color: var(--sobre-noite); text-decoration: none; }
+  .mosaico a:first-child { grid-row: span 2; }
+  .mosaico img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--easing); }
+  .mosaico a::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, color-mix(in srgb, var(--noite) 85%, transparent), transparent 60%); }
+  .mosaico__txt { position: absolute; z-index: 1; left: 20px; right: 20px; bottom: 20px; display: grid; gap: 6px; }
+  .mosaico__txt h4 { font: var(--titulo-3); margin: 0; }
+  .mosaico a:not(:first-child) h4 { font: var(--titulo-4); }
+  .mosaico__txt small { font: var(--corpo-sm); opacity: .9; }
+
+  /* D · barra de leitura */
+  .leitura { height: 3px; background: var(--linha); }
+  .leitura i { display: block; height: 100%; width: 38%; background: var(--laranja); }
+
+  /* Artigo */
+  .art-cab { background: var(--noite); color: var(--sobre-noite); padding: var(--espaco-6) 0 160px; }
+  .art-cab .migalhas { font: var(--corpo-sm); opacity: .85; margin-bottom: var(--espaco-4); }
+  .art-cab h2 { font: var(--titulo-1); margin: 12px 0; }
+  .art-cab p { font: var(--corpo-lg); opacity: .9; max-width: 720px; }
+  .art-cab .meta { color: var(--sobre-noite); opacity: .9; }
+  .art-cab .etq { background: color-mix(in srgb, var(--laranja) 22%, transparent); color: var(--laranja); }
+  .capa { margin-top: -130px; }
+  .capa img { width: 100%; aspect-ratio: 16/7; object-fit: cover; box-shadow: var(--sombra-2); }
+  .corpo { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--espaco-8); padding: var(--espaco-7) 0 var(--espaco-8); }
+  .texto { font: var(--corpo-lg); max-width: 680px; }
+  .texto h3 { font: var(--titulo-3); margin: var(--espaco-6) 0 var(--espaco-3); scroll-margin-top: 120px; }
+  .texto p { margin-bottom: var(--espaco-4); }
+  .lado { position: sticky; top: 100px; align-self: start; display: grid; gap: var(--espaco-5); }
+  .indice h4, .outros h4 { font: var(--corpo-sm); font-weight: 600; margin: 0 0 var(--espaco-3); color: var(--tinta-suave); }
+  .indice ol { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--linha); }
+  .indice a { display: block; padding: 6px 0 6px 14px; margin-left: -2px; border-left: 2px solid transparent; font: var(--corpo-sm); color: var(--tinta-suave); text-decoration: none; }
+  .indice a.ativo { color: var(--tinta); font-weight: 600; border-left-color: var(--laranja); }
+  .loja { padding: var(--espaco-5); background: var(--noite); color: var(--sobre-noite); display: grid; gap: var(--espaco-3); }
+  .loja h4 { font: var(--titulo-4); margin: 0; }
+  .loja p { font: var(--corpo-sm); opacity: .9; }
+  .loja .btn { text-decoration: none; min-height: 48px; border-radius: var(--raio-botao); color: var(--sobre-noite); font-size: 16px; }
+  .outros a { display: grid; grid-template-columns: 72px 1fr; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--linha); color: inherit; text-decoration: none; }
+  .outros img { width: 72px; height: 54px; object-fit: cover; }
+  .outros b { font: 500 15px/1.35 var(--fonte); display: block; }
+  .outros small { display: block; margin-top: 2px; font: 400 13px/1.4 var(--fonte); color: var(--tinta-suave); }
+</style>
+</head>
+<body>
+<div class="doc">
+  <header>
+    <h1>Esboço 47 — Blog novo: lista e página do artigo</h1>
+    <p class="estado">Para aprovação. Junta os grupos escolhidos no esboço 46: A destaque e filtros · B lista editorial · C artigo com lateral · D pormenores.</p>
+  </header>
+
+  <div class="legenda-origens">
+    <span><span class="o s">site</span> texto que já existe no nosso site</span>
+    <span><span class="o p">proposta</span> texto novo para aprovar</span>
+    <span><span class="o a">ilustração</span> só para o esboço (artigos e textos de exemplo; no site vêm do painel)</span>
+  </div>
+
+  <section class="bloco">
+    <h3>O que muda</h3>
+    <ul class="nota">
+      <li><b>Filtros por tema</b> por cima da lista: <i>Todos</i> <span class="o p">proposta</span> · <i>Ideias</i> · <i>Casas de clientes</i> <span class="o s">site</span>. Só aparecem quando houver artigos dos dois tipos. <b>Altera a D-061</b> ("sem categorias no lançamento"); os temas são os dois tipos que já existem (D-063).</li>
+      <li><b>Destaque</b>: o artigo mais recente num cartão largo, com o tempo de leitura sobre a foto.</li>
+      <li><b>Cartões</b> com data (com ícone, sem maiúsculas), tema numa pílula, resumo e um círculo com seta que fica pêssego ao passar o rato.</li>
+      <li><b>Casas dos nossos clientes</b> em mosaico: uma grande e duas pequenas, com o título por cima da foto. Com mais de 3, continuam numa grelha por baixo.</li>
+      <li><b>Artigo</b>: barra fina laranja no topo que enche à medida que se lê; a foto de capa sobe ao descer; à direita uma coluna que acompanha a leitura com o índice <i>Neste artigo</i> <span class="o p">proposta</span> (só com 2 ou mais subtítulos), o cartão da loja e <i>Outros artigos</i> <span class="o s">site</span>. No telemóvel a coluna vai para o fim, antes de "Produtos deste artigo".</li>
+      <li><b>Tempo de leitura</b>: <i>4 min de leitura</i> <span class="o p">proposta</span>, calculado sozinho a partir do texto (200 palavras por minuto).</li>
+      <li><b>Data e tema sem maiúsculas</b> (D-069): "16 de dezembro de 2026".</li>
+      <li>Mantém-se: "Produtos deste artigo", a faixa "Quer ver estas ideias ao vivo?" no fim e, nas casas de clientes, a ficha, a galeria e o testemunho.</li>
+    </ul>
+  </section>
+
+  <!-- ===================== LISTA ===================== -->
+  <section class="bloco">
+    <h3>Lista de artigos (/blog) — computador</h3>
+    <div class="quadro">
+      <div class="cab"><div class="contentor">
+        <p class="sob">Blog <span class="o s">site</span></p>
+        <h2>Ideias para a sua casa <span class="o s">site</span></h2>
+        <p>Conselhos para escolher, combinar e cuidar dos móveis, da equipa da Galerias Impacto. <span class="o s">site</span></p>
+      </div></div>
+
+      <div class="contentor">
+        <div class="filtros" role="group" aria-label="Tema">
+          <button aria-pressed="true">Todos</button><button aria-pressed="false">Ideias</button><button aria-pressed="false">Casas de clientes</button>
+        </div>
+
+        <a class="destaque" href="#">
+          <div class="destaque__foto"><img src="../../src/assets/artigos/artigo-de-exemplo.jpg" alt=""><span class="tempo"><svg class="ico" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-14v5l3 2"/></svg>4 min de leitura</span></div>
+          <div class="destaque__txt">
+            <div class="meta"><span class="etq">Ideias</span><span><svg class="ico" viewBox="0 0 24 24"><path d="M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1ZM4 10h16M8 3v4M16 3v4"/></svg>16 de dezembro de 2026</span></div>
+            <h3>Artigo de exemplo</h3>
+            <p>Artigo de exemplo para ver o blog no site. A loja substitui-o pelo primeiro artigo, no painel.</p>
+            <span class="seta">Ler artigo →</span>
+          </div>
+        </a>
+
+        <div class="grelha">
+          <a class="cartao" href="#"><div class="cartao__foto"><img src="../../src/assets/cozinhas/inspiracao-3.jpg" alt=""><span class="tempo">3 min de leitura</span></div>
+            <div class="cartao__txt"><div class="meta"><span class="etq">Ideias</span><span>2 de dezembro de 2026</span></div><h4>Como escolher a cozinha para um espaço aberto <span class="o a">ilustração</span></h4><p>Cores, bancada e arrumação para quem junta cozinha e sala.</p><div class="cartao__pe"><span class="seta" style="font-size:15px">Ler artigo</span><span class="circulo">↗</span></div></div></a>
+          <a class="cartao" href="#"><div class="cartao__foto"><img src="../../src/assets/roupeiros/inspiracao-correr-2.jpg" alt=""><span class="tempo">5 min de leitura</span></div>
+            <div class="cartao__txt"><div class="meta"><span class="etq">Ideias</span><span>20 de novembro de 2026</span></div><h4>Portas de correr ou de abrir? <span class="o a">ilustração</span></h4><p>O que ter em conta no roupeiro por medida do seu quarto.</p><div class="cartao__pe"><span class="seta" style="font-size:15px">Ler artigo</span><span class="circulo">↗</span></div></div></a>
+          <a class="cartao" href="#"><div class="cartao__foto"><img src="../../src/assets/categorias/sofas.jpg" alt=""><span class="tempo">4 min de leitura</span></div>
+            <div class="cartao__txt"><div class="meta"><span class="etq">Ideias</span><span>5 de novembro de 2026</span></div><h4>Cuidar do sofá de tecido <span class="o a">ilustração</span></h4><p>Limpeza do dia a dia e o que fazer com nódoas.</p><div class="cartao__pe"><span class="seta" style="font-size:15px">Ler artigo</span><span class="circulo">↗</span></div></div></a>
+        </div>
+      </div>
+
+      <div class="casas"><div class="contentor">
+        <p class="sob">Casas dos nossos clientes <span class="o s">site</span></p>
+        <h3>Feito por nós, em casa de quem confia em nós <span class="o s">site</span></h3>
+        <p>Projetos reais montados pela nossa equipa, contados por quem lá vive. <span class="o s">site</span></p>
+        <div class="mosaico">
+          <a href="#"><img src="../../src/assets/artigos/casa-de-cliente-de-exemplo.jpg" alt=""><div class="mosaico__txt"><span class="etq etq--cliente" style="justify-self:start">Casa de cliente</span><h4>Casa de cliente de exemplo</h4><small>Roupeiro por medida · Localidade do cliente</small></div></a>
+          <a href="#"><img src="../../src/assets/projetos/projeto-44.jpg" alt=""><div class="mosaico__txt"><h4>Uma cozinha em nogueira no Seixal <span class="o a">ilustração</span></h4><small>Cozinha por medida · Seixal</small></div></a>
+          <a href="#"><img src="../../src/assets/projetos/projeto-20.jpg" alt=""><div class="mosaico__txt"><h4>Cozinha branca em Almada <span class="o a">ilustração</span></h4><small>Cozinha por medida · Almada</small></div></a>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- ===================== ARTIGO ===================== -->
+  <section class="bloco">
+    <h3>Página do artigo — computador (a meio da leitura)</h3>
+    <div class="quadro">
+      <div class="leitura" aria-hidden="true"><i></i></div>
+      <div class="art-cab"><div class="contentor">
+        <p class="migalhas">Início › Blog › Artigo de exemplo</p>
+        <div class="meta"><span class="etq">Ideias</span><span>16 de dezembro de 2026</span><span>· 4 min de leitura <span class="o p">proposta</span></span></div>
+        <h2>Artigo de exemplo</h2>
+        <p>Artigo de exemplo para ver o blog no site. A loja substitui-o pelo primeiro artigo, no painel.</p>
+      </div></div>
+      <div class="contentor capa"><img src="../../src/assets/artigos/artigo-de-exemplo.jpg" alt=""></div>
+
+      <div class="contentor corpo">
+        <div class="texto">
+          <p>Este artigo serve só para ver como fica o blog no site. Antes do lançamento, a loja apaga-o no painel (Artigos › Apagar artigo) e publica o primeiro artigo.</p>
+          <h3 id="s1">Como escrever um artigo no painel</h3>
+          <p>Escolha uma foto de capa e escreva um resumo curto. Use Subtítulo para dividir o texto em partes. Junte até 4 produtos, que aparecem no fim do artigo.</p>
+          <h3 id="s2">Escolher as fotos <span class="o a">ilustração</span></h3>
+          <p>Fotos com luz natural e a peça inteira à vista funcionam melhor. Evite fotos tiradas muito de perto.</p>
+          <h3 id="s3">Antes de publicar <span class="o a">ilustração</span></h3>
+          <p>Leia o texto em voz alta e confirme os produtos ligados. Veja também os nossos roupeiros por medida.</p>
+        </div>
+
+        <aside class="lado">
+          <nav class="indice"><h4>Neste artigo <span class="o p">proposta</span></h4>
+            <ol><li><a href="#s1">Como escrever um artigo no painel</a></li><li><a href="#s2" class="ativo">Escolher as fotos</a></li><li><a href="#s3">Antes de publicar</a></li></ol></nav>
+          <div class="loja">
+            <h4>Quer ver estas ideias ao vivo? <span class="o s">site</span></h4>
+            <p>Visite a nossa loja e fale connosco: ajudamos a escolher o que fica melhor na sua casa. <span class="o s">site</span></p>
+            <a class="btn btn--claro" href="#">Marcar visita →</a>
+          </div>
+          <div class="outros"><h4>Outros artigos <span class="o s">site</span></h4>
+            <a href="#"><img src="../../src/assets/artigos/casa-de-cliente-de-exemplo.jpg" alt=""><span><b>Casa de cliente de exemplo</b><small>15 de dezembro de 2026 · Casa de cliente</small></span></a>
+            <a href="#"><img src="../../src/assets/cozinhas/inspiracao-3.jpg" alt=""><span><b>Como escolher a cozinha para um espaço aberto</b><small>2 de dezembro de 2026 · Ideias</small></span></a>
+          </div>
+        </aside>
+      </div>
+    </div>
+    <p class="nota" style="margin-top:12px">O botão do cartão da loja é de contorno (claro sobre azul-noite) para manter um só botão laranja por ecrã: o laranja continua na faixa "Quer ver estas ideias ao vivo?" do fim do artigo.</p>
+  </section>
+</div>
+<script>
+  // Filtros a funcionar só para o esboço (visual)
+  document.querySelectorAll('.filtros button').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.filtros button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+</script>
+</body>
+</html>

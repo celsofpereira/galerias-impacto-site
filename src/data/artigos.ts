@@ -43,8 +43,22 @@ export const haBlog = artigos.length > 0;
 
 export const eCasaDeCliente = (a: Artigo) => a.tipo === 'cliente';
 
-/** Etiqueta discreta do artigo (não é filtro: sem categorias no lançamento, D-061). */
+/** Etiqueta do artigo; também é o tema dos filtros da lista (esboço 47, D-080, altera a D-061). */
 export const etiqueta = (a: Artigo) => (eCasaDeCliente(a) ? 'Casa de cliente' : 'Ideias');
+
+/** Tema para os filtros da lista (atributo data-tema). */
+export const tema = (a: Artigo) => (eCasaDeCliente(a) ? 'cliente' : 'ideias');
+
+/** "4 min de leitura": palavras do texto (sem marcas do editor) a 200 por minuto, no mínimo 1 (D-080). */
+export const tempoLeitura = (a: Artigo) => {
+  const palavras = a.texto
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/[#*\-]/g, ' ')
+    .split(/\s+/)
+    .filter(Boolean).length;
+  return `${Math.max(1, Math.round(palavras / 200))} min de leitura`;
+};
 
 /** "Carla Sousa · Roupeiro por medida · Seixal" (o que houver). */
 export const quemCliente = (a: Artigo) =>

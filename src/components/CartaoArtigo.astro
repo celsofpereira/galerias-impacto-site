@@ -1,12 +1,14 @@
 ---
-// Cartão de artigo do blog — esboço 33 (D-061): foto de capa, data e etiqueta (esboço 35, D-063), título, resumo e "Ler artigo".
+// Cartão de artigo do blog — esboço 47 (D-080; antes esboço 33, D-061): foto com o tempo de leitura, tema numa pílula,
+// data com ícone (sem maiúsculas, D-069), título, resumo e "Ler artigo" com um círculo com seta.
 import { Image } from 'astro:assets';
-import { type Artigo, dataLegivel, etiqueta, urlArtigo } from '../data/artigos';
+import { type Artigo, dataLegivel, etiqueta, tema, tempoLeitura, urlArtigo } from '../data/artigos';
 import { fotoArtigo } from '../data/fotos';
+import Icone from './Icone.astro';
 
 interface Props {
   artigo: Artigo;
-  /** Título de nível 2 na lista, 3 em "Outros artigos". */
+  /** Título de nível 2 na lista, 3 quando a lista tem um título por cima. */
   nivel?: 2 | 3;
   carregar?: 'eager' | 'lazy';
 }
@@ -16,28 +18,37 @@ const href = urlArtigo(artigo);
 const Titulo = (nivel === 3 ? 'h3' : 'h2') as 'h2' | 'h3';
 ---
 
-<article class="cartao-artigo">
+<article class="cartao-artigo" data-tema={tema(artigo)}>
   <a class="cartao-artigo__foto" href={href} tabindex="-1" aria-hidden="true">
     <Image src={fotoArtigo(artigo.foto)} alt="" widths={[400, 600, 800]} sizes="(min-width: 900px) 370px, 100vw" loading={carregar} />
+    <span class="tempo"><Icone nome="relogio" tamanho={14} />{tempoLeitura(artigo)}</span>
   </a>
-  <p class="cartao-artigo__data"><time datetime={artigo.data}>{dataLegivel(artigo.data)}</time> · {etiqueta(artigo)}</p>
-  <Titulo class="cartao-artigo__titulo"><a href={href}>{artigo.titulo}</a></Titulo>
-  <p>{artigo.resumo}</p>
-  <a class="cartao-artigo__ler" href={href} aria-label={`Ler artigo: ${artigo.titulo}`}>Ler artigo →</a>
+  <div class="cartao-artigo__corpo">
+    <p class="meta">
+      <span class:list={['tema', { 'tema--cliente': tema(artigo) === 'cliente' }]}>{etiqueta(artigo)}</span>
+      <span class="meta__data"><Icone nome="calendario" tamanho={16} /><time datetime={artigo.data}>{dataLegivel(artigo.data)}</time></span>
+    </p>
+    <Titulo class="cartao-artigo__titulo"><a href={href}>{artigo.titulo}</a></Titulo>
+    <p class="cartao-artigo__resumo">{artigo.resumo}</p>
+    <a class="cartao-artigo__ler" href={href} aria-label={`Ler artigo: ${artigo.titulo}`}>
+      Ler artigo <span class="circulo" aria-hidden="true"><Icone nome="seta-direita" tamanho={16} /></span>
+    </a>
+  </div>
 </article>
 
 <style>
   .cartao-artigo {
     display: grid;
-    align-content: start;
-    gap: var(--espaco-2);
+    grid-template-rows: auto 1fr;
+    background: var(--superficie);
+    border: 1px solid var(--linha);
   }
 
   .cartao-artigo__foto {
+    position: relative;
     display: block;
-    aspect-ratio: 3 / 2;
+    aspect-ratio: 4 / 3;
     overflow: hidden;
-    margin-bottom: var(--espaco-2);
     background: var(--fundo-alt);
   }
 
@@ -45,21 +56,67 @@ const Titulo = (nivel === 3 ? 'h3' : 'h2') as 'h2' | 'h3';
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform var(--duracao-entrada) var(--easing);
+    transition: transform 600ms var(--easing);
   }
 
   .cartao-artigo:hover .cartao-artigo__foto :global(img) {
-    transform: scale(1.03);
+    transform: scale(1.04);
   }
 
-  .cartao-artigo .cartao-artigo__data {
-    font: var(--legenda);
+  .tempo {
+    position: absolute;
+    top: var(--espaco-3);
+    right: var(--espaco-3);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    font: 500 13px/1 var(--fonte);
+    color: var(--tinta);
+    background: var(--superficie);
+    border-radius: var(--raio-pilula); /* permitido: pílula do tempo de leitura (esboço 47) */
+    box-shadow: var(--sombra-1);
+  }
+
+  .cartao-artigo__corpo {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    gap: var(--espaco-3);
+    padding: var(--espaco-4) var(--espaco-4) var(--espaco-5);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espaco-2) var(--espaco-3);
+    margin: 0;
+    font: var(--corpo-sm);
     color: var(--tinta-suave);
   }
 
+  .meta__data {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .tema {
+    padding: 5px 10px;
+    font: 500 13px/1 var(--fonte);
+    color: var(--laranja-texto);
+    background: var(--laranja-suave);
+    border-radius: var(--raio-pilula); /* permitido: pílula do tema (esboço 47) */
+  }
+
+  .tema--cliente {
+    color: var(--indigo);
+    background: var(--indigo-suave);
+  }
+
   .cartao-artigo__titulo {
-    font: var(--titulo-4);
     margin: 0;
+    font: var(--titulo-4);
   }
 
   .cartao-artigo__titulo a {
@@ -68,22 +125,37 @@ const Titulo = (nivel === 3 ? 'h3' : 'h2') as 'h2' | 'h3';
   }
 
   .cartao-artigo__titulo a:hover {
-    text-decoration: underline;
+    color: var(--laranja-texto);
   }
 
-  .cartao-artigo p {
+  .cartao-artigo__resumo {
     margin: 0;
+    font: var(--corpo-sm);
     color: var(--tinta-suave);
   }
 
   .cartao-artigo__ler {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     font: var(--botao);
     color: var(--indigo);
     text-decoration: none;
-    margin-top: var(--espaco-2);
   }
 
-  .cartao-artigo__ler:hover {
-    text-decoration: underline;
+  .circulo {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border: 1px solid var(--linha);
+    border-radius: var(--raio-pilula);
+    transition: background 200ms var(--easing), border-color 200ms var(--easing);
+  }
+
+  .cartao-artigo:hover .circulo,
+  .cartao-artigo__ler:focus-visible .circulo {
+    background: var(--laranja-suave);
+    border-color: var(--laranja-texto);
   }
 </style>

@@ -5,6 +5,15 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-080 · 2026-12-17 · Blog redesenhado: filtros, destaque, casas em mosaico e artigo com coluna lateral (esboço 47, altera D-061)
+**Decisão do Celso:** "Aprovo tudo" no [esboço 47](design/esbocos/47-blog-novo.html), feito a partir das referências do 21st.dev reunidas no [esboço 46](design/esbocos/46-referencias-blog.html). Textos novos aprovados: "Todos", "N min de leitura" e "Neste artigo".
+- **Lista (/blog):** botões de filtro "Todos / Ideias / Casas de clientes" (só aparecem quando a página tem os dois tipos); artigo em destaque num cartão com moldura e sombra; as casas de clientes passam a mosaico com o título sobre a foto; cartões com tempo de leitura sobre a foto, etiqueta do tema, data com ícone e "Ler artigo".
+- **Artigo:** etiqueta, data e tempo de leitura por cima do título; no computador (≥1100 px), uma coluna lateral fixa com o índice "Neste artigo" (só com 2 ou mais subtítulos, marca a parte em leitura), o cartão "Quer ver estas ideias ao vivo?" e os outros artigos em lista com miniatura. A secção "Outros artigos" do fim sai; a faixa final com o botão laranja fica.
+- **Tempo de leitura:** contado pelas palavras do artigo, 200 por minuto, mínimo 1.
+- As etiquetas e os botões de filtro em pílula são exceção aos cantos retos, como em D-077. A barra de leitura já existia no cabeçalho (D-028), por isso não se duplicou.
+
+---
+
 ### D-079 · 2026-12-17 · Mapa do Google carrega sozinho para quem aceitou os cookies (altera a regra do mapa só ao clicar)
 **Decisão do Celso:** quem já carregou em "Aceitar" na barra de cookies (D-067) vê o mapa do "Visite-nos" logo ao abrir a página, e também no momento em que aceita; quem recusou ou ainda não escolheu continua a ver "Mostrar mapa". Sem Meta Pixel não há barra, por isso o mapa fica só com o botão. Política de Cookies atualizada com os textos propostos e aprovados (tabela e secção "Mapa do Google").
 
