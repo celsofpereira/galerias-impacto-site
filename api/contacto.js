@@ -99,9 +99,15 @@ function validar(c) {
   };
 }
 
+// Ligações no que a pessoa escreve são o sinal mais comum de spam. O pedido segue na mesma (nada se perde),
+// marcado: o email abre com o aviso e o n8n recebe possivelSpam. "produtos" fica de fora: leva ligações do site.
+const LIGACAO = /https?:\/\/|www\.|\[url|<a\s/i;
+const possivelSpam = (d) => [d.nome, d.mensagem, d.medidas, d.localidade, d.dia].some((v) => LIGACAO.test(v));
+
 /** Linhas do email, pela ordem do formulário; só as preenchidas. */
 function linhas(d) {
   return [
+    ['Atenção', possivelSpam(d) ? 'Possível spam: a mensagem tem ligações (links).' : ''],
     ['Formulário', d.origem],
     ['Nome', d.nome],
     ['Telefone', d.telefone],
@@ -161,6 +167,7 @@ export default async function handler(req, res) {
       headers: { 'Content-Type': 'application/json', 'X-Galerias-Token': TOKEN_WEBHOOK },
       body: JSON.stringify({
         ...dados,
+        possivelSpam: possivelSpam(dados),
         linhas: linhas(dados),
         pagina: texto(req.headers.referer, 300),
         data: new Date().toISOString(),
