@@ -5,6 +5,14 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-088 · 2026-12-17 · Pedidos marcados como possível spam não vão para o Go Data (resolve P-56)
+**Decisão do Celso:** quando um pedido do site chega marcado como possível spam (ligações no texto, `possivelSpam` de `api/contacto.js`), a lead **não** é criada no LT Go Data.
+- O pedido nunca se perde: chega na mesma ao email da loja, com "[Possível spam] " no assunto (P-56), e, se for real, a loja responde dali.
+- Também não recebe o email de confirmação (D-086) nem conta nos números do painel (D-087).
+- **No n8n** (fluxo "[Site Galerias Impacto] Pedidos do site", ainda por fazer no rascunho): um IF "Lead para o Go Data?" entre "Contar o pedido" e "Lead no LT Go Data". Passo a passo em [n8n/email-confirmacao.md](n8n/email-confirmacao.md).
+
+---
+
 ### D-087 · 2026-12-17 · Início do painel com números (esboço 50)
 **Decisão do Celso:** "Tudo, como está" no [esboço 50](design/esbocos/50-painel-inicio-metricas.html), depois de pedir um início "menos pobre", com métricas e inspiração no 21st.
 - **O que mostra:** escolha do período (7 dias, 30 dias, 12 meses); os três atalhos de antes; quatro cartões (Visitas ao site, Pedidos pelo site, Cliques para ligar ou WhatsApp, Catálogo completo); "Visitas e pedidos por dia" e "De onde vêm os pedidos"; "Produtos mais vistos"; "Por completar" (com "Ver", que abre a lista de produtos já filtrada) e "Últimas publicações". Sai a fila de números (já estão na barra lateral).

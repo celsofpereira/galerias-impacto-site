@@ -81,6 +81,15 @@ Como chegar: https://www.google.com/maps/dir/?api=1&destination=Galerias%20Impac
 Recebeu este email porque fez um pedido em galeriasimpacto.com. Se não foi o próprio, pode ignorá-lo. Para nos responder, basta responder a este email.
 ```
 
+## Nó 3 · IF "Lead para o Go Data?" (D-088)
+
+Os pedidos marcados como possível spam não criam lead no LT Go Data (chegam na mesma ao email da loja).
+
+- **Onde:** entre "Contar o pedido" e "Lead no LT Go Data".
+- **Condição** (boolean, is false): `{{ $('Pedido do site').item.json.body.possivelSpam === true }}`
+- **Ligações:** *true* (não é spam) → "Lead no LT Go Data" → "Email para a loja"; *false* (possível spam) → "Email para a loja" diretamente.
+- O "Email para a loja" e o "Enviar confirmação?" leem tudo de `$('Preparar email e lead')`, por isso funcionam pelos dois caminhos.
+
 ## Morada, horário e telefone
 
 São cópias de `src/data/loja.ts` e do horário do painel (`src/conteudo/textos.json`). Se a loja mudar o horário no painel, mudar também aqui.

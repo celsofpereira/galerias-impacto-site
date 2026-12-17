@@ -30,9 +30,8 @@ O que falta decidir, receber ou fazer. Quando um ponto fica resolvido, regista-s
 |---|---|---|---|
 | P-39 | **API para proposta de automatização** | Cliente + LT | Aguarda-se a API para preparar a proposta. |
 | P-27 | **"Em exposição na loja":** a loja consegue manter esta etiqueta atualizada? | Cliente | Se não conseguir, a etiqueta e o filtro saem (navegacao.md Q7). |
-| P-57 | **Email de confirmação a quem pede** (D-086, esboço 49) | LT | **Em rascunho no n8n (2026-12-17), por publicar:** o nó "Preparar email e lead" monta a confirmação e os nós "Enviar confirmação?" (IF, sem possível spam) e "Confirmação ao cliente" (SMTP Gmail da loja, continua se falhar) vêm depois do email da loja. Falta publicar o fluxo e testar com um pedido "TESTE" para um email próprio (apagar a lead no Go Data). Cópia do texto em [n8n/email-confirmacao.md](n8n/email-confirmacao.md). |
+| P-57 | **Email de confirmação a quem pede** (D-086, esboço 49) | LT | **Em rascunho no n8n (2026-12-17), por publicar:** o nó "Preparar email e lead" monta a confirmação e os nós "Enviar confirmação?" (IF, sem possível spam) e "Confirmação ao cliente" (SMTP Gmail da loja, continua se falhar) vêm depois do email da loja. Falta juntar o IF "Lead para o Go Data?" da D-088 (o conetor do n8n desligou-se antes), publicar o fluxo e testar com um pedido "TESTE" para um email próprio (apagar a lead no Go Data). Cópia do texto em [n8n/email-confirmacao.md](n8n/email-confirmacao.md). |
 | P-58 | **Números do Início do painel** (D-087) | LT | Feito no site; `WEBHOOK_METRICAS` já está na Vercel (Production, 2026-12-17). **Por fazer:** publicar o fluxo dos pedidos (o mesmo rascunho da P-57, agora também com o nó "Contar o pedido") e o fluxo "[Site Galerias Impacto] Métricas do painel"; até lá, o cartão dos pedidos diz "Não foi possível ler agora.". As visitas ficam para o lançamento (`PLAUSIBLE_API_KEY`, em [lancamento.md](lancamento.md)). |
-| P-56 | **Marca "Possível spam" no assunto do email** | LT | O assunto passa a começar por "[Possível spam] " no mesmo rascunho da P-57 (por publicar). Falta decidir se a lead vai para o Go Data quando é spam (hoje vai). |
 | P-50 | **Dados legais em falta:** nome legal da empresa e NIPC (Termos e Condições); entidade de resolução alternativa de litígios (RAL, Lei 144/2015); confirmar que a secção "Decisões automatizadas" pode sair da Política de Privacidade; validação jurídica das 3 páginas. | Cliente | As páginas já existem (D-038), com "[… a confirmar]" no lugar dos dados. Alterar em `src/data/legal.ts`. |
 
 ## ⚪ Podem esperar
@@ -68,6 +67,7 @@ Notas que não bloqueiam a construção. Resolvem-se todas no fim, numa só rond
 
 | # | Pendente | Decisão |
 |---|---|---|
+| P-56 | Marca "Possível spam" no assunto do email; a lead vai para o Go Data? | D-088: o assunto leva "[Possível spam] " e a lead não vai para o Go Data. Falta o IF no rascunho do n8n (está na P-57). |
 | P-05 | Domínio nas Páginas Amarelas | D-085: o domínio está na WebHS, na conta da Galerias Impacto; no lançamento, os nameservers passam para a Vercel ([lancamento.md](lancamento.md)). |
 | P-11 | Confirmar os 4 passos do processo por medida | D-082: confirmados (visita à loja → medição → projeto e orçamento → montagem). |
 | P-13 | Endereço do Facebook | D-082: facebook.com/galeriasimpactoo, no rodapé e nos dados para o Google. |
