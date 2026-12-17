@@ -2221,17 +2221,17 @@
     },
     {
       "source": "/product-page/4-galerias-impacto-aparador",
-      "destination": "/roupeiros-por-medida",
+      "destination": "/salas-de-jantar/aparadores",
       "statusCode": 301
     },
     {
       "source": "/product-page/3-galerias-impacto-sapateira",
-      "destination": "/roupeiros-por-medida",
+      "destination": "/entrada-e-arrumacao",
       "statusCode": 301
     },
     {
       "source": "/product-page/118-galerias-impacto-estante",
-      "destination": "/roupeiros-por-medida",
+      "destination": "/salas-de-estar",
       "statusCode": 301
     },
     {
@@ -2251,7 +2251,7 @@
     },
     {
       "source": "/product-page/115-galerias-impacto-estante",
-      "destination": "/roupeiros-por-medida",
+      "destination": "/salas-de-estar",
       "statusCode": 301
     },
     {
@@ -2276,12 +2276,12 @@
     },
     {
       "source": "/product-page/3-galerias-impacto-aparador",
-      "destination": "/roupeiros-por-medida",
+      "destination": "/salas-de-jantar/aparadores",
       "statusCode": 301
     },
     {
       "source": "/product-page/08-galerias-impacto-ripado",
-      "destination": "/roupeiros-por-medida",
+      "destination": "/portas-e-chao",
       "statusCode": 301
     },
     {
@@ -2301,7 +2301,7 @@
     },
     {
       "source": "/product-page/06-galerias-impacto-ripado",
-      "destination": "/roupeiros-por-medida",
+      "destination": "/portas-e-chao",
       "statusCode": 301
     },
     {
@@ -2316,12 +2316,12 @@
     },
     {
       "source": "/product-page/89-galerias-impacto-escadaria",
-      "destination": "/roupeiros-por-medida",
+      "destination": "/portas-e-chao",
       "statusCode": 301
     },
     {
       "source": "/product-page/119-galerias-impacto-expositor-vitrine",
-      "destination": "/roupeiros-por-medida",
+      "destination": "/salas-de-jantar/vitrines",
       "statusCode": 301
     },
     {
@@ -2331,7 +2331,7 @@
     },
     {
       "source": "/product-page/109-galerias-impacto-estante",
-      "destination": "/roupeiros-por-medida",
+      "destination": "/salas-de-estar",
       "statusCode": 301
     },
     {
@@ -2346,7 +2346,7 @@
     },
     {
       "source": "/product-page/116-galerias-impacto-estante-com-secret%C3%A1ria",
-      "destination": "/roupeiros-por-medida",
+      "destination": "/salas-de-estar",
       "statusCode": 301
     },
     {
@@ -2371,7 +2371,7 @@
     },
     {
       "source": "/product-page/120-galerias-impacto-estante",
-      "destination": "/roupeiros-por-medida",
+      "destination": "/salas-de-estar",
       "statusCode": 301
     },
     {
@@ -2461,12 +2461,12 @@
     },
     {
       "source": "/product-page/09-galerias-impacto-ripados",
-      "destination": "/roupeiros-por-medida",
+      "destination": "/portas-e-chao",
       "statusCode": 301
     },
     {
       "source": "/product-page/11-galerias-impacto-ripados",
-      "destination": "/roupeiros-por-medida",
+      "destination": "/portas-e-chao",
       "statusCode": 301
     },
     {
@@ -2506,7 +2506,7 @@
     },
     {
       "source": "/product-page/4-galerias-impacto-base-de-tv",
-      "destination": "/roupeiros-por-medida",
+      "destination": "/salas-de-estar",
       "statusCode": 301
     },
     {
@@ -2526,7 +2526,7 @@
     },
     {
       "source": "/product-page/1-galerias-impacto-aparador-base-de-tv",
-      "destination": "/roupeiros-por-medida",
+      "destination": "/salas-de-jantar/aparadores",
       "statusCode": 301
     },
     {
@@ -2541,7 +2541,7 @@
     },
     {
       "source": "/product-page/2-galerias-impacto-cama",
-      "destination": "/roupeiros-por-medida",
+      "destination": "/quartos/camas",
       "statusCode": 301
     },
     {
@@ -2626,7 +2626,7 @@
     },
     {
       "source": "/product-page/6-galerias-impacto-base-de-tv",
-      "destination": "/roupeiros-por-medida",
+      "destination": "/salas-de-estar",
       "statusCode": 301
     },
     {
@@ -2636,12 +2636,12 @@
     },
     {
       "source": "/product-page/5-galerias-impacto-aparador",
-      "destination": "/roupeiros-por-medida",
+      "destination": "/salas-de-jantar/aparadores",
       "statusCode": 301
     },
     {
       "source": "/product-page/7-galerias-impacto-estante-para-livros",
-      "destination": "/roupeiros-por-medida",
+      "destination": "/salas-de-estar",
       "statusCode": 301
     },
     {
@@ -2651,7 +2651,7 @@
     },
     {
       "source": "/product-page/2-galerias-impacto-aparador",
-      "destination": "/roupeiros-por-medida",
+      "destination": "/salas-de-jantar/aparadores",
       "statusCode": 301
     },
     {
@@ -2716,7 +2716,7 @@
     },
     {
       "source": "/product-page/05-galerias-impacto-ripado",
-      "destination": "/roupeiros-por-medida",
+      "destination": "/portas-e-chao",
       "statusCode": 301
     },
     {
@@ -2741,7 +2741,7 @@
     },
     {
       "source": "/product-page/1-galerias-impacto-beliche",
-      "destination": "/roupeiros-por-medida",
+      "destination": "/quartos/camas",
       "statusCode": 301
     },
     {
@@ -2896,7 +2896,7 @@
     },
     {
       "source": "/product-page/110-galerias-impacto-estante",
-      "destination": "/roupeiros-por-medida",
+      "destination": "/salas-de-estar",
       "statusCode": 301
     },
     {
@@ -2911,7 +2911,7 @@
     },
     {
       "source": "/product-page/10-galerias-impacto-escadaria",
-      "destination": "/roupeiros-por-medida",
+      "destination": "/portas-e-chao",
       "statusCode": 301
     },
     {
@@ -2926,7 +2926,7 @@
     },
     {
       "source": "/product-page/14-galerias-impacto-pavimento-vin%C3%ADlico",
-      "destination": "/roupeiros-por-medida",
+      "destination": "/portas-e-chao",
       "statusCode": 301
     },
     {
@@ -2941,7 +2941,7 @@
     },
     {
       "source": "/product-page/2-galerias-impacto-c%C3%B3moda",
-      "destination": "/roupeiros-por-medida",
+      "destination": "/quartos/comodas",
       "statusCode": 301
     },
     {
@@ -2951,7 +2951,7 @@
     },
     {
       "source": "/product-page/6-galerias-impacto-aparador-por-medida",
-      "destination": "/roupeiros-por-medida",
+      "destination": "/salas-de-jantar/aparadores",
       "statusCode": 301
     },
     {
@@ -2996,7 +2996,7 @@
     },
     {
       "source": "/product-page/13-galerias-impacto-escadas-revestidas-pavimento-vin%C3%ADlico",
-      "destination": "/roupeiros-por-medida",
+      "destination": "/portas-e-chao",
       "statusCode": 301
     },
     {
@@ -3011,7 +3011,7 @@
     },
     {
       "source": "/product-page/12-galerias-impacto-prumos-para-escada",
-      "destination": "/roupeiros-por-medida",
+      "destination": "/portas-e-chao",
       "statusCode": 301
     },
     {
@@ -3196,7 +3196,7 @@
     },
     {
       "source": "/product-page/07-galerias-impacto-ripado",
-      "destination": "/roupeiros-por-medida",
+      "destination": "/portas-e-chao",
       "statusCode": 301
     },
     {
@@ -3216,7 +3216,7 @@
     },
     {
       "source": "/product-page/3-galerias-impacto-base-de-tv",
-      "destination": "/roupeiros-por-medida",
+      "destination": "/salas-de-estar",
       "statusCode": 301
     },
     {
@@ -3226,7 +3226,7 @@
     },
     {
       "source": "/product-page/90-galerias-impacto-porta-interior",
-      "destination": "/roupeiros-por-medida",
+      "destination": "/portas-e-chao",
       "statusCode": 301
     },
     {
@@ -3236,7 +3236,7 @@
     },
     {
       "source": "/product-page/1-galerias-impacto-base-tv",
-      "destination": "/roupeiros-por-medida",
+      "destination": "/salas-de-estar",
       "statusCode": 301
     },
     {
@@ -3266,7 +3266,7 @@
     },
     {
       "source": "/product-page/2-galerias-impacto-sapateira",
-      "destination": "/roupeiros-por-medida",
+      "destination": "/entrada-e-arrumacao",
       "statusCode": 301
     },
     {
@@ -3301,7 +3301,7 @@
     },
     {
       "source": "/product-page/16-galerias-impacto-ripado-v%C3%A3o-de-escada",
-      "destination": "/roupeiros-por-medida",
+      "destination": "/portas-e-chao",
       "statusCode": 301
     },
     {
@@ -3331,7 +3331,7 @@
     },
     {
       "source": "/product-page/15-galerias-impacto-porta-exterior",
-      "destination": "/roupeiros-por-medida",
+      "destination": "/portas-e-chao",
       "statusCode": 301
     },
     {
@@ -3351,12 +3351,12 @@
     },
     {
       "source": "/product-page/91-galerias-impacto-estante-por-medida",
-      "destination": "/roupeiros-por-medida",
+      "destination": "/salas-de-estar",
       "statusCode": 301
     },
     {
       "source": "/product-page/1-galerias-impacto-c%C3%B3moda",
-      "destination": "/roupeiros-por-medida",
+      "destination": "/quartos/comodas",
       "statusCode": 301
     },
     {
@@ -3376,12 +3376,12 @@
     },
     {
       "source": "/product-page/04-galerias-impacto-ripado",
-      "destination": "/roupeiros-por-medida",
+      "destination": "/portas-e-chao",
       "statusCode": 301
     },
     {
       "source": "/product-page/1-galerias-impacto-sapateira",
-      "destination": "/roupeiros-por-medida",
+      "destination": "/entrada-e-arrumacao",
       "statusCode": 301
     },
     {
@@ -3446,12 +3446,12 @@
     },
     {
       "source": "/product-page/3-galerias-impacto-estante-por-medida",
-      "destination": "/roupeiros-por-medida",
+      "destination": "/salas-de-estar",
       "statusCode": 301
     },
     {
       "source": "/product-page/125-galerias-impacto-m%C3%B3vel-bar-vitrine",
-      "destination": "/roupeiros-por-medida",
+      "destination": "/salas-de-jantar/vitrines",
       "statusCode": 301
     },
     {
@@ -3461,7 +3461,7 @@
     },
     {
       "source": "/product-page/112-galerias-impacto-estante",
-      "destination": "/roupeiros-por-medida",
+      "destination": "/salas-de-estar",
       "statusCode": 301
     },
     {
@@ -3481,7 +3481,7 @@
     },
     {
       "source": "/product-page/2-galerias-impacto-base-de-tv",
-      "destination": "/roupeiros-por-medida",
+      "destination": "/salas-de-estar",
       "statusCode": 301
     },
     {

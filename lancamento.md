@@ -16,6 +16,8 @@ Passar o domínio **galeriasimpacto.com** do Wix para o site novo na Vercel. Seg
 - [ ] **Painel do Wix** (Celso; Páginas Amarelas → Configurações), antes de o Wix ser desligado:
   - **Configurações de SEO → Redirecionamentos de URL:** se houver 301 antigos, passar a lista ao Claude para entrarem no `vercel.json`.
   - **Configurações de SEO → Google Search Console:** se o site já estiver ligado, anotar a conta Google dona da propriedade (serve no passo 5).
+  - **Marketing → SEO e GEO → Gerenciador de redirecionamento de URL:** é aqui que ficam os 301 antigos (ponto acima).
+  - **Marketing → SEO e GEO → Perfil da empresa no Google:** o perfil está ligado ao Wix. Confirmar em business.google.com que a conta Google da loja é **proprietária** do perfil (não só o Wix ou as Páginas Amarelas); sem isso, a loja pode perder o acesso à ficha quando o Wix for desligado.
   - **Clientes e leads** e **Inbox:** exportar os contactos e as mensagens; são da loja e perdem-se com o Wix.
 - [ ] **Conteúdo de exemplo** (loja ou Celso, P-53): apagar no painel o "Artigo de exemplo" e a "Casa de cliente de exemplo".
 - [ ] **Textos por confirmar** (P-50): os Termos ainda têm "[… a confirmar]" (nome legal, NIPC, RAL). Preencher em `src/data/legal.ts` ou decidir lançar assim.

@@ -31,12 +31,12 @@ for (const p of produtos) {
 const REGRAS = [
   [/cozinha/, '/cozinhas-por-medida'],
   [/colchao|sommier|almofada|topper|protetor|edredao|estrado|base-para-cama|articulad|viskoroller|molaflex/, '/colchoes'],
-  [/roupeir|closet|nicho|vao-de-porta|embutir|biblioteca|d[ei]spenseiro|bancada|^\d+-galerias-impacto/, '/roupeiros-por-medida'],
+  [/roupeir|closet|armario|nicho|vao-de-porta|embutir|biblioteca|d[ei]spenseiro|bancada/, '/roupeiros-por-medida'],
   [/porta|(^|-)chao(-|$)|ripad|pavimento|escada/, '/portas-e-chao'], // "chao" inteiro: "colchao" também o contém
   [/cadeirao|poltrona|puf|pouf|relax/, '/sofas/cadeiroes-poltronas-e-pufes'],
   [/sofa/, '/sofas'],
   [/consol|sapateira|cabide|bengaleiro|hall|espelho|camiseiro|entrada|^movel|^moveis/, '/entrada-e-arrumacao'],
-  [/cabeceira-estofada|cabeceira-e-estofa|^cama|-cama-|beliche/, '/quartos/camas'],
+  [/cabeceira-estofada|cabeceira-e-estofa|^cama|-cama-|-cama$|beliche/, '/quartos/camas'],
   [/comoda/, '/quartos/comodas'],
   [/mesa-de-cabeceira|mesas-de-cabeceira/, '/quartos/mesas-de-cabeceira'],
   [/quarto|juvenil/, '/quartos'],
@@ -44,7 +44,9 @@ const REGRAS = [
   [/vitrine/, '/salas-de-jantar/vitrines'],
   [/aparador/, '/salas-de-jantar/aparadores'],
   [/sala-de-jantar|sala-jantar|mesa-de-refeic|mesa-extensiv|mesa-de-jantar/, '/salas-de-jantar'],
-  [/estante|base-tv|movel-tv|mesa-de-centro|sala-de-estar|sala-estar|estudio/, '/salas-de-estar'],
+  [/estante|base-(de-)?tv|movel-tv|mesa-de-centro|sala-de-estar|sala-estar|estudio/, '/salas-de-estar'],
+  // Projetos numerados da loja ("90-galerias-impacto-porta-interior"): só no fim, depois das palavras do nome
+  [/^\d+-galerias-impacto/, '/roupeiros-por-medida'],
 ];
 
 // Casos lidos um a um no site antigo (título da página), onde o nome não chega.
