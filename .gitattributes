@@ -1,0 +1,2 @@
+# Todos os ficheiros de texto com LF (o Git deteta os binários)
+* text=auto eol=lf
