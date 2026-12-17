@@ -69,6 +69,11 @@ a {
   flex-shrink: 0;
 }
 
+.icone--linha {
+  display: inline-block;
+  vertical-align: -0.2em;
+}
+
 .contentor {
   max-width: var(--contentor);
   margin-inline: auto;

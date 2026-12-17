@@ -1,8 +1,10 @@
 // Verifica páginas no browser: transbordo no telemóvel (390px) e capturas de ecrã.
-// Uso: npm run verificar -- inspiracao "pesquisa?q=relax" [--altura=2400]
-// Precisa do build (npm run build) e do preview a correr: npx astro preview --port 4400
+// Uso: npm run verificar -- inspiracao "pesquisa?q=relax" [--altura=2400] [--seccao=".pedido"] [--css="..."]
+//   --seccao  captura só esse elemento (esconde o resto da página; altura por omissão 1200)
+//   --css     injeta estes estilos nas cópias, para testar uma variante sem mexer no código
+// Precisa do build (npm run build). Se o preview não estiver a correr, arranca-o e para-o no fim.
 // As cópias de teste vão para dist/x-verificar/ (o build seguinte apaga-as).
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawn, execSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -10,22 +12,46 @@ import { join } from 'node:path';
 const BASE = process.env.PREVIEW ?? 'http://localhost:4400';
 const EDGE = process.env.EDGE ?? 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 const args = process.argv.slice(2);
-const altura = Number(args.find((a) => a.startsWith('--altura='))?.split('=')[1] ?? 2400);
-// Aceita "inspiracao" ou "/inspiracao" (o Git Bash converte "/x" em "C:/Program Files/Git/x")
+const opcao = (n) => args.find((a) => a.startsWith(`--${n}=`))?.slice(n.length + 3);
+const seccao = opcao('seccao');
+const css = opcao('css') ?? '';
+const altura = Number(opcao('altura') ?? (seccao ? 1200 : 2400));
+// Aceita "inspiracao", "/inspiracao" ou "inicio" (a página inicial) (o Git Bash converte "/x" em "C:/Program Files/Git/x")
 const rotas = args
   .filter((a) => !a.startsWith('--'))
-  .map((a) => '/' + a.replace(/\\/g, '/').replace(/^[A-Za-z]:\/.*?\/Git\//, '').replace(/^\//, ''));
+  .map((a) => '/' + a.replace(/\\/g, '/').replace(/^[A-Za-z]:\/.*?\/Git\//, '').replace(/^\//, '').replace(/^inicio(?=$|\?)/, ''));  // "inicio" = página inicial
 if (!rotas.length) {
   console.error('Uso: npm run verificar -- /rota [/outra?q=x] [--altura=2400]');
   process.exit(1);
 }
 
-try {
-  await fetch(BASE);
-} catch {
-  console.error(`O preview não está a correr em ${BASE}. Corre: npm run build && npx astro preview --port 4400`);
-  process.exit(1);
+const aCorrer = () => fetch(BASE).then(() => true, () => false);
+let preview = null;
+if (!(await aCorrer())) {
+  if (!existsSync('dist')) {
+    console.error('Não há dist/: corre primeiro npm run build');
+    process.exit(1);
+  }
+  preview = spawn(`npx astro preview --port ${new URL(BASE).port || '4400'}`, { shell: true, stdio: 'ignore' });
+  for (let i = 0; i < 60 && !(await aCorrer()); i++) await new Promise((r) => setTimeout(r, 500));
+  if (!(await aCorrer())) {
+    console.error(`O preview não arrancou em ${BASE}`);
+    parar(1);
+  }
 }
+function parar(codigo) {
+  if (preview) {
+    try {
+      execSync(process.platform === 'win32' ? `taskkill /pid ${preview.pid} /t /f` : `kill ${preview.pid}`, { stdio: 'ignore' });
+    } catch {}
+  }
+  process.exit(codigo);
+}
+
+// Esconde tudo o que não é a secção pedida (irmãos de cada antepassado), mantendo o contexto dos estilos
+const soSeccao = seccao
+  ? `<script>addEventListener('DOMContentLoaded',()=>{let e=document.querySelector(${JSON.stringify(seccao)});if(!e){document.title='sem secção';return}for(;e&&e!==document.body;e=e.parentElement)for(const s of e.parentElement.children)if(s!==e&&s.tagName!=='SCRIPT'&&s.tagName!=='STYLE')s.style.display='none'})</script>`
+  : '';
 
 const saida = join(tmpdir(), 'galerias-verificar');
 mkdirSync(saida, { recursive: true });
@@ -37,10 +63,19 @@ const nome = (r) => r.replace(/^\//, '').replace(/[^\w-]+/g, '_') || 'inicio';
 const copias = rotas.map((r) => {
   const [caminho, query] = r.split('?');
   const html = join('dist', caminho, 'index.html');
-  if (!existsSync(html)) throw new Error(`Não existe ${html}: a rota está certa e o build está feito?`);
+  if (!existsSync(html)) {
+    console.error(`Não existe ${html}: a rota está certa e o build está feito?`);
+    parar(1);
+  }
   const dir = join(raiz, nome(r));
   mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, 'index.html'), readFileSync(html, 'utf8').replaceAll('loading="lazy"', 'loading="eager"').replaceAll('data-entrada', 'data-x'));
+  writeFileSync(
+    join(dir, 'index.html'),
+    readFileSync(html, 'utf8')
+      .replaceAll('loading="lazy"', 'loading="eager"')
+      .replaceAll('data-entrada', 'data-x')
+      .replace('</head>', `${css ? `<style>${css}</style>` : ''}${soSeccao}</head>`),
+  );
   return { rota: r, url: `/x-verificar/${nome(r)}${query ? `?${query}` : ''}` };
 });
 
@@ -75,4 +110,4 @@ for (const c of copias) {
   console.log(`Capturas: ${pc}\n          ${movel}`);
 }
 
-process.exit(falhas ? 1 : 0);
+parar(falhas ? 1 : 0);

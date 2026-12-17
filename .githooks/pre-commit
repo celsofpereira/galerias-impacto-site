@@ -1,0 +1,7 @@
+#!/bin/sh
+# Corre o mesmo check do build da Vercel antes do commit, só quando o commit mexe em código.
+# Ligado por "npm install" (script prepare). Saltar num caso excecional: git commit --no-verify
+if git diff --cached --name-only | grep -qE '^(src/|api/|scripts/|design/tokens\.css|astro\.config)'; then
+  echo "pre-commit: npm run check"
+  npm run check --silent || { echo "pre-commit: o check falhou; corrige antes do commit."; exit 1; }
+fi

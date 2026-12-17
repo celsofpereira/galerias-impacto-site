@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "npm run check && astro build",
+    "prepare": "node -e \"try{require('child_process').execSync('git config core.hooksPath .githooks')}catch{}\"",
     "preview": "astro preview --port 4400",
     "check": "astro check && node scripts/regras.mjs",
     "verificar": "node scripts/verificar.mjs",

@@ -67,7 +67,7 @@ const vantagens = [
       </label>
       <ErroEnvio />
       <button class="botao botao--lg botao--primario form__enviar" type="submit">Enviar pedido de orçamento</button>
-      <p class="form__nota"><Icone nome="visto" tamanho={18} />Orçamento gratuito e sem compromisso.</p>
+      <p class="form__nota"><Icone nome="visto" tamanho={18} emLinha />Orçamento gratuito e sem compromisso.</p>
     </form>
   </div>
 </section>
@@ -385,9 +385,7 @@ const vantagens = [
   }
 
   .form__nota :global(.icone) {
-    display: inline-block;
     margin-right: var(--espaco-2);
-    vertical-align: -3px;
     color: var(--sucesso);
     stroke-width: 2;
   }

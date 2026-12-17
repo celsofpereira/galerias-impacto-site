@@ -1,5 +1,6 @@
 ---
 // Ícones de linha 24px, traço 1,75 (manual de marca). Usar sempre com rótulo visível ou aria-label no pai.
+// O svg é display:block (global.css): dentro de uma frase, usar emLinha, senão o ícone parte a linha.
 const caminhos = {
   menu: 'M4 7h16M4 12h16M4 17h16',
   fechar: 'M6 6l12 12M18 6 6 18',
@@ -30,13 +31,15 @@ interface Props {
   nome: keyof typeof caminhos;
   tamanho?: number;
   class?: string;
+  /** Ícone no meio de texto corrido: inline-block alinhado com as letras */
+  emLinha?: boolean;
 }
 
-const { nome, tamanho = 24, class: classe } = Astro.props;
+const { nome, tamanho = 24, class: classe, emLinha = false } = Astro.props;
 ---
 
 <svg
-  class:list={['icone', classe]}
+  class:list={['icone', { 'icone--linha': emLinha }, classe]}
   width={tamanho}
   height={tamanho}
   viewBox="0 0 24 24"
