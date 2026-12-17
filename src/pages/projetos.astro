@@ -19,7 +19,7 @@ const grandes = await Promise.all(itens.map((it) => getImage({ src: it.img, widt
 const MOSTRAR = 12;
 const contagem = (id: string) => itens.filter((it) => it.categoria === id).length;
 
-// Os 4 passos das páginas por medida (D-018/D-025; a confirmar pelo cliente, P-11).
+// Os 4 passos das páginas por medida (D-018/D-025; confirmados, D-082).
 const passos = [
   { titulo: 'Visita à loja', texto: 'Conhece os materiais e acabamentos em Corroios.' },
   { titulo: 'Medição', texto: 'Vamos a sua casa medir o espaço.' },

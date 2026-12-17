@@ -5,6 +5,18 @@ Para mudar uma decisão, acrescenta-se uma nova que a substitui ("Substitui D-00
 
 ---
 
+### D-082 · 2026-12-17 · Respostas do Celso a pendentes da loja (P-05, P-11, P-13, P-26, P-32, P-34, P-46)
+**Decisão do Celso** (ao preparar a mensagem para a Ana):
+- **Domínio (P-05):** o Celso trata diretamente com as Páginas Amarelas; sai da lista da Ana.
+- **Processo por medida (P-11):** os 4 passos estão certos.
+- **Facebook (P-13):** https://www.facebook.com/galeriasimpactoo. Entra no rodapé, ao lado do Instagram (ícone novo `facebook`), e nos dados estruturados (`sameAs`).
+- **Marcas (P-26):** não se faz o filtro por marca nos colchões.
+- **212 588 975 (P-32):** rótulo "Geral" (era "Assistente de direção").
+- **Morada (P-34):** "Rua Cidade Lourenço Marques", sem "de", como já estava. O destino do "Como chegar" e do mapa continua com "de", que é como o Google conhece a rua.
+- **Perguntas frequentes (P-46):** confirmadas as respostas sobre entregas a mais de 30 km e sobre não mostrar preços; faltam as formas de pagamento, os prazos de entrega e a garantia dos colchões.
+
+---
+
 ### D-081 · 2026-12-17 · Página 404 mais completa (esboço 48, altera D-043)
 **Decisão do Celso:** "algo mais completo", com a 404 da LT Marketing Digital como referência; "Aprovo tudo" no [esboço 48](design/esbocos/48-pagina-404.html).
 - Ecrã azul-noite com grelha fina e brilho quente no canto; "404" grande só em contorno laranja (decorativo, escondido dos leitores de ecrã).

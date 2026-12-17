@@ -56,7 +56,7 @@ const telefone = loja.telefones[s.telefone];
 const relevantes = testemunhos.filter((t) => t.contexto?.includes(s.testemunhos)).slice(0, 3);
 const iniciais = (nome: string) => nome.split(' ').map((p) => p[0]).slice(0, 2).join('');
 
-/** "Como funciona": passos que avançam sozinhos (esboço 12, D-028). Textos da D-018/D-025 (P-11). */
+/** "Como funciona": passos que avançam sozinhos (esboço 12, D-028). Textos da D-018/D-025, confirmados (D-082). */
 const passos = [
   { titulo: 'Visita à loja', texto: 'Conhece os materiais e acabamentos em Corroios.', icone: 'M3 10.5 12 4l9 6.5M5 9.5V20h14V9.5M10 20v-5h4v5' },
   { titulo: 'Medição', texto: 'Vamos a sua casa medir o espaço.', icone: 'M3 8h18v8H3zM7 8v3M11 8v4M15 8v3M19 8v4' },

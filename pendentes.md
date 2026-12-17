@@ -5,13 +5,13 @@ O que falta decidir, receber ou fazer. Quando um ponto fica resolvido, regista-s
 **Responsável:** Cliente = Galerias Impacto · LT = LT Marketing Digital
 **Prioridade:** 🔴 bloqueia a construção · 🟠 necessário antes do lançamento · ⚪ pode esperar
 
-> Atualizado: 2026-12-16.
+> Atualizado: 2026-12-17.
 
 ## 🔴 Bloqueiam o início da construção
 
 | # | Pendente | Responsável | Notas |
 |---|---|---|---|
-| P-05 | **Domínio:** está nas Páginas Amarelas | Cliente | A Ana dá ao Celso os dados das Páginas Amarelas para passar o domínio para as Galerias Impacto. Resolver a situação com as Páginas Amarelas. O alojamento já está decidido (Netlify, D-010). |
+| P-05 | **Domínio:** está nas Páginas Amarelas | LT | O Celso trata diretamente com as Páginas Amarelas a passagem do domínio para as Galerias Impacto (2026-12-17). O alojamento é a Vercel (D-027). |
 | P-37 | **Backoffice próprio** para o cliente gerir o site (D-057, esboço 32; substitui o Sanity da D-045) | LT | Feito: `/admin`, `api/admin/*`, conteúdo em `src/conteudo/`. Contas da loja (galeriasimpacto1@gmail.com) e da LT criadas; entrada e "Publicar" testados no site em testes. Painel redesenhado (D-064), recuperar a palavra-passe por email (D-065, `WEBHOOK_RECUPERAR` definida na Vercel e testada, 2026-12-16) e mais textos editáveis (D-066). Sem guia para a loja (decisão do Celso, 2026-12-16). **Falta:** entregar à loja a palavra-passe, **só no fim, como último passo antes do lançamento** (decisão do Celso, 2026-12-16). |
 
 ## 🟠 Necessários antes do lançamento
@@ -23,18 +23,15 @@ O que falta decidir, receber ou fazer. Quando um ponto fica resolvido, regista-s
 | P-06 | **Fotografias em alta resolução** do catálogo | A Ana vai enviar fotos para o site e criar uma Drive com todos os documentos e fotos pedidas. As atuais vêm do Wix. Prioridade (D-030): os quartos e as salas de jantar com foto de catálogo digitalizada (Invicto, Invicto II, Swatch, Guess, Nobre, R. N. Faixa Vertical, Jordânia, Oceano, Mango, Boleada, "Sala de Jantar"…). |
 | P-07 | **Fotos da loja, fachada e equipa** | Há uma fachada provisória em `design/assets/loja/fachada.webp`. |
 | P-10 | **Projetos realizados:** fotos, localidade e tipo | Para `/projetos` e para a homepage. As localidades estão como marcador. |
-| P-11 | **Confirmar os 4 passos do processo por medida** (visita → medição → projeto → montagem) | |
 | P-12 | **Logótipo vetorial oficial** (SVG, AI ou EPS) | Só há PNG de 500px. A versão negativa foi derivada. |
 | P-40 | **Manuais dos fornecedores** | A Ana vai enviar (para a Drive). Servem para dimensões, materiais e acabamentos (P-33, P-36). |
-| P-13 | **Redes sociais:** confirmar o endereço do Facebook | No site: instagram.com/galeriasimpacto. O Facebook aparece como `galeriasimpacto` ou `galeriasimpactoo`. |
 
 ### Funcionalidades e técnica
 | # | Pendente | Responsável | Notas |
 |---|---|---|---|
 | P-39 | **API para proposta de automatização** | Cliente + LT | Aguarda-se a API para preparar a proposta. |
-| P-26 | **Marcas:** com que marcas trabalha a loja (por exemplo, Molaflex)? | Cliente | Para o filtro "Marca" nos colchões (navegacao.md Q6). |
 | P-27 | **"Em exposição na loja":** a loja consegue manter esta etiqueta atualizada? | Cliente | Se não conseguir, a etiqueta e o filtro saem (navegacao.md Q7). |
-| P-55 | **Marca "Possível spam" no assunto do email** | LT | O site já marca os pedidos com ligações no que a pessoa escreve (`possivelSpam: true` e uma linha "Atenção" no início do email, `api/contacto.js`). Falta, no fluxo n8n "[Site Galerias Impacto] Pedidos do site", juntar ao assunto `{{ $json.body.possivelSpam ? '[Possível spam] ' : '' }}` (o caminho exato depende do nó Webhook) e decidir se a lead vai para o Go Data quando é spam. |
+| P-56 | **Marca "Possível spam" no assunto do email** | LT | O site já marca os pedidos com ligações no que a pessoa escreve (`possivelSpam: true` e uma linha "Atenção" no início do email, `api/contacto.js`). Falta, no fluxo n8n "[Site Galerias Impacto] Pedidos do site", juntar ao assunto `{{ $json.body.possivelSpam ? '[Possível spam] ' : '' }}` (o caminho exato depende do nó Webhook) e decidir se a lead vai para o Go Data quando é spam. |
 | P-50 | **Dados legais em falta:** nome legal da empresa e NIPC (Termos e Condições); entidade de resolução alternativa de litígios (RAL, Lei 144/2015); confirmar que a secção "Decisões automatizadas" pode sair da Política de Privacidade; validação jurídica das 3 páginas. | Cliente | As páginas já existem (D-038), com "[… a confirmar]" no lugar dos dados. Alterar em `src/data/legal.ts`. |
 
 ## ⚪ Podem esperar
@@ -54,7 +51,7 @@ Notas que não bloqueiam a construção. Resolvem-se todas no fim, numa só rond
 |---|---|---|
 | P-44 | **Nomes dos 11 produtos com código do fornecedor** (Aparador ref. R_580688R_E… e 3 vitrines) e confirmação das subcategorias de Quartos e Salas de jantar | Ficaram como "Aparador (ref. …)" e "Vitrine (ref. …)" (D-030). A Ana dá os nomes e confirma também "Quarto Toronto" vs "Quarto de Casal Toronto". |
 | P-45 | **Colchões "Match Hydra/Mira/Moon/Orion" e "Colchão Hydra/Mira/Moon/Orion"**: são o mesmo colchão? E as colagens de catálogo em Entrada ("Consolas: Ondas/Lake/Obelix mate"…): separar por modelo? | Por agora ficam como no site (D-031). Com as fotos da Ana (P-06), cada modelo pode ter o seu cartão. |
-| P-46 | **Perguntas frequentes por confirmar com o cliente:** (1) entregas a mais de 30 km: "em qualquer ponto do país, com viaturas próprias; o custo fica no orçamento"; (2) "Porque é que o site não mostra preços?" (móveis ajustáveis em medidas, cores e acabamentos). Faltam ainda respostas sobre formas de pagamento, prazos de entrega e garantia dos colchões. | Já estão online (D-033). Ajustar em `src/data/perguntas.ts`. |
+| P-46 | **Perguntas frequentes em falta:** formas de pagamento, prazos de entrega e garantia dos colchões | As respostas sobre entregas a mais de 30 km e sobre não mostrar preços foram confirmadas (D-082). Juntar as novas em `src/data/perguntas.ts`. |
 | P-47 | **Fotos de fornecedores (Movimar, Moher):** confirmar com o cliente que pode usá-las no site (normalmente os revendedores podem). | Antes de as publicar nas páginas por medida e nos produtos novos. |
 | P-48 | **Características dos produtos Moher** (35, D-036): motores (relax, elevatório, giratório), medidas, tecidos e cores. Pedir ao cliente o catálogo ou as fichas do fornecedor. | Os produtos já estão online, só com fotos e nome. |
 | P-51 | **Fotos por usar na pasta `Fotos/`** (revistas a 2026-12-14): 2 vídeos Moher (Nordic, Toledo XL). O modelo **Chicago** (cadeirão e sofá 2,5 lugares) só tem desenhos com medidas: pedir fotos ao cliente se o quiser no site. | Fotos de fornecedor só em heróis e blocos, nunca em "Projetos" (D-035). As 2 fotos camel do Toledo XL já entraram na galeria. As cozinhas Movimar entraram na secção Inspiração de Cozinhas por medida (D-040); 19 renders de roupeiros Movimar na de Roupeiros por medida (D-041). |
@@ -62,16 +59,19 @@ Notas que não bloqueiam a construção. Resolvem-se todas no fim, numa só rond
 | P-29 | **Fotos pequenas nas categorias:** sofás (756px), colchões (900px), salas de jantar (1000px) | Ampliadas e tratadas (esboço 03b), mas originais maiores seriam melhores (ligado a P-06). Quartos já tem foto nova em alta resolução. |
 | P-30 | **Originais sem marca de água:** cozinha-05, cozinha-06, cozinha-18, ripados e sofás | Por agora a marca de água foi cortada da imagem (`design/assets/heroi/`, `design/assets/categorias/`; nas páginas de Cozinhas e Portas e chão foram cortados os 18% de baixo das 53 fotos, D-029). Com os originais, deixa de ser preciso cortar. |
 | P-33 | **Acabamentos dos roupeiros e cozinhas:** lista e amostras (cores, materiais, portas) | Previstos na spec para "Soluções por medida". O site atual não tem esta informação. Pedir ao cliente. Também faltam textos próprios e testemunhos de cozinhas e de portas e chão (D-029). |
-| P-34 | **Morada e mapa:** nome exato da rua | Link da ficha do Google recebido (2026-12-16): está nos dados estruturados (`loja.fichaGoogle`). O GPS do rodapé e do "Visite-nos" passou para as coordenadas do marcador da ficha (38.641995, -9.158027); as do site atual (38.642084, -9.158079) caíam na Praceta Cidade do Lobito, a ~45 m. O "Como chegar" passou a usar a morada e o nome da loja. Nos mapas a rua é "Rua Cidade de Lourenço Marques" (com "de"), e o texto "sobre" do site também usa "de"; o rodapé do site não. Confirmar com o cliente qual usar. |
 | P-35 | **Cadeirão Trade e Cadeirão Home** têm fotos praticamente iguais no site atual | Confirmar se são dois produtos diferentes ou se é a mesma foto por engano, e pedir a foto certa. Confirmar também a subcategoria atribuída a cada produto (D-022). |
 | P-36 | **Dimensões e materiais dos produtos** | Previstos na spec §5.3. O site atual só tem uma lista de características em alguns produtos. A página de produto mostra-os quando existirem. |
 | P-43 | **Tirar o `noindex` no lançamento** | Retirar o cabeçalho `X-Robots-Tag` de `vercel.json` quando o domínio passar para o site novo. No mesmo dia: verificar o domínio no Google Search Console e enviar o sitemap; ligar o site à ficha do Google da loja (P-34); juntar o site ao Bing Webmaster Tools (importar do Search Console) e enviar o sitemap, porque o ChatGPT pesquisa sobretudo no índice do Bing; o IndexNow já está construído (D-068) e liga-se sozinho quando o domínio servir o site novo: confirmar nos registos da Vercel, depois da primeira publicação, uma linha "IndexNow 200" ou "202". |
-| P-32 | **Rótulo do 212 588 975:** "Assistente de direção" (site) ou "Geral" (spec antiga)? | Confirmar com o cliente. |
 
 ## Resolvidos
 
 | # | Pendente | Decisão |
 |---|---|---|
+| P-11 | Confirmar os 4 passos do processo por medida | D-082: confirmados (visita à loja → medição → projeto e orçamento → montagem). |
+| P-13 | Endereço do Facebook | D-082: facebook.com/galeriasimpactoo, no rodapé e nos dados para o Google. |
+| P-26 | Marcas para o filtro dos colchões | D-082: não se faz o filtro por marca. |
+| P-32 | Rótulo do 212 588 975 | D-082: "Geral". |
+| P-34 | Morada: nome exato da rua | D-082: "Rua Cidade Lourenço Marques", sem "de" (como já estava no site). |
 | P-55 | Meta Pixel | D-067: ID `592370392784012` em `PUBLIC_META_PIXEL_ID` na Vercel (Config, Production); barra de cookies no site em testes e PageView confirmado pelo Celso em "Testar eventos" da Meta (2026-12-16). |
 | P-02 | Aprovação da mockup da homepage (v2) | Ultrapassado: o site foi construído e aprovado por esboços (`design/esbocos/`), 2026-12-16. |
 | P-04 | Catálogo: quantos produtos e categorias | Ultrapassado: o catálogo foi migrado do site atual (D-022, D-030) e a loja gere-o no painel (D-057). |

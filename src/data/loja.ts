@@ -35,7 +35,7 @@ export const loja = {
     estruturado: [{ dias: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], periodos: [['09:00', '13:00'], ['15:00', '19:00']] }],
   },
   telefones: [
-    { numero: '212 588 975', tel: '+351212588975', departamentos: ['Assistente de direção'], aviso: FIXA },
+    { numero: '212 588 975', tel: '+351212588975', departamentos: ['Geral'], aviso: FIXA }, // D-082 (era "Assistente de direção")
     { numero: '929 143 784', tel: '+351929143784', departamentos: ['Coordenação da loja e equipas de distribuição'], aviso: MOVEL },
     { numero: '917 041 180', tel: '+351917041180', departamentos: ['Roupeiros por medida', 'Colchões e bases de descanso', 'Mobiliário em geral'], aviso: MOVEL },
     { numero: '913 887 539', tel: '+351913887539', departamentos: ['Cozinhas, portas e chão'], aviso: MOVEL },
@@ -43,11 +43,12 @@ export const loja = {
   whatsapp: { numero: '+351 912 470 416', href: 'https://wa.me/351912470416' },
   email: 'galeriasimpacto1@gmail.com',
   redes: [
-    { rotulo: 'Instagram', href: 'https://www.instagram.com/galeriasimpacto/' },
-    // Facebook: confirmar galeriasimpacto vs galeriasimpactoo (P-13).
+    { rotulo: 'Instagram', href: 'https://www.instagram.com/galeriasimpacto/', icone: 'instagram' },
+    { rotulo: 'Facebook', href: 'https://www.facebook.com/galeriasimpactoo', icone: 'facebook' }, // D-082
   ],
   // Mapas pela morada + nome da loja (não pelas coordenadas GPS do site atual, que caem
-  // ~45 m ao lado, na Praceta Cidade do Lobito). Nome oficial da rua: "Rua Cidade de Lourenço Marques".
+  // ~45 m ao lado, na Praceta Cidade do Lobito). No site escreve-se "Rua Cidade Lourenço Marques" (D-082);
+  // o destino do mapa usa "de", como o Google.
   // Ficha oficial da loja no Google (link enviado pelo Celso, P-34); o cid é o da ficha.
   fichaGoogle: 'https://maps.google.com/?cid=17077925761342185118',
   comoChegar: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(DESTINO_MAPA)}`,

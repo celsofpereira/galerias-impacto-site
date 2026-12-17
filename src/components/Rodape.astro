@@ -68,7 +68,7 @@ const aLoja = haBlog ? rodape.aLoja.flatMap((l) => (l.href === '/inspiracao' ? [
           <a href={loja.whatsapp.href} target="_blank" rel="noopener">WhatsApp {loja.whatsapp.numero}</a>
           <a href={`mailto:${loja.email}`}>{loja.email}</a>
           {loja.redes.map((r) => (
-            <a href={r.href} target="_blank" rel="noopener"><Icone nome="instagram" tamanho={20} /> {r.rotulo}</a>
+            <a href={r.href} target="_blank" rel="noopener"><Icone nome={r.icone} tamanho={20} /> {r.rotulo}</a>
           ))}
         </p>
       </div>
