@@ -13,6 +13,11 @@ Passar o domínio **galeriasimpacto.com** do Wix para o site novo na Vercel. Seg
 - [ ] **Email no domínio** (Celso, com a loja): confirmar que ninguém usa um endereço @galeriasimpacto.com. Se alguém usar, pedir às Páginas Amarelas os registos MX e criá-los no DNS da Vercel antes do passo 3.
 - [ ] **Domínio na Vercel** (Celso): no projeto `galerias-impacto-site`, Settings → Domains, juntar `www.galeriasimpacto.com` (principal) e `galeriasimpacto.com` (redireciona para o `www`), e escolher a opção de nameservers da Vercel. Confirmar os nameservers que a Vercel indica (normalmente `ns1.vercel-dns.com` e `ns2.vercel-dns.com`).
 - [ ] **Avisar as Páginas Amarelas** (Celso): o domínio vai deixar o Wix; não desligar o Wix nem a zona DNS da PTisp antes de 48 h depois da troca (passo 6).
+- [ ] **Painel do Wix** (Celso; Páginas Amarelas → Configurações), antes de o Wix ser desligado:
+  - **Site, domínio e SEO → Domínios:** ver se há caixas de email ligadas ao domínio (responde ao primeiro passo).
+  - **Configurações de SEO → Redirecionamentos de URL:** se houver 301 antigos, passar a lista ao Claude para entrarem no `vercel.json`.
+  - **Configurações de SEO → Google Search Console:** se o site já estiver ligado, anotar a conta Google dona da propriedade (serve no passo 5).
+  - **Clientes e leads** e **Inbox:** exportar os contactos e as mensagens; são da loja e perdem-se com o Wix.
 - [ ] **Conteúdo de exemplo** (loja ou Celso, P-53): apagar no painel o "Artigo de exemplo" e a "Casa de cliente de exemplo".
 - [ ] **Textos por confirmar** (P-50): os Termos ainda têm "[… a confirmar]" (nome legal, NIPC, RAL). Preencher em `src/data/legal.ts` ou decidir lançar assim.
 - [ ] **301 dos produtos antigos** (Claude): se a loja mudou ou apagou produtos no painel, correr `node scripts/redirecionar-produtos.mjs`, depois o build e `npm run testar-301`. Tem de dar 701/701.
