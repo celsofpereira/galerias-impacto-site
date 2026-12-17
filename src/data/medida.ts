@@ -71,7 +71,8 @@ export const solucoes: SolucaoMedida[] = [
     },
     // Renders Movimar (esboço 25); nomes dos separadores e frases: propostas aprovadas.
     inspiracao: [
-      grupo('Portas de correr', 'Não ocupam espaço ao abrir: a melhor escolha para quartos mais pequenos.', 'correr', 3),
+      // A primeira foto de correr é a do herói
+      { ...grupo('Portas de correr', 'Não ocupam espaço ao abrir: a melhor escolha para quartos mais pequenos.', 'correr', 3), fotos: ['heroi', 'inspiracao-correr-2', 'inspiracao-correr-3'] },
       grupo('Portas de abrir', 'Abrem por inteiro e mostram todo o interior de uma vez.', 'abrir', 4),
       grupo('Closets', 'Abertos ou com portas de vidro, para ver tudo num relance.', 'closet', 6),
       grupo('Estrutura à vista', 'Prateleiras, gavetas e varões numa estrutura metálica sem caixa: leve e fácil de adaptar.', 'estrutura', 6),
@@ -106,7 +107,9 @@ export const solucoes: SolucaoMedida[] = [
     // Ordem da galeria do site (19 → 1), com as 6 fotos de estúdio (01 a 06) no fim.
     projetos: [
       ...novas('cozinhas'),
-      ...['19', '18', '17', '16', '15', '14', '13', '12', '11', '10', '09', '08', '07', '01', '02', '03', '04', '05', '06'].map((n) => `projeto-${n}`),
+      ...['19', '18', '17', '16', '15', '14', '13', '12', '11', '10', '09', '08', '07', '01', '02'].map((n) => `projeto-${n}`),
+      'heroi', // o projeto 03 é a foto do herói
+      ...['04', '05', '06'].map((n) => `projeto-${n}`),
     ],
     descricao:
       'Cozinhas por medida em Corroios, Seixal. Na Galerias Impacto realizamos cozinhas por medida, à sua medida. Orçamento gratuito.',
@@ -169,7 +172,7 @@ export const solucoes: SolucaoMedida[] = [
         {
           nome: 'Ripados',
           itens: [
-            ['Ripados', 'ripados'],
+            ['Ripados', 'heroi'], // a mesma foto do herói
             ['Ripado Vão de Escada', 'ripado-vao-de-escada'],
             ['Ripado', 'ripado-04'],
             ['Ripado', 'ripado-05'],

@@ -27,7 +27,7 @@ export const fotosCategoria: Record<string, { heroi: string; ajuda: string }> = 
   'salas-de-jantar': { heroi: '_heroi', ajuda: '_ajuda' },
   'salas-de-estar': { heroi: '_heroi', ajuda: '_ajuda' },
   'entrada-e-arrumacao': { heroi: '_heroi', ajuda: '_ajuda' },
-  colchoes: { heroi: '_heroi', ajuda: '_ajuda' },
+  colchoes: { heroi: '_heroi', ajuda: '_heroi' }, // a foto de ajuda era igual ao herói
 };
 
 /** Editado no painel /admin (D-057): o painel grava em src/conteudo/produtos.json. */

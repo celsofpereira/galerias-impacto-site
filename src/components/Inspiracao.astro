@@ -7,6 +7,7 @@ import { Image, getImage } from 'astro:assets';
 import Icone from './Icone.astro';
 import CabecaSeccao from './CabecaSeccao.astro';
 import { type Peca, ambientes as todos, ambientesInicio } from '../data/ambientes';
+import { fotoProduto, fotoProjeto } from '../data/fotos';
 
 interface Props {
   /** Página /inspiracao: sem cabeça nem separadores, todos os ambientes. */
@@ -17,7 +18,13 @@ const { pagina = false } = Astro.props;
 const ambientes = pagina ? todos : ambientesInicio;
 
 const fotos = import.meta.glob<{ default: ImageMetadata }>('../assets/inspiracao/*.jpg', { eager: true });
-const foto = (nome: string) => fotos[`../assets/inspiracao/${nome}.jpg`].default;
+// "produtos/<categoria>/<nome>" e "projetos/<nome>" usam essas fotos, sem cópia em inspiracao/.
+const foto = (nome: string) => {
+  const [pasta, a, b] = nome.split('/');
+  if (pasta === 'produtos') return fotoProduto(a, b);
+  if (pasta === 'projetos') return fotoProjeto(a);
+  return fotos[`../assets/inspiracao/${nome}.jpg`].default;
+};
 
 /** Dados para "Adicionar ao orçamento" (o id é o do produto, como nos cartões). */
 const itemOrcamento = async (p: Peca) =>

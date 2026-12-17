@@ -10,7 +10,7 @@ export interface Peca {
   nome: string;
   /** Linha por cima do nome: categoria (peça com página) ou ambiente (peça sem página própria). */
   rotulo: string;
-  /** Foto em src/assets/inspiracao/ (recorte do ambiente ou foto de produto). */
+  /** Foto em src/assets/inspiracao/, ou "produtos/<categoria>/<nome>" / "projetos/<nome>" quando é a mesma foto. */
   img: string;
   href: string;
   x: number;
@@ -62,27 +62,27 @@ export const ambientes: Ambiente[] = [
     nome: 'Roupeiros por medida',
     foto: 'roupeiros',
     pecas: [
-      { nome: 'Roupeiros por medida', rotulo: 'Por medida', img: 'roupeiro-projeto', href: '/roupeiros-por-medida#projetos', x: 70, y: 45, acao: 'Ver projetos' },
+      { nome: 'Roupeiros por medida', rotulo: 'Por medida', img: 'projetos/projeto-86', href: '/roupeiros-por-medida#projetos', x: 70, y: 45, acao: 'Ver projetos' },
       { nome: 'Closet à Medida', rotulo: 'Por medida', img: 'closet', href: '/roupeiros-por-medida', x: 32, y: 42, acao: 'Ver projetos' },
     ],
   },
   {
     id: 'sala-jantar-toronto',
     nome: 'Sala de jantar Toronto',
-    foto: 'sala-jantar-toronto',
+    foto: 'produtos/salas-de-jantar/_heroi',
     conjunto: conjunto('Ver a Sala de Jantar Toronto completa', 'sala-de-jantar-toronto'),
     pecas: [
       peca('Mesa extensível Toronto', 'mesa-extensivel-toronto', 'mesa-extensivel-toronto', 40, 64),
-      peca('Aparador Toronto', 'aparador-toronto', 'aparador-toronto', 64, 62),
+      peca('Aparador Toronto', 'produtos/salas-de-jantar/_ajuda', 'aparador-toronto', 64, 62),
     ],
   },
   {
     id: 'quarto-toronto',
     nome: 'Quarto Toronto',
-    foto: 'quarto-toronto',
+    foto: 'produtos/quartos/_heroi',
     conjunto: conjunto('Ver o Quarto Toronto completo', 'quarto-toronto'),
     pecas: [
-      peca('Cama Toronto', 'cama-toronto', 'cama-toronto', 44, 73),
+      peca('Cama Toronto', 'produtos/quartos/_ajuda', 'cama-toronto', 44, 73),
       peca('Mesa de cabeceira Toronto', 'mesa-cabeceira-toronto', 'mesa-de-cabeceira-toronto', 26, 71),
       peca('Cómoda Toronto', 'comoda-toronto', 'comoda-toronto', 13, 76),
       { nome: 'Camiseiros', rotulo: 'Quarto Toronto', img: 'camiseiro-toronto', href: url('entrada-e-arrumacao'), x: 89, y: 69 },
@@ -96,7 +96,7 @@ export const ambientes: Ambiente[] = [
     conjunto: conjunto('Ver a Sala de Estar Toronto completa', 'sala-de-estar-toronto'),
     pecas: [
       peca('Base TV Toronto', 'base-tv-toronto', 'base-tv-toronto', 44, 60),
-      peca('Estante Toronto', 'estante-toronto', 'estante-toronto', 59, 39),
+      peca('Estante Toronto', 'produtos/salas-de-estar/_ajuda', 'estante-toronto', 59, 39),
       peca('Mesa de centro Toronto', 'mesa-centro-toronto', 'mesa-de-centro-toronto', 57, 69),
       peca('Móvel bar Toronto', 'movel-bar-toronto', 'movel-bar-toronto', 82, 44),
     ],
@@ -109,7 +109,7 @@ export const ambientes: Ambiente[] = [
     pecas: [
       { nome: 'Bases de TV', rotulo: 'Sala de estar Milão', img: 'base-tv-milao', href: url('salas-de-estar', 'bases-de-tv'), x: 57, y: 62 },
       { nome: 'Mesas de centro', rotulo: 'Sala de estar Milão', img: 'mesa-centro-milao', href: url('salas-de-estar', 'mesas-de-centro'), x: 31, y: 75 },
-      { nome: 'Consolas', rotulo: 'Sala de estar Milão', img: 'consola-milao', href: url('entrada-e-arrumacao', 'consolas'), x: 93, y: 52 },
+      { nome: 'Consolas', rotulo: 'Sala de estar Milão', img: 'produtos/entrada-e-arrumacao/_ajuda', href: url('entrada-e-arrumacao', 'consolas'), x: 93, y: 52 },
       { nome: 'Cadeirões, poltronas e pufes', rotulo: 'Sala de estar Milão', img: 'cadeirao-milao', href: url('sofas', 'cadeiroes-poltronas-e-pufes'), x: 14, y: 56 },
     ],
   },
